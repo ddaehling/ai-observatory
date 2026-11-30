@@ -38475,5 +38475,1134 @@
       "source-e9477865501b0215"
     ],
     "revisitedBacklog": false
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:x-astra-pro-oct16",
+    "candidateId": "x-astra-pro-oct16",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Originating public X article extraction was empty on initial visit and one loading repair. Earlier saved successful observation remains historical evidence; current Pro/parallel-agent quotas and overlap with gpt62-astra-sol remain unresolved.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": true,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/x-astra-pro-oct16-repair.json"
+    ],
+    "inspection": "empty_extraction",
+    "checkedAt": "2026-11-21T19:09:04.384Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:x-live11-oct15",
+    "candidateId": "x-live11-oct15",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Originating X post remained empty after one repair. November19 developer multilingual-voice article was separately inspected, but does not by itself establish the promised GPT-Live-1.1 API release or precise model ID. Preserve API-availability question.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": true,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/x-live11-oct15-repair.json"
+    ],
+    "inspection": "empty_extraction",
+    "checkedAt": "2026-11-21T19:09:04.634Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-1dbe22633003a2af",
+    "candidateId": "candidate-1dbe22633003a2af",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Article body confirms public MultiLangBench SQLite-compatible engine tests across20languages and separate hidden byte-for-byte COBOL migration tests. Repository license and reproducibility remain unchecked; preserve benchmark distinction.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": true,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-1dbe22633003a2af.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:06:56.242Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-9e63539289a31c86",
+    "candidateId": "candidate-9e63539289a31c86",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Customer article body confirms plugin distribution and quoted overnight signup growth. Direct StackOverflow connector permissions/access and denominator-controlled reproducibility still absent; Decisions API remains prospective.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": true,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-9e63539289a31c86.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:06:58.281Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-94eadcab22c41e35",
+    "candidateId": "candidate-94eadcab22c41e35",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "Body now inspected: Agreement Analyzer is firm-specific, using curated precedents/playbooks and lawyer-reviewed memorandum/tracked changes. Adversarial-agent process is partly described as potential; no general public tool or measured capability release. Retain as workflow example, not standalone discovery report.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": true,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-94eadcab22c41e35.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:07.356Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-57c3309db5bedcde",
+    "candidateId": "candidate-57c3309db5bedcde",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Body now inspected: Puck voice agent coordination, Sign in with ChatGPT and Astra design work are described, while Ultrafast remains testing. Amp-native setup, limits, permissions and release dates needed before a practical report.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": true,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-57c3309db5bedcde.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:09.003Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-a8b8c31de898145e",
+    "candidateId": "candidate-a8b8c31de898145e",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Body now inspected: Dockerized default Codex inside an outer Sol harness that retries, terminates or escalates incomplete tasks;10,000agents/36–48hours and backtest speedups remain customer claims. No released harness or reproducible total-cost/scale evidence.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": true,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-a8b8c31de898145e.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:10.504Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-94ee28b93f9d2d83",
+    "candidateId": "candidate-94ee28b93f9d2d83",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "Body now inspected: defensive logs/triage and proposed-patch workflows with human validation and deployment. Metrics are company-reported without full matched benchmark. Useful enterprise case study, but no separately tryable general tool; deprioritized for builder-focused edition.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": true,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-94ee28b93f9d2d83.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:11.983Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-570fe3204556675e",
+    "candidateId": "candidate-570fe3204556675e",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "Body now inspected: approximately38minutes to89seconds applies to cases using agents, with52%MDR case automation and Notify/Collaborate/Authorise modes. Customer-reported selected-case metrics do not prove general96%gain; enterprise service case study not selected.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": true,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-570fe3204556675e.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:20.708Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-9bf93d58cc35db99",
+    "candidateId": "candidate-9bf93d58cc35db99",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Body now inspected:144-run study, one32-book extraction task, three runs/configuration, asymmetric originalModelB versus optimizedSol comparison, capped baseline lowerbounds. Headline76x combines harness and model changes; Sol-only policy gain4x. Asana originating study remains next primary evidence target.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": true,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-9bf93d58cc35db99.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:22.094Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-7ad44f990f0c53ef",
+    "candidateId": "candidate-7ad44f990f0c53ef",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Internal adversarial-distillation study reports updated protected-reasoning defenses for6.2 and a54.0%to0.2%attack-success change under specific internal adaptive evaluation. Needs full methodology and appropriate safety-report comparison before public synthesis; not a new builder API.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-7ad44f990f0c53ef.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:23.752Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-8145fefb47ff1ca9",
+    "candidateId": "candidate-8145fefb47ff1ca9",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "Vendor/customer case study concerns prerelease August–September2026 financial research tests and citation/presentation metrics. No new model release; no stable-ID model-report update justified solely by testimonial.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-8145fefb47ff1ca9.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:24.571Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-c1a2af93db54bfcf",
+    "candidateId": "candidate-c1a2af93db54bfcf",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Primary article describes MedChemBench:99problems from117papers/patents,761molecular structures and separate structure/evidence/selection/property grading. Promising evaluation resource; paper/data license, contamination and reproducibility must be inspected before report.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-c1a2af93db54bfcf.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:31.696Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-9342dbf934e428aa",
+    "candidateId": "candidate-9342dbf934e428aa",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Primary Performance Factory article describes alert-triggered regression investigation, proposed fix reviewed by engineer and postdeploy verification; internal1700investigations/600rootcauses. Valuable workflow guide, but public runnable components and failure/measurement denominator need follow-up.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-9342dbf934e428aa.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:32.646Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-82fe289fe466dcc1",
+    "candidateId": "candidate-82fe289fe466dcc1",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Public demo landing text and thumbnail inspected; recording itself not played/transcribed. Cannot infer setup requirements, access or result quality from thumbnail; defer to video plus product documentation.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-82fe289fe466dcc1.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:34.070Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-17b7a2b39f098895",
+    "candidateId": "candidate-17b7a2b39f098895",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Public PR-scans demo landing inspected; recording not played/transcribed. No evidence here for rollout, pricing, permissions or scan effectiveness; preserve visual/documentation follow-up.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-17b7a2b39f098895.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:35.627Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-da30645137037f00",
+    "candidateId": "candidate-da30645137037f00",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "DaybreakBlue onboarding demo page inspected; video not played/transcribed. Description alone does not verify eligibility, setup or available functionality.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-da30645137037f00.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:42.058Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-a890a236270cc5e3",
+    "candidateId": "candidate-a890a236270cc5e3",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Landing page links supervised DaybreakRed reference-architecture PDF and describes isolation/safety/environment setup. PDF not inspected in bounded pass; cannot claim deployment controls verified from landing text.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-a890a236270cc5e3.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:43.498Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-184d931227f2504d-07b440434140",
+    "candidateId": "candidate-184d931227f2504d-07b440434140",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "Primary essay about preserving human institutional control, rather than a new practical tool or reproducible result. Feed revision retained but not evidence of material builder-report update.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-184d931227f2504d-07b440434140.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:44.440Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-53d809d7420a3923",
+    "candidateId": "candidate-53d809d7420a3923",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "Enterprise adoption case study:524%ROI is employee-reported estimate for101+uses/month subgroup,203%overall. It is not causal return evidence or a new tool capability; excluded from practical release reports.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-53d809d7420a3923.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:45.059Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-58da586369f33999",
+    "candidateId": "candidate-58da586369f33999",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Primary internal research-acceleration report explicitly describes jagged task success and API-list-price usage estimates, not actual spending or autonomous general research success. Needs dedicated methods review before comparing outcomes.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-58da586369f33999.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:56.340Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:candidate-99be0c0a7e074380",
+    "candidateId": "candidate-99be0c0a7e074380",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Primary risk-process article describes alignment,sandboxing,blocking safeguards,monitoring across lifecycle. Substantive governance methodology but no independently validated reliability; needs specific safety-review treatment.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/candidate-99be0c0a7e074380.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:07:57.401Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:nov21-gemini-tool-retrieval",
+    "candidateId": "nov21-gemini-tool-retrieval",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Practical new Interactions API preview with inspected setup, paid model-token accounting, multi-turn and failure constraints. Draft prepared for independent publication review. Publication pending exact current dual Astra approvals.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "reportId": "gemini-tool-retrieval",
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-article.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:06:22.128Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:nov21-genie4-api",
+    "candidateId": "nov21-genie4-api",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "New developer access plusNovember18ProjectGenie rollout; primary API documentation reveals consequential session,billing and continuity limits. Draft prepared for independent publication review. Publication pending exact current dual Astra approvals.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "reportId": "genie4-api",
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-api-article.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:06:22.636Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:nov21-gemini4-neon",
+    "candidateId": "nov21-gemini4-neon",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "High-priority primary launch:Google claims frontier coding/knowledge performance,$3/$15 per million tokens and1Mcontext. Exact model docs,effort/pricing conditions and independent benchmark context need dedicated pass. Retain distinct from Hydrogen/Carbon reports.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-neon-article.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:06:21.421Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:nov21-cohere-video-intelligence",
+    "candidateId": "nov21-cohere-video-intelligence",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Article body describes timestamped multimodal retrieval in Compass with request-access gate. API schema,price,ingestion limits and benchmark methodology unverified; preserve promising video-library lead.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/cohere-video-preview.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:09:55.040Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:nov21-openai-time-async",
+    "candidateId": "nov21-openai-time-async",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Primary implementation guide inspected: deadline-aware managed-agent and Responses loops, concurrent clarification and application delivery timer. Runnable SDK compatibility/failure semantics need focused review before report.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/openai-time-async.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:09:55.927Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:official:nov21-openai-live-multilingual",
+    "candidateId": "nov21-openai-live-multilingual",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Primary voice-design/session-prompt guide inspected, with listening-set and reconnect checks. Does not establish historical GPT-Live1.1 API event by itself; relevant educational audio workflow lead.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "official",
+    "revisitedBacklog": false,
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/openai-live-multilingual.json"
+    ],
+    "inspection": "public_body",
+    "checkedAt": "2026-11-21T19:09:56.743Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:repos:nov21-repos-inkling-2-mini",
+    "candidateId": "nov21-repos-inkling-2-mini",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Material new model/architecture release, substantial documentary support; proposed report pending the coordinator’s required dual review. Publication pending exact current dual Astra approvals.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "repos",
+    "revisitedBacklog": false,
+    "reportId": "inkling-2-mini",
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-blog.txt",
+    "captureSha256": "3f59e6235d69c8efe9c20b0563e2f824ece676d6ccc717c48e21b7f84304994a"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:repos:nov21-repos-fastframes",
+    "candidateId": "nov21-repos-fastframes",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Material research release with reproducible implementation and clear research-only/hardware limits; proposed report pending required dual review. Publication pending exact current dual Astra approvals.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "repos",
+    "revisitedBacklog": false,
+    "reportId": "fastframes-interactive-video",
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-project.txt",
+    "captureSha256": "70ac7e112a4bb00e130255f98681f7848be61804eda6b09f1273a96fc0760ea4"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:repos:nov21-repos-aion-lead",
+    "candidateId": "nov21-repos-aion-lead",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Model card inspected; useful future local-text candidate. No release date established; Windows integration is a stated future January2027 plan. Deferred behind two selected reports.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "repos",
+    "revisitedBacklog": false,
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-aion-card.txt",
+    "captureSha256": "f40e64a891d9f9236b6b44a75f537e82c530640612108092bbaf5ca5a326de2a"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:repos:nov21-repos-hy4-lead",
+    "candidateId": "nov21-repos-hy4-lead",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Publisher/trending listings inspected; individual model card, exact release date, license and serving requirements not inspected. No launch claim inferred from recent update label.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "repos",
+    "revisitedBacklog": false,
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/repos-source-f6c07d2ff25abc65.txt",
+    "captureSha256": "48f884954e6faabf410f81357a2a11e006dd85329261379ed4d1d683c7396e57"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:repos:nov21-repos-ccore-web-lead",
+    "candidateId": "nov21-repos-ccore-web-lead",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Publisher listing explicitly adds website/slide-oriented model but only update time observed. Individual card and license deferred; next action inspect origin card, examples and exact release.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "repos",
+    "revisitedBacklog": false,
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/repos-ccore-publisher.txt",
+    "captureSha256": "681d9168aa7d7593d54035ff8d8d67da2457a4fad6edb4da80ef30e79d27a97b"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:repos:nov21-repos-capy-inkling",
+    "candidateId": "nov21-repos-capy-inkling",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Visible Nov21 release documents Inkling Mini on two16GB GPUs, text only and one request at a time. Material alternative runtime lead, deferred beyond two-report cap; not included as verified runtime recommendation.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "repos",
+    "revisitedBacklog": false,
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/social-source-52bbaa80db2ade4a.txt",
+    "captureSha256": "a1826678d95cfda16c51eab4d9c5eddc8ca56c75f98e23eb0739de7ba8d9fdcc"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:repos:nov21-repos-flint-11",
+    "candidateId": "nov21-repos-flint-11",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "README explicitly dates material maps/globes/routes/layout update November15. Existing flint-interactive report last updated October22 lacks maps; preserve stable-ID update lead. Next action inspect linked release notes and evaluate backend support; no third draft.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "repos",
+    "revisitedBacklog": false,
+    "reportId": "flint-interactive",
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/research-flint-repository.txt",
+    "captureSha256": "710b6629d206127bcbe3564f38a8cad1ca42e2d5e609175c3a98b8c8371c2485"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:repos:nov21-repos-qwen-duplicate",
+    "candidateId": "nov21-repos-qwen-duplicate",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "Existing qwen38-27b report; bounded listing rediscovery establishes no material new change. Exclusion is duplicate prioritization, not proof the source is unchanged.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "repos",
+    "revisitedBacklog": false,
+    "reportId": "qwen38-27b",
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/seed-qwen-hub.txt",
+    "captureSha256": "7ea4d8f50ea67b9200d525aca8aac39cdce7793672a9c4e9cbcc0b859dd0466a"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:repos:nov21-repos-pocket-duplicate",
+    "candidateId": "nov21-repos-pocket-duplicate",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "Existing pocket-tts-small report covers small October configurations. Entry/release-page rediscovery did not establish a new report-worthy change within this bounded check.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "repos",
+    "revisitedBacklog": false,
+    "reportId": "pocket-tts-small",
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/pocket-tts-repository.txt",
+    "captureSha256": "b0189cf863f2665faf382479a5cfae3bea02834c42b85e099825117f1be2e3ff"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:repos:nov21-repos-llama-duplicate",
+    "candidateId": "nov21-repos-llama-duplicate",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "Existing llama-cpp report covers v1.0.0. Current README observation is duplicate evidence rather than a new launch; later commit history unexhausted.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "repos",
+    "revisitedBacklog": false,
+    "reportId": "llama-cpp",
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/seed-llama-cpp.txt",
+    "captureSha256": "5def6506e68fbfe5a674824c5bcd186f15eb60a1f38fc9b83265dd018b50c29b"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-5c282b7409adeedb",
+    "candidateId": "candidate-5c282b7409adeedb",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Originating roundup led to a material next-day community certification. Include only the corrected synthesis: Alpöge certification and the separate later Masullo problems; the headline is not adopted as proof of two successful results. Publication pending exact current dual Astra approvals.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "reportId": "alpoge-riemann-lean-verification",
+    "support": [
+      {
+        "url": "https://latent.space/p/ainews-riemann-hypothesis-proved-twice-independently/",
+        "locator": "Relevant article text",
+        "passage": "Within a few hours of each other",
+        "retrievedAt": "2026-11-21T19:06:39.095003Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/candidate-5c282b7409adeedb.txt",
+        "captureSha256": "8b52d33b2b4daf18ca073d2f34b187f2784eaf755b4d02706ced53548dbe436f"
+      }
+    ],
+    "dateQualifiers": [
+      "Feed publication and page publication are recorded separately; retrieval is not publication.",
+      "Page labels Nov20; feed published Nov21 05:02:13Z. Community certification published Nov21 13:55Z; MIT snapshot Nov21 12:55Z."
+    ],
+    "checkedAt": "2026-11-21T19:06:39.095003Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-a45c88c92cca7243",
+    "candidateId": "candidate-a45c88c92cca7243",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "Useful landscape article, but product claims for &Truth, Harmonic, Theorem and Axiom were not checked against shipped artifacts in this bounded run. Defer standalone tool reporting; the Riemann report independently treats verification boundaries.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "support": [
+      {
+        "url": "https://latent.space/p/formal-verification/",
+        "locator": "Relevant article text",
+        "passage": "Proving software correct with math has traditionally required specialist work.",
+        "retrievedAt": "2026-11-21T19:06:39.188589Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/candidate-a45c88c92cca7243.txt",
+        "captureSha256": "0b952412e0f28383d9f84965400376306fa53958440feb8837ac9a65b42dfea4"
+      }
+    ],
+    "dateQualifiers": [
+      "Feed publication and page publication are recorded separately; retrieval is not publication."
+    ],
+    "checkedAt": "2026-11-21T19:06:39.188589Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-abadb4e0aaec88e9",
+    "candidateId": "candidate-abadb4e0aaec88e9",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "Industry-finance headline is outside the selected practical model/tool/research scope; underlying finance claims were not independently verified. Genie 4 secondary coverage was passed to the official-source worker.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "support": [
+      {
+        "url": "https://latent.space/p/ainews-anthropic-successfully-completes-largest-ipo-in-history-valued-at-1-5t/",
+        "locator": "Relevant article text",
+        "passage": "Plus, Google opens Genie 4 to developers.",
+        "retrievedAt": "2026-11-21T19:06:39.246565Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/candidate-abadb4e0aaec88e9.txt",
+        "captureSha256": "190a9449c7b386e25c3c15e6be024982ceee4c1419efdb0495c8e4b2dff36232"
+      }
+    ],
+    "dateQualifiers": [
+      "Feed publication and page publication are recorded separately; retrieval is not publication.",
+      "Page labels Nov19; feed published Nov20."
+    ],
+    "checkedAt": "2026-11-21T19:06:39.246565Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-af7ab104329c0da3",
+    "candidateId": "candidate-af7ab104329c0da3",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "Business podcast and company adoption narrative do not establish a sufficiently distinct new technical capability for a report. No product evaluation or full audio playback performed.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "support": [
+      {
+        "url": "https://latent.space/p/linear-scaling/",
+        "locator": "Relevant article text",
+        "passage": "about how the company navigated that and how its go-to-market changed along the way.",
+        "retrievedAt": "2026-11-21T19:06:39.283449Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/candidate-af7ab104329c0da3.txt",
+        "captureSha256": "c92ed5d2991ec66ac5c99bd5ff3a6a156664345bd9dde3c9ba77e96c23741001"
+      }
+    ],
+    "dateQualifiers": [
+      "Feed publication and page publication are recorded separately; retrieval is not publication."
+    ],
+    "checkedAt": "2026-11-21T19:06:39.283449Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-a913764b1be35e0f",
+    "candidateId": "candidate-a913764b1be35e0f",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Gemini Neon corroborating lead assigned to official-source worker. This worker inspected the roundup but leaves report inclusion to that worker and the parent; primary release dates/specifications take precedence.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "support": [
+      {
+        "url": "https://latent.space/p/ainews-gemini-4-neon-gdm-s-opus-sol-contender/",
+        "locator": "Relevant article text",
+        "passage": "Google DeepMind shipped",
+        "retrievedAt": "2026-11-21T19:06:39.392826Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/candidate-a913764b1be35e0f.txt",
+        "captureSha256": "2e20049604f4a82a32d36a28834752a90bf15a57195321951f5ac454d58088f1"
+      }
+    ],
+    "dateQualifiers": [
+      "Feed publication and page publication are recorded separately; retrieval is not publication.",
+      "Page labels Nov18; feed published Nov19."
+    ],
+    "checkedAt": "2026-11-21T19:06:39.392826Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-cf3b0c6c1cbc2369",
+    "candidateId": "candidate-cf3b0c6c1cbc2369",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Quotation supplied discovery provenance. Inspected Ravi Vakil origin includes a later correction reporting problems; use as chronological contrast, not a second certified proof. Publication pending exact current dual Astra approvals.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "reportId": "alpoge-riemann-lean-verification",
+    "support": [
+      {
+        "url": "https://simonwillison.net/2026/Nov/20/ravi-vakil/",
+        "locator": "Relevant article text",
+        "passage": "Alessandro Masullo has a proposed proof",
+        "retrievedAt": "2026-11-21T19:06:39.533230Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/candidate-cf3b0c6c1cbc2369.txt",
+        "captureSha256": "10e47e3255710c2d12af2ee967bbe446f9fcd17dcd9d0d553e9388934f2ab959"
+      }
+    ],
+    "dateQualifiers": [
+      "Feed publication and page publication are recorded separately; retrieval is not publication."
+    ],
+    "checkedAt": "2026-11-21T19:06:39.533230Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-f27b1f34ce20932c",
+    "candidateId": "candidate-f27b1f34ce20932c",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Quotation led to the author PDF; the report credits Alpöge and bounds Claude’s role using that original account plus subsequent verification statements. Publication pending exact current dual Astra approvals.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "reportId": "alpoge-riemann-lean-verification",
+    "support": [
+      {
+        "url": "https://simonwillison.net/2026/Nov/20/levent-alpoge/",
+        "locator": "Relevant article text",
+        "passage": "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.",
+        "retrievedAt": "2026-11-21T19:06:39.685253Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/candidate-f27b1f34ce20932c.txt",
+        "captureSha256": "e8730b9fbfb8d61757ae0d801f7458c4cec1814d9ecef36f0d91ee404e5963c9"
+      }
+    ],
+    "dateQualifiers": [
+      "Feed publication and page publication are recorded separately; retrieval is not publication."
+    ],
+    "checkedAt": "2026-11-21T19:06:39.685253Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-8b57b72566ad3c58",
+    "candidateId": "candidate-8b57b72566ad3c58",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Forwarded as a material plugin correction for the official Gemini report: 0.38.1 adds xhigh for Hydrogen and Neon, while Carbon supports low/medium/high. Author pelican comparison is anecdotal and not a general benchmark.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "support": [
+      {
+        "url": "https://simonwillison.net/2026/Nov/20/llm-gemini/",
+        "locator": "Relevant article text",
+        "passage": "I missed that when I added those models to the",
+        "retrievedAt": "2026-11-21T19:06:39.720846Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/candidate-8b57b72566ad3c58.txt",
+        "captureSha256": "23913ccc75ea4da0d37425d88dd4c9224b4e4802d9d079a304874383610c224f"
+      }
+    ],
+    "dateQualifiers": [
+      "Feed publication and page publication are recorded separately; retrieval is not publication."
+    ],
+    "checkedAt": "2026-11-21T19:06:39.720846Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-478ea25aeed3c997",
+    "candidateId": "candidate-478ea25aeed3c997",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Potential practical account-abuse story, but Claire Vo’s original video/post was not inspected. Preserve first-person attribution and verify origins before a standalone report; do not infer prevalence from one account.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "support": [
+      {
+        "url": "https://simonwillison.net/2026/Nov/20/token-fraud-is-here-and-its-bad/",
+        "locator": "Relevant article text",
+        "passage": "Claire is winding down her free trials entirely",
+        "retrievedAt": "2026-11-21T19:06:39.728281Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/candidate-478ea25aeed3c997.txt",
+        "captureSha256": "89baf63c70c290d2a0a285fd93fb69d0d71e3c0b631cff5d42bc6753aa1f73e6"
+      }
+    ],
+    "dateQualifiers": [
+      "Feed publication and page publication are recorded separately; retrieval is not publication."
+    ],
+    "checkedAt": "2026-11-21T19:06:39.728281Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-a457925fbd609abe",
+    "candidateId": "candidate-a457925fbd609abe",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "General database release with useful replication functionality, but no sufficiently distinct AI-specific release for this scan. Primary PostgreSQL release and behavior not independently checked.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "support": [
+      {
+        "url": "https://simonwillison.net/2026/Nov/19/postgresql-19/",
+        "locator": "Relevant article text",
+        "passage": "WAIT FOR LSN",
+        "retrievedAt": "2026-11-21T19:06:39.792806Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/candidate-a457925fbd609abe.txt",
+        "captureSha256": "672599269edd0c0c7a623e873c2902c7eb0800e9d3c2bb6dcb357d158b93b23c"
+      }
+    ],
+    "dateQualifiers": [
+      "Feed publication and page publication are recorded separately; retrieval is not publication."
+    ],
+    "checkedAt": "2026-11-21T19:06:39.792806Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-02f125d9c6cc4401",
+    "candidateId": "candidate-02f125d9c6cc4401",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Forwarded to official Gemini worker as author implementation experience. This Nov18 release missed xhigh, corrected Nov20; pricing and model claims need Google primary evidence.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "support": [
+      {
+        "url": "https://simonwillison.net/2026/Nov/18/llm-gemini/",
+        "locator": "Relevant article text",
+        "passage": "So the lineup now, from most to least expensive, is Carbon, Neon, Hydrogen.",
+        "retrievedAt": "2026-11-21T19:06:39.857604Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/candidate-02f125d9c6cc4401.txt",
+        "captureSha256": "ac159126d3ea0e282259693bf87b7cbba82124f89d547fea8336a42bf90457aa"
+      }
+    ],
+    "dateQualifiers": [
+      "Feed publication and page publication are recorded separately; retrieval is not publication."
+    ],
+    "checkedAt": "2026-11-21T19:06:39.857604Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-5f73b59a3fca2b79",
+    "candidateId": "candidate-5f73b59a3fca2b79",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "Narrow Arrow streaming-export alpha; no standalone report selected. Author’s coding-agent account is not an independent capability benchmark, and screenshot describes unreleased main-branch grouping.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "support": [
+      {
+        "url": "https://simonwillison.net/2026/Nov/18/datasette-arrows/",
+        "locator": "Relevant article text",
+        "passage": "Streaming exports for Datasette using Arrow IPC.",
+        "retrievedAt": "2026-11-21T19:06:39.917323Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/candidate-5f73b59a3fca2b79.txt",
+        "captureSha256": "0058b46666fd476dc1d9d40b818e31d26f0546e345ac9e014bf75effaf5ff33e"
+      }
+    ],
+    "dateQualifiers": [
+      "Feed publication and page publication are recorded separately; retrieval is not publication."
+    ],
+    "checkedAt": "2026-11-21T19:06:39.917323Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-9e24bec0316d82cc-08e9aba4e36a",
+    "candidateId": "candidate-9e24bec0316d82cc-08e9aba4e36a",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Feed revision inspected, but unchanged Nov17 page date and changed feed fingerprint do not establish a new release or substantive change since the prior scan. Retain original candidate lineage and avoid an activity bump. Full version/diff comparison remains outstanding.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "support": [
+      {
+        "url": "https://simonwillison.net/2026/Nov/17/datasette-lite/",
+        "locator": "Relevant article text",
+        "passage": "I’ve released a complete rewrite of Datasette Lite using service workers",
+        "retrievedAt": "2026-11-21T19:06:39.959651Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/candidate-9e24bec0316d82cc-08e9aba4e36a.txt",
+        "captureSha256": "b9b2d6bf23d2b4e1a6fa9a3b189910be93a24f21f37438014a2608e3af9bdda0"
+      }
+    ],
+    "dateQualifiers": [
+      "Feed publication and page publication are recorded separately; retrieval is not publication.",
+      "Page retains Nov17 date; no new event timestamp verified."
+    ],
+    "checkedAt": "2026-11-21T19:06:39.959651Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-research-nov21-gradium-mcp-announcement",
+    "candidateId": "candidate-research-nov21-gradium-mcp-announcement",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Distinct November19 account-authenticated voice casting and speech-generation workflow. Proposed original report explains paid auditions, short output limits and unsupported operations; pending parent reviews. Publication pending exact current dual Astra approvals.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "reportId": "gradium-mcp",
+    "support": [
+      {
+        "url": "https://gradium.ai/blog/gradium-mcp-beta",
+        "locator": "Relevant article text",
+        "passage": "The Gradium MCP is available today in beta.",
+        "retrievedAt": "2026-11-21T19:07:41.796205Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-announcement.txt",
+        "captureSha256": "74f330dd039871f2d53539e5b4bd9ecf988842e081ce960ac8bc23e168d95615"
+      }
+    ],
+    "dateQualifiers": [
+      "Publication/submission date is distinct from retrieval date; listing dates are not a new version."
+    ],
+    "checkedAt": "2026-11-21T19:07:41.796205Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-research-nov21-riemann-lean-statement",
+    "candidateId": "candidate-research-nov21-riemann-lean-statement",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Material primary joint certification; detailed MIT checks and original author statement inspected. Proposed report distinguishes theorem matching, axioms and export checks without claiming an independent run. Publication pending exact current dual Astra approvals.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "reportId": "alpoge-riemann-lean-verification",
+    "support": [
+      {
+        "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+        "locator": "Relevant article text",
+        "passage": "We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct.",
+        "retrievedAt": "2026-11-21T19:08:52.572393Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-lean-statement.txt",
+        "captureSha256": "ba237c8bacdedb210087d09b8910a4774b242883b4d44bed574bb5702971cdbb"
+      }
+    ],
+    "dateQualifiers": [
+      "Publication/submission date is distinct from retrieval date; listing dates are not a new version."
+    ],
+    "checkedAt": "2026-11-21T19:08:52.572393Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-research-nov21-type-safe-jev-114",
+    "candidateId": "candidate-research-nov21-type-safe-jev-114",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "Rediscovery of October14 announcement already covered by stable typesafe-jev report. No substantive new release verified and no updatedAt bump proposed. Experimental image/context/type features remain qualified.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "reportId": "typesafe-jev",
+    "support": [
+      {
+        "url": "https://typesafe.ai/blog/jev-1-14",
+        "locator": "Relevant article text",
+        "passage": "Oct 14, 2026",
+        "retrievedAt": "2026-11-21T19:07:41.800258Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/type-safe-jev-114.txt",
+        "captureSha256": "8cec59b4c996e007963d15b1772bc37486512685e1123cd997ed0a1a7ccb74ee"
+      }
+    ],
+    "dateQualifiers": [
+      "Publication/submission date is distinct from retrieval date; listing dates are not a new version."
+    ],
+    "checkedAt": "2026-11-21T19:07:41.800258Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-research-nov21-glide-paper-abstract",
+    "candidateId": "candidate-research-nov21-glide-paper-abstract",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Priority research lead. Abstract and submission date inspected; 0.4B–27B single-pass decision model and author-reported calibration/performance claims need full paper, weights, licence and independent evaluation checks.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "support": [
+      {
+        "url": "https://arxiv.org/abs/2611.26509",
+        "locator": "Relevant article text",
+        "passage": "a family of decision models spanning 0.4B to 27B parameters.",
+        "retrievedAt": "2026-11-21T19:12:37.826770Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/glide-paper-abstract.txt",
+        "captureSha256": "769acd70f22c785e5425eb2b0efb5fb2cd36ede4afb51e82317b401f6d805d14"
+      }
+    ],
+    "dateQualifiers": [
+      "Publication/submission date is distinct from retrieval date; listing dates are not a new version."
+    ],
+    "checkedAt": "2026-11-21T19:12:37.826770Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-research-nov21-depth-pro2-paper-abstract",
+    "candidateId": "candidate-research-nov21-depth-pro2-paper-abstract",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Priority vision/video research lead. Abstract inspected but full paper, code, weights and model licence uninspected. Do not adopt a secondary research-only-licence claim.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "support": [
+      {
+        "url": "https://arxiv.org/abs/2611.26603",
+        "locator": "Relevant article text",
+        "passage": "We present Depth Pro 2, an approach to estimating dense metric depth for images and video at full resolution.",
+        "retrievedAt": "2026-11-21T19:17:10.113705Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/depth-pro2-paper-abstract.txt",
+        "captureSha256": "4db3d70017daa07a664f8eae1b7a00bf203f90d6fb0f25d0cf0767a196260a6f"
+      }
+    ],
+    "dateQualifiers": [
+      "Publication/submission date is distinct from retrieval date; listing dates are not a new version."
+    ],
+    "checkedAt": "2026-11-21T19:17:10.113705Z"
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:research:candidate-research-nov21-kyutai-aura",
+    "candidateId": "candidate-research-nov21-kyutai-aura",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Primary blog index lists a new streaming avatar release. Individual article, model assets, licence and quality/latency evidence were not visited; forwarded to parent as a creative/repository lead.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "research",
+    "revisitedBacklog": false,
+    "support": [
+      {
+        "url": "https://kyutai.org/blog/",
+        "locator": "Blog index title and adjacent November20 date",
+        "passage": "AURA: Audio-Driven Streaming Avatars in Real Time",
+        "retrievedAt": "2026-11-21T19:06:33.541444Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/kyutai-blog.txt",
+        "captureSha256": "86cff09c8e2d4468e8892008ea5e644c95730639b7d622f1ad5ba8c7e6cb14e6"
+      }
+    ],
+    "dateQualifiers": [
+      "Nov20 date is displayed on the index; story date/version not independently inspected."
+    ],
+    "checkedAt": null
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:catalogue:discovery-gopnik-open-world-exploration-20261121",
+    "candidateId": "discovery-gopnik-open-world-exploration-20261121",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Author announces children, adults and AI agents exploring a shared open-ended environment. Primary paper unvisited; this is not a November21 launch claim. Verify authors, methods and limitations before considering a baseline research report.",
+    "decidedAt": "2026-11-21T19:25:22Z",
+    "worker": "catalogue",
+    "revisitedBacklog": false,
+    "provenance": {
+      "runId": "scan-20261121T190024Z-ed19e1",
+      "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/bsky-target-alison.json",
+      "captureSha256": "8f7e507f15311e30c49aaa9de5467d28a05858f60c680247a18530170fb5584b",
+      "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+    }
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:approved-recovery-20261130:nov21-gemini-tool-retrieval",
+    "candidateId": "nov21-gemini-tool-retrieval",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "included",
+    "reportId": "gemini-tool-retrieval",
+    "reason": "Included in the recovered November 21 edition after two independent fresh-context gpt-6-astra/high approvals of the current report, evidence and rubric hashes; original evidence and date qualifications remain in the superseded assessment. Recovery and editorial completion occurred November 30; this is not a new source scan.",
+    "decidedAt": "2026-11-30T11:01:37.452163+00:00",
+    "supersedesDecisionId": "scan-20261121T190024Z-ed19e1:official:nov21-gemini-tool-retrieval",
+    "revisitedBacklog": false
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:approved-recovery-20261130:nov21-genie4-api",
+    "candidateId": "nov21-genie4-api",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "included",
+    "reportId": "genie4-api",
+    "reason": "Included in the recovered November 21 edition after two independent fresh-context gpt-6-astra/high approvals of the current report, evidence and rubric hashes; original evidence and date qualifications remain in the superseded assessment. Recovery and editorial completion occurred November 30; this is not a new source scan.",
+    "decidedAt": "2026-11-30T11:01:37.452163+00:00",
+    "supersedesDecisionId": "scan-20261121T190024Z-ed19e1:official:nov21-genie4-api",
+    "revisitedBacklog": false
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:approved-recovery-20261130:nov21-repos-inkling-2-mini",
+    "candidateId": "nov21-repos-inkling-2-mini",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "included",
+    "reportId": "inkling-2-mini",
+    "reason": "Included in the recovered November 21 edition after two independent fresh-context gpt-6-astra/high approvals of the current report, evidence and rubric hashes; original evidence and date qualifications remain in the superseded assessment. Recovery and editorial completion occurred November 30; this is not a new source scan.",
+    "decidedAt": "2026-11-30T11:01:37.452163+00:00",
+    "supersedesDecisionId": "scan-20261121T190024Z-ed19e1:repos:nov21-repos-inkling-2-mini",
+    "revisitedBacklog": false
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:approved-recovery-20261130:nov21-repos-fastframes",
+    "candidateId": "nov21-repos-fastframes",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "included",
+    "reportId": "fastframes-interactive-video",
+    "reason": "Included in the recovered November 21 edition after two independent fresh-context gpt-6-astra/high approvals of the current report, evidence and rubric hashes; original evidence and date qualifications remain in the superseded assessment. Recovery and editorial completion occurred November 30; this is not a new source scan.",
+    "decidedAt": "2026-11-30T11:01:37.452163+00:00",
+    "supersedesDecisionId": "scan-20261121T190024Z-ed19e1:repos:nov21-repos-fastframes",
+    "revisitedBacklog": false
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:approved-recovery-20261130:candidate-5c282b7409adeedb",
+    "candidateId": "candidate-5c282b7409adeedb",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "included",
+    "reportId": "alpoge-riemann-lean-verification",
+    "reason": "Included in the recovered November 21 edition after two independent fresh-context gpt-6-astra/high approvals of the current report, evidence and rubric hashes; original evidence and date qualifications remain in the superseded assessment. Recovery and editorial completion occurred November 30; this is not a new source scan.",
+    "decidedAt": "2026-11-30T11:01:37.452163+00:00",
+    "supersedesDecisionId": "scan-20261121T190024Z-ed19e1:research:candidate-5c282b7409adeedb",
+    "revisitedBacklog": false
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:approved-recovery-20261130:candidate-cf3b0c6c1cbc2369",
+    "candidateId": "candidate-cf3b0c6c1cbc2369",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "included",
+    "reportId": "alpoge-riemann-lean-verification",
+    "reason": "Included in the recovered November 21 edition after two independent fresh-context gpt-6-astra/high approvals of the current report, evidence and rubric hashes; original evidence and date qualifications remain in the superseded assessment. Recovery and editorial completion occurred November 30; this is not a new source scan.",
+    "decidedAt": "2026-11-30T11:01:37.452163+00:00",
+    "supersedesDecisionId": "scan-20261121T190024Z-ed19e1:research:candidate-cf3b0c6c1cbc2369",
+    "revisitedBacklog": false
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:approved-recovery-20261130:candidate-f27b1f34ce20932c",
+    "candidateId": "candidate-f27b1f34ce20932c",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "included",
+    "reportId": "alpoge-riemann-lean-verification",
+    "reason": "Included in the recovered November 21 edition after two independent fresh-context gpt-6-astra/high approvals of the current report, evidence and rubric hashes; original evidence and date qualifications remain in the superseded assessment. Recovery and editorial completion occurred November 30; this is not a new source scan.",
+    "decidedAt": "2026-11-30T11:01:37.452163+00:00",
+    "supersedesDecisionId": "scan-20261121T190024Z-ed19e1:research:candidate-f27b1f34ce20932c",
+    "revisitedBacklog": false
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:approved-recovery-20261130:candidate-research-nov21-gradium-mcp-announcement",
+    "candidateId": "candidate-research-nov21-gradium-mcp-announcement",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "included",
+    "reportId": "gradium-mcp",
+    "reason": "Included in the recovered November 21 edition after two independent fresh-context gpt-6-astra/high approvals of the current report, evidence and rubric hashes; original evidence and date qualifications remain in the superseded assessment. Recovery and editorial completion occurred November 30; this is not a new source scan.",
+    "decidedAt": "2026-11-30T11:01:37.452163+00:00",
+    "supersedesDecisionId": "scan-20261121T190024Z-ed19e1:research:candidate-research-nov21-gradium-mcp-announcement",
+    "revisitedBacklog": false
+  },
+  {
+    "decisionId": "scan-20261121T190024Z-ed19e1:approved-recovery-20261130:candidate-research-nov21-riemann-lean-statement",
+    "candidateId": "candidate-research-nov21-riemann-lean-statement",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "included",
+    "reportId": "alpoge-riemann-lean-verification",
+    "reason": "Included in the recovered November 21 edition after two independent fresh-context gpt-6-astra/high approvals of the current report, evidence and rubric hashes; original evidence and date qualifications remain in the superseded assessment. Recovery and editorial completion occurred November 30; this is not a new source scan.",
+    "decidedAt": "2026-11-30T11:01:37.452163+00:00",
+    "supersedesDecisionId": "scan-20261121T190024Z-ed19e1:research:candidate-research-nov21-riemann-lean-statement",
+    "revisitedBacklog": false
   }
 ]

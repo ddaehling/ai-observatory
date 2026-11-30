@@ -1,0 +1,31 @@
+{
+  "reportId": "gemini-tool-retrieval",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 6,
+    "novelty": 5,
+    "maturity": 5,
+    "openness": 4
+  },
+  "rationale": {
+    "usefulness": "The November 19 announcement and complete implementation capture support concrete guidance on large tool catalogues, stateless signatures, remote MCP execution and billed internal searches. The proposed lesson and media-library pilots have inspectable outputs and acceptance criteria; no actual savings or successful integration is implied.",
+    "impact": "A supported retrieval path can meaningfully improve large Gemini agent integrations, but this is a preview and the packet contains no independent task-completion, latency or cost comparison establishing wider effects on AI development.",
+    "novelty": "Server-managed deferred schemas and visible retrieval steps are a useful integration advance. The evidence establishes this implementation, not a fundamentally new retrieval method or a demonstrated advantage over alternative registries.",
+    "maturity": "Substantial documentation covers errors, supported model IDs and multi-turn behavior, supporting a bounded pilot. Preview status, no unloading, required repeated declarations and absence of native execution prevent a higher reliability rating.",
+    "openness": "Public protocol documentation and client-side registry control provide meaningful inspectability. Execution relies on a proprietary hosted API, with no released model weights or implementation and no demonstrated portable replacement."
+  },
+  "confidence": "high",
+  "concerns": [
+    "No substantive publication blocker found for this frozen November 21 account. Prices, compatibility and preview behavior remain documentary observations, not November 30 revalidation.",
+    "All packet/current canonical hashes and cited capture hashes matched; all quoted evidence passages were present. Safe semantic HTML checked. No paid API execution or independent performance experiment was performed."
+  ],
+  "reviewerId": "/root/nov30_astra_recovery_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-11-30T10:56:26.647169Z",
+  "rubricVersion": "1.0",
+  "reportHash": "0e287c99e0a64810fafb290c81dde96899cb6414630aa86e145ad973c53a670f",
+  "evidenceHash": "645e6529c750335d024631fa58093b723c5c2581d8caef6b147a018fd5e6ef4e",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098"
+}

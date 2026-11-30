@@ -1,0 +1,119 @@
+{
+  "id": "genie4-api",
+  "title": "Genie 4: build a short interactive world, and make stopping part of the design",
+  "entity": "Genie 4",
+  "category": "Creative workflows",
+  "tags": [
+    "world models",
+    "interactive video",
+    "Gemini API",
+    "creative tools",
+    "prototyping"
+  ],
+  "summary": "Genie 4 is available through the Gemini API for live 720p worlds with synchronized audio. Its short visual memory, paid session lifecycle and control limits shape what is useful to build.",
+  "changeType": "new",
+  "publishedAt": "2026-11-19",
+  "discoveredAt": "2026-11-21T19:00:24Z",
+  "updatedAt": "2026-11-21T19:00:24Z",
+  "officialUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/",
+  "sections": [
+    {
+      "id": "access",
+      "title": "Two releases, two access paths",
+      "html": "<p>Genie 4 became available to developers through the Gemini API and Google AI Studio on November 19, 2026. That followed a November 18 Project Genie update for eligible Google AI Ultra subscribers. These are related but distinct entry points: a hosted creative experience with an agent and gallery, and an API for building a live interactive experience. The hosted announcement places Google AI Pro members on a waitlist; it does not establish immediate access for every subscriber. <a href=\"https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/\">API announcement</a>; <a href=\"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/\">Project Genie update</a>.</p>\n<p>The developer route starts with a text prompt, one reference image, or both. Genie 4 generates a continuous 1280-by-720, 16:9 stream at 24 frames per second with synchronized 48 kHz stereo audio. Keyboard events steer movement and camera direction, while text sent during the session can change weather, objects or the action. It is an interesting material for short visual prototypes because the viewer can influence the next frames instead of only watching a completed clip.</p>\n<p>The critical limit is equally concrete: the documentation describes a rolling visual horizon rather than a persistent 3D scene graph. Landmarks can shift after the viewer looks away, counts can drift and readable signs can deform. A convincing scene therefore does not establish a reliable simulation of the place or process it depicts. Treat this as generated audiovisual interaction whose consistency must be checked, especially when a lesson or design argument depends on it.</p>"
+    },
+    {
+      "id": "controls",
+      "title": "What a user can actually control",
+      "html": "<p>Genie 4's native controls are specific. W, A, S and D move through the scene; the arrow keys turn or tilt the camera. The client sends key-down and key-up events, and a held key keeps applying until its release arrives. The documentation gives roughly 0.2–0.5 seconds for a visual response at low network latency. This is a vendor-documented expectation, not a latency measurement from this research. <a href=\"https://aistudio.google.com/docs/genie#event-protocol\">Event protocol</a>.</p>\n<p>Other actions are text-driven. A developer can map a button to an instruction such as opening a visible door or changing the weather, but the model is then interpreting a prompt. Although the wire schema accepts some additional key values, the guide explicitly says that these do not create built-in jump or interaction behavior. A button labelled “open door” should be understood as a requested visual action until the resulting frames show it succeeding.</p>\n<p>Text-driven changes are slower: Google describes roughly one to two seconds because world planning happens between generation steps. Its examples repeat a brief instruction at intervals and apply a cooldown before conflicting prompts. Those are integration patterns to test, not evidence that every repeated command is guaranteed to succeed. Avoid immediately issuing several contradictory changes and then attributing an incoherent result to the last one alone.</p>\n<p>A useful first prototype keeps the camera near one visible object. Start with a machine, a lever and a clear expected effect. Request the effect, watch the response, and save observations about what changed. This makes causal continuity inspectable. An unrestricted tour through many rooms makes it harder to distinguish model drift from the user's own movement or poorly specified instructions.</p>"
+    },
+    {
+      "id": "session",
+      "title": "A live session needs an explicit ending",
+      "html": "<p>The API workflow has four stages: create an interaction on the server, connect a live session, send one world-setup event followed by controls, and explicitly complete the session. The documented interface uses <code>v1beta</code>. For browser clients, the backend can mint an interaction-scoped ephemeral token so that a long-lived API key remains on the server. The guide recommends WebRTC for an interactive browser experience and also documents WebSocket delivery for scripts and custom pipelines. <a href=\"https://aistudio.google.com/docs/genie#quickstart\">Session quickstart</a>.</p>\n<p>Stopping is a material product requirement. Calling <code>complete()</code> stops server-side generation and billing and produces a terminal completion event. Calling <code>cancel()</code> aborts generation. Detaching the transport, closing a tab or leaving a Python asynchronous context does not explicitly complete the server interaction. The documentation warns against using disconnection as a pause or a billing stop. Genie 4 does not support resuming the session.</p>\n<p>That means an application's visible Stop control should be connected to server completion, with a status that confirms the terminal outcome. A local video player going dark is not sufficient evidence. As an editorial implementation recommendation, track the session identifier, expose a clear failure state if stopping cannot be confirmed, and design cleanup around the documented completion or cancellation path. Those recovery details need testing in the actual client and backend.</p>\n<p>Initial world setup is also a state worth designing for: the guide estimates five to nine seconds before the first frame. Show that initialization is pending instead of implying the world is ready. A rejected prompt, a disconnected client and a normally completed session should have distinct explanations. The model supplies the generated stream; the application still owns the user's understanding of what is happening.</p>"
+    },
+    {
+      "id": "media",
+      "title": "Choose the transport around the deliverable",
+      "html": "<p>WebRTC supplies native video and Opus audio tracks that a browser can render in a video element, with controls sent through a data channel. WebSocket delivery instead uses events containing base64 JPEG frames and 48 kHz signed 16-bit stereo PCM audio. The latter is useful when a developer needs frame capture or a custom pipeline, but also requires deliberate decoding, ordering and audio scheduling. The two transports are not interchangeable implementation details. <a href=\"https://aistudio.google.com/docs/genie#transports\">Transport comparison</a>.</p>\n<p>Reference-image delivery has a practical limit. The guide recommends keeping a WebRTC JPEG seed below 48 KB before base64 encoding because of the data-channel message limit. It suggests a landscape image and offers WebSocket delivery for larger image payloads. A beautifully detailed reference that cannot fit the chosen transport is an integration problem before generation even starts.</p>\n<p>The model does not accept a live microphone or webcam stream. Its synchronized audio output should not be mistaken for a bidirectional voice conversation. Nor does the Genie 4 interface support function calling, Search grounding or structured output. A surrounding application may use other models for those jobs, but that is extra orchestration and does not make Genie 4 itself a general-purpose agent.</p>\n<p>Regional responsiveness matters for any experience built around steering. Google documents serving from the United States, Western Europe and Japan, and warns that users farther from those regions can see delayed controls and reduced frame rates. For a classroom or public installation, test from the actual intended network. A successful developer session in one region does not establish the same experience for a remote audience.</p>"
+    },
+    {
+      "id": "budget",
+      "title": "Budget for generated time, including failed ideas",
+      "html": "<p>Genie 4 requires a paid-tier Gemini API key. Its overview documents 240 video output tokens per frame, or 5,760 per second at 24 fps, with stereo audio included. It summarizes the effective output rate as approximately $0.10 per second. That makes a short exploration a measurable expense, and makes explicit completion economically meaningful. These are documented rates observed on November 21, not a bill we incurred. <a href=\"https://aistudio.google.com/docs/genie\">API overview and billing notice</a>.</p>\n<p>Using that rounded rate, a thirty-second output is about $3 and a sixty-second output about $6. Ten thirty-second attempts are about $30 in video output alone. These are simple planning estimates, not quotes or full invoices; they exclude other applicable input or text-output charges, application infrastructure and unsuccessful attempts that still generated output. The current pricing page should govern an actual budget.</p>\n<p>The guide documents a hard session cap of 120 seconds and notes that visual stability may deteriorate after roughly sixty to ninety seconds. Plan a short scene with a beginning and an observable outcome rather than building a workflow that assumes indefinitely coherent exploration. A reset starts another attempt; it does not resume a persistent world or guarantee the same geometry.</p>\n<p>Before offering access to a group, inspect the account's current concurrency and daily limits. This research did not test throughput or obtain a service commitment. A teacher can avoid turning a first trial into many simultaneous paid sessions by preparing one short demonstration, reviewing it, and deciding whether individual exploration adds educational value. The cost question belongs beside the learning objective.</p>"
+    },
+    {
+      "id": "education",
+      "title": "Teach interpretation through a bounded scene",
+      "html": "<p>An appropriate educational pilot is a lesson about visual storytelling or model reliability. Give learners a teacher-authored description of a small fictional workshop, then use it to seed a short world. Ask for one change, such as lighting a lamp or opening a shutter. The input is an explicit scene brief, the action is a controlled prompt, and the inspectable output is the before-and-after sequence with a record of the requested change.</p>\n<p>Students can compare what they asked for with what the system actually rendered. Did the lamp remain in the same location? Did the camera motion alter the room? Did an unrelated object disappear? A teacher supplies the answer key for the observation task, which can include uncertainty rather than a single narrative interpretation. This uses the model's limitations as material for critical viewing.</p>\n<p>A science demonstration needs a stricter boundary. Generated fluids, forces or machinery may look plausible without conserving quantities or matching a physical law. If the educational claim requires exact counts, measured motion or stable labels, use an independently checked simulation or explanatory diagram for that claim. Genie can help develop a visual atmosphere or a question for discussion, but the stream alone does not validate an explanation.</p>\n<p>These are proposed uses, not classroom outcomes we observed. Start from non-sensitive, permitted reference material and review the output before showing it to learners. The documentation says safety and recitation filters can block inputs or terminate an active stream, so a lesson also needs an ordinary fallback: a prepared image sequence and the same observation questions.</p>"
+    },
+    {
+      "id": "creative",
+      "title": "Use it as a rehearsal for an interactive idea",
+      "html": "<p>For creative work, a concise scene brief can become a moving rehearsal of mood, viewpoint and response. An art director could provide a landscape reference, specify ambient sound and ask for a weather change while the viewer approaches a landmark. The useful deliverable is a reviewed capture or design note showing which visual transitions worked, not an editable 3D asset or a reproducible game level.</p>\n<p>The prompt-and-controls guide emphasizes short, visible cause-and-effect sequences, landscape painting seeds and keeping key objects in view. These patterns fit a single interaction better than an elaborate inventory puzzle whose state must survive camera turns. The guide's testing language is Google's own account; we did not reproduce those examples. <a href=\"https://aistudio.google.com/docs/genie-prompting\">Prompt and controls guide</a>.</p>\n<p>A website prototype can wrap the stream in accessible instructions, a small set of controls, an elapsed-time display and a reliable stop action. It still needs a backend for session creation, appropriate authentication and its own error handling. A public gallery or a Project Genie example should not be assumed to provide a supported embeddable API application with all of those pieces included.</p>\n<p>For conventional video production, decide whether live steering is actually useful. If the output requires a precisely repeatable shot, editable geometry, exact typography or long continuity, the documented limitations are consequential. Genie 4 may help explore an idea that a filmmaker later rebuilds with controlled tools. The ability to influence a stream does not remove the need to review each usable frame.</p>"
+    },
+    {
+      "id": "project-genie",
+      "title": "Keep the hosted experience separate",
+      "html": "<p>The November 18 Project Genie update includes an agent that can orchestrate other Google models and a community gallery for exploring and remixing worlds. Those surrounding features explain why a hosted demonstration may appear more capable than the bare world-model API. The launch also describes Gemini watching the screen and offering contextual suggestions. That is a product composition, not evidence that Genie 4 alone performs every step. <a href=\"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/\">Hosted product announcement</a>.</p>\n<p>The same update adds longer sessions, world chaining and panorama grounding to Genie 3. Those details should not be transferred to Genie 4's API specification. The documentation reviewed here gives Genie 4 one startup image, a fixed landscape output and a two-minute cap. Choosing the hosted product or building on the API requires checking the particular model and surface, rather than treating “Project Genie” as a single universal capability list.</p>\n<p>Google states that generated outputs include SynthID watermarking and describes ongoing limitations in physical interaction, audio precision, camera latency and scene permanence. This is a hosted service, not a downloadable model release in the inspected material. The public documentation is substantial enough to plan an experiment, but it does not establish open weights, offline operation or unrestricted rights to every possible reference and output.</p>"
+    },
+    {
+      "id": "judgment",
+      "title": "What would make a pilot convincing",
+      "html": "<p>A useful pilot fixes the scene brief and asks a few measurable questions: does the requested action occur, do the important objects remain recognizable, can the user steer comfortably, does the application handle blocked prompts, and does Stop produce a terminal completion? Record the first-frame delay and total generated duration. Include a camera turn away and back, because continuity is one of the documented weak points.</p>\n<p>Genie 4 is worth examining for short, evocative interactions where a changing visual world is the point of the experience. Its API access gives builders a more concrete starting point than a research demo alone. The evidence supports a bounded creative trial, not a claim of persistent worlds or verified physical simulation. We inspected announcements and public API documentation; no paid generation, streaming benchmark or native implementation was run for this report.</p>"
+    }
+  ],
+  "useCases": [
+    "A teacher-reviewed visual-reliability lesson comparing a requested scene change with the generated result.",
+    "A short art-direction rehearsal with one landmark, one event and a reviewed capture.",
+    "A browser prototype with session-state feedback and an explicit billing-stop action."
+  ],
+  "limitations": [
+    "Paid API; approximately $0.10 per second is a rounded output-only planning rate.",
+    "Hard 120-second session cap; scene continuity can degrade and sessions cannot resume.",
+    "No live microphone/webcam input, function calling, Search grounding or structured outputs.",
+    "Closing a local transport does not explicitly stop generation; complete or cancel the session.",
+    "No live generation, performance testing or independent validation performed."
+  ],
+  "sources": [
+    {
+      "id": "nov21-genie-api-announcement",
+      "title": "Genie 4 now available through the Gemini API",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/",
+      "accessedAt": "2026-11-21T19:06:22.636Z",
+      "publishedAt": "2026-11-19",
+      "locator": "Article body",
+      "supports": "API availability date, media format and watermarking"
+    },
+    {
+      "id": "nov21-genie-hosted-launch",
+      "title": "Genie 4 is now available in Project Genie",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/",
+      "accessedAt": "2026-11-21T19:06:46.145Z",
+      "publishedAt": "2026-11-18",
+      "locator": "Hosted access; Genie 3 updates; gallery; limitations",
+      "supports": "Hosted Ultra access, Pro waitlist and distinction between models/surfaces"
+    },
+    {
+      "id": "nov21-genie-api-docs",
+      "title": "Interactive world generation with Genie 4",
+      "url": "https://aistudio.google.com/docs/genie",
+      "accessedAt": "2026-11-21T19:08:00.762Z",
+      "publishedAt": null,
+      "locator": "Quickstart; transports; event protocol; decoding; limitations",
+      "supports": "API contract, billing shutdown, paid access, media/control limits and continuity constraints"
+    },
+    {
+      "id": "nov21-genie-prompting",
+      "title": "Genie 4 prompt and controls guide",
+      "url": "https://aistudio.google.com/docs/genie-prompting",
+      "accessedAt": "2026-11-21T19:08:30.416Z",
+      "publishedAt": null,
+      "locator": "Five patterns; limitations",
+      "supports": "Vendor-documented bounded scene-design patterns"
+    }
+  ],
+  "images": [],
+  "judgment": "A concrete API for short creative experiments whose value depends on visible interaction, with session termination and continuity limits built into the design.",
+  "researchNote": "The November 18 hosted rollout and November 19 API access are distinct events. Public announcements and documentation inspected November 21; no paid calls or native tests. Use cases and cost scenarios are editorial proposals and estimates. Pricing and account limits must be rechecked before spending."
+}

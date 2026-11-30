@@ -1,0 +1,31 @@
+{
+  "reportId": "genie4-api",
+  "reviewerId": "/root/nov30_astra_recovery_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-11-30T10:56:27.928048Z",
+  "reportHash": "1f8ae52d259ecc41f8b8affdbab33926c78b41a9e5983ba1c2dc7c53cbd6ebed",
+  "evidenceHash": "6026ee644eefdc1f0df85b406f0281f7560c0ee75405b7c31603cd55657ec02d",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 7,
+    "novelty": 7,
+    "maturity": 5,
+    "openness": 2
+  },
+  "rationale": {
+    "usefulness": "The captured API and prompting guides make short, steerable audiovisual prototypes actionable, and the report supplies bounded classroom and art-direction exercises. Explicit stopping, transport choice and output-cost arithmetic are particularly useful. Two-minute sessions, scene drift and paid generation narrow the applications that can benefit.",
+    "impact": "Developer API access to live generated worlds with synchronized audio is a significant step for interactive media research and creative tooling. The evidence does not establish persistent simulation, reliable physical behavior or broad deployment outcomes, so significance remains below an exceptional field-wide advance.",
+    "novelty": "The source-backed combination of keyboard steering, mid-session text changes and native synchronized audio is meaningfully differentiated from offline clip generation. The report correctly separates this API from the hosted orchestration and Genie 3 additions; no comparative independent experiment establishes superiority.",
+    "maturity": "The documentation gives a usable session lifecycle, authentication, transports and explicit failure constraints. Short visual memory, variable latency, filters, lack of resumption and no live test here keep it at usable with material limits.",
+    "openness": "This is paid hosted access without downloadable weights or offline operation in the inspected evidence. Public API documentation makes integration inspectable, but the model and generation stack remain closed and output/reference permissions are not established as unrestricted."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Nonblocking evidence limit: latency, continuity and output rates are vendor-documented observations captured November 21; no generation or streaming benchmark was performed.",
+    "Keep the November 18 hosted rollout, November 19 API release, paid-tier requirement and approximate output-only price distinct; the report currently does so."
+  ]
+}

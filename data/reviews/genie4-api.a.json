@@ -1,0 +1,32 @@
+{
+  "reportId": "genie4-api",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 7,
+    "novelty": 7,
+    "maturity": 5,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "The saved API and prompting guides support short interactive visual prototypes, reviewed captures and critical-viewing exercises. Explicit completion, token-cost arithmetic, transport choice and fallback behavior make the proposed pilots actionable, while unstable geometry limits factual teaching and repeatable production work.",
+    "impact": "Public developer access to a steerable audiovisual world model is significant for interactive media and AI applications. The packet establishes access and a concrete interface, but not persistent simulation, independent physical accuracy or demonstrated benefits for robotics training.",
+    "novelty": "Live keyboard steering, mid-session text changes and synchronized audio form a differentiated creative capability. The report correctly separates the Genie 4 API from the hosted agent/gallery and Genie 3 features; comparative performance remains untested.",
+    "maturity": "Detailed session, authentication and transport documentation supports experimentation. Paid-tier access, two-minute sessions, short visual memory, regional latency and no local implementation or benchmark warrant a moderate readiness score.",
+    "openness": "The API and documented protocols expose a usable integration surface, but the inspected release is a closed hosted model with no downloadable weights, offline operation or established unrestricted downstream rights."
+  },
+  "confidence": "high",
+  "concerns": [
+    "No substantive publication blocker found. The November 18 hosted rollout and November 19 API event are correctly separated; quoted prices are dated, rounded output-only estimates.",
+    "Continuity and response-time figures are vendor descriptions. No generation, audio/video quality test or billing-stop implementation was exercised; the report clearly discloses this.",
+    "Packet/current hashes, cited capture hashes, source passages and safe semantic HTML were checked."
+  ],
+  "reviewerId": "/root/nov30_astra_recovery_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-11-30T10:56:26.648950Z",
+  "rubricVersion": "1.0",
+  "reportHash": "1f8ae52d259ecc41f8b8affdbab33926c78b41a9e5983ba1c2dc7c53cbd6ebed",
+  "evidenceHash": "6026ee644eefdc1f0df85b406f0281f7560c0ee75405b7c31603cd55657ec02d",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098"
+}

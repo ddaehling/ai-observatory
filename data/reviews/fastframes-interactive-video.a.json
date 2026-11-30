@@ -1,0 +1,33 @@
+{
+  "reportId": "fastframes-interactive-video",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 5,
+    "impact": 6,
+    "novelty": 7,
+    "maturity": 5,
+    "openness": 5
+  },
+  "rationale": {
+    "usefulness": "The released recipes enable defined academic experiments in video pipeline profiling and camera-control delay. Research-only weights, B200 infrastructure and separate LingBot requirements substantially narrow immediate usefulness for ordinary educational or creative product builders.",
+    "impact": "Replacing costly cache maintenance and pixel decoding with learned alternatives is a meaningful domain advance toward interactive generated video. Generalization to other models, accessible hardware and end-to-end applications remains to be demonstrated independently.",
+    "novelty": "The captures support a concrete systems and modeling contribution around the generator, including a lightweight decoder and KV refinement. The report accurately distinguishes this from a universal acceleration switch or simply fewer diffusion steps.",
+    "maturity": "Code, checkpoints, pinned evaluation instructions and detailed timing units support reproducible research attempts. There is no independent reproduction or motion-quality validation here; warm steady-state B200 timing and an unauthenticated development demo do not establish deployment readiness.",
+    "openness": "Code, intermediate checkpoints and extensive evaluation provenance are inspectable. FastFrames-L's Apple research-model licence excludes product development and commercial exploitation; LingBot has separate CC BY-NC-SA terms, materially constraining portability of use."
+  },
+  "confidence": "high",
+  "concerns": [
+    "No substantive publication blocker found. Paper submission on November 17 and public artifact release on November 20 are distinct and supported; the commit HTML preserves the stated date.",
+    "Keep FastFrames latent-step timing, four emitted RGB frames, LingBot action chunks and browser playback rates distinct. The report does so and labels author measurements.",
+    "The research-use restriction is prominent and the proposed applications remain research exercises. No model installation, GPU benchmark or independent video-quality judgment was performed.",
+    "Packet/current hashes, capture hashes, supporting passages and safe semantic HTML were checked."
+  ],
+  "reviewerId": "/root/nov30_astra_recovery_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-11-30T10:56:26.651570Z",
+  "rubricVersion": "1.0",
+  "reportHash": "7ad75ab5b418a5181ca2aad32167309e846b7ec0d3e60d898c74e8d36f765086",
+  "evidenceHash": "fcfc8b2b5531602a3275bf4b8596a9ebd807ad33485d0c638affbecae8380f36",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098"
+}

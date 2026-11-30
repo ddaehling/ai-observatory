@@ -12,7 +12,7 @@
       "x-astra-pro-oct16",
       "seed-openai-on-x"
     ],
-    "reason": "Originating October 16 post now readable and claims Pro/Chat-tab parallel agents. Historical access failure resolved; detailed current documentation, quotas and stable-ID report overlap still need review.",
+    "reason": "Originating public X article extraction was empty on initial visit and one loading repair. Earlier saved successful observation remains historical evidence; current Pro/parallel-agent quotas and overlap with gpt62-astra-sol remain unresolved.",
     "runId": "2026-10-18-bootstrap",
     "reconsideredAt": "2026-11-03T19:09:54.459Z",
     "reconsiderationRunId": "scan-20261102T190626Z-3a6f04",
@@ -66,8 +66,8 @@
         ]
       }
     ],
-    "lastConsideredAt": "2026-11-18T19:24:55.005617+00:00",
-    "lastConsideredRunId": "scan-20261118T190424Z-c7a538"
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
   },
   {
     "id": "x-live11-oct15",
@@ -82,7 +82,7 @@
       "x-live11-oct15",
       "seed-openai-on-x"
     ],
-    "reason": "Originating October 15 post now readable: new voices in six languages, rollout to all users in ChatGPT/Codex/dots, API coming soon. This historical announcement does not establish API availability on November 3.",
+    "reason": "Originating X post remained empty after one repair. November19 developer multilingual-voice article was separately inspected, but does not by itself establish the promised GPT-Live-1.1 API release or precise model ID. Preserve API-availability question.",
     "runId": "2026-10-18-bootstrap",
     "reconsideredAt": "2026-11-03T19:10:24.973Z",
     "reconsiderationRunId": "scan-20261102T190626Z-3a6f04",
@@ -136,8 +136,8 @@
         ]
       }
     ],
-    "lastConsideredAt": "2026-11-18T19:24:55.005617+00:00",
-    "lastConsideredRunId": "scan-20261118T190424Z-c7a538"
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
   },
   {
     "id": "rosalind-academic-plan",
@@ -371,7 +371,7 @@
     "status": "needs_review",
     "researchPriority": "current",
     "discoveryMethod": "rss_atom",
-    "reason": "October 19 article distinguishes public MultiLangBench database-engine tests from hidden byte-for-byte COBOL migration tests. Benchmark repository, license and independent reproduction remain unchecked.",
+    "reason": "Article body confirms public MultiLangBench SQLite-compatible engine tests across20languages and separate hidden byte-for-byte COBOL migration tests. Repository license and reproducibility remain unchecked; preserve benchmark distinction.",
     "reconsideredAt": "2026-11-03T19:09:28.539Z",
     "reconsiderationRunId": "scan-20261102T190626Z-3a6f04",
     "lastObservedAt": "2026-11-03T19:09:28.539Z",
@@ -415,8 +415,8 @@
         ]
       }
     ],
-    "lastConsideredAt": "2026-11-18T19:24:55.005617+00:00",
-    "lastConsideredRunId": "scan-20261118T190424Z-c7a538"
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
   },
   {
     "id": "candidate-9732b2763df5a67a",
@@ -468,9 +468,11 @@
     "status": "needs_review",
     "researchPriority": "current",
     "discoveryMethod": "rss_atom",
-    "reason": "Primary customer article read. Stack Overflow describes a ChatGPT plugin for setup and distribution, with quoted threefold signups and up-to-tenfold agent creation but no denominator or observation period. Decisions API adoption is prospective. Product access, connector permissions and reproducible utility need direct Stack Overflow documentation before a report.",
+    "reason": "Customer article body confirms plugin distribution and quoted overnight signup growth. Direct StackOverflow connector permissions/access and denominator-controlled reproducibility still absent; Decisions API remains prospective.",
     "reconsideredAt": "2026-10-26T19:21:01Z",
-    "reconsiderationRunId": "scan-20261026T185819Z-680b48"
+    "reconsiderationRunId": "scan-20261026T185819Z-680b48",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
   },
   {
     "id": "candidate-32165ee6af8945a5",
@@ -525,10 +527,10 @@
     "feedFingerprint": "6fe1f83a6f810fc325c5e8aa41963ff7a90ba7ee00ef41bdf0cc5891ffcf324f",
     "discoveredAt": "2026-10-20T16:05:58Z",
     "runId": "scan-20261020T160557Z-63b483",
-    "status": "needs_review",
+    "status": "excluded",
     "researchPriority": "current",
     "discoveryMethod": "rss_atom",
-    "reason": "Older backlog metadata reconsidered after first six chronological items: Sullivan & Cromwell agreement review still needs mechanism, human review controls and availability. Body uninspected this bounded pass; retain next backlog rotation.",
+    "reason": "Body now inspected: Agreement Analyzer is firm-specific, using curated precedents/playbooks and lawyer-reviewed memorandum/tracked changes. Adversarial-agent process is partly described as potential; no general public tool or measured capability release. Retain as workflow example, not standalone discovery report.",
     "reconsideredAt": "2026-11-08T19:42:19Z",
     "decidedAt": "2026-11-08T19:42:19Z",
     "reconsiderationRunId": "scan-20261108T185850Z-56c6d8",
@@ -572,7 +574,9 @@
         "integrationId": "scan-20261108T185850Z-56c6d8-ledger-integration",
         "decisionId": "scan-20261108T185850Z-56c6d8-ledger-integration:candidate-94eadcab22c41e35"
       }
-    ]
+    ],
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
   },
   {
     "id": "candidate-57c3309db5bedcde",
@@ -588,7 +592,7 @@
     "status": "needs_review",
     "researchPriority": "current",
     "discoveryMethod": "rss_atom",
-    "reason": "Older backlog metadata reconsidered: Amp beyond code needs supported tasks, tools, model routing and supervision limits. Not reached after oldest six and current technical priorities; high-value follow-up remains.",
+    "reason": "Body now inspected: Puck voice agent coordination, Sign in with ChatGPT and Astra design work are described, while Ultrafast remains testing. Amp-native setup, limits, permissions and release dates needed before a practical report.",
     "reconsideredAt": "2026-11-08T19:42:19Z",
     "decidedAt": "2026-11-08T19:42:19Z",
     "reconsiderationRunId": "scan-20261108T185850Z-56c6d8",
@@ -632,7 +636,9 @@
         "integrationId": "scan-20261108T185850Z-56c6d8-ledger-integration",
         "decisionId": "scan-20261108T185850Z-56c6d8-ledger-integration:candidate-57c3309db5bedcde"
       }
-    ]
+    ],
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
   },
   {
     "id": "candidate-004cd593adabcd24",
@@ -666,7 +672,7 @@
     "status": "needs_review",
     "researchPriority": "current",
     "discoveryMethod": "rss_atom",
-    "reason": "Older backlog metadata reconsidered: Third Moment 10,000-agent/36-hour headline requires orchestration, recovery, cost and reproducible evidence. Body not inspected; prioritize next backlog pass and do not repeat scale claims as verified.",
+    "reason": "Body now inspected: Dockerized default Codex inside an outer Sol harness that retries, terminates or escalates incomplete tasks;10,000agents/36–48hours and backtest speedups remain customer claims. No released harness or reproducible total-cost/scale evidence.",
     "reconsideredAt": "2026-11-08T19:42:19Z",
     "decidedAt": "2026-11-08T19:42:19Z",
     "reconsiderationRunId": "scan-20261108T185850Z-56c6d8",
@@ -710,7 +716,9 @@
         "integrationId": "scan-20261108T185850Z-56c6d8-ledger-integration",
         "decisionId": "scan-20261108T185850Z-56c6d8-ledger-integration:candidate-a8b8c31de898145e"
       }
-    ]
+    ],
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
   },
   {
     "id": "candidate-94ee28b93f9d2d83",
@@ -723,10 +731,10 @@
     "feedFingerprint": "d4fcdf56899ab080892e9aaad564dea469796e58893a1bde431ec7343aaa8ebd",
     "discoveredAt": "2026-10-20T16:05:58Z",
     "runId": "scan-20261020T160557Z-63b483",
-    "status": "needs_review",
+    "status": "excluded",
     "researchPriority": "current",
     "discoveryMethod": "rss_atom",
-    "reason": "Older backlog metadata reconsidered; Block homepage was actually visited but does not verify this security case study. Need defensive task scope, safeguards and measured results from the article.",
+    "reason": "Body now inspected: defensive logs/triage and proposed-patch workflows with human validation and deployment. Metrics are company-reported without full matched benchmark. Useful enterprise case study, but no separately tryable general tool; deprioritized for builder-focused edition.",
     "reconsideredAt": "2026-11-08T19:42:19Z",
     "decidedAt": "2026-11-08T19:42:19Z",
     "reconsiderationRunId": "scan-20261108T185850Z-56c6d8",
@@ -770,7 +778,9 @@
         "integrationId": "scan-20261108T185850Z-56c6d8-ledger-integration",
         "decisionId": "scan-20261108T185850Z-56c6d8-ledger-integration:candidate-94ee28b93f9d2d83"
       }
-    ]
+    ],
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
   },
   {
     "id": "candidate-200a5d3dd39c6bfb",
@@ -907,10 +917,10 @@
     "feedFingerprint": "c8875197ec9ddb0cf59b39a5605d702e8db10ef52797a8a35d14bbfc7a28d216",
     "discoveredAt": "2026-10-20T16:05:58Z",
     "runId": "scan-20261020T160557Z-63b483",
-    "status": "needs_review",
+    "status": "excluded",
     "researchPriority": "current",
     "discoveryMethod": "rss_atom",
-    "reason": "Older backlog metadata reconsidered: Sophos 96% reduction needs study population, baseline and controls. Body not reached; percentage remains unverified vendor headline and next-pass evidence question.",
+    "reason": "Body now inspected: approximately38minutes to89seconds applies to cases using agents, with52%MDR case automation and Notify/Collaborate/Authorise modes. Customer-reported selected-case metrics do not prove general96%gain; enterprise service case study not selected.",
     "reconsideredAt": "2026-11-08T19:42:19Z",
     "decidedAt": "2026-11-08T19:42:19Z",
     "reconsiderationRunId": "scan-20261108T185850Z-56c6d8",
@@ -954,7 +964,9 @@
         "integrationId": "scan-20261108T185850Z-56c6d8-ledger-integration",
         "decisionId": "scan-20261108T185850Z-56c6d8-ledger-integration:candidate-570fe3204556675e"
       }
-    ]
+    ],
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
   },
   {
     "id": "candidate-9bf93d58cc35db99",
@@ -970,7 +982,7 @@
     "status": "needs_review",
     "researchPriority": "current",
     "discoveryMethod": "rss_atom",
-    "reason": "Older backlog metadata reconsidered: Asana 76x browser-model cost comparison requires matched success criteria, test suite and total-cost accounting. Sol announcement inspection does not validate customer benchmark; retain high-priority follow-up.",
+    "reason": "Body now inspected:144-run study, one32-book extraction task, three runs/configuration, asymmetric originalModelB versus optimizedSol comparison, capped baseline lowerbounds. Headline76x combines harness and model changes; Sol-only policy gain4x. Asana originating study remains next primary evidence target.",
     "reconsideredAt": "2026-11-08T19:42:19Z",
     "decidedAt": "2026-11-08T19:42:19Z",
     "reconsiderationRunId": "scan-20261108T185850Z-56c6d8",
@@ -1014,7 +1026,9 @@
         "integrationId": "scan-20261108T185850Z-56c6d8-ledger-integration",
         "decisionId": "scan-20261108T185850Z-56c6d8-ledger-integration:candidate-9bf93d58cc35db99"
       }
-    ]
+    ],
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
   },
   {
     "id": "candidate-db7b9e6fe248e314",
@@ -46453,5 +46467,1206 @@
     "status": "needs_review",
     "lastConsideredAt": "2026-11-18T19:24:55.005617+00:00",
     "lastConsideredRunId": "scan-20261118T190424Z-c7a538"
+  },
+  {
+    "id": "candidate-7ad44f990f0c53ef",
+    "title": "Combatting adversarial distillation",
+    "url": "https://openai.com/index/combatting-adversarial-distillation",
+    "sourceId": "source-7ad44f990f0c53ef",
+    "publisherSourceId": "seed-openai-news",
+    "publishedAt": "2026-11-20T10:00:00Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "22835bb233ad5eb621230656e402fdcf27fcda640e3e1d34eb2d045926e981fd",
+    "discoveredAt": "2026-11-21T19:00:25Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Internal adversarial-distillation study reports updated protected-reasoning defenses for6.2 and a54.0%to0.2%attack-success change under specific internal adaptive evaluation. Needs full methodology and appropriate safety-report comparison before public synthesis; not a new builder API."
+  },
+  {
+    "id": "candidate-8145fefb47ff1ca9",
+    "title": "Hebbia sees improvements in financial research with GPT-6 Astra",
+    "url": "https://openai.com/business/customer-stories/hebbia",
+    "sourceId": "source-8145fefb47ff1ca9",
+    "publisherSourceId": "seed-openai-news",
+    "publishedAt": "2026-11-20T00:00:00Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "01b3ddd586ab2846b75b0c503c58ae25f1a1f4da94df2fc8190ee58fc64d1855",
+    "discoveredAt": "2026-11-21T19:00:25Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Vendor/customer case study concerns prerelease August–September2026 financial research tests and citation/presentation metrics. No new model release; no stable-ID model-report update justified solely by testimonial."
+  },
+  {
+    "id": "candidate-c1a2af93db54bfcf",
+    "title": "Can AI help scientists identify promising drug candidates?",
+    "url": "https://openai.com/index/introducing-medchembench",
+    "sourceId": "source-c1a2af93db54bfcf",
+    "publisherSourceId": "seed-openai-news",
+    "publishedAt": "2026-11-20T00:00:00Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "1f000165d5b248dc82b15326aa7557eb8193b77a893c4b831b4af7dd5f80b725",
+    "discoveredAt": "2026-11-21T19:00:25Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Primary article describes MedChemBench:99problems from117papers/patents,761molecular structures and separate structure/evidence/selection/property grading. Promising evaluation resource; paper/data license, contamination and reproducibility must be inspected before report."
+  },
+  {
+    "id": "candidate-9342dbf934e428aa",
+    "title": "How OpenAI’s Performance Factory keeps ChatGPT fast",
+    "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
+    "sourceId": "source-9342dbf934e428aa",
+    "publisherSourceId": "seed-openai-news",
+    "publishedAt": "2026-11-19T08:00:00Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "6c8b891f008a8cd5a01fdc45346030ef323f23ea7de127c9964001c6a4b28214",
+    "discoveredAt": "2026-11-21T19:00:25Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Primary Performance Factory article describes alert-triggered regression investigation, proposed fix reviewed by engineer and postdeploy verification; internal1700investigations/600rootcauses. Valuable workflow guide, but public runnable components and failure/measurement denominator need follow-up."
+  },
+  {
+    "id": "candidate-82fe289fe466dcc1",
+    "title": "Explore the Codex Security Plugin",
+    "url": "https://openai.com/business/learn/codex-security-plugin-demo",
+    "sourceId": "source-82fe289fe466dcc1",
+    "publisherSourceId": "seed-openai-news",
+    "publishedAt": "2026-11-19T00:00:00Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "3d272d21cc309396fe9f7740de829180b53b40667d577a81d75b23fec58eb301",
+    "discoveredAt": "2026-11-21T19:00:25Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Public demo landing text and thumbnail inspected; recording itself not played/transcribed. Cannot infer setup requirements, access or result quality from thumbnail; defer to video plus product documentation."
+  },
+  {
+    "id": "candidate-17b7a2b39f098895",
+    "title": "See PR scans in action",
+    "url": "https://openai.com/business/learn/pr-scans-demo",
+    "sourceId": "source-17b7a2b39f098895",
+    "publisherSourceId": "seed-openai-news",
+    "publishedAt": "2026-11-19T00:00:00Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "aed7ca51a42cae7e585493c38ba14d63273c5ff0ee96aea0b40d3479f17205ef",
+    "discoveredAt": "2026-11-21T19:00:25Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Public PR-scans demo landing inspected; recording not played/transcribed. No evidence here for rollout, pricing, permissions or scan effectiveness; preserve visual/documentation follow-up."
+  },
+  {
+    "id": "candidate-da30645137037f00",
+    "title": "Get started with Daybreak Blue",
+    "url": "https://openai.com/business/learn/daybreak-blue-onboarding-demo",
+    "sourceId": "source-da30645137037f00",
+    "publisherSourceId": "seed-openai-news",
+    "publishedAt": "2026-11-19T00:00:00Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "b83f56fb742a86c5da3f4950a30dd5a9210da8f6ac01356bc9d707fb7810873e",
+    "discoveredAt": "2026-11-21T19:00:25Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "DaybreakBlue onboarding demo page inspected; video not played/transcribed. Description alone does not verify eligibility, setup or available functionality."
+  },
+  {
+    "id": "candidate-a890a236270cc5e3",
+    "title": "Deploying Daybreak Red",
+    "url": "https://openai.com/business/learn/deploying-daybreak-red",
+    "sourceId": "source-a890a236270cc5e3",
+    "publisherSourceId": "seed-openai-news",
+    "publishedAt": "2026-11-19T00:00:00Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "5764b79d03326fca4a5832954319f82b422a4233464604df729da5dffaecea2e",
+    "discoveredAt": "2026-11-21T19:00:25Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Landing page links supervised DaybreakRed reference-architecture PDF and describes isolation/safety/environment setup. PDF not inspected in bounded pass; cannot claim deployment controls verified from landing text."
+  },
+  {
+    "id": "candidate-184d931227f2504d-07b440434140",
+    "title": "The Silent Consensus",
+    "url": "https://openai.com/index/the-silent-consensus",
+    "sourceId": "source-184d931227f2504d",
+    "publisherSourceId": "seed-openai-news",
+    "publishedAt": "2026-11-18T10:00:00Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "c8196712b717ac4524d270763aba8bc6482f722bcc606236e9b723c4930f1c5e",
+    "discoveredAt": "2026-11-21T19:00:25Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "revisionOf": "candidate-184d931227f2504d",
+    "changeReason": "Feed title, date or summary changed; verify the underlying source.",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Primary essay about preserving human institutional control, rather than a new practical tool or reproducible result. Feed revision retained but not evidence of material builder-report update."
+  },
+  {
+    "id": "candidate-53d809d7420a3923",
+    "title": "How Sumitomo Life’s leaders helped teams adopt ChatGPT Enterprise",
+    "url": "https://openai.com/business/customer-stories/sumitomo-life",
+    "sourceId": "source-53d809d7420a3923",
+    "publisherSourceId": "seed-openai-news",
+    "publishedAt": "2026-11-18T08:00:00Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "a4151fb1da40a6a55131179878b46cffa19857a9f864bf9623584d0451f1a82a",
+    "discoveredAt": "2026-11-21T19:00:25Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Enterprise adoption case study:524%ROI is employee-reported estimate for101+uses/month subgroup,203%overall. It is not causal return evidence or a new tool capability; excluded from practical release reports."
+  },
+  {
+    "id": "candidate-58da586369f33999",
+    "title": "Research acceleration: The jagged frontier",
+    "url": "https://openai.com/index/research-acceleration-jagged-frontier",
+    "sourceId": "source-58da586369f33999",
+    "publisherSourceId": "seed-openai-news",
+    "publishedAt": "2026-11-18T08:00:00Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "1728ae2d9f0e46eaef9e62e1146218c3b964443bd449715bc3227a657be8a573",
+    "discoveredAt": "2026-11-21T19:00:25Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Primary internal research-acceleration report explicitly describes jagged task success and API-list-price usage estimates, not actual spending or autonomous general research success. Needs dedicated methods review before comparing outcomes."
+  },
+  {
+    "id": "candidate-99be0c0a7e074380",
+    "title": "Managing frontier AI risk: From training to deployment",
+    "url": "https://openai.com/index/managing-frontier-ai-risk",
+    "sourceId": "source-99be0c0a7e074380",
+    "publisherSourceId": "seed-openai-news",
+    "publishedAt": "2026-11-18T06:00:00Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "e32bbbc73a8b1c34e644f0ad676d3221dee287d3849de1ddfaf81f2111b75c6e",
+    "discoveredAt": "2026-11-21T19:00:25Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Primary risk-process article describes alignment,sandboxing,blocking safeguards,monitoring across lifecycle. Substantive governance methodology but no independently validated reliability; needs specific safety-review treatment."
+  },
+  {
+    "id": "candidate-5c282b7409adeedb",
+    "title": "[AINews] Riemann Hypothesis proved...twice independently",
+    "url": "https://latent.space/p/ainews-riemann-hypothesis-proved-twice-independently/",
+    "sourceId": "source-5c282b7409adeedb",
+    "publisherSourceId": "seed-latent-space",
+    "publishedAt": "2026-11-21T05:02:13Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "0156b57fa3fb072b8529d544ea1de5d1abe6e31edcb61c1c33152a9b4fefd21a",
+    "discoveredAt": "2026-11-21T19:00:29Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reportId": "alpoge-riemann-lean-verification",
+    "reason": "Originating roundup led to a material next-day community certification. Include only the corrected synthesis: Alpöge certification and the separate later Masullo problems; the headline is not adopted as proof of two successful results. Publication pending exact current dual Astra approvals."
+  },
+  {
+    "id": "candidate-a45c88c92cca7243",
+    "title": "The War Against Slop and an Emerging Weapon to Fight it: Formal Verification",
+    "url": "https://latent.space/p/formal-verification/",
+    "sourceId": "source-a45c88c92cca7243",
+    "publisherSourceId": "seed-latent-space",
+    "publishedAt": "2026-11-20T21:18:41Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "8351c734c42912d9ccf6d0880a21dfca90da811e1d1cfda928feca0fbde923d5",
+    "discoveredAt": "2026-11-21T19:00:29Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Useful landscape article, but product claims for &Truth, Harmonic, Theorem and Axiom were not checked against shipped artifacts in this bounded run. Defer standalone tool reporting; the Riemann report independently treats verification boundaries."
+  },
+  {
+    "id": "candidate-abadb4e0aaec88e9",
+    "title": "[AINews] Anthropic successfully completes largest IPO in history, valued at $1.5T",
+    "url": "https://latent.space/p/ainews-anthropic-successfully-completes-largest-ipo-in-history-valued-at-1-5t/",
+    "sourceId": "source-abadb4e0aaec88e9",
+    "publisherSourceId": "seed-latent-space",
+    "publishedAt": "2026-11-20T07:12:24Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "0fbb0aa3fed5d0caf731ffe8b4bfeb4598034777b2e9cb7983ef06c25a022c2e",
+    "discoveredAt": "2026-11-21T19:00:29Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Industry-finance headline is outside the selected practical model/tool/research scope; underlying finance claims were not independently verified. Genie 4 secondary coverage was passed to the official-source worker."
+  },
+  {
+    "id": "candidate-af7ab104329c0da3",
+    "title": "Scaling Linear’s GTM to $100M ARR — Cristina Cordova, COO",
+    "url": "https://latent.space/p/linear-scaling/",
+    "sourceId": "source-af7ab104329c0da3",
+    "publisherSourceId": "seed-latent-space",
+    "publishedAt": "2026-11-19T23:58:21Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "ef2115bf1528a495a7bc947b8e38a27a481ba202bf548c8d4b66f15d3717ac7a",
+    "discoveredAt": "2026-11-21T19:00:29Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Business podcast and company adoption narrative do not establish a sufficiently distinct new technical capability for a report. No product evaluation or full audio playback performed."
+  },
+  {
+    "id": "candidate-a913764b1be35e0f",
+    "title": "[AINews] Gemini 4 Neon: GDM's Opus/Sol Contender",
+    "url": "https://latent.space/p/ainews-gemini-4-neon-gdm-s-opus-sol-contender/",
+    "sourceId": "source-a913764b1be35e0f",
+    "publisherSourceId": "seed-latent-space",
+    "publishedAt": "2026-11-19T07:07:43Z",
+    "feedUpdatedAt": null,
+    "feedFingerprint": "b2495c81307b3e8220385ba9af3c8769267af3aed2caec4ffd01455b60511413",
+    "discoveredAt": "2026-11-21T19:00:29Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Gemini Neon corroborating lead assigned to official-source worker. This worker inspected the roundup but leaves report inclusion to that worker and the parent; primary release dates/specifications take precedence."
+  },
+  {
+    "id": "candidate-cf3b0c6c1cbc2369",
+    "title": "Quoting Ravi Vakil",
+    "url": "https://simonwillison.net/2026/Nov/20/ravi-vakil/",
+    "sourceId": "source-cf3b0c6c1cbc2369",
+    "publisherSourceId": "seed-simon-willison",
+    "publishedAt": "2026-11-20T19:21:49Z",
+    "feedUpdatedAt": "2026-11-20T19:21:49Z",
+    "feedFingerprint": "da0dc5582a95f6aa49b9d32b7c28b0a80b3b0a41e59a8237728aa463424a3a76",
+    "discoveredAt": "2026-11-21T19:00:29Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reportId": "alpoge-riemann-lean-verification",
+    "reason": "Quotation supplied discovery provenance. Inspected Ravi Vakil origin includes a later correction reporting problems; use as chronological contrast, not a second certified proof. Publication pending exact current dual Astra approvals."
+  },
+  {
+    "id": "candidate-f27b1f34ce20932c",
+    "title": "Quoting Levent Alpöge",
+    "url": "https://simonwillison.net/2026/Nov/20/levent-alpoge/",
+    "sourceId": "source-f27b1f34ce20932c",
+    "publisherSourceId": "seed-simon-willison",
+    "publishedAt": "2026-11-20T16:30:48Z",
+    "feedUpdatedAt": "2026-11-20T16:30:48Z",
+    "feedFingerprint": "de15e7f1a55badf257a0d64059605c8652869d988b7c11d0bf892eda6d924377",
+    "discoveredAt": "2026-11-21T19:00:29Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reportId": "alpoge-riemann-lean-verification",
+    "reason": "Quotation led to the author PDF; the report credits Alpöge and bounds Claude’s role using that original account plus subsequent verification statements. Publication pending exact current dual Astra approvals."
+  },
+  {
+    "id": "candidate-8b57b72566ad3c58",
+    "title": "llm-gemini 0.38.1",
+    "url": "https://simonwillison.net/2026/Nov/20/llm-gemini/",
+    "sourceId": "source-8b57b72566ad3c58",
+    "publisherSourceId": "seed-simon-willison",
+    "publishedAt": "2026-11-20T03:01:57Z",
+    "feedUpdatedAt": "2026-11-20T03:01:57Z",
+    "feedFingerprint": "966c4b4fd3ef158ab39ef308799de0be3ed0d360d1d66363e567f9eedf8a8734",
+    "discoveredAt": "2026-11-21T19:00:29Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Forwarded as a material plugin correction for the official Gemini report: 0.38.1 adds xhigh for Hydrogen and Neon, while Carbon supports low/medium/high. Author pelican comparison is anecdotal and not a general benchmark."
+  },
+  {
+    "id": "candidate-478ea25aeed3c997",
+    "title": "Token fraud is here and it’s BAD (YouTube)",
+    "url": "https://simonwillison.net/2026/Nov/20/token-fraud-is-here-and-its-bad/",
+    "sourceId": "source-478ea25aeed3c997",
+    "publisherSourceId": "seed-simon-willison",
+    "publishedAt": "2026-11-20T02:49:57Z",
+    "feedUpdatedAt": "2026-11-20T02:49:57Z",
+    "feedFingerprint": "b5173c7af23b70a3bfb61dae24aaf89c4c97f81d935dd42b5cf177842be6feb9",
+    "discoveredAt": "2026-11-21T19:00:29Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Potential practical account-abuse story, but Claire Vo’s original video/post was not inspected. Preserve first-person attribution and verify origins before a standalone report; do not infer prevalence from one account."
+  },
+  {
+    "id": "candidate-a457925fbd609abe",
+    "title": "PostgreSQL 19 Released",
+    "url": "https://simonwillison.net/2026/Nov/19/postgresql-19/",
+    "sourceId": "source-a457925fbd609abe",
+    "publisherSourceId": "seed-simon-willison",
+    "publishedAt": "2026-11-19T20:43:57Z",
+    "feedUpdatedAt": "2026-11-19T20:43:57Z",
+    "feedFingerprint": "6029502f89d52d7c0f93eafc4dd9805e76d6dc68aa0083efe94796308629900b",
+    "discoveredAt": "2026-11-21T19:00:29Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "General database release with useful replication functionality, but no sufficiently distinct AI-specific release for this scan. Primary PostgreSQL release and behavior not independently checked."
+  },
+  {
+    "id": "candidate-02f125d9c6cc4401",
+    "title": "llm-gemini 0.38",
+    "url": "https://simonwillison.net/2026/Nov/18/llm-gemini/",
+    "sourceId": "source-02f125d9c6cc4401",
+    "publisherSourceId": "seed-simon-willison",
+    "publishedAt": "2026-11-18T23:59:20Z",
+    "feedUpdatedAt": "2026-11-18T23:59:20Z",
+    "feedFingerprint": "995851fed56d03e2dfdbd9302959ec2f96029530dbcd11ce220b2921084ae54c",
+    "discoveredAt": "2026-11-21T19:00:29Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Forwarded to official Gemini worker as author implementation experience. This Nov18 release missed xhigh, corrected Nov20; pricing and model claims need Google primary evidence."
+  },
+  {
+    "id": "candidate-5f73b59a3fca2b79",
+    "title": "datasette-arrows 0.1a0",
+    "url": "https://simonwillison.net/2026/Nov/18/datasette-arrows/",
+    "sourceId": "source-5f73b59a3fca2b79",
+    "publisherSourceId": "seed-simon-willison",
+    "publishedAt": "2026-11-18T17:09:59Z",
+    "feedUpdatedAt": "2026-11-18T17:09:59Z",
+    "feedFingerprint": "6534aaa7678091cd64f8ccf000f3c1b26396ea81302ebd62e8ce39246d60ab61",
+    "discoveredAt": "2026-11-21T19:00:29Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Narrow Arrow streaming-export alpha; no standalone report selected. Author’s coding-agent account is not an independent capability benchmark, and screenshot describes unreleased main-branch grouping."
+  },
+  {
+    "id": "candidate-9e24bec0316d82cc-08e9aba4e36a",
+    "title": "Running the full server-side Datasette Python app in the browser with service workers and Pyodide",
+    "url": "https://simonwillison.net/2026/Nov/17/datasette-lite/",
+    "sourceId": "source-9e24bec0316d82cc",
+    "publisherSourceId": "seed-simon-willison",
+    "publishedAt": "2026-11-17T16:48:33Z",
+    "feedUpdatedAt": "2026-11-17T16:48:33Z",
+    "feedFingerprint": "81d77b6735a673fac6a48d930d4152a8f6f276dcea287eacbe977cd7f0cd49c1",
+    "discoveredAt": "2026-11-21T19:00:29Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "researchPriority": "current",
+    "discoveryMethod": "rss_atom",
+    "revisionOf": "candidate-9e24bec0316d82cc",
+    "changeReason": "Feed title, date or summary changed; verify the underlying source.",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1",
+    "reason": "Feed revision inspected, but unchanged Nov17 page date and changed feed fingerprint do not establish a new release or substantive change since the prior scan. Retain original candidate lineage and avoid an activity bump. Full version/diff comparison remains outstanding."
+  },
+  {
+    "id": "nov21-gemini-tool-retrieval",
+    "candidateId": "nov21-gemini-tool-retrieval",
+    "title": "Gemini Tool Retrieval loads agent schemas on demand",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+    "canonicalUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+    "publishedAt": "2026-11-19",
+    "eventDate": "2026-11-19",
+    "status": "needs_review",
+    "disposition": "needs_review",
+    "reason": "Practical new Interactions API preview with inspected setup, paid model-token accounting, multi-turn and failure constraints. Draft prepared for independent publication review. Publication pending exact current dual Astra approvals.",
+    "checkedAt": "2026-11-21T19:06:22.128Z",
+    "inspection": "public_body",
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-article.json"
+    ],
+    "observations": [
+      {
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-article.json",
+        "captureSha256": "27108b780ce88b38f37606831a34a539b1f99b8f0c6e69646bf5034f1e4412c9",
+        "checkedAt": "2026-11-21T19:06:22.128Z",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+        "inspection": "public_body"
+      }
+    ],
+    "reportId": "gemini-tool-retrieval",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "sourceId": "story-1b3aafed7dd5d45c",
+    "discoveredAt": "2026-11-21T19:06:22.128Z",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "nov21-genie4-api",
+    "candidateId": "nov21-genie4-api",
+    "title": "Genie4 reaches the Gemini API with live world steering",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/",
+    "canonicalUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/",
+    "publishedAt": "2026-11-19",
+    "eventDate": "2026-11-19",
+    "status": "needs_review",
+    "disposition": "needs_review",
+    "reason": "New developer access plusNovember18ProjectGenie rollout; primary API documentation reveals consequential session,billing and continuity limits. Draft prepared for independent publication review. Publication pending exact current dual Astra approvals.",
+    "checkedAt": "2026-11-21T19:06:22.636Z",
+    "inspection": "public_body",
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-api-article.json"
+    ],
+    "observations": [
+      {
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-api-article.json",
+        "captureSha256": "94e43f91b22b841c268deab9493f0491786575e6ded6da2f5f676fb2906a2f5a",
+        "checkedAt": "2026-11-21T19:06:22.636Z",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/",
+        "inspection": "public_body"
+      }
+    ],
+    "reportId": "genie4-api",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "sourceId": "story-402324a836379957",
+    "discoveredAt": "2026-11-21T19:06:22.636Z",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "nov21-gemini4-neon",
+    "candidateId": "nov21-gemini4-neon",
+    "title": "Introducing Gemini4 Neon",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "canonicalUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "publishedAt": "2026-11-18",
+    "eventDate": "2026-11-18",
+    "status": "needs_review",
+    "disposition": "needs_review",
+    "reason": "High-priority primary launch:Google claims frontier coding/knowledge performance,$3/$15 per million tokens and1Mcontext. Exact model docs,effort/pricing conditions and independent benchmark context need dedicated pass. Retain distinct from Hydrogen/Carbon reports.",
+    "checkedAt": "2026-11-21T19:06:21.421Z",
+    "inspection": "public_body",
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-neon-article.json"
+    ],
+    "observations": [
+      {
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-neon-article.json",
+        "captureSha256": "f2c95177c7f3048ad9a548b79b3b00ff38e6ccbbefff56474dcb84f94b42e703",
+        "checkedAt": "2026-11-21T19:06:21.421Z",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+        "inspection": "public_body"
+      }
+    ],
+    "reportId": null,
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "sourceId": "story-f539fcdaf975fdb9",
+    "discoveredAt": "2026-11-21T19:06:21.421Z",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "nov21-cohere-video-intelligence",
+    "candidateId": "nov21-cohere-video-intelligence",
+    "title": "Cohere Video Intelligence preview",
+    "url": "https://cohere.com/blog/video-intelligence-preview",
+    "canonicalUrl": "https://cohere.com/blog/video-intelligence-preview",
+    "publishedAt": "2026-11-16",
+    "eventDate": "2026-11-16",
+    "status": "needs_review",
+    "disposition": "needs_review",
+    "reason": "Article body describes timestamped multimodal retrieval in Compass with request-access gate. API schema,price,ingestion limits and benchmark methodology unverified; preserve promising video-library lead.",
+    "checkedAt": "2026-11-21T19:09:55.040Z",
+    "inspection": "public_body",
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/cohere-video-preview.json"
+    ],
+    "observations": [
+      {
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/cohere-video-preview.json",
+        "captureSha256": "f2782a2d7d3fd0aa31ec0f5030b6b5d31bee0302b41d3fd5c0320095eef6fb9a",
+        "checkedAt": "2026-11-21T19:09:55.040Z",
+        "url": "https://cohere.com/blog/video-intelligence-preview",
+        "inspection": "public_body"
+      }
+    ],
+    "reportId": null,
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "sourceId": "story-8bd1bcb55bb606c9",
+    "discoveredAt": "2026-11-21T19:09:55.040Z",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "nov21-openai-time-async",
+    "candidateId": "nov21-openai-time-async",
+    "title": "Time awareness and async input for personal agents",
+    "url": "https://developers.openai.com/blog/time-awareness-and-async-input-for-personal-agents",
+    "canonicalUrl": "https://developers.openai.com/blog/time-awareness-and-async-input-for-personal-agents",
+    "publishedAt": "2026-11-20",
+    "eventDate": "2026-11-20",
+    "status": "needs_review",
+    "disposition": "needs_review",
+    "reason": "Primary implementation guide inspected: deadline-aware managed-agent and Responses loops, concurrent clarification and application delivery timer. Runnable SDK compatibility/failure semantics need focused review before report.",
+    "checkedAt": "2026-11-21T19:09:55.927Z",
+    "inspection": "public_body",
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/openai-time-async.json"
+    ],
+    "observations": [
+      {
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/openai-time-async.json",
+        "captureSha256": "a2137e87512bcc674733f58f77e242b6917defb4b9ee6096aa4901cae92400e1",
+        "checkedAt": "2026-11-21T19:09:55.927Z",
+        "url": "https://developers.openai.com/blog/time-awareness-and-async-input-for-personal-agents",
+        "inspection": "public_body"
+      }
+    ],
+    "reportId": null,
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "sourceId": "nov21-openai-time-async-source",
+    "discoveredAt": "2026-11-21T19:09:55.927Z",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "nov21-openai-live-multilingual",
+    "candidateId": "nov21-openai-live-multilingual",
+    "title": "Prompting GPT-Live for languages and regional accents",
+    "url": "https://developers.openai.com/blog/prompting-multilingual-voice-agents",
+    "canonicalUrl": "https://developers.openai.com/blog/prompting-multilingual-voice-agents",
+    "publishedAt": "2026-11-19",
+    "eventDate": "2026-11-19",
+    "status": "needs_review",
+    "disposition": "needs_review",
+    "reason": "Primary voice-design/session-prompt guide inspected, with listening-set and reconnect checks. Does not establish historical GPT-Live1.1 API event by itself; relevant educational audio workflow lead.",
+    "checkedAt": "2026-11-21T19:09:56.743Z",
+    "inspection": "public_body",
+    "evidencePaths": [
+      ".state/scan-20261121T190024Z-ed19e1/research/official/openai-live-multilingual.json"
+    ],
+    "observations": [
+      {
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/openai-live-multilingual.json",
+        "captureSha256": "199f7ff309a2d0e4aafab926baffb323efadc18871872b997bdbe58e125ded52",
+        "checkedAt": "2026-11-21T19:09:56.743Z",
+        "url": "https://developers.openai.com/blog/prompting-multilingual-voice-agents",
+        "inspection": "public_body"
+      }
+    ],
+    "reportId": null,
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "sourceId": "nov21-openai-live-multilingual-source",
+    "discoveredAt": "2026-11-21T19:09:56.743Z",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "nov21-repos-inkling-2-mini",
+    "candidateId": "nov21-repos-inkling-2-mini",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "title": "Inkling 2 Mini released for local multimodal and agent workloads",
+    "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+    "canonicalUrl": "https://thinkingmachines.ai/news/inkling-2-mini/",
+    "sourceId": "nov21-inkling-mini-blog",
+    "sourceIds": [
+      "nov21-inkling-mini-blog"
+    ],
+    "publishedAt": "2026-11-20",
+    "eventAt": "2026-11-20",
+    "retrievedAt": "2026-11-21T19:08:00.687031Z",
+    "discoveredAt": "2026-11-21T19:08:00.687031Z",
+    "discoveredFrom": "https://huggingface.co/models?sort=trending",
+    "disposition": "needs_review",
+    "reason": "Material new model/architecture release, substantial documentary support; proposed report pending the coordinator’s required dual review. Publication pending exact current dual Astra approvals.",
+    "reportId": "inkling-2-mini",
+    "evidence": [
+      {
+        "sourceId": "nov21-inkling-mini-blog",
+        "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+        "locator": "Opening",
+        "passage": "Nov 20, 2026",
+        "retrievedAt": "2026-11-21T19:08:00.687031Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-blog.txt",
+        "captureSha256": "3f59e6235d69c8efe9c20b0563e2f824ece676d6ccc717c48e21b7f84304994a"
+      }
+    ],
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-blog.txt",
+    "captureSha256": "3f59e6235d69c8efe9c20b0563e2f824ece676d6ccc717c48e21b7f84304994a",
+    "status": "needs_review",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "nov21-repos-fastframes",
+    "candidateId": "nov21-repos-fastframes",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "title": "FastFrames research video latency pipeline and public checkpoints",
+    "url": "https://apple-aiml-research.github.io/ml-fastframes/",
+    "canonicalUrl": "https://apple-aiml-research.github.io/ml-fastframes/",
+    "sourceId": "nov21-fastframes-project",
+    "sourceIds": [
+      "nov21-fastframes-project"
+    ],
+    "publishedAt": null,
+    "eventAt": "2026-11-20",
+    "retrievedAt": "2026-11-21T19:07:34.967702Z",
+    "discoveredAt": "2026-11-21T19:07:34.967702Z",
+    "discoveredFrom": "https://huggingface.co/models?sort=trending",
+    "disposition": "needs_review",
+    "reason": "Material research release with reproducible implementation and clear research-only/hardware limits; proposed report pending required dual review. Publication pending exact current dual Astra approvals.",
+    "reportId": "fastframes-interactive-video",
+    "evidence": [
+      {
+        "sourceId": "nov21-fastframes-paper",
+        "url": "https://arxiv.org/abs/2611.23226",
+        "locator": "Submission history",
+        "passage": "Tue, 17 Nov 2026 18:59:13 UTC",
+        "retrievedAt": "2026-11-21T19:07:35.843811Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-paper.txt",
+        "captureSha256": "e3d6912d46b498d2f3a91b6f6dd73a49cf42de157e9d657bf784f2699ad5f147"
+      },
+      {
+        "sourceId": "nov21-fastframes-weight-license",
+        "url": "https://huggingface.co/apple/FastFrames-L/blob/main/LICENSE",
+        "locator": "License Scope",
+        "passage": "product development or use in any commercial product or service.",
+        "retrievedAt": "2026-11-21T19:08:33.071832Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-weight-license.txt",
+        "captureSha256": "ef44b6e618551db8172f89749c9b57149d13c0b5d5d4ccd880c45732b9e6fee2"
+      }
+    ],
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-project.txt",
+    "captureSha256": "70ac7e112a4bb00e130255f98681f7848be61804eda6b09f1273a96fc0760ea4",
+    "paperPublishedAt": "2026-11-17",
+    "dateNote": "Canonical project page has no observed publication date; paper submission is November17 and model-hub public-release commit is November20.",
+    "status": "needs_review",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "nov21-repos-aion-lead",
+    "candidateId": "nov21-repos-aion-lead",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "title": "Microsoft Aion 1.0 Instruct 2.3B",
+    "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+    "canonicalUrl": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+    "sourceId": "nov21-aion-card",
+    "sourceIds": [
+      "nov21-aion-card"
+    ],
+    "publishedAt": null,
+    "eventAt": null,
+    "retrievedAt": "2026-11-21T19:08:00.979349Z",
+    "discoveredAt": "2026-11-21T19:08:00.979349Z",
+    "discoveredFrom": "https://huggingface.co/models?sort=trending",
+    "disposition": "needs_review",
+    "reason": "Model card inspected; useful future local-text candidate. No release date established; Windows integration is a stated future January2027 plan. Deferred behind two selected reports.",
+    "reportId": null,
+    "evidence": [
+      {
+        "sourceId": "nov21-aion-card",
+        "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+        "locator": "Model Description",
+        "passage": "will become the Windows OS SLM by the end of January 2027.",
+        "retrievedAt": "2026-11-21T19:08:00.979349Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-aion-card.txt",
+        "captureSha256": "f40e64a891d9f9236b6b44a75f537e82c530640612108092bbaf5ca5a326de2a"
+      }
+    ],
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-aion-card.txt",
+    "captureSha256": "f40e64a891d9f9236b6b44a75f537e82c530640612108092bbaf5ca5a326de2a",
+    "status": "needs_review",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "nov21-repos-hy4-lead",
+    "candidateId": "nov21-repos-hy4-lead",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "title": "Tencent Hy4 and Hy4-flash",
+    "url": "https://huggingface.co/tencent/Hy4-flash",
+    "canonicalUrl": "https://huggingface.co/tencent/Hy4-flash",
+    "sourceId": "story-364859f834c86602",
+    "sourceIds": [
+      "repos-source-f6c07d2ff25abc65"
+    ],
+    "publishedAt": null,
+    "eventAt": null,
+    "retrievedAt": "2026-11-21T19:05:41.548330Z",
+    "discoveredAt": "2026-11-21T19:05:41.548330Z",
+    "discoveredFrom": "https://huggingface.co/models?sort=trending",
+    "disposition": "needs_review",
+    "reason": "Publisher/trending listings inspected; individual model card, exact release date, license and serving requirements not inspected. No launch claim inferred from recent update label.",
+    "reportId": null,
+    "evidence": [],
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/repos-source-f6c07d2ff25abc65.txt",
+    "captureSha256": "48f884954e6faabf410f81357a2a11e006dd85329261379ed4d1d683c7396e57",
+    "status": "needs_review",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "nov21-repos-ccore-web-lead",
+    "candidateId": "nov21-repos-ccore-web-lead",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "title": "CCORE Web Coder 4B",
+    "url": "https://huggingface.co/ccore/CCORE-Web-Coder-4B",
+    "canonicalUrl": "https://huggingface.co/ccore/CCORE-Web-Coder-4B",
+    "sourceId": "story-8c8876a578caa4f7",
+    "sourceIds": [
+      "repos-ccore-publisher"
+    ],
+    "publishedAt": null,
+    "eventAt": null,
+    "retrievedAt": "2026-11-21T19:05:45.302285Z",
+    "discoveredAt": "2026-11-21T19:05:45.302285Z",
+    "discoveredFrom": "https://huggingface.co/ccore",
+    "disposition": "needs_review",
+    "reason": "Publisher listing explicitly adds website/slide-oriented model but only update time observed. Individual card and license deferred; next action inspect origin card, examples and exact release.",
+    "reportId": null,
+    "evidence": [],
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/repos-ccore-publisher.txt",
+    "captureSha256": "681d9168aa7d7593d54035ff8d8d67da2457a4fad6edb4da80ef30e79d27a97b",
+    "status": "needs_review",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "nov21-repos-capy-inkling",
+    "candidateId": "nov21-repos-capy-inkling",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "title": "capy-flash v0.16.0 adds a text-only Inkling path",
+    "url": "https://github.com/ValerioDolci/capy-flash/releases",
+    "canonicalUrl": "https://github.com/ValerioDolci/capy-flash/releases",
+    "sourceId": "nov14-story-52bbaa80db2ade4a",
+    "sourceIds": [
+      "social-source-52bbaa80db2ade4a"
+    ],
+    "publishedAt": null,
+    "eventAt": "2026-11-21",
+    "retrievedAt": "2026-11-21T19:05:39.264598Z",
+    "discoveredAt": "2026-11-21T19:05:39.264598Z",
+    "discoveredFrom": "https://huggingface.co/models?sort=trending",
+    "disposition": "needs_review",
+    "reason": "Visible Nov21 release documents Inkling Mini on two16GB GPUs, text only and one request at a time. Material alternative runtime lead, deferred beyond two-report cap; not included as verified runtime recommendation.",
+    "reportId": null,
+    "evidence": [
+      {
+        "sourceId": "social-source-52bbaa80db2ade4a",
+        "url": "https://github.com/ValerioDolci/capy-flash/releases",
+        "locator": "v0.16.0",
+        "passage": "A third model: Inkling 2 Mini on two 16 GB GPUs, text only, one request at a time, with the checkpoint's own weights and no further quantization.",
+        "retrievedAt": "2026-11-21T19:05:39.264598Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/social-source-52bbaa80db2ade4a.txt",
+        "captureSha256": "a1826678d95cfda16c51eab4d9c5eddc8ca56c75f98e23eb0739de7ba8d9fdcc"
+      }
+    ],
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/social-source-52bbaa80db2ade4a.txt",
+    "captureSha256": "a1826678d95cfda16c51eab4d9c5eddc8ca56c75f98e23eb0739de7ba8d9fdcc",
+    "status": "needs_review",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "nov21-repos-flint-11",
+    "candidateId": "nov21-repos-flint-11",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "title": "Flint1.1 maps and layout",
+    "url": "https://github.com/microsoft/flint-chart",
+    "canonicalUrl": "https://github.com/microsoft/flint-chart",
+    "sourceId": "story-791e496dd2ba62d2",
+    "sourceIds": [
+      "research-flint-repository"
+    ],
+    "publishedAt": null,
+    "eventAt": "2026-11-15",
+    "retrievedAt": "2026-11-21T19:05:42.611387Z",
+    "discoveredAt": "2026-11-21T19:05:42.611387Z",
+    "discoveredFrom": "https://github.com/microsoft/flint-chart",
+    "disposition": "needs_review",
+    "reason": "README explicitly dates material maps/globes/routes/layout update November15. Existing flint-interactive report last updated October22 lacks maps; preserve stable-ID update lead. Next action inspect linked release notes and evaluate backend support; no third draft.",
+    "reportId": "flint-interactive",
+    "evidence": [
+      {
+        "sourceId": "research-flint-repository",
+        "url": "https://github.com/microsoft/flint-chart",
+        "locator": "Updates",
+        "passage": "November 15, 2026 — Flint 1.1 brings maps and layout: maps with\ncustomizable boundaries, globes, routes and labelled points, framed to their\ndata; charts that fit their canvas on every backend; and annotations as\ncaptions beside what they name.",
+        "retrievedAt": "2026-11-21T19:05:42.611387Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/research-flint-repository.txt",
+        "captureSha256": "710b6629d206127bcbe3564f38a8cad1ca42e2d5e609175c3a98b8c8371c2485"
+      }
+    ],
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/research-flint-repository.txt",
+    "captureSha256": "710b6629d206127bcbe3564f38a8cad1ca42e2d5e609175c3a98b8c8371c2485",
+    "status": "needs_review",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "nov21-repos-qwen-duplicate",
+    "candidateId": "nov21-repos-qwen-duplicate",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "title": "Qwen3.8-27B listing rediscovery",
+    "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+    "canonicalUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
+    "sourceId": "qwen38-card",
+    "sourceIds": [
+      "seed-qwen-hub"
+    ],
+    "publishedAt": null,
+    "eventAt": null,
+    "retrievedAt": "2026-11-21T19:05:36.666825Z",
+    "discoveredAt": "2026-11-21T19:05:36.666825Z",
+    "discoveredFrom": "https://huggingface.co/Qwen",
+    "disposition": "excluded",
+    "reason": "Existing qwen38-27b report; bounded listing rediscovery establishes no material new change. Exclusion is duplicate prioritization, not proof the source is unchanged.",
+    "reportId": "qwen38-27b",
+    "evidence": [],
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/seed-qwen-hub.txt",
+    "captureSha256": "7ea4d8f50ea67b9200d525aca8aac39cdce7793672a9c4e9cbcc0b859dd0466a",
+    "status": "excluded",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "nov21-repos-pocket-duplicate",
+    "candidateId": "nov21-repos-pocket-duplicate",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "title": "Pocket TTS small models rediscovery",
+    "url": "https://github.com/kyutai-labs/pocket-tts",
+    "canonicalUrl": "https://github.com/kyutai-labs/pocket-tts",
+    "sourceId": "pocket-tts-repository",
+    "sourceIds": [
+      "pocket-tts-repository"
+    ],
+    "publishedAt": null,
+    "eventAt": null,
+    "retrievedAt": "2026-11-21T19:05:37.722756Z",
+    "discoveredAt": "2026-11-21T19:05:37.722756Z",
+    "discoveredFrom": "https://github.com/kyutai-labs/pocket-tts",
+    "disposition": "excluded",
+    "reason": "Existing pocket-tts-small report covers small October configurations. Entry/release-page rediscovery did not establish a new report-worthy change within this bounded check.",
+    "reportId": "pocket-tts-small",
+    "evidence": [],
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/pocket-tts-repository.txt",
+    "captureSha256": "b0189cf863f2665faf382479a5cfae3bea02834c42b85e099825117f1be2e3ff",
+    "status": "excluded",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "nov21-repos-llama-duplicate",
+    "candidateId": "nov21-repos-llama-duplicate",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "title": "llama.cpp v1.0 README rediscovery",
+    "url": "https://github.com/ggml-org/llama.cpp",
+    "canonicalUrl": "https://github.com/ggml-org/llama.cpp",
+    "sourceId": "seed-llama-cpp",
+    "sourceIds": [
+      "seed-llama-cpp"
+    ],
+    "publishedAt": null,
+    "eventAt": null,
+    "retrievedAt": "2026-11-21T19:05:32.891444Z",
+    "discoveredAt": "2026-11-21T19:05:32.891444Z",
+    "discoveredFrom": "https://github.com/ggml-org/llama.cpp",
+    "disposition": "excluded",
+    "reason": "Existing llama-cpp report covers v1.0.0. Current README observation is duplicate evidence rather than a new launch; later commit history unexhausted.",
+    "reportId": "llama-cpp",
+    "evidence": [],
+    "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/seed-llama-cpp.txt",
+    "captureSha256": "5def6506e68fbfe5a674824c5bcd186f15eb60a1f38fc9b83265dd018b50c29b",
+    "status": "excluded",
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "candidate-research-nov21-gradium-mcp-announcement",
+    "title": "Gradium MCP beta",
+    "url": "https://gradium.ai/blog/gradium-mcp-beta",
+    "sourceId": "research-nov21-gradium-mcp-announcement",
+    "publisherSourceId": null,
+    "publishedAt": "2026-11-19",
+    "discoveredAt": "2026-11-21T19:07:41.796205Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Distinct November19 account-authenticated voice casting and speech-generation workflow. Proposed original report explains paid auditions, short output limits and unsupported operations; pending parent reviews. Publication pending exact current dual Astra approvals.",
+    "reportId": "gradium-mcp",
+    "canonicalStory": "gradium-mcp",
+    "inspected": true,
+    "accessStatus": "success",
+    "checkedAt": "2026-11-21T19:07:41.796205Z",
+    "coverageComplete": false,
+    "discoveryMethod": "inspected_entrypoint_or_outbound_link",
+    "researchPriority": "current",
+    "support": [
+      {
+        "url": "https://gradium.ai/blog/gradium-mcp-beta",
+        "locator": "Relevant article text",
+        "passage": "The Gradium MCP is available today in beta.",
+        "retrievedAt": "2026-11-21T19:07:41.796205Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-announcement.txt",
+        "captureSha256": "74f330dd039871f2d53539e5b4bd9ecf988842e081ce960ac8bc23e168d95615"
+      }
+    ],
+    "dateQualifiers": [
+      "Publication/submission date is distinct from retrieval date; listing dates are not a new version."
+    ],
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "candidate-research-nov21-riemann-lean-statement",
+    "title": "Lean verification of the Riemann Hypothesis",
+    "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+    "sourceId": "research-nov21-riemann-lean-statement",
+    "publisherSourceId": null,
+    "publishedAt": "2026-11-21T13:55:00Z",
+    "discoveredAt": "2026-11-21T19:08:52.572393Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Material primary joint certification; detailed MIT checks and original author statement inspected. Proposed report distinguishes theorem matching, axioms and export checks without claiming an independent run. Publication pending exact current dual Astra approvals.",
+    "reportId": "alpoge-riemann-lean-verification",
+    "canonicalStory": "alpoge-riemann-lean-verification",
+    "inspected": true,
+    "accessStatus": "success",
+    "checkedAt": "2026-11-21T19:08:52.572393Z",
+    "coverageComplete": false,
+    "discoveryMethod": "inspected_entrypoint_or_outbound_link",
+    "researchPriority": "current",
+    "support": [
+      {
+        "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+        "locator": "Relevant article text",
+        "passage": "We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct.",
+        "retrievedAt": "2026-11-21T19:08:52.572393Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-lean-statement.txt",
+        "captureSha256": "ba237c8bacdedb210087d09b8910a4774b242883b4d44bed574bb5702971cdbb"
+      }
+    ],
+    "dateQualifiers": [
+      "Publication/submission date is distinct from retrieval date; listing dates are not a new version."
+    ],
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "candidate-research-nov21-type-safe-jev-114",
+    "title": "TypeSafe Jev 1.14",
+    "url": "https://typesafe.ai/blog/jev-1-14",
+    "sourceId": "ts-114",
+    "publisherSourceId": null,
+    "publishedAt": "2026-10-14",
+    "discoveredAt": "2026-11-21T19:07:41.800258Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "excluded",
+    "reason": "Rediscovery of October14 announcement already covered by stable typesafe-jev report. No substantive new release verified and no updatedAt bump proposed. Experimental image/context/type features remain qualified.",
+    "reportId": "typesafe-jev",
+    "canonicalStory": "typesafe-jev",
+    "inspected": true,
+    "accessStatus": "success",
+    "checkedAt": "2026-11-21T19:07:41.800258Z",
+    "coverageComplete": false,
+    "discoveryMethod": "inspected_entrypoint_or_outbound_link",
+    "researchPriority": "current",
+    "support": [
+      {
+        "url": "https://typesafe.ai/blog/jev-1-14",
+        "locator": "Relevant article text",
+        "passage": "Oct 14, 2026",
+        "retrievedAt": "2026-11-21T19:07:41.800258Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/type-safe-jev-114.txt",
+        "captureSha256": "8cec59b4c996e007963d15b1772bc37486512685e1123cd997ed0a1a7ccb74ee"
+      }
+    ],
+    "dateQualifiers": [
+      "Publication/submission date is distinct from retrieval date; listing dates are not a new version."
+    ],
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "candidate-research-nov21-glide-paper-abstract",
+    "title": "GLiDE: A Fast, Calibrated Decision Model Distilled from Reasoning Teachers",
+    "url": "https://arxiv.org/abs/2611.26509",
+    "sourceId": "research-nov21-glide-paper-abstract",
+    "publisherSourceId": null,
+    "publishedAt": "2026-11-19T17:56:44Z",
+    "discoveredAt": "2026-11-21T19:12:37.826770Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Priority research lead. Abstract and submission date inspected; 0.4B–27B single-pass decision model and author-reported calibration/performance claims need full paper, weights, licence and independent evaluation checks.",
+    "reportId": null,
+    "canonicalStory": "https://arxiv.org/abs/2611.26509",
+    "inspected": true,
+    "accessStatus": "success",
+    "checkedAt": "2026-11-21T19:12:37.826770Z",
+    "coverageComplete": false,
+    "discoveryMethod": "inspected_entrypoint_or_outbound_link",
+    "researchPriority": "high",
+    "support": [
+      {
+        "url": "https://arxiv.org/abs/2611.26509",
+        "locator": "Relevant article text",
+        "passage": "a family of decision models spanning 0.4B to 27B parameters.",
+        "retrievedAt": "2026-11-21T19:12:37.826770Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/glide-paper-abstract.txt",
+        "captureSha256": "769acd70f22c785e5425eb2b0efb5fb2cd36ede4afb51e82317b401f6d805d14"
+      }
+    ],
+    "dateQualifiers": [
+      "Publication/submission date is distinct from retrieval date; listing dates are not a new version."
+    ],
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "candidate-research-nov21-depth-pro2-paper-abstract",
+    "title": "Depth Pro 2: Sharp and Temporally Consistent Metric Monocular Depth",
+    "url": "https://arxiv.org/abs/2611.26603",
+    "sourceId": "research-nov21-depth-pro2-paper-abstract",
+    "publisherSourceId": null,
+    "publishedAt": "2026-11-19T18:55:41Z",
+    "discoveredAt": "2026-11-21T19:17:10.113705Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Priority vision/video research lead. Abstract inspected but full paper, code, weights and model licence uninspected. Do not adopt a secondary research-only-licence claim.",
+    "reportId": null,
+    "canonicalStory": "https://arxiv.org/abs/2611.26603",
+    "inspected": true,
+    "accessStatus": "success",
+    "checkedAt": "2026-11-21T19:17:10.113705Z",
+    "coverageComplete": false,
+    "discoveryMethod": "inspected_entrypoint_or_outbound_link",
+    "researchPriority": "high",
+    "support": [
+      {
+        "url": "https://arxiv.org/abs/2611.26603",
+        "locator": "Relevant article text",
+        "passage": "We present Depth Pro 2, an approach to estimating dense metric depth for images and video at full resolution.",
+        "retrievedAt": "2026-11-21T19:17:10.113705Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/depth-pro2-paper-abstract.txt",
+        "captureSha256": "4db3d70017daa07a664f8eae1b7a00bf203f90d6fb0f25d0cf0767a196260a6f"
+      }
+    ],
+    "dateQualifiers": [
+      "Publication/submission date is distinct from retrieval date; listing dates are not a new version."
+    ],
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "candidate-research-nov21-kyutai-aura",
+    "title": "AURA: Audio-Driven Streaming Avatars in Real Time",
+    "url": "https://kyutai.org/blog/2026-11-20-aura/",
+    "sourceId": "research-nov21-kyutai-aura",
+    "publisherSourceId": "kyutai-blog",
+    "publishedAt": "2026-11-20",
+    "discoveredAt": "2026-11-21T19:06:33.541444Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "reason": "Primary blog index lists a new streaming avatar release. Individual article, model assets, licence and quality/latency evidence were not visited; forwarded to parent as a creative/repository lead.",
+    "reportId": null,
+    "canonicalStory": "https://kyutai.org/blog/2026-11-20-aura/",
+    "inspected": false,
+    "accessStatus": "unvisited",
+    "checkedAt": null,
+    "coverageComplete": false,
+    "discoveryMethod": "inspected_blog_index",
+    "researchPriority": "high",
+    "support": [
+      {
+        "url": "https://kyutai.org/blog/",
+        "locator": "Blog index title and adjacent November20 date",
+        "passage": "AURA: Audio-Driven Streaming Avatars in Real Time",
+        "retrievedAt": "2026-11-21T19:06:33.541444Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/kyutai-blog.txt",
+        "captureSha256": "86cff09c8e2d4468e8892008ea5e644c95730639b7d622f1ad5ba8c7e6cb14e6"
+      }
+    ],
+    "dateQualifiers": [
+      "Nov20 date is displayed on the index; story date/version not independently inspected."
+    ],
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
+  },
+  {
+    "id": "discovery-gopnik-open-world-exploration-20261121",
+    "sourceId": "nov21-source-cafe876b854c9c0a",
+    "title": "Intrinsically motivated humans and agents in open-world exploration",
+    "url": "https://www.pnas.org/doi/10.1073/pnas.2612366123",
+    "publishedAt": null,
+    "discoveredAt": "2026-11-21T19:18:57.154823Z",
+    "runId": "scan-20261121T190024Z-ed19e1",
+    "status": "needs_review",
+    "discoveryPostUrl": "https://bsky.app/profile/alisongopnik.bsky.social/post/3mztarppnmc2t",
+    "discoveryPostPublishedAt": "2026-11-08T20:28:15.292Z",
+    "reason": "Author announces children, adults and AI agents exploring a shared open-ended environment. Primary paper unvisited; this is not a November21 launch claim. Verify authors, methods and limitations before considering a baseline research report.",
+    "provenance": {
+      "runId": "scan-20261121T190024Z-ed19e1",
+      "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/bsky-target-alison.json",
+      "captureSha256": "8f7e507f15311e30c49aaa9de5467d28a05858f60c680247a18530170fb5584b",
+      "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+    },
+    "lastConsideredAt": "2026-11-21T19:25:22Z",
+    "lastConsideredRunId": "scan-20261121T190024Z-ed19e1"
   }
 ]

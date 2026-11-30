@@ -1,0 +1,33 @@
+{
+  "reportId": "alpoge-riemann-lean-verification",
+  "reviewerId": "/root/nov30_astra_recovery_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-11-30T10:56:27.931665Z",
+  "reportHash": "f515f87dc92122683d766d4e13a2d2b6a18599306178cd1d4735f1ef467ee1ce",
+  "evidenceHash": "4072b83acefccdecffae229e0bee540de23f66f7a689fa7badd1b9c671ef0a46",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 9,
+    "novelty": 9,
+    "maturity": 7,
+    "openness": 7
+  },
+  "rationale": {
+    "usefulness": "The report translates a consequential mathematical verification record into practical lessons about formal targets, axiom audits, artifact identity and independent checking. Its elementary teaching exercise and evidence-explorer proposal have concrete outputs and acceptance criteria. Direct reuse of the enormous proof remains a specialist task and readable exposition is unfinished.",
+    "impact": "The captured Lean/Mathlib certification of an author-attributed Claude-assisted Riemann proof is an exceptional documented scientific result with strong potential significance for AI-assisted research and formal verification. This score concerns that particular supported achievement; it does not infer autonomous discovery, a general model success rate or a universal benchmark from one case.",
+    "novelty": "The evidence describes a newly certified major theorem with a public 17-million-line artifact and several distinct verification paths. That is highly differentiated scientific evidence, while the report correctly avoids claiming that formal checking itself is new or that every broader GRH formulation was proved.",
+    "maturity": "The community certifies the target and proof, and the MIT record reports compilation, standard axioms, module replay, independent export acceptance and statement matching. Those are substantial documented reliability checks. Unfinished table entries, compatibility-specific declines, incomplete human exposition and no Observatory rerun prevent treating the entire research workflow as fully settled or generally dependable.",
+    "openness": "Public source artifacts, formal targets, checker revisions, hashes and logs provide unusually strong inspectability and avenues for reproduction. Large resource requirements, absence of a complete interaction audit and an unverified unified proof-library licence materially limit full reproducibility and unrestricted reuse."
+  },
+  "confidence": "medium",
+  "concerns": [
+    "Nonblocking but consequential boundary: this review checks the November 21 source record, not the proof itself. No proof export was downloaded, compiled or checked locally, and no independent mathematical review of the complete argument was performed.",
+    "The 13:55 UTC community certification and 12:55 UTC MIT snapshot make different status statements. The report correctly preserves unfinished export/comparator runs and version-specific compatibility outcomes rather than assigning them passes.",
+    "Verified GRH scope in the MIT record is Dirichlet L-functions; Dedekind, Hecke and general automorphic cases are explicitly outside the checked statements.",
+    "The author narrative supports Claude-assisted collaboration, not controlled autonomy attribution. Same-model editorial agreement is not experimental validation or an additional proof-checking result."
+  ]
+}

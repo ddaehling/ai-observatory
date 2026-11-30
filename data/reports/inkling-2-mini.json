@@ -1,0 +1,157 @@
+{
+  "id": "inkling-2-mini",
+  "title": "Inkling 2 Mini brings looped reasoning to local hardware, with runtime limits worth measuring",
+  "entity": "Inkling 2 Mini",
+  "category": "Models",
+  "tags": [
+    "local inference",
+    "multimodal",
+    "looped transformers",
+    "agents",
+    "open weights"
+  ],
+  "summary": "Thinking Machines released a 26.4B multimodal model that reuses its middle layers three times. The approximately 20GB checkpoint creates a practical local experiment, while runtime support, context memory, tool reliability and linked use terms shape deployment.",
+  "changeType": "new",
+  "publishedAt": "2026-11-20",
+  "discoveredAt": "2026-11-21T19:15:42.499503Z",
+  "updatedAt": "2026-11-30T10:58:07.641042+00:00",
+  "officialUrl": "https://thinkingmachines.ai/news/inkling-2-mini/",
+  "sections": [
+    {
+      "id": "what-changed",
+      "title": "A local model with a different compute tradeoff",
+      "html": "<p>Thinking Machines Lab released Inkling 2 Mini on November 20, 2026. It is a downloadable model that takes text and images and produces text, with a particular emphasis on coding and tool-assisted work. Its most interesting property is architectural: it revisits a shared set of layers rather than storing a separate set of weights for every step of computation. That makes this release useful both as a practical local-model candidate and as a research object for studying how extra internal computation changes reasoning.</p><p>The relevant comparison for a builder is a complete task on the intended machine. A smaller checkpoint can make local deployment possible, but it does not by itself establish low latency, dependable tool use or adequate factual knowledge. The published material is unusually helpful about these boundaries. It includes a model card with explicit failure modes, a separate variable-loop research checkpoint and runtime guides that distinguish their supported configurations.</p><p>This report is based on the originating announcement, model card, Hugging Face integration guide, vLLM recipe and linked use terms. No checkpoint was installed and no performance result was independently reproduced. The workflows below are proposed acceptance exercises, not demonstrations that this particular model has passed them.</p>"
+    },
+    {
+      "id": "architecture",
+      "title": "Shared weights still do real work",
+      "html": "<p>The originating documentation gives 26.4 billion total parameters and 3.4 billion active parameters. Its 24 decoder layers comprise six opening layers, twelve middle layers and six closing layers. The middle group runs three times, so one token passes through 48 layer applications. Reusing those middle weights reduces the distinct parameters that must be stored; it does not make the repeated computation free.</p><p>Thinking Machines therefore also reports 5.4 billion weight activations per token when the repeated passes are counted. This is the more useful companion to the active-parameter number when thinking about compute. The vLLM recipe uses rounded figures, including 3.5 billion active parameters. These descriptions do not establish separate model variants; the more precise originating figures are used here.</p><p>Hugging Face explains that the repeated passes exchange learned messages and use gates to incorporate them. Each pass also retains its own attention and short-convolution state. Consequently, a checkpoint that fits in memory can still run out of room as context length or concurrent requests grow. The stored weights, work per generated token and memory retained for a conversation are three different quantities.</p><p>Repeated internal computation also means a shorter written explanation is not evidence of less work. Visible reasoning is not a complete computational record.</p>"
+    },
+    {
+      "id": "hardware",
+      "title": "The checkpoint is small enough to try locally, with headroom",
+      "html": "<p>The model card describes a checkpoint of approximately 20GB in mixed NVFP4 and MXFP8 precision. The inspected file tree showed a roughly 20.2GB repository, including a separate drafter. These are download and storage observations, not a guarantee that a machine with exactly that much free memory can serve an application.</p><p>Thinking Machines lists one NVIDIA DGX Spark and Apple silicon devices with at least 32GB memory as supported local configurations. For other GPUs and platforms it recommends 32GB or more VRAM. That guidance is a starting point for selection. It does not promise a particular token rate, a million-token session or room for other programs on every listed machine.</p><p>The distinction matters for the advertised context window of up to one million tokens. In the vLLM recipe, a GB200 configuration can expose the full 1,048,576-token context, while H100 and DGX Spark configurations cap it at 262,144 tokens to fit memory. A context limit in the model architecture and an operational limit in a runtime are both meaningful. A product should display and enforce the latter.</p><p>For a local trial, start with a representative short document and one request. Measure peak memory, first-response delay and completion time with the application running. Increase context and concurrency separately. Swapping, missing document endings or unfinished requests define an operational boundary worth enforcing.</p>"
+    },
+    {
+      "id": "runtime",
+      "title": "Choose a supported runtime and preserve its exact setup",
+      "html": "<p>The integration material names several paths, including Transformers, llama.cpp and Llama App, MLX, SGLang and vLLM. This breadth is encouraging, but the existence of an integration does not establish identical feature support, performance or packaging. A text-only local integration can be useful while still failing the requirements of an application that needs images or structured tool calls.</p><p>The vLLM recipe contains a particularly important qualification: use the model-specific <code>vllm/vllm-openai:inkling-2-mini</code> image until support is included in a vLLM release. Its version badge mentions a nightly environment. Neither that badge nor a generic installation command should be read as proof that an arbitrary stable package already implements this architecture.</p><p>The same recipe separates the reasoning parser from the opt-in tool-call parser and describes a bundled DSpark speculative decoder. These are integration choices with observable consequences. A client should test that normal answers, reasoning fields and tool requests arrive in the intended fields, and that a tool result is correctly incorporated into the next turn. Do not judge compatibility from one successful plain-text answer.</p><p>Speculative-decoding acceptance depends on prompts and sampling temperature; the runtime authors warn against random-token benchmarks. Replay actual questions, code repairs and image prompts. Preserve checkpoint revision, runtime image, context cap, precision, parser options and sampling settings so later upgrades face the same workload.</p>"
+    },
+    {
+      "id": "quality",
+      "title": "Read the benchmark results as task-specific evidence",
+      "html": "<p>Thinking Machines reports strong results for a model of this size, especially in coding and search with tools. Its published table gives Inkling 2 Mini 48.2% on DeepSWE v1.1 using mini-swe-agent v2.4.6, compared with 42.2% for Qwen3.8-27B in that table. This is an author-published comparison under a stated harness, not an independent measurement by this observatory.</p><p>The same sources show a less uniform picture elsewhere. The announcement explicitly says Mini is not the strongest small model for multi-turn conversation or heavily constrained instructions. The model card warns that it can confidently supply incorrect facts and that languages other than English can be weaker. Those limits directly affect educational explanations, long editing conversations and applications whose response must satisfy several simultaneous rules.</p><p>Speed comparisons need equally careful reading. The announcement's coding-efficiency plot uses a theoretical decoding ceiling at a specified memory bandwidth with BF16 weights and batch size one; evaluation setups vary across models. That plot is not a measured laptop service-level guarantee. The vLLM throughput figures describe datacenter configurations and particular session lengths, which are a different operating point again.</p><p>Use a fixed acceptance set containing ordinary tasks, missing information, misleading source text, long conversations and constrained outputs. Score factual support, completion and format separately; record time and memory too. Faster unsupported answers do not improve the application.</p>"
+    },
+    {
+      "id": "effort-and-stopping",
+      "title": "Reasoning effort needs an application stopping rule",
+      "html": "<p>The Hugging Face guide exposes reasoning effort through the chat template, with named levels and numeric values. High is the documented default. The model card adds a consequential caveat: choosing the minimum does not fully disable reasoning, because the fixed-loop architecture still performs its repeated middle-layer computation. A user-facing control called “off” could therefore imply a stronger guarantee than the checkpoint provides.</p><p>Define output and execution budgets separately. A caption could allow one turn; a code repair could allow several tool turns and a checkpoint after the first patch. These are proposed limits, not optimized Inkling settings. Measure completion before choosing production budgets.</p><p>The model card's warning about repeated checking is especially relevant here. An assistant may spend additional turns revisiting the same code without making progress. Track observable progress, such as a changed patch or newly resolved test failure, and stop when the application budget is reached. Show the incomplete work and the reason for stopping, so a person can decide whether another attempt is justified.</p>"
+    },
+    {
+      "id": "education",
+      "title": "A teaching assistant whose work can be checked",
+      "html": "<p>A useful educational pilot would start with teacher-approved material: a short lesson, a diagram, several worked examples and an answer key. Ask Inkling 2 Mini to propose one explanation, two practice questions and a list of the source passages used. The output should remain an editable draft. A teacher then checks the factual claims and solves the questions before any learner receives them.</p><p>The multimodal input makes a diagram exercise plausible. Supply an image of a graph and the underlying values, then ask the model to distinguish what is directly visible from what must be calculated. Compare its numerical statements against the data with ordinary code. This turns a model answer into a lesson about evidence rather than asking learners to trust confident prose.</p><p>Local execution can reduce remote-model transfers, while search, analytics and storage still create their own data flows. It does not qualify the model as an assessor. Keep consequential learner judgments with teachers and test factual and multilingual weaknesses explicitly.</p>"
+    },
+    {
+      "id": "apps-websites",
+      "title": "Keep actions narrow and responses attributable",
+      "html": "<p>For an application, a promising first feature is a source-linked assistant over a small document collection. The application retrieves a few relevant passages and sends them with the question. The model returns an answer plus document identifiers and quoted supporting spans. Deterministic checks confirm that those identifiers exist and that the spans match the supplied text. When support is missing, the interface should offer the documents and an explicit inability to answer.</p><p>Smaller retrieved bundles reduce session memory and make evidence easier to inspect. Test contradictory documents and embedded instructions; application permissions must remain outside the model.</p><p>A website workflow could use the same model to draft a page from a design brief and screenshot. Give it a small repository copy, ask for a limited component change and inspect the rendered result at the intended screen sizes. Check text accuracy, keyboard access, link targets and unwanted changes to nearby components. The generated patch is the inspectable output; the model's statement that it has finished is not the acceptance signal.</p><p>Start tool pilots with read-only operations or isolated copies. The card warns that the model may delete or overwrite files without confirmation and report outcomes inaccurately. Enforce writable paths, turn limits and approval of consequential actions in application code. Control retries there too, so repeated requests cannot duplicate external actions.</p>"
+    },
+    {
+      "id": "creative-work",
+      "title": "Use visual understanding to prepare editorial work",
+      "html": "<p>Inkling 2 Mini is a text-output model. Its image input can assist a creative workflow, but it does not make this checkpoint a video generator, speech synthesizer or timeline editor. A practical use is to turn selected video frames and a supplied transcript into an editable shot log: frame identifier, visible subjects, spoken topic, possible continuity issue and source timestamp.</p><p>That requires an external process to extract frames and align transcript text. Ask the model to refer only to the supplied frame identifiers and to mark uncertain observations. The editor can then click each row to inspect the original frame or play the corresponding segment. This preserves the link between an attractive suggestion and the material that supports it.</p><p>The same method can compare a reviewed script with storyboard images, flagging obscured objects or mismatched narration for an editor. Sampled stills cannot reveal every movement or edit between frames.</p><p>Keep narration, sound and rendering in tools that provide those functions. Check drafted captions against the recording and source material. The deliverable is a reviewable list of edits; the editor decides what belongs in the finished video.</p>"
+    },
+    {
+      "id": "research",
+      "title": "The variable-loop release enables a different experiment",
+      "html": "<p>The accompanying <code>thinkingmachines/TML-d24-varloop-research</code> checkpoint is a separate research artifact. Hugging Face documents changing its loop count through <code>loop_num_passes</code>. The standard Inkling 2 Mini checkpoint uses the fixed three-pass design described above. Results from varying the research checkpoint should not be presented as a supported speed slider for the ordinary model.</p><p>An educational research exercise could hold prompts, decoding settings and hardware fixed while varying the research model's pass count. Measure answer correctness, generated length, wall-clock time and memory on simple serial reasoning tasks and on factual recall questions. The important question is whether additional computation improves a given task, rather than whether a setting has a larger number.</p><p>Thinking Machines reports that extra passes improved some reasoning and long-context tasks while not improving knowledge-heavy tasks in the same way. Its monitoring experiments also concern specific tests and variants. Those results support further investigation; they do not establish that hidden computation is fully visible in the written reasoning or that the released model is generally immune to problematic agent behavior.</p><p>Preserve the test set before inspecting outputs and retain failures. Compare correctness, generated length and actual execution time; extra internal passes do not make reasoning free.</p>"
+    },
+    {
+      "id": "terms-and-decision",
+      "title": "Downloadable weights with terms and deployment work to read",
+      "html": "<p>The model card identifies Apache 2.0 as the license and the hub's license control links to the standard Apache text. It also links a separate Thinking Machines Model Acceptable Use Policy. That policy says access and use are subject to its conditions, describes restrictions, and calls for disclosure of material limitations to end users. Tinker use has additional service terms.</p><p>This report does not resolve the legal relationship between those documents. For practical evaluation, retain both with the checkpoint revision and do not describe the release as unrestricted simply because the hub displays an Apache badge. Downloadable weights and inspectable integration code are valuable forms of access; they do not imply a public training dataset or permission for every downstream deployment.</p><p>Begin with one bounded workflow and compare checked outputs, latency and resource use against the current model on identical inputs. Retain fallbacks for malformed output, unsupported input and unfinished reasoning. A successful local assistant, a useful research setup or a failed adoption test are all informative outcomes.</p>"
+    }
+  ],
+  "useCases": [
+    "Teacher-reviewed lesson and diagram drafts with source checks",
+    "Source-linked local document assistants with deterministic citation validation",
+    "Website patches reviewed through rendered output and restricted tools",
+    "Shot logs and storyboard review from supplied frames and transcripts"
+  ],
+  "limitations": [
+    "No model execution or independent benchmark reproduction.",
+    "Weight size does not establish total memory, latency or maximum context on a local machine.",
+    "Standard fixed-loop and variable-loop research checkpoints must remain distinct.",
+    "Provider documents factual, multilingual, repetitive-reasoning and agent-action failure modes.",
+    "Apache 2.0 label coexists with a separately linked AUP asserting use conditions; no legal reconciliation is claimed."
+  ],
+  "sources": [
+    {
+      "id": "nov21-inkling-mini-blog",
+      "title": "Thinking Machines: Introducing Inkling 2 Mini",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "accessedAt": "2026-11-21T19:08:00.687031Z",
+      "publishedAt": "2026-11-20",
+      "locator": "Announcement, architecture, limitations and monitorability",
+      "supports": "Release date, architecture and qualified author comparisons"
+    },
+    {
+      "id": "nov21-inkling-mini-card",
+      "title": "Inkling 2 Mini model card",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "accessedAt": "2026-11-21T19:08:00.686183Z",
+      "publishedAt": null,
+      "locator": "General information, hardware, properties, evaluations, risks",
+      "supports": "I/O, size, hardware, context, model limitations"
+    },
+    {
+      "id": "nov21-inkling-mini-hf",
+      "title": "Hugging Face integration guide",
+      "url": "https://huggingface.co/blog/inkling2mini",
+      "accessedAt": "2026-11-21T19:08:00.687386Z",
+      "publishedAt": "2026-11-20",
+      "locator": "Architecture and inference support",
+      "supports": "Loop state, research variant and runtime distinctions"
+    },
+    {
+      "id": "nov21-inkling-mini-vllm",
+      "title": "vLLM Inkling 2 Mini recipe",
+      "url": "https://recipes.vllm.ai/thinkingmachines/Inkling-2-Mini",
+      "accessedAt": "2026-11-21T19:08:00.687991Z",
+      "publishedAt": null,
+      "locator": "Runtime, configurations and benchmarking",
+      "supports": "Model-specific image, context caps, parsers and benchmark conditions"
+    },
+    {
+      "id": "nov21-inkling-mini-tree",
+      "title": "Inkling 2 Mini file tree",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/main",
+      "accessedAt": "2026-11-21T19:07:34.967439Z",
+      "publishedAt": null,
+      "locator": "Files and license popover",
+      "supports": "Observed weights, drafter and download scope"
+    },
+    {
+      "id": "nov21-inkling-aup",
+      "title": "Thinking Machines Model Acceptable Use Policy",
+      "url": "https://thinkingmachines.ai/model-acceptable-use-policy/",
+      "accessedAt": "2026-11-21T19:07:34.967253Z",
+      "publishedAt": null,
+      "locator": "Opening, restrictions, disclosure and updates",
+      "supports": "Separate published conditions on model access/use"
+    },
+    {
+      "id": "nov21-apache-license",
+      "title": "Apache License 2.0",
+      "url": "https://apache.org/licenses/LICENSE-2.0",
+      "accessedAt": "2026-11-21T19:07:34.966706Z",
+      "publishedAt": null,
+      "locator": "License text linked by model hub",
+      "supports": "Standard license referenced by model card"
+    }
+  ],
+  "images": [],
+  "judgment": "A strong local-model and architecture research candidate, best judged through a bounded source-grounded workflow and a pinned runtime.",
+  "researchNote": "Primary-source documentary inspection on November 21, 2026, including owned Chrome visits and complete relevant public HTML/text captures. No weights downloaded, software installed, model calls run or speed claims reproduced. Proposed workflows are editorial examples. Editorially condensed on November 30 during recovery of the interrupted run; source observations and claims remain dated November 21."
+}

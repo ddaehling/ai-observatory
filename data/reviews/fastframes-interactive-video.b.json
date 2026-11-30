@@ -1,0 +1,32 @@
+{
+  "reportId": "fastframes-interactive-video",
+  "reviewerId": "/root/nov30_astra_recovery_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-11-30T10:56:27.929966Z",
+  "reportHash": "7ad75ab5b418a5181ca2aad32167309e846b7ec0d3e60d898c74e8d36f765086",
+  "evidenceHash": "fcfc8b2b5531602a3275bf4b8596a9ebd807ad33485d0c638affbecae8380f36",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 6,
+    "impact": 6,
+    "novelty": 7,
+    "maturity": 5,
+    "openness": 5
+  },
+  "rationale": {
+    "usefulness": "The released code, model artifacts and detailed profiling/evaluation recipes enable concrete academic studies of video-response latency. The report gives appropriate comparison reels and controlled interaction studies. Datacenter hardware and research-only weight terms make immediate value narrower for ordinary educational or creative production builders.",
+    "impact": "Redesigning cache maintenance and pixel decoding addresses a meaningful bottleneck in interactive video generation. Author-reported B200 results make the method promising within this domain, but missing independent reproduction and excluded host/display costs prevent inferring a general end-to-end production advance.",
+    "novelty": "The combination of learned cache refinement, lightweight pixel decoding and model-specific inference optimization provides demonstrated architectural differentiation in the released method. The report accurately situates these changes around existing generators rather than presenting them as a universal acceleration switch.",
+    "maturity": "Published checkpoints, pinned environments, explicit timing units and scorer provenance are strong research-release documentation. Dependence on substantial NVIDIA infrastructure, warm compilation, separate demo semantics and lack of independently exercised generation keep readiness moderate.",
+    "openness": "Code, checkpoints and reproduction instructions are inspectable, including intermediate L artifacts and evaluation details. FastFrames-L terms exclude product development and commercial services, code uses separate Apple terms, and LingBot retains CC BY-NC-SA restrictions. Meaningful research access therefore coexists with material licensing and portability limits."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Nonblocking evidence limit: reported latency and VBench values are author results; the Observatory did not execute the model or validate motion quality.",
+    "The 36/45 ms headline is a warmed latent-step measurement on specified B200 configurations, not browser input-to-display latency; retain the report’s explicit distinction.",
+    "The L weight restriction applies to modified derivatives as well as the original weights; proposed uses must remain within the documented research scope."
+  ]
+}

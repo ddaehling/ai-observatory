@@ -1,0 +1,113 @@
+{
+  "id": "gradium-mcp",
+  "title": "Gradium MCP puts voice casting beside the script, with paid auditions and short audio limits",
+  "entity": "Gradium MCP",
+  "category": "Creative workflows",
+  "tags": [
+    "speech",
+    "MCP",
+    "voice casting",
+    "coding agents",
+    "educational audio"
+  ],
+  "summary": "Gradium’s November 19 beta lets coding agents browse voices and generate WAV audio through account sign-in. Its useful boundary is a short, reviewed speech file: auditions cost credits, long scripts need chunks, and failed paid calls should not be retried automatically.",
+  "changeType": "new",
+  "publishedAt": "2026-11-19",
+  "discoveredAt": "2026-11-21T19:15:57.272803Z",
+  "updatedAt": "2026-11-21T19:15:57.272803Z",
+  "officialUrl": "https://gradium.ai/blog/gradium-mcp-beta",
+  "sections": [
+    {
+      "id": "release",
+      "title": "Choose the voice where you revise the script",
+      "html": "<p>Gradium’s November 19 beta brings voice selection and speech generation into a coding-agent conversation. A builder can revise narration, inspect candidate voices and request an audio file without separately moving between a script editor and a voice catalogue. The hosted MCP server connects to an existing Gradium account through OAuth; its advertised Claude Code and Codex paths do not require managing an API key.</p><p>This is a useful workflow release, not evidence of a newly improved speech model. It combines account access with a narrow set of operations: browse voices, inspect one voice, generate speech and inspect credit balances. Gradium’s announcement says the company tested those two coding agents. We inspected the announcement, integration guide, plugin documentation and licence, but did not install the integration, authenticate, spend credits or listen to generated audio. Quality and setup success therefore remain things for a pilot to establish.</p><p><a href=\"https://gradium.ai/blog/gradium-mcp-beta\">November 19 announcement</a>.</p>"
+    },
+    {
+      "id": "casting",
+      "title": "A shortlist is free; hearing it is a generation",
+      "html": "<p>The catalogue tools return descriptions, language and locale, tags, identifiers and rankings. Filters can narrow the list, while pagination uses the returned next offset. The search parameter matches a name or identifier substring; it does not search descriptive prose. A request for a reassuring voice therefore needs the agent to read returned descriptions, rather than assume the server performs semantic casting.</p><p>The guide distinguishes hand-picked flagship voices, other recommended voices and unranked entries. These are Gradium’s ordering choices, not a guarantee that the first voice suits a lesson. Pending custom voices cannot yet generate speech. The plugin’s casting instructions ask for a shortlist supported by actual metadata and generate auditions only when requested. This makes a practical review boundary: approve a shortlist, then listen to the same short line from each candidate. Each audition consumes credits even though browsing and reading voice details are free.</p><p><a href=\"https://docs.gradium.ai/integrations/mcp\">Casting parameters and voice rankings</a>.</p>"
+    },
+    {
+      "id": "audio",
+      "title": "Design around the returned file, not the input ceiling",
+      "html": "<p>The documented input range reaches 9,000 characters, but the audio response is capped at 16 MiB. At the documented 48 kHz, 16-bit mono WAV format, the guide describes roughly two minutes and 55 seconds of audio, often around 2,000 characters depending on delivery. A script that fits the input schema can still exceed the audio limit. The speech skill consequently aims for chunks of about 1,200 characters at sentence boundaries, generated sequentially and optionally joined locally.</p><p>For a narrated lesson, assign each chunk a script identifier and keep its text beside the saved WAV. Check that every file decodes, ends at the intended sentence and uses the intended speaker before joining it. A successful decode does not establish pronunciation or completeness. The plugin documentation also distinguishes a temporary client result from a durable project file; retain the latter before relying on a replay. Replaying that file avoids another generation charge.</p><p><a href=\"https://github.com/gradium-ai/skills/blob/main/plugins/README.md\">Plugin audio handling</a>.</p>"
+    },
+    {
+      "id": "cost",
+      "title": "Make retries and organisation selection explicit",
+      "html": "<p>Speech generation is documented at one credit per character, with the other three tools free. An illustrative 1,200-character segment therefore uses 1,200 credits; three complete takes use 3,600. This arithmetic is a planning example, not a measured invoice. It excludes the coding agent’s own usage and says nothing about the quality of those takes. Currency cost depends on the account plan and additional-credit rules.</p><p>The server can ask which organisation to bill when membership is ambiguous. Confirm that selection before a paid call. The guide warns that credits can already be spent even when the client fails to expose the returned audio, and tells agents not to retry failed generation automatically. A timeout or missing attachment should trigger inspection of the existing result and balance, followed by an explicit decision about another attempt. The pricing page lists commercial use as a paid-plan feature; free credits should not be assumed to cover a client deliverable.</p><p><a href=\"https://docs.gradium.ai/integrations/mcp\">Organisation, credit and error semantics</a>.</p>"
+    },
+    {
+      "id": "applications",
+      "title": "Three small outputs make a useful first pilot",
+      "html": "<p>For education, begin with a teacher-approved paragraph containing the names, dates and vocabulary students must hear accurately. Generate a short narration and preserve the written version as the accessible alternative. The success check is correct spoken content and an understandable pace, assessed by the teacher. A fluent but mispronounced technical term fails that check.</p><p>For an app or website, generate an optional prerecorded explanation for one screen. Save the reviewed asset with its script version and provide visible playback controls. The integration work is asset handling and an accessible interface; this MCP release does not itself implement a production streaming voice assistant. Measure whether the asset helps users complete the screen’s task rather than treating speech as an automatic improvement.</p><p>For video, create a temporary narration track for one scene, import the WAV into the editor and check the actual duration against the cut. The beta does not expose speed controls, captions, lip synchronisation or video rendering. If the timing fails, revise the script or use a separately documented workflow. These are proposed trials, not outputs produced during this research.</p><p><a href=\"https://docs.gradium.ai/integrations/mcp\">Current tools and limits</a>.</p>"
+    },
+    {
+      "id": "boundaries",
+      "title": "The inspectable layer is the plugin",
+      "html": "<p>The public skills repository uses an MIT licence, which makes the instruction layer available for inspection and adaptation. That licence does not make Gradium’s hosted speech service, model weights or output rights open under the same terms. The repository also contains broader API and avatar workflows; their presence must not be read as capabilities of this four-tool MCP beta.</p><p>Current MCP scope excludes transcription, voice design, cloning and adjustable voice settings. The announcement describes transcription and voice design as possible next additions, not shipped tools. Start with a single short script, one chosen organisation and a small audition allowance. Continue only after the client reliably saves the audio and a listener approves the result. The value is reducing friction between writing and casting while preserving a clear moment to inspect and accept the sound.</p><p><a href=\"https://github.com/gradium-ai/skills/blob/main/LICENSE\">Skills repository licence</a>.</p>"
+    }
+  ],
+  "useCases": [
+    "Teacher-reviewed short lesson narration with a written alternative",
+    "Versioned prerecorded guidance for one app or website screen",
+    "Temporary narration for a video scene"
+  ],
+  "limitations": [
+    "Documentary research only; no install, sign-in, paid generation, listening test or measured latency.",
+    "9,000-character input ceiling does not override the 16 MiB audio output cap or 120-second request timeout.",
+    "Auditions consume credits; a missing client attachment can occur after credits are spent.",
+    "MCP beta excludes transcription, voice design, cloning, speed controls, subtitles and video generation.",
+    "MIT applies to the skills repository; hosted service access and output terms are separate."
+  ],
+  "sources": [
+    {
+      "id": "research-nov21-gradium-mcp-announcement",
+      "title": "Gradium MCP beta",
+      "url": "https://gradium.ai/blog/gradium-mcp-beta",
+      "accessedAt": "2026-11-21T19:07:41.796205Z",
+      "publishedAt": "2026-11-19",
+      "locator": "What the Gradium MCP does; FAQ",
+      "supports": "Release date, four tools, beta scope, sign-in, auditions"
+    },
+    {
+      "id": "research-nov21-gradium-mcp-docs",
+      "title": "Gradium MCP integration guide",
+      "url": "https://docs.gradium.ai/integrations/mcp",
+      "accessedAt": "2026-11-21T19:08:28.615696Z",
+      "publishedAt": null,
+      "locator": "Tools; Choose a voice; Organizations; Audio output; Long scripts; Credits; Errors; Limits",
+      "supports": "Tool parameters, audio format, cap, retry and organisation behavior"
+    },
+    {
+      "id": "research-nov21-gradium-plugin-readme",
+      "title": "Gradium MCP plugin README",
+      "url": "https://github.com/gradium-ai/skills/blob/main/plugins/README.md",
+      "accessedAt": "2026-11-21T19:10:01.537897Z",
+      "publishedAt": null,
+      "locator": "Audio files; Gradium MCP plugin",
+      "supports": "Temporary audio handling, chunk size and plugin scope"
+    },
+    {
+      "id": "research-nov21-gradium-skills-license",
+      "title": "Gradium skills MIT licence",
+      "url": "https://github.com/gradium-ai/skills/blob/main/LICENSE",
+      "accessedAt": "2026-11-21T19:10:01.541977Z",
+      "publishedAt": null,
+      "locator": "LICENSE",
+      "supports": "Licence applies to repository software"
+    },
+    {
+      "id": "research-nov21-gradium-pricing",
+      "title": "Gradium pricing",
+      "url": "https://gradium.ai/pricing",
+      "accessedAt": "2026-11-21T19:08:28.619986Z",
+      "publishedAt": null,
+      "locator": "Plans; Commercial use; credits FAQ",
+      "supports": "Plan-specific commercial use and credit pricing"
+    }
+  ],
+  "images": [],
+  "judgment": "Worth a short narration pilot when script revision and voice selection already happen in a coding workflow; require audible review, durable files and controlled paid retries.",
+  "researchNote": "Public-source inspection on November 21 2026 using an owned Chrome tab and public HTTP captures. No software installation, authentication, audio generation, playback test or purchase. Applications are editorial proposals, and service behavior is documented rather than independently exercised."
+}

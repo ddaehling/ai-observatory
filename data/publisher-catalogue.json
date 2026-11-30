@@ -6597,8 +6597,8 @@
         "ratePerWeek": null,
         "basis": "No posting-rate measurement. Profile and selected original examples were inspected; the visible timeline is not a complete observation window."
       },
-      "lastObservedAt": "2026-11-15T07:10:52.318Z",
-      "lastAssessedAt": "2026-11-15T07:33:41.659586Z",
+      "lastObservedAt": "2026-11-21T19:06:54.491Z",
+      "lastAssessedAt": "2026-11-30T11:05:58.258051+00:00",
       "access": {
         "entrypointInspected": true,
         "captureUrl": "https://x.com/sh_reya",
@@ -6606,7 +6606,8 @@
         "limitations": [
           "Bounded public profile sample; no full-history or posting-frequency claim.",
           "Model performance and product claims are author reports, not independently reproduced.",
-          "Shared work with coauthors is not independent corroboration across accounts."
+          "Shared work with coauthors is not independent corroboration across accounts.",
+          "November21 revisit covers only the accessible profile/feed slice; all older coverage watermarks remain unchanged."
         ]
       },
       "evidence": [
@@ -6623,15 +6624,26 @@
           "observedAt": "2026-11-15T07:10:35.962Z",
           "observation": "Explicit coauthor of AI.EXTRACT adaptive speculative extraction; methods distinguish naive and optimized vLLM baselines and identify experimental limitations.",
           "inspection": "Live Chrome: full relevant primary technical text, authorship, methods/results, limitations and artifact links inspected."
+        },
+        {
+          "url": "https://fsdatalab.github.io/blog/hybrid-models-in-quail/",
+          "publishedAt": "2026-11-16",
+          "observedAt": "2026-11-21T19:12:10.458683Z",
+          "observation": "Distinct coauthored implementation account: Gated DeltaNet state checkpoints, joint KV/checkpoint eviction and updated cost model; reports 3.2× geometric-mean speedup on 46 QUAIL-B queries with Qwen3.5-4B against vLLM. Result is author-reported and model/workload-specific.",
+          "inspection": "Full relevant public source text inspected; no independent experiment or installed software test.",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-arnav-hybrid.json",
+            "captureSha256": "ff292d34d621ffd12364b45da022dd1c16bedc1e9324f1e871cc3d9a25b7c33b",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
         }
       ],
       "originalityBasis": "Originating Quail developer shares query/inference research and extraction methods.",
       "provenance": {
-        "runId": null,
-        "discoveryRunId": "profiles-20261115",
-        "capturePath": ".state/profiles-20261115/captures/builders/shreya-packet.json",
-        "captureSha256": "5462728a47708e33346ff772f335236d52f0d3ea8e8b29662cd8314974b0da8b",
-        "sourceResultPath": null
+        "runId": "scan-20261121T190024Z-ed19e1",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/recovery/shreya-catalogue-qualification.json",
+        "captureSha256": "9c4e62520e0f5ddb8dfff3db940568478b83427c92623d2f38372619f1335eb8"
       },
       "assessmentHistory": [
         {
@@ -6640,6 +6652,16 @@
           "status": "specialist",
           "reason": "Accepted for concrete originating work in inspected profile posts.",
           "originalityBasis": "Originating Quail developer shares query/inference research and extraction methods."
+        },
+        {
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "status": "specialist",
+          "basis": "Renewed profile inspection exposes the November16 Quail hybrid-model update and explicit author attribution; preserve specialist assessment and add the newly inspected coauthored methods article."
+        },
+        {
+          "assessedAt": "2026-11-30T11:05:58.258051+00:00",
+          "status": "specialist",
+          "basis": "Provenance-only recovery correction: a dated derived qualification bundle binds all retained November15 and November21 evidence URLs to their original hash-verified captures. No new source access, changed originality assessment or posting-frequency claim."
         }
       ],
       "discoveryProvenance": [
@@ -6652,7 +6674,13 @@
           "publishedAt": null,
           "context": "Hamel credits Shreya as collaborator on evaluation teaching, followed to public profile."
         }
-      ]
+      ],
+      "latestInspection": {
+        "runId": "scan-20261121T190024Z-ed19e1",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/seed-reya.json",
+        "captureSha256": "a0ea7e7edfcfdafc5514761301c92ce25fe1d59ba1f121f6e06aa14b67749df5",
+        "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+      }
     },
     {
       "id": "profile-x-com-eugeneyan",
@@ -8409,8 +8437,8 @@
         "ratePerWeek": null,
         "basis": "No posting-rate measurement. Profile and selected original examples were inspected; the visible timeline is not a complete observation window."
       },
-      "lastObservedAt": "2026-11-15T07:08:13.600Z",
-      "lastAssessedAt": "2026-11-15T07:33:41.659586Z",
+      "lastObservedAt": "2026-11-21T19:07:15.738Z",
+      "lastAssessedAt": "2026-11-30T11:05:58.258051+00:00",
       "access": {
         "entrypointInspected": true,
         "captureUrl": "https://x.com/_lewtun",
@@ -8418,7 +8446,8 @@
         "limitations": [
           "HF affiliated; model metrics are author claims, not independent validation.",
           "Challenge announcement is an initiative, not completed research results.",
-          "Loaded public sample only; no full timeline or cadence audit."
+          "Loaded public sample only; no full timeline or cadence audit.",
+          "November21 revisit covers only the accessible profile/feed slice; all older coverage watermarks remain unchanged."
         ]
       },
       "evidence": [
@@ -8435,15 +8464,26 @@
           "observedAt": "2026-11-15T07:08:13.600Z",
           "observation": "Full NeurIPS agent paper replication and RL environment challenge announcement supplies concrete participation scope.",
           "inspection": "Live Chrome public profile/article DOM inspected and captured; detail expansions saved when required."
+        },
+        {
+          "url": "https://x.com/_lewtun/status/2123090647657730450",
+          "publishedAt": "2026-11-18T16:27:10Z",
+          "observedAt": "2026-11-21T19:07:15.738Z",
+          "observation": "Original announcement of a public PyBot message board, with author-reported 1,000 agents, 184k messages and 32M words; underlying dataset not inspected here.",
+          "inspection": "Rendered profile post text and exact link inspected.",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/seed-lewtun.json",
+            "captureSha256": "dc23ac0223703eda0a83f93500808d06986b85bfd44311f09499c1ebb6cc870c",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
         }
       ],
       "originalityBasis": "Carbon X release engineering details plus original agent-replication research challenge.",
       "provenance": {
-        "runId": null,
-        "discoveryRunId": "profiles-20261115",
-        "capturePath": ".state/profiles-20261115/captures/research/bundle-lewtun.json",
-        "captureSha256": "1b2b6d1fef09cee5cc7ee85b8de1d91adb8678b3ec2cca01afdb4b851c7f39ba",
-        "sourceResultPath": null
+        "runId": "scan-20261121T190024Z-ed19e1",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/recovery/lewtun-catalogue-qualification.json",
+        "captureSha256": "ddb722caa9580934e181c647af5a6c120fc0df4a1c4e44b8671632f663a2f0cd"
       },
       "assessmentHistory": [
         {
@@ -8452,6 +8492,16 @@
           "status": "specialist",
           "reason": "Accepted for attributable original AI contributions in the inspected public sample.",
           "originalityBasis": "Carbon X release engineering details plus original agent-replication research challenge."
+        },
+        {
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "status": "specialist",
+          "basis": "Renewed profile inspection exposes the November18 PyBot message-board release and bounded one-hop quotes. Preserve the vendor-linked specialist assessment; this is partial feed coverage."
+        },
+        {
+          "assessedAt": "2026-11-30T11:05:58.258051+00:00",
+          "status": "specialist",
+          "basis": "Provenance-only recovery correction: a dated derived qualification bundle binds all retained November15 and November21 evidence URLs to their original hash-verified captures. No new source access, changed originality assessment or posting-frequency claim."
         }
       ],
       "discoveryProvenance": [
@@ -8464,7 +8514,13 @@
           "publishedAt": null,
           "context": "Observed public identity/author link used as a lead; canonical profile was subsequently inspected. Discovery is not independent performance validation or endorsement."
         }
-      ]
+      ],
+      "latestInspection": {
+        "runId": "scan-20261121T190024Z-ed19e1",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/seed-lewtun.json",
+        "captureSha256": "dc23ac0223703eda0a83f93500808d06986b85bfd44311f09499c1ebb6cc870c",
+        "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+      }
     },
     {
       "id": "profile-x-com-philschmid",
@@ -10571,8 +10627,8 @@
         "ratePerWeek": null,
         "basis": "No posting-rate measurement. Profile and selected original examples were inspected; the visible timeline is not a complete observation window."
       },
-      "lastObservedAt": "2026-11-15T07:19:16.293Z",
-      "lastAssessedAt": "2026-11-15T07:33:41.659586Z",
+      "lastObservedAt": "2026-11-21T19:06:02.364Z",
+      "lastAssessedAt": "2026-11-21T19:18:57.154823Z",
       "access": {
         "entrypointInspected": true,
         "captureUrl": "https://x.com/kijaidesign",
@@ -10580,7 +10636,8 @@
         "limitations": [
           "Bounded rendered public profile slice; no claim of exhaustive history or posting cadence.",
           "Author/company performance claims were not independently tested; media and code were not executed.",
-          "Inspected X slice ends in March 2025. Current November 2026 GitHub contribution and explicit Twitter cross-link were independently captured; do not claim current X posting cadence."
+          "Inspected X slice ends in March 2025. Current November 2026 GitHub contribution and explicit Twitter cross-link were independently captured; do not claim current X posting cadence.",
+          "November21 revisit covers only the accessible profile/feed slice; all older coverage watermarks remain unchanged."
         ]
       },
       "evidence": [
@@ -10621,6 +10678,11 @@
           "status": "specialist",
           "reason": "Accepted on inspected attributable original contributions within stated limitations.",
           "originalityBasis": "Original 2025 Wan/TeaCache experiments plus a current authored and merged November 2026 SeedVR2 VAE optimization; GitHub profile explicitly cross-links the X identity."
+        },
+        {
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "status": "specialist",
+          "basis": "Rechecked public profile; visible slice still consists of December2024–March2025 video inference experiments. No new-release or cadence claim; no quote/repost edge was exposed in the bounded slice."
         }
       ],
       "discoveryProvenance": [
@@ -10633,7 +10695,13 @@
           "publishedAt": null,
           "context": "Live GitHub profile identifies Jukka Seppänen and explicitly links https://twitter.com/kijaidesign; canonical X URL independently inspected."
         }
-      ]
+      ],
+      "latestInspection": {
+        "runId": "scan-20261121T190024Z-ed19e1",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/seed-kijai.json",
+        "captureSha256": "6e5073b61b2769e36d544db039b6871fdaa246f46ba439f623a54710c8c74267",
+        "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+      }
     },
     {
       "id": "profile-x-com-lumalabsai",
@@ -12976,15 +13044,16 @@
         "ratePerWeek": null,
         "basis": "No posting-rate measurement. Profile and selected original examples were inspected; the visible timeline is not a complete observation window."
       },
-      "lastObservedAt": "2026-11-15T07:23:59.022262+00:00",
-      "lastAssessedAt": "2026-11-15T07:33:41.659586Z",
+      "lastObservedAt": "2026-11-21T19:05:24.125Z",
+      "lastAssessedAt": "2026-11-21T19:18:57.154823Z",
       "access": {
         "entrypointInspected": true,
         "captureUrl": "https://bsky.app/profile/melaniemitchell.bsky.social",
         "coverageComplete": false,
         "limitations": [
           "Primary Bluesky accepted; X profile is an alternate inspected identity, not a second count. Essay arguments are interpretations, not independent verification of incidents. Large mixed-topic and curated component to feed.",
-          "Sampled timeline, not exhaustive history; no activity frequency inferred."
+          "Sampled timeline, not exhaustive history; no activity frequency inferred.",
+          "November21 revisit covers only the accessible profile/feed slice; all older coverage watermarks remain unchanged."
         ]
       },
       "evidence": [
@@ -13032,6 +13101,11 @@
           "status": "specialist",
           "reason": "Meets original-contribution threshold within stated limitations.",
           "originalityBasis": "Two distinct 2026 authored essays on jagged intelligence and agent-risk metaphors, plus her August Quanta interview. Primary article pages independently confirm bylines and substantive analysis."
+        },
+        {
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "status": "specialist",
+          "basis": "Rechecked public profile and initial public API feed. Browser slice exposed older reposts useful for discovery; API surfaced newer items. Preserve specialist assessment, mixed-topic scope and full-history limitation."
         }
       ],
       "discoveryProvenance": [
@@ -13053,7 +13127,13 @@
           "publishedAt": null,
           "context": "Author website search evidence supplied the primary Bluesky route; X bio also directed readers to Bluesky. Primary Bluesky was inspected separately. Identity-route observation time was not separately captured; timestamp is the profile verification checkpoint, not a claimed exact website-fetch time."
         }
-      ]
+      ],
+      "latestInspection": {
+        "runId": "scan-20261121T190024Z-ed19e1",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/seed-mitchell.json",
+        "captureSha256": "1bb0e79800bd36b9da3968f5168b8152314d1ea643419d341b10b5f00c440ac6",
+        "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+      }
     },
     {
       "id": "profile-bsky-app-profile-beenwrekt-bsky-social",
@@ -33375,6 +33455,462 @@
           "context": "Alex Hanna’s actual homepage explicitly links this Bluesky profile. This is the second observed link in the faculty-homepage to coauthor-homepage to social-profile chain."
         }
       ]
+    },
+    {
+      "id": "nov21-monitor-329e018bcaef4e3c",
+      "sourceId": "nov21-monitor-329e018bcaef4e3c",
+      "name": "Arnav Dhariya",
+      "url": "https://x.com/dhariyaar",
+      "kind": "social_account",
+      "platform": "X",
+      "topics": [
+        "AI SQL",
+        "inference efficiency",
+        "hybrid models"
+      ],
+      "editorialRole": "specialist_research",
+      "status": "specialist",
+      "whyMonitor": "Coauthors detailed Quail methods: hardware-based cost estimates for AI filters and checkpoint-aware cache reuse for hybrid models. Useful for tracing inference claims to assumptions and worked examples.",
+      "cadence": {
+        "ratePerWeek": null,
+        "basis": "Representative dated work inspected; no posting-rate estimate or full-history claim."
+      },
+      "lastObservedAt": "2026-11-21T19:08:39.679039Z",
+      "lastAssessedAt": "2026-11-21T19:18:57.154823Z",
+      "access": {
+        "entrypointInspected": true,
+        "captureUrl": "https://x.com/dhariyaar",
+        "coverageComplete": false,
+        "limitations": [
+          "Two substantive coauthored contributions within one project were inspected; this is a narrow systems specialist, not evidence of broad or frequent news coverage.",
+          "Reported performance was not independently reproduced.",
+          "Discovery interactions are clues, not endorsements or independent validation."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://fsdatalab.github.io/blog/ai-filter-cost-estimates/",
+          "publishedAt": "2026-10-01",
+          "observedAt": "2026-11-21T19:12:10.458876Z",
+          "observation": "Named coauthor of a worked roofline cost model for AI filters and filter ordering. Explicitly treats speed-of-light estimates as hardware lower bounds, not measured end-to-end latency.",
+          "inspection": "Full relevant public source text inspected; no independent experiment or installed software test.",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-arnav-costs.json",
+            "captureSha256": "ba24d9b32aee04ef4fcc9b109f635d14b15be71d5e335c739fa1591af7e9dfbc",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
+        },
+        {
+          "url": "https://fsdatalab.github.io/blog/hybrid-models-in-quail/",
+          "publishedAt": "2026-11-16",
+          "observedAt": "2026-11-21T19:12:10.458683Z",
+          "observation": "Distinct coauthored implementation account: Gated DeltaNet state checkpoints, joint KV/checkpoint eviction and updated cost model; reports 3.2× geometric-mean speedup on 46 QUAIL-B queries with Qwen3.5-4B against vLLM. Result is author-reported and model/workload-specific.",
+          "inspection": "Full relevant public source text inspected; no independent experiment or installed software test.",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-arnav-hybrid.json",
+            "captureSha256": "ff292d34d621ffd12364b45da022dd1c16bedc1e9324f1e871cc3d9a25b7c33b",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
+        }
+      ],
+      "provenance": {
+        "runId": "scan-20261121T190024Z-ed19e1",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/qualification-nov21-monitor-329e018bcaef4e3c.json",
+        "captureSha256": "3d4777cdcf40658e495445cbb8afccf7a24b6006a437cfef1a84ffa657b817d7",
+        "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+      },
+      "discoveryProvenance": [
+        {
+          "fromUrl": "https://x.com/sh_reya",
+          "toUrl": "https://x.com/dhariyaar",
+          "sourceUrl": "https://x.com/sh_reya/status/2122446285114577126",
+          "type": "original-author attribution",
+          "observedAt": "2026-11-21T19:06:54.491Z",
+          "publishedAt": "2026-11-16T21:46:42Z",
+          "context": "Shankar names Arnav as the hybrid-model post author in the preceding announcement and explicitly mentions @dhariyaar in the follow-up. His own profile and the coauthored lab posts establish the contribution separately."
+        },
+        {
+          "fromUrl": "https://arnavdhariya.github.io/",
+          "toUrl": "https://x.com/dhariyaar",
+          "sourceUrl": "https://arnavdhariya.github.io/",
+          "type": "primary-author link",
+          "observedAt": "2026-11-21T19:11:19.466359Z",
+          "publishedAt": null,
+          "context": "Personal research homepage explicitly links this X handle, and links the two dated coauthored Quail technical articles."
+        }
+      ],
+      "assessmentHistory": [
+        {
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "status": "specialist",
+          "basis": "Live public profile, explicit identity links and two distinct attributable technical contributions inspected."
+        }
+      ]
+    },
+    {
+      "id": "nov21-monitor-1f12a3ed553fe858",
+      "sourceId": "nov21-monitor-1f12a3ed553fe858",
+      "name": "Ian Arawjo",
+      "url": "https://x.com/IanArawjo",
+      "kind": "social_account",
+      "platform": "X",
+      "topics": [
+        "HCI",
+        "LLM evaluation",
+        "peer review"
+      ],
+      "editorialRole": "specialist_research",
+      "status": "specialist",
+      "whyMonitor": "Creates evaluation tools and HCI research infrastructure. ChainForge supplies visual prompt/model comparisons; OpenCHIReviews makes received reviews available for community audit. Useful for practical evaluation methods and their human context.",
+      "cadence": {
+        "ratePerWeek": null,
+        "basis": "Representative dated work inspected; no posting-rate estimate or full-history claim."
+      },
+      "lastObservedAt": "2026-11-21T19:08:39.673991Z",
+      "lastAssessedAt": "2026-11-21T19:18:57.154823Z",
+      "access": {
+        "entrypointInspected": true,
+        "captureUrl": "https://x.com/IanArawjo",
+        "coverageComplete": false,
+        "limitations": [
+          "ChainForge is older work; its undated homepage still uses the former Harvard postdoc affiliation, while the personal site and current profile identify Montréal.",
+          "Tools were documented, not installed or benchmarked; crowdsourced reviews have selection and anonymization limitations.",
+          "Discovery interactions are clues, not endorsements or independent validation."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://chainforge.ai",
+          "publishedAt": null,
+          "observedAt": "2026-11-21T19:12:10.465980Z",
+          "observation": "Project homepage identifies Arawjo as creator/lead developer and describes visual comparison of prompts and models, prompt-injection tests, output-format checks and exports. It distinguishes a limited web version from local capabilities.",
+          "inspection": "Full relevant public source text inspected; no independent experiment or installed software test.",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-ian-chainforge.json",
+            "captureSha256": "c39776f349ffd4c6dacb732ac934a131b4357c5adbe3f07b9c9180613713248e",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
+        },
+        {
+          "url": "https://x.com/IanArawjo/status/2120936018115281143",
+          "publishedAt": "2026-11-12T17:45:26Z",
+          "observedAt": "2026-11-21T19:12:31.266072Z",
+          "observation": "Original OpenCHIReviews announcement and follow-ups describe a crowdsourced HCI review database; explicitly say the project is not affiliated with ACM or SIGCHI. Separate from ChainForge.",
+          "inspection": "Full relevant public source text inspected; no independent experiment or installed software test.",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-ian-openchi.json",
+            "captureSha256": "954d5c4365fbbb26927a31fe2d9696a26016dad879f759c2aabdc5a25cd1f8f0",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
+        }
+      ],
+      "provenance": {
+        "runId": "scan-20261121T190024Z-ed19e1",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/qualification-nov21-monitor-1f12a3ed553fe858.json",
+        "captureSha256": "82f1ec9cab90e297dfbe4d7bd96b13d3916e56eeaba1368c2640faaaf47b4b53",
+        "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+      },
+      "discoveryProvenance": [
+        {
+          "fromUrl": "https://x.com/sh_reya",
+          "toUrl": "https://x.com/IanArawjo",
+          "sourceUrl": "https://x.com/sh_reya/status/2121113814662054010",
+          "type": "quote",
+          "observedAt": "2026-11-21T19:06:54.491Z",
+          "publishedAt": "2026-11-13T05:31:56Z",
+          "context": "Shankar positively quotes Arawjo’s OpenCHIReviews launch and thanks him for leading it. This is a supportive discovery clue, not validation of review data quality."
+        },
+        {
+          "fromUrl": "https://chainforge.ai",
+          "toUrl": "https://x.com/IanArawjo",
+          "sourceUrl": "https://chainforge.ai",
+          "type": "primary-author link",
+          "observedAt": "2026-11-21T19:12:10.465980Z",
+          "publishedAt": null,
+          "context": "ChainForge credits Ian Arawjo as creator and lead developer and links his Twitter identity; personal and Linktree pages cross-link the project and identity."
+        }
+      ],
+      "assessmentHistory": [
+        {
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "status": "specialist",
+          "basis": "Live public profile, explicit identity links and two distinct attributable technical contributions inspected."
+        }
+      ]
+    },
+    {
+      "id": "nov21-monitor-3dda62263fc8b0f6",
+      "sourceId": "nov21-monitor-3dda62263fc8b0f6",
+      "name": "Shahab Bakhtiari",
+      "url": "https://bsky.app/profile/shahabbakht.bsky.social",
+      "kind": "social_account",
+      "platform": "Bluesky",
+      "topics": [
+        "NeuroAI",
+        "embodied learning",
+        "ecological neuroscience"
+      ],
+      "editorialRole": "specialist_research",
+      "status": "specialist",
+      "whyMonitor": "Offers original NeuroAI analysis connecting biological perception, embodiment and AI models. A bylined ecological-neuroscience essay makes concrete proposals and names generative-model limitations; public technical commentary distinguishes representational matching from embodied approaches.",
+      "cadence": {
+        "ratePerWeek": null,
+        "basis": "Representative dated work inspected; no posting-rate estimate or full-history claim."
+      },
+      "lastObservedAt": "2026-11-21T19:08:39.669824Z",
+      "lastAssessedAt": "2026-11-21T19:18:57.154823Z",
+      "access": {
+        "entrypointInspected": true,
+        "captureUrl": "https://bsky.app/profile/shahabbakht.bsky.social",
+        "coverageComplete": false,
+        "limitations": [
+          "Mixed-topic feed; first 30 public feed entries only, including replies and reposts.",
+          "An older bylined essay and a distinct recent technical discussion support specialist usefulness; neither establishes measured cadence or validation of every shared paper.",
+          "Discovery interactions are clues, not endorsements or independent validation."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://www.thetransmitter.org/artificial-intelligence/seeing-the-world-as-animals-do-how-to-leverage-generative-ai-for-ecological-neuroscience/",
+          "publishedAt": "2025-12-08",
+          "observedAt": "2026-11-21T19:11:19.801256Z",
+          "observation": "Bylined essay proposes combining animal motion models and controlled video generation to reconstruct ecological experience. It explicitly notes poor controllability and physically implausible generations; these are research proposals, not completed validated results.",
+          "inspection": "Full relevant public source text inspected; no independent experiment or installed software test.",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-shahab-essay.json",
+            "captureSha256": "1c4ca3bb91f08d38dd4fb27d2c33e4ef92440e20c143fc4dc57c24c24762a41b",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
+        },
+        {
+          "url": "https://bsky.app/profile/shahabbakht.bsky.social/post/3n24ubstc7c2k",
+          "publishedAt": "2026-11-12T16:11:14.169Z",
+          "observedAt": "2026-11-21T19:09:39.441828Z",
+          "observation": "Original technical commentary on computation versus embodiment; following posts distinguish pretrained-network representational matching from environment modeling, physical bodies and closed-loop interaction. The linked neuroscience paper is not claimed as his authorship.",
+          "inspection": "Public author-feed post and its same-thread follow-ups inspected; linked neuroscience paper not independently inspected.",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/bsky-target-shahab.json",
+            "captureSha256": "779ef2053f889db8a5b19724002a0425a3835d22ee1f3a1c9670d8f51e73b17e",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
+        }
+      ],
+      "provenance": {
+        "runId": "scan-20261121T190024Z-ed19e1",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/qualification-nov21-monitor-3dda62263fc8b0f6.json",
+        "captureSha256": "eacf100372b441506c8b4f568981d9981c75ae57ccf9dd31a212e25e75761dd2",
+        "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+      },
+      "discoveryProvenance": [
+        {
+          "fromUrl": "https://bsky.app/profile/melaniemitchell.bsky.social",
+          "toUrl": "https://bsky.app/profile/shahabbakht.bsky.social",
+          "sourceUrl": "https://bsky.app/profile/melaniemitchell.bsky.social",
+          "type": "repost",
+          "observedAt": "2026-11-21T19:05:24.125Z",
+          "publishedAt": "2026-10-13",
+          "context": "Visible repost of Shahab’s October13 contextual response to Mitchell’s Michael Jordan interview post. It concerns criticism of superintelligence framing; the repost does not verify Shahab’s research or imply endorsement of every claim."
+        },
+        {
+          "fromUrl": "https://bsky.app/profile/shahabbakht.bsky.social",
+          "toUrl": "https://www.snailab.ca/",
+          "sourceUrl": "https://bsky.app/profile/shahabbakht.bsky.social",
+          "type": "primary-author link",
+          "observedAt": "2026-11-21T19:08:39.669824Z",
+          "publishedAt": null,
+          "context": "Public profile names SNAIL and explicitly links its website; team page separately names Shahab as principal investigator."
+        }
+      ],
+      "assessmentHistory": [
+        {
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "status": "specialist",
+          "basis": "Live public profile, explicit identity links and two distinct attributable technical contributions inspected."
+        }
+      ]
+    },
+    {
+      "id": "nov21-monitor-5cf4e8beba4cbd69",
+      "sourceId": "nov21-monitor-5cf4e8beba4cbd69",
+      "name": "Michele Catasta",
+      "url": "https://x.com/pirroh",
+      "kind": "social_account",
+      "platform": "X",
+      "topics": [
+        "coding agents",
+        "harness design",
+        "agent swarms"
+      ],
+      "editorialRole": "official_announcements",
+      "status": "specialist",
+      "whyMonitor": "Replit engineering leader and named coauthor of detailed harness-design work. Shares agent delegation design, bounded evaluation results and swarm product announcements; useful as a vendor-origin technical source with commercial interests explicit.",
+      "cadence": {
+        "ratePerWeek": null,
+        "basis": "Representative dated work inspected; no posting-rate estimate or full-history claim."
+      },
+      "lastObservedAt": "2026-11-21T19:08:40.374378Z",
+      "lastAssessedAt": "2026-11-21T19:18:57.154823Z",
+      "access": {
+        "entrypointInspected": true,
+        "captureUrl": "https://x.com/pirroh",
+        "coverageComplete": false,
+        "limitations": [
+          "Replit executive and commercial interests disclosed; project ownership is not independent corroboration.",
+          "The ViBench landing page returned only an app shell; no ViBench result used to qualify this entry.",
+          "Small profile slice and one complete authored article; no full history, cadence estimate or reproduced benchmark.",
+          "Discovery interactions are clues, not endorsements or independent validation."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://x.com/pirroh/status/2104976589180252218",
+          "publishedAt": "2026-09-29",
+          "observedAt": "2026-11-21T19:12:31.255408Z",
+          "observation": "Full harness-design article names Catasta among five authors and describes specialist subagents, tier/effort choices, reuse and dynamic effort. It compares quality and cost against both standalone-model and sidekick baselines, retaining where higher-cost baselines score better.",
+          "inspection": "Full relevant public source text inspected; no independent experiment or installed software test.",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-michele-harness.json",
+            "captureSha256": "9855e1b4aa0ae8dd4cad8e51071103e9cfd3134ffe440a09a713ac0e52233cb8",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
+        },
+        {
+          "url": "https://x.com/pirroh/status/2122810974579425680",
+          "publishedAt": "2026-11-17",
+          "observedAt": "2026-11-21T19:08:40.374378Z",
+          "observation": "Original Replit Missions launch post reports swarm scaling on 13 NumPy tasks. This is a separate product/evaluation announcement from the September harness article; its speedups remain vendor-reported.",
+          "inspection": "Full post text observed on public profile HTML, also quoted by the seed; individual linked benchmark artifacts not inspected.",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-target-michele.json",
+            "captureSha256": "01bdfabf8be98a1f235e99afcac2c3b1cd57991cec047fe18578c4fa7db62ff9",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
+        }
+      ],
+      "provenance": {
+        "runId": "scan-20261121T190024Z-ed19e1",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/qualification-nov21-monitor-5cf4e8beba4cbd69.json",
+        "captureSha256": "c0d374ecdd4e384e9da8a4f846a4ad26c1e25d8e9eb8276bd9c4c380aecb2658",
+        "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+      },
+      "discoveryProvenance": [
+        {
+          "fromUrl": "https://x.com/_lewtun",
+          "toUrl": "https://x.com/pirroh",
+          "sourceUrl": "https://x.com/_lewtun/status/2122814207716413740",
+          "type": "quote",
+          "observedAt": "2026-11-21T19:07:15.738Z",
+          "publishedAt": "2026-11-17T22:08:41Z",
+          "context": "Tunstall calls the quoted Replit Missions launch “swarms as a service.” Short affirmative framing, not an independent replication of the NumPy speedup claim."
+        },
+        {
+          "fromUrl": "https://pirroh.fyi/",
+          "toUrl": "https://x.com/pirroh",
+          "sourceUrl": "https://github.com/pirroh",
+          "type": "repository/model-hub author",
+          "observedAt": "2026-11-21T19:11:19.470731Z",
+          "publishedAt": null,
+          "context": "Profile-linked personal domain redirects to the GitHub author page, which explicitly links @pirroh, names Michele Catasta and describes Replit project leadership."
+        }
+      ],
+      "assessmentHistory": [
+        {
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "status": "specialist",
+          "basis": "Live public profile, explicit identity links and two distinct attributable technical contributions inspected."
+        }
+      ]
+    },
+    {
+      "id": "research-nov21-lean-community-blog-index",
+      "sourceId": "research-nov21-lean-community-blog-index",
+      "name": "Lean community blog",
+      "url": "https://leanprover-community.github.io/blog/",
+      "kind": "official_blog",
+      "platform": "Web",
+      "topics": [
+        "formal verification",
+        "Lean",
+        "Mathlib",
+        "AI-assisted mathematics"
+      ],
+      "editorialRole": "primary_verification",
+      "status": "specialist",
+      "whyMonitor": "Direct Lean and Mathlib community verification statements and technical notes add specialist primary evidence for AI-assisted mathematics; community endorsement is not independent execution by the Observatory.",
+      "cadence": {
+        "ratePerWeek": null,
+        "basis": "One index slice with dated entries inspected; no measured publication frequency."
+      },
+      "lastObservedAt": "2026-11-21T19:12:37.822872Z",
+      "lastAssessedAt": "2026-11-30T10:59:11.585720+00:00",
+      "access": {
+        "entrypointInspected": true,
+        "captureUrl": "https://leanprover-community.github.io/blog/",
+        "coverageComplete": false,
+        "limitations": [
+          "Initial public blog index only; archive and all outgoing posts not traversed.",
+          "Community technical authority is not a claim that the Observatory independently reproduced proof checks."
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+          "publishedAt": "2026-11-21T13:55:00Z",
+          "observedAt": "2026-11-21T19:08:52.572393Z",
+          "observation": "Joint Lean/Mathlib certification separates statement matching, compilation and independent proof checking.",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-lean-statement.txt",
+            "captureSha256": "ba237c8bacdedb210087d09b8910a4774b242883b4d44bed574bb5702971cdbb"
+          },
+          "inspection": "Origin statement read in full as documentary evidence; no proof code executed or proof checking reproduced by the Observatory."
+        }
+      ],
+      "provenance": {
+        "runId": "scan-20261121T190024Z-ed19e1",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/recovery/lean-catalogue-qualification.json",
+        "captureSha256": "8dfef85af72f73f51c24f1ccbc69b6614fd831c2bb5fb6807e82d27052dff496"
+      },
+      "discoveryProvenance": [
+        {
+          "fromUrl": "https://ai-tldr.dev/releases/lean-mathlib-riemann-hypothesis-proof-certified/",
+          "toUrl": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+          "type": "cited primary source",
+          "observedAt": "2026-11-21T19:08:28.623441Z",
+          "sourceUrl": "https://ai-tldr.dev/releases/lean-mathlib-riemann-hypothesis-proof-certified/",
+          "publishedAt": null,
+          "context": "Observed public link from the cited page to the primary statement or its recurring publisher index; publication authority is distinct from independent experimental replication."
+        },
+        {
+          "fromUrl": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+          "toUrl": "https://leanprover-community.github.io/blog/",
+          "type": "originating publisher index",
+          "observedAt": "2026-11-21T19:12:37.822872Z",
+          "sourceUrl": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+          "publishedAt": null,
+          "context": "Observed public link from the cited page to the primary statement or its recurring publisher index; publication authority is distinct from independent experimental replication."
+        }
+      ],
+      "assessmentHistory": [
+        {
+          "assessedAt": "2026-11-21T19:23:18.474632Z",
+          "status": "specialist",
+          "basis": "Inspected origin statement and recurring index; no duplicate found in catalogue at assessment."
+        },
+        {
+          "assessedAt": "2026-11-30T10:59:11.585720+00:00",
+          "status": "specialist",
+          "basis": "Provenance-only recovery correction: dated derived qualification packet binds the original inspected index HTML and its observed relative article link to the absolute statement URL and original capture hashes. No new source access or posting-frequency claim."
+        }
+      ]
     }
   ],
   "discoveryQueue": [
@@ -33386,10 +33922,10 @@
       "status": "deferred",
       "discoveredAt": "2026-10-30T20:51:27.329Z",
       "discoveredFrom": "https://tldr.tech/ai",
-      "reason": "Instagram retrieval exposed only an empty/login-oriented page; public-web fallback also failed. No representative AI posts or current identity content verified.",
-      "capturePath": ".state/scan-20261118T190424Z-c7a538/research/catalogue/captures/queue-instagram.json",
-      "captureSha256": "4327139696cf69ae6755352b27011326858b637a230f98f28b03847a08048646",
-      "nextAction": "Revisit public profile when a substantive feed can be retrieved; retain as unqualified lead.",
+      "reason": "Title-only Instagram HTML again provided no representative posts or meaningful profile body. No content quality or cadence conclusion.",
+      "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-queue-lead-6a963705f80eaba3.json",
+      "captureSha256": "22d30d600df222c671807a69055b0a08e1137da5b6083fa481036b0e151b3de1",
+      "nextAction": "Revisit when a substantive public feed becomes readable; do not promote from the page title.",
       "observationHistory": [
         {
           "record": {
@@ -33472,10 +34008,22 @@
             "lastAttemptAt": "2026-11-11T05:21:34.420Z"
           },
           "scope": "Prior unresolved assessment retained before November18 revisit."
+        },
+        {
+          "record": {
+            "status": "deferred",
+            "reason": "Instagram retrieval exposed only an empty/login-oriented page; public-web fallback also failed. No representative AI posts or current identity content verified.",
+            "nextAction": "Revisit public profile when a substantive feed can be retrieved; retain as unqualified lead.",
+            "capturePath": ".state/scan-20261118T190424Z-c7a538/research/catalogue/captures/queue-instagram.json",
+            "captureSha256": "4327139696cf69ae6755352b27011326858b637a230f98f28b03847a08048646",
+            "lastAssessedAt": "2026-11-18T19:20:31.242292Z",
+            "lastAttemptAt": "2026-11-18T19:11:31.372859Z"
+          },
+          "scope": "Prior queue state retained before November21 actual public revisit."
         }
       ],
-      "lastAssessedAt": "2026-11-18T19:20:31.242292Z",
-      "lastAttemptAt": "2026-11-18T19:11:31.372859Z",
+      "lastAssessedAt": "2026-11-21T19:18:57.154823Z",
+      "lastAttemptAt": "2026-11-21T19:08:40.898128Z",
       "acquisitionMethod": "public_http_safe_fetch_with_public_web_attempt"
     },
     {
@@ -33486,11 +34034,11 @@
       "status": "deferred",
       "discoveredAt": "2026-11-03T19:18:44.013Z",
       "discoveredFrom": "https://www.google.com/search?q=AI+agent+evaluation+education+independent+research+October+2026",
-      "reason": "Full upcoming November20 event page, recurring nonprofit homepage and 12-talk/62-poster accepted-papers list inspected. A listing establishes a useful discovery route but individual paper results and recurring original publications remain unverified.",
-      "capturePath": ".state/scan-20261118T190424Z-c7a538/research/catalogue/captures/queue-evalscience.json",
-      "captureSha256": "1e5f7430bdd37cdd087f3647227d445821b4b2e2f8ae11f95180eb4f5fa46750",
-      "nextAction": "After November20, inspect symposium outputs and linked primary papers; consider the recurring homepage/listing separately from individual stories.",
-      "lastAssessedAt": "2026-11-18T19:20:31.242292Z",
+      "reason": "Revisited after the November20 event: homepage, event page and accepted-paper list inspected. The event page still says summary available after the symposium; inspected list provides titles/authors for12talks and62posters but no linked paper bodies. No completed research-outcome or full conference-coverage claim.",
+      "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-queue-lead-06011951fa7f2bae.json",
+      "captureSha256": "7bf3ce28b7fc2c21aca94a7cf3b6bd34c3f62b18c7eb675b511c918830355767",
+      "nextAction": "Revisit the event summary/recordings and Research & Commons outputs; inspect primary paper bodies before treating listed results as validated or promoting an original research publisher.",
+      "lastAssessedAt": "2026-11-21T19:18:57.154823Z",
       "observationHistory": [
         {
           "record": {
@@ -33536,9 +34084,21 @@
             "lastAttemptAt": "2026-11-11T05:21:34.338Z"
           },
           "scope": "Prior unresolved assessment retained before November18 revisit."
+        },
+        {
+          "record": {
+            "status": "deferred",
+            "reason": "Full upcoming November20 event page, recurring nonprofit homepage and 12-talk/62-poster accepted-papers list inspected. A listing establishes a useful discovery route but individual paper results and recurring original publications remain unverified.",
+            "nextAction": "After November20, inspect symposium outputs and linked primary papers; consider the recurring homepage/listing separately from individual stories.",
+            "capturePath": ".state/scan-20261118T190424Z-c7a538/research/catalogue/captures/queue-evalscience.json",
+            "captureSha256": "1e5f7430bdd37cdd087f3647227d445821b4b2e2f8ae11f95180eb4f5fa46750",
+            "lastAssessedAt": "2026-11-18T19:20:31.242292Z",
+            "lastAttemptAt": "2026-11-18T19:11:31.491706Z"
+          },
+          "scope": "Prior queue state retained before November21 actual public revisit."
         }
       ],
-      "lastAttemptAt": "2026-11-18T19:11:31.491706Z",
+      "lastAttemptAt": "2026-11-21T19:08:40.913365Z",
       "latestInspections": [
         {
           "url": "https://evalscience.org/2026fall-nyc/",
@@ -33573,11 +34133,11 @@
       "status": "deferred",
       "discoveredAt": "2026-11-03T19:18:44.013Z",
       "discoveredFrom": "https://www.google.com/search?q=AI+agent+evaluation+education+independent+research+October+2026",
-      "reason": "Full October28 institutional launch article remains accessible. It describes a planned open-source agent evaluation testbed; no released artifact or recurring center research publication surface was established.",
-      "capturePath": ".state/scan-20261118T190424Z-c7a538/research/catalogue/captures/queue-ucsd.json",
-      "captureSha256": "7e3230a0480d5d62fe8ce3575de6d40e7e49684e732e4385e83acd972643c905",
-      "nextAction": "Inspect the center research/publications entrypoint and an actually released testbed; keep launch article as story evidence only.",
-      "lastAssessedAt": "2026-11-18T19:20:31.242292Z",
+      "reason": "October28 institutional launch article remains accessible and still describes a planned open-source agent evaluation testbed. No released testbed or center publication archive was established by this revisit.",
+      "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-queue-lead-08594d3fa8aad6ba.json",
+      "captureSha256": "47653f9339c627d308ff0ef69b43708eea349fdd01a93113df369c15ad5a3b37",
+      "nextAction": "Follow an explicit CPAi center/research entrypoint when published and verify a released testbed; keep the launch article as story evidence only.",
+      "lastAssessedAt": "2026-11-21T19:18:57.154823Z",
       "observationHistory": [
         {
           "record": {
@@ -33640,9 +34200,21 @@
             "lastAttemptAt": "2026-11-11T05:20:44.229Z"
           },
           "scope": "Prior unresolved assessment retained before November18 revisit."
+        },
+        {
+          "record": {
+            "status": "deferred",
+            "reason": "Full October28 institutional launch article remains accessible. It describes a planned open-source agent evaluation testbed; no released artifact or recurring center research publication surface was established.",
+            "nextAction": "Inspect the center research/publications entrypoint and an actually released testbed; keep launch article as story evidence only.",
+            "capturePath": ".state/scan-20261118T190424Z-c7a538/research/catalogue/captures/queue-ucsd.json",
+            "captureSha256": "7e3230a0480d5d62fe8ce3575de6d40e7e49684e732e4385e83acd972643c905",
+            "lastAssessedAt": "2026-11-18T19:20:31.242292Z",
+            "lastAttemptAt": "2026-11-18T19:11:31.933212Z"
+          },
+          "scope": "Prior queue state retained before November21 actual public revisit."
         }
       ],
-      "lastAttemptAt": "2026-11-18T19:11:31.933212Z",
+      "lastAttemptAt": "2026-11-21T19:08:40.921430Z",
       "acquisitionMethod": "public_http_safe_fetch_with_public_web_attempt"
     },
     {
@@ -39318,6 +39890,84 @@
       "status": "deferred",
       "discoveredAt": "2026-11-18T19:15:21.891462Z",
       "discoveredFrom": "https://x.com/aaron_jli/status/2114797313613053952"
+    },
+    {
+      "id": "nov21-lead-tania",
+      "name": "Tania Lombrozo",
+      "url": "https://bsky.app/profile/tanialombrozo.bsky.social",
+      "sourceId": null,
+      "status": "deferred",
+      "discoveredAt": "2026-11-21T19:18:57.154823Z",
+      "discoveredFrom": "https://bsky.app/profile/melaniemitchell.bsky.social",
+      "reason": "The profile and first30 public entries were inspected. The slice mostly describes one book and related excerpts/events; a learning/AI TED talk is also linked, but distinct substantive AI contributions and primary author identity links were not yet fully checked. This is insufficient inspection, not a claim that the author lacks original work.",
+      "nextAction": "Inspect the profile-linked personal site and a distinct authored AI/explanation paper or the linked TED talk; distinguish repeated book promotion from separate contributions.",
+      "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-target-tania.json",
+      "captureSha256": "d7875789dac76025293cdf4d02783dfa43df284f8fa07a65bdbf6671e9ff8467",
+      "lastAttemptAt": "2026-11-21T19:08:39.661380Z",
+      "lastAssessedAt": "2026-11-21T19:18:57.154823Z",
+      "discoveryProvenance": [
+        {
+          "fromUrl": "https://bsky.app/profile/melaniemitchell.bsky.social",
+          "toUrl": "https://bsky.app/profile/tanialombrozo.bsky.social",
+          "sourceUrl": "https://bsky.app/profile/melaniemitchell.bsky.social",
+          "type": "repost",
+          "observedAt": "2026-11-21T19:05:24.125Z",
+          "publishedAt": "2026-10-06T13:34:07.075Z",
+          "context": "Mitchell visibly reposted the October6 “Out today!” book post. Promotional support is a discovery clue, not an endorsement of AI expertise."
+        }
+      ]
+    },
+    {
+      "id": "nov21-lead-alison",
+      "name": "Alison Gopnik",
+      "url": "https://bsky.app/profile/alisongopnik.bsky.social",
+      "sourceId": null,
+      "status": "deferred",
+      "discoveredAt": "2026-11-21T19:18:57.154823Z",
+      "discoveredFrom": "https://bsky.app/profile/melaniemitchell.bsky.social",
+      "reason": "Profile and first30 feed entries inspected. A November8 original announcement identifies a PNAS human/agent exploration paper, but that primary paper and a second distinct AI contribution were not inspected within this bounded pass.",
+      "nextAction": "Verify the PNAS paper authors, methods and limitations; trace explicit institutional/personal identity links and inspect a second original contribution before promotion.",
+      "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-target-alison.json",
+      "captureSha256": "e4e23c4d9ec3c6757abf053730ca5496620b307bd4f4baa15b06913bb8eae41a",
+      "lastAttemptAt": "2026-11-21T19:08:39.666147Z",
+      "lastAssessedAt": "2026-11-21T19:18:57.154823Z",
+      "discoveryProvenance": [
+        {
+          "fromUrl": "https://bsky.app/profile/melaniemitchell.bsky.social",
+          "toUrl": "https://bsky.app/profile/alisongopnik.bsky.social",
+          "sourceUrl": "https://bsky.app/profile/melaniemitchell.bsky.social",
+          "type": "repost",
+          "observedAt": "2026-11-21T19:05:24.125Z",
+          "publishedAt": "2026-09-01",
+          "context": "Mitchell visibly reposted Gopnik’s September1 argument that AI agents are fictive textual characters. This preserves the critical context, not a blanket endorsement."
+        }
+      ]
+    },
+    {
+      "id": "nov21-lead-ramez",
+      "name": "Ramez Naam",
+      "url": "https://x.com/ramez",
+      "sourceId": null,
+      "status": "deferred",
+      "discoveredAt": "2026-11-21T19:18:57.154823Z",
+      "discoveredFrom": "https://x.com/_lewtun/status/2124070395867169121",
+      "reason": "Public profile inspected, with mixed climate/investment/AI commentary. Tunstall quotes an authored AI measurement essay, but the essay body and a second distinct original AI contribution were not inspected.",
+      "nextAction": "Open the November21 authored measurement essay linked by Tunstall; verify its evidence and a second original analysis plus identity cross-links.",
+      "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-target-ramez.json",
+      "captureSha256": "00b4a066252b3f0e8c5ca6f14feec80b93991bd29f2ef527cdf325ad65fed614",
+      "lastAttemptAt": "2026-11-21T19:08:40.178251Z",
+      "lastAssessedAt": "2026-11-21T19:18:57.154823Z",
+      "discoveryProvenance": [
+        {
+          "fromUrl": "https://x.com/_lewtun",
+          "toUrl": "https://x.com/ramez",
+          "sourceUrl": "https://x.com/_lewtun/status/2124070395867169121",
+          "type": "quote",
+          "observedAt": "2026-11-21T19:07:15.738Z",
+          "publishedAt": "2026-11-21T09:20:20Z",
+          "context": "Tunstall explicitly praises the analysis and transparency argument. That positive quote does not validate the measurements or every claim."
+        }
+      ]
     }
   ],
   "rejectedOrLowerPriorityNotes": [
@@ -39398,17 +40048,17 @@
     }
   ],
   "counts": {
-    "entries": 336,
-    "directlyInspectedSocialAccounts": 294,
+    "entries": 341,
+    "directlyInspectedSocialAccounts": 298,
     "communities": 4,
-    "discoveryQueue": 96,
+    "discoveryQueue": 99,
     "statuses": {
       "verified": 24,
       "provisional": 1,
-      "specialist": 311
+      "specialist": 316
     }
   },
-  "updatedAt": "2026-11-18T19:25:34.284588+00:00",
+  "updatedAt": "2026-11-30T11:05:58.258051+00:00",
   "discoveryRuns": [
     {
       "id": "catalogue-bootstrap-20261031",
@@ -62146,6 +62796,397 @@
           "New specialist contributions include older coauthored analyses; social rediscovery did not create a new launch or update."
         ]
       }
+    },
+    {
+      "id": "discovery-scan-20261121T190024Z-ed19e1",
+      "runId": "scan-20261121T190024Z-ed19e1",
+      "recordedAt": "2026-11-21T19:18:57.154823Z",
+      "purpose": "scheduled_bounded_original_author_discovery",
+      "evidenceRunIds": [
+        "scan-20261121T190024Z-ed19e1"
+      ],
+      "considered": 15,
+      "added": 5,
+      "updated": 4,
+      "rejected": 0,
+      "deferred": 6,
+      "unchanged": 0,
+      "reason": "Four diverse seeds and three oldest queued leads; seven one-hop author targets considered. Four qualifying specialist identities proposed after actual public profile access, explicit identity checks and distinct attributable contributions. No forced quota; six leads remain deferred with concrete next actions. Added the Lean community blog as a separate specialist publisher after tracing and inspecting its origin statement and recurring index. Accounting corrected on November 30 during recovery: 14 initial social or queued identity assessments plus the later Lean community blog assessment total 15 considered identities.",
+      "strategy": {
+        "seeds": [
+          "https://bsky.app/profile/melaniemitchell.bsky.social",
+          "https://x.com/kijaidesign",
+          "https://x.com/sh_reya",
+          "https://x.com/_lewtun"
+        ],
+        "routes": [
+          "Public reposts and quotes on Bluesky and X",
+          "Original-author attribution in Quail release thread",
+          "Primary-author and repository links from inspected profiles",
+          "Three oldest unresolved queue leads",
+          "Primary mathematical verification statement to recurring community blog"
+        ],
+        "bounds": {
+          "seedCount": 4,
+          "interactionHops": 1,
+          "consideredIdentityTargets": 15,
+          "newOneHopIdentityTargets": 7,
+          "oldestQueuedLeads": 3,
+          "followingListsTraversed": 0
+        },
+        "limitations": [
+          "Kijai’s bounded initial profile slice exposed no interaction edge; do not invent one.",
+          "Browser/API/unauthenticated HTML return different partial feed slices; none establishes full outstanding history.",
+          "The 287 expected monitor visits are access accounting, separate from 14 initially considered social or queued identities plus one subsequently added originating community blog (15 catalogue assessments total).",
+          "No cadence estimates or claims of independent benchmark replication."
+        ]
+      },
+      "consideredItems": [
+        {
+          "id": "nov21-monitor-329e018bcaef4e3c",
+          "url": "https://x.com/dhariyaar",
+          "disposition": "added",
+          "reason": "Coauthors detailed Quail methods: hardware-based cost estimates for AI filters and checkpoint-aware cache reuse for hybrid models. Useful for tracing inference claims to assumptions and worked examples.",
+          "discoveryProvenance": [
+            {
+              "fromUrl": "https://x.com/sh_reya",
+              "toUrl": "https://x.com/dhariyaar",
+              "sourceUrl": "https://x.com/sh_reya/status/2122446285114577126",
+              "type": "original-author attribution",
+              "observedAt": "2026-11-21T19:06:54.491Z",
+              "publishedAt": "2026-11-16T21:46:42Z",
+              "context": "Shankar names Arnav as the hybrid-model post author in the preceding announcement and explicitly mentions @dhariyaar in the follow-up. His own profile and the coauthored lab posts establish the contribution separately."
+            },
+            {
+              "fromUrl": "https://arnavdhariya.github.io/",
+              "toUrl": "https://x.com/dhariyaar",
+              "sourceUrl": "https://arnavdhariya.github.io/",
+              "type": "primary-author link",
+              "observedAt": "2026-11-21T19:11:19.466359Z",
+              "publishedAt": null,
+              "context": "Personal research homepage explicitly links this X handle, and links the two dated coauthored Quail technical articles."
+            }
+          ],
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "evidencePaths": [
+            ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-arnav-costs.json",
+            ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-arnav-hybrid.json"
+          ],
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/qualification-nov21-monitor-329e018bcaef4e3c.json",
+            "captureSha256": "3d4777cdcf40658e495445cbb8afccf7a24b6006a437cfef1a84ffa657b817d7",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
+        },
+        {
+          "id": "nov21-monitor-1f12a3ed553fe858",
+          "url": "https://x.com/IanArawjo",
+          "disposition": "added",
+          "reason": "Creates evaluation tools and HCI research infrastructure. ChainForge supplies visual prompt/model comparisons; OpenCHIReviews makes received reviews available for community audit. Useful for practical evaluation methods and their human context.",
+          "discoveryProvenance": [
+            {
+              "fromUrl": "https://x.com/sh_reya",
+              "toUrl": "https://x.com/IanArawjo",
+              "sourceUrl": "https://x.com/sh_reya/status/2121113814662054010",
+              "type": "quote",
+              "observedAt": "2026-11-21T19:06:54.491Z",
+              "publishedAt": "2026-11-13T05:31:56Z",
+              "context": "Shankar positively quotes Arawjo’s OpenCHIReviews launch and thanks him for leading it. This is a supportive discovery clue, not validation of review data quality."
+            },
+            {
+              "fromUrl": "https://chainforge.ai",
+              "toUrl": "https://x.com/IanArawjo",
+              "sourceUrl": "https://chainforge.ai",
+              "type": "primary-author link",
+              "observedAt": "2026-11-21T19:12:10.465980Z",
+              "publishedAt": null,
+              "context": "ChainForge credits Ian Arawjo as creator and lead developer and links his Twitter identity; personal and Linktree pages cross-link the project and identity."
+            }
+          ],
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "evidencePaths": [
+            ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-ian-chainforge.json",
+            ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-ian-openchi.json"
+          ],
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/qualification-nov21-monitor-1f12a3ed553fe858.json",
+            "captureSha256": "82f1ec9cab90e297dfbe4d7bd96b13d3916e56eeaba1368c2640faaaf47b4b53",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
+        },
+        {
+          "id": "nov21-monitor-3dda62263fc8b0f6",
+          "url": "https://bsky.app/profile/shahabbakht.bsky.social",
+          "disposition": "added",
+          "reason": "Offers original NeuroAI analysis connecting biological perception, embodiment and AI models. A bylined ecological-neuroscience essay makes concrete proposals and names generative-model limitations; public technical commentary distinguishes representational matching from embodied approaches.",
+          "discoveryProvenance": [
+            {
+              "fromUrl": "https://bsky.app/profile/melaniemitchell.bsky.social",
+              "toUrl": "https://bsky.app/profile/shahabbakht.bsky.social",
+              "sourceUrl": "https://bsky.app/profile/melaniemitchell.bsky.social",
+              "type": "repost",
+              "observedAt": "2026-11-21T19:05:24.125Z",
+              "publishedAt": "2026-10-13",
+              "context": "Visible repost of Shahab’s October13 contextual response to Mitchell’s Michael Jordan interview post. It concerns criticism of superintelligence framing; the repost does not verify Shahab’s research or imply endorsement of every claim."
+            },
+            {
+              "fromUrl": "https://bsky.app/profile/shahabbakht.bsky.social",
+              "toUrl": "https://www.snailab.ca/",
+              "sourceUrl": "https://bsky.app/profile/shahabbakht.bsky.social",
+              "type": "primary-author link",
+              "observedAt": "2026-11-21T19:08:39.669824Z",
+              "publishedAt": null,
+              "context": "Public profile names SNAIL and explicitly links its website; team page separately names Shahab as principal investigator."
+            }
+          ],
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "evidencePaths": [
+            ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-shahab-essay.json",
+            ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/bsky-target-shahab.json"
+          ],
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/qualification-nov21-monitor-3dda62263fc8b0f6.json",
+            "captureSha256": "eacf100372b441506c8b4f568981d9981c75ae57ccf9dd31a212e25e75761dd2",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
+        },
+        {
+          "id": "nov21-monitor-5cf4e8beba4cbd69",
+          "url": "https://x.com/pirroh",
+          "disposition": "added",
+          "reason": "Replit engineering leader and named coauthor of detailed harness-design work. Shares agent delegation design, bounded evaluation results and swarm product announcements; useful as a vendor-origin technical source with commercial interests explicit.",
+          "discoveryProvenance": [
+            {
+              "fromUrl": "https://x.com/_lewtun",
+              "toUrl": "https://x.com/pirroh",
+              "sourceUrl": "https://x.com/_lewtun/status/2122814207716413740",
+              "type": "quote",
+              "observedAt": "2026-11-21T19:07:15.738Z",
+              "publishedAt": "2026-11-17T22:08:41Z",
+              "context": "Tunstall calls the quoted Replit Missions launch “swarms as a service.” Short affirmative framing, not an independent replication of the NumPy speedup claim."
+            },
+            {
+              "fromUrl": "https://pirroh.fyi/",
+              "toUrl": "https://x.com/pirroh",
+              "sourceUrl": "https://github.com/pirroh",
+              "type": "repository/model-hub author",
+              "observedAt": "2026-11-21T19:11:19.470731Z",
+              "publishedAt": null,
+              "context": "Profile-linked personal domain redirects to the GitHub author page, which explicitly links @pirroh, names Michele Catasta and describes Replit project leadership."
+            }
+          ],
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "evidencePaths": [
+            ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-michele-harness.json",
+            ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-target-michele.json"
+          ],
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/qualification-nov21-monitor-5cf4e8beba4cbd69.json",
+            "captureSha256": "c0d374ecdd4e384e9da8a4f846a4ad26c1e25d8e9eb8276bd9c4c380aecb2658",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
+        },
+        {
+          "id": "profile-x-com-sh-reya",
+          "url": "https://x.com/sh_reya",
+          "disposition": "updated",
+          "reason": "Renewed profile inspection exposes the November16 Quail hybrid-model update and explicit author attribution; preserve specialist assessment and add the newly inspected coauthored methods article.",
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/seed-reya.json",
+            "captureSha256": "a0ea7e7edfcfdafc5514761301c92ce25fe1d59ba1f121f6e06aa14b67749df5",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          },
+          "discoveryProvenance": []
+        },
+        {
+          "id": "profile-x-com-lewtun",
+          "url": "https://x.com/_lewtun",
+          "disposition": "updated",
+          "reason": "Renewed profile inspection exposes the November18 PyBot message-board release and bounded one-hop quotes. Preserve the vendor-linked specialist assessment; this is partial feed coverage.",
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/seed-lewtun.json",
+            "captureSha256": "dc23ac0223703eda0a83f93500808d06986b85bfd44311f09499c1ebb6cc870c",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          },
+          "discoveryProvenance": []
+        },
+        {
+          "id": "profile-x-com-kijaidesign",
+          "url": "https://x.com/kijaidesign",
+          "disposition": "updated",
+          "reason": "Rechecked public profile; visible slice still consists of December2024–March2025 video inference experiments. No new-release or cadence claim; no quote/repost edge was exposed in the bounded slice.",
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/seed-kijai.json",
+            "captureSha256": "6e5073b61b2769e36d544db039b6871fdaa246f46ba439f623a54710c8c74267",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          },
+          "discoveryProvenance": []
+        },
+        {
+          "id": "profile-bsky-app-profile-melaniemitchell-bsky-social",
+          "url": "https://bsky.app/profile/melaniemitchell.bsky.social",
+          "disposition": "updated",
+          "reason": "Rechecked public profile and initial public API feed. Browser slice exposed older reposts useful for discovery; API surfaced newer items. Preserve specialist assessment, mixed-topic scope and full-history limitation.",
+          "assessedAt": "2026-11-21T19:18:57.154823Z",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/seed-mitchell.json",
+            "captureSha256": "1bb0e79800bd36b9da3968f5168b8152314d1ea643419d341b10b5f00c440ac6",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          },
+          "discoveryProvenance": []
+        },
+        {
+          "id": "nov21-lead-tania",
+          "url": "https://bsky.app/profile/tanialombrozo.bsky.social",
+          "disposition": "deferred",
+          "reason": "The profile and first30 public entries were inspected. The slice mostly describes one book and related excerpts/events; a learning/AI TED talk is also linked, but distinct substantive AI contributions and primary author identity links were not yet fully checked. This is insufficient inspection, not a claim that the author lacks original work.",
+          "nextAction": "Inspect the profile-linked personal site and a distinct authored AI/explanation paper or the linked TED talk; distinguish repeated book promotion from separate contributions.",
+          "discoveryProvenance": [
+            {
+              "fromUrl": "https://bsky.app/profile/melaniemitchell.bsky.social",
+              "toUrl": "https://bsky.app/profile/tanialombrozo.bsky.social",
+              "sourceUrl": "https://bsky.app/profile/melaniemitchell.bsky.social",
+              "type": "repost",
+              "observedAt": "2026-11-21T19:05:24.125Z",
+              "publishedAt": "2026-10-06T13:34:07.075Z",
+              "context": "Mitchell visibly reposted the October6 “Out today!” book post. Promotional support is a discovery clue, not an endorsement of AI expertise."
+            }
+          ],
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-target-tania.json",
+            "captureSha256": "d7875789dac76025293cdf4d02783dfa43df284f8fa07a65bdbf6671e9ff8467",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
+        },
+        {
+          "id": "nov21-lead-alison",
+          "url": "https://bsky.app/profile/alisongopnik.bsky.social",
+          "disposition": "deferred",
+          "reason": "Profile and first30 feed entries inspected. A November8 original announcement identifies a PNAS human/agent exploration paper, but that primary paper and a second distinct AI contribution were not inspected within this bounded pass.",
+          "nextAction": "Verify the PNAS paper authors, methods and limitations; trace explicit institutional/personal identity links and inspect a second original contribution before promotion.",
+          "discoveryProvenance": [
+            {
+              "fromUrl": "https://bsky.app/profile/melaniemitchell.bsky.social",
+              "toUrl": "https://bsky.app/profile/alisongopnik.bsky.social",
+              "sourceUrl": "https://bsky.app/profile/melaniemitchell.bsky.social",
+              "type": "repost",
+              "observedAt": "2026-11-21T19:05:24.125Z",
+              "publishedAt": "2026-09-01",
+              "context": "Mitchell visibly reposted Gopnik’s September1 argument that AI agents are fictive textual characters. This preserves the critical context, not a blanket endorsement."
+            }
+          ],
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-target-alison.json",
+            "captureSha256": "e4e23c4d9ec3c6757abf053730ca5496620b307bd4f4baa15b06913bb8eae41a",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
+        },
+        {
+          "id": "nov21-lead-ramez",
+          "url": "https://x.com/ramez",
+          "disposition": "deferred",
+          "reason": "Public profile inspected, with mixed climate/investment/AI commentary. Tunstall quotes an authored AI measurement essay, but the essay body and a second distinct original AI contribution were not inspected.",
+          "nextAction": "Open the November21 authored measurement essay linked by Tunstall; verify its evidence and a second original analysis plus identity cross-links.",
+          "discoveryProvenance": [
+            {
+              "fromUrl": "https://x.com/_lewtun",
+              "toUrl": "https://x.com/ramez",
+              "sourceUrl": "https://x.com/_lewtun/status/2124070395867169121",
+              "type": "quote",
+              "observedAt": "2026-11-21T19:07:15.738Z",
+              "publishedAt": "2026-11-21T09:20:20Z",
+              "context": "Tunstall explicitly praises the analysis and transparency argument. That positive quote does not validate the measurements or every claim."
+            }
+          ],
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-target-ramez.json",
+            "captureSha256": "00b4a066252b3f0e8c5ca6f14feec80b93991bd29f2ef527cdf325ad65fed614",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          }
+        },
+        {
+          "id": "lead-6a963705f80eaba3",
+          "url": "https://www.instagram.com/tldr_newsletter/",
+          "disposition": "deferred",
+          "reason": "Title-only Instagram HTML again provided no representative posts or meaningful profile body. No content quality or cadence conclusion.",
+          "nextAction": "Revisit when a substantive public feed becomes readable; do not promote from the page title.",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-queue-lead-6a963705f80eaba3.json",
+            "captureSha256": "22d30d600df222c671807a69055b0a08e1137da5b6083fa481036b0e151b3de1",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          },
+          "discoveryProvenance": []
+        },
+        {
+          "id": "lead-06011951fa7f2bae",
+          "url": "https://evalscience.org/2026fall-nyc/",
+          "disposition": "deferred",
+          "reason": "Revisited after the November20 event: homepage, event page and accepted-paper list inspected. The event page still says summary available after the symposium; inspected list provides titles/authors for12talks and62posters but no linked paper bodies. No completed research-outcome or full conference-coverage claim.",
+          "nextAction": "Revisit the event summary/recordings and Research & Commons outputs; inspect primary paper bodies before treating listed results as validated or promoting an original research publisher.",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-queue-lead-06011951fa7f2bae.json",
+            "captureSha256": "7bf3ce28b7fc2c21aca94a7cf3b6bd34c3f62b18c7eb675b511c918830355767",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          },
+          "discoveryProvenance": []
+        },
+        {
+          "id": "lead-08594d3fa8aad6ba",
+          "url": "https://today.ucsd.edu/story/uc-san-diego-launches-center-for-principled-agentic-intelligence",
+          "disposition": "deferred",
+          "reason": "October28 institutional launch article remains accessible and still describes a planned open-source agent evaluation testbed. No released testbed or center publication archive was established by this revisit.",
+          "nextAction": "Follow an explicit CPAi center/research entrypoint when published and verify a released testbed; keep the launch article as story evidence only.",
+          "provenance": {
+            "runId": "scan-20261121T190024Z-ed19e1",
+            "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/captures/curl-queue-lead-08594d3fa8aad6ba.json",
+            "captureSha256": "47653f9339c627d308ff0ef69b43708eea349fdd01a93113df369c15ad5a3b37",
+            "sourceResultPath": ".state/scan-20261121T190024Z-ed19e1/research/catalogue/bundle.json"
+          },
+          "discoveryProvenance": []
+        },
+        {
+          "id": "research-nov21-lean-community-blog-index",
+          "url": "https://leanprover-community.github.io/blog/",
+          "disposition": "added",
+          "reason": "Direct Lean and Mathlib community verification statements and technical notes add specialist primary evidence for AI-assisted mathematics; community endorsement is not independent execution by the Observatory.",
+          "discoveryProvenance": [
+            {
+              "fromUrl": "https://ai-tldr.dev/releases/lean-mathlib-riemann-hypothesis-proof-certified/",
+              "toUrl": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+              "type": "cited primary source",
+              "observedAt": "2026-11-21T19:08:28.623441Z",
+              "sourceUrl": "https://ai-tldr.dev/releases/lean-mathlib-riemann-hypothesis-proof-certified/",
+              "publishedAt": null,
+              "context": "Observed public link from the cited page to the primary statement or its recurring publisher index; publication authority is distinct from independent experimental replication."
+            },
+            {
+              "fromUrl": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+              "toUrl": "https://leanprover-community.github.io/blog/",
+              "type": "originating publisher index",
+              "observedAt": "2026-11-21T19:12:37.822872Z",
+              "sourceUrl": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+              "publishedAt": null,
+              "context": "Observed public link from the cited page to the primary statement or its recurring publisher index; publication authority is distinct from independent experimental replication."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

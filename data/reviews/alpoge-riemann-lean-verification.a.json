@@ -1,0 +1,35 @@
+{
+  "reportId": "alpoge-riemann-lean-verification",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 6,
+    "impact": 10,
+    "novelty": 10,
+    "maturity": 7,
+    "openness": 7
+  },
+  "rationale": {
+    "usefulness": "The verification chain provides a strong teaching and research-infrastructure example: statement matching, axiom audit, proof checking and explanation are separately inspectable. Direct builder use is narrower because the enormous artifact and unfinished exposition are not a ready educational or production component.",
+    "impact": "The captured Lean/Mathlib certification of an identified Riemann Hypothesis proof, together with Sutherland's detailed multi-checker record and Alpöge's attributed Claude collaboration, supports exceptional significance for AI-assisted scientific research. This rating concerns the documented achievement, not autonomous discovery, a general model success rate or a controlled capability benchmark.",
+    "novelty": "A certified artifact for this mathematical target, produced through an attributed human-model collaboration and accompanied by distinct statement/proof verification paths, is an exceptional documented result. The report correctly resists extending the verified Dirichlet GRH statements to every generalization.",
+    "maturity": "Named communities certify the target and proof; the MIT capture reports compilation, axiom audits, full-export acceptance by nanoda/current con-leche and compiled-module checking. That is unusually strong artifact validation, but some snapshot checks were still running, compatibility declines have specific meanings, exposition remains unfinished and the Observatory performed no independent checker run.",
+    "openness": "Public proof artifacts, exact target statements, hashes, checker revisions, commands and logs permit substantial inspection and possible reproduction. High resource demands, absent full collaboration records and an unverified unified proof-library licence constrain practical reproducibility and reuse."
+  },
+  "confidence": "medium",
+  "concerns": [
+    "No substantive publication blocker found for reporting the named communities' certification. This is documentary verification of their published account, not this reviewer's mathematical validation or proof execution.",
+    "The 13:55 UTC community statement and 12:55 UTC MIT snapshot are correctly kept separate. Running export/comparator stages and older checker compatibility declines must not be silently relabeled as passes or proof rejection.",
+    "Only RH and the enumerated Dirichlet L-function GRH scope are supported by the detailed record. Broader author expectations, autonomous-discovery attribution and a complete prose explanation remain unestablished.",
+    "Public artifacts do not establish a unified reuse licence. The report expressly discloses that limitation and the resource/build caveats.",
+    "The separate Masullo announcement and later concerns are attributed and not conflated with Alpöge's certified artifact.",
+    "Packet/current hashes, cited capture hashes, exact supporting passages and safe semantic HTML were checked. No proof download, build, kernel execution or local verification was performed. Same-model editorial agreement is not independent experimental validation."
+  ],
+  "reviewerId": "/root/nov30_astra_recovery_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-11-30T10:56:26.654116Z",
+  "rubricVersion": "1.0",
+  "reportHash": "f515f87dc92122683d766d4e13a2d2b6a18599306178cd1d4735f1ef467ee1ce",
+  "evidenceHash": "4072b83acefccdecffae229e0bee540de23f66f7a689fa7badd1b9c671ef0a46",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098"
+}

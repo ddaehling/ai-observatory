@@ -25325,5 +25325,2213 @@
     "limitations": [
       "Not a measured normal-speed viewer-rejection or production failure rate; no independent reproduction."
     ]
+  },
+  {
+    "claim_id": "nov21-tool-preview",
+    "claim": "Tool Retrieval was announced November 19; it is a preview on the Interactions API.",
+    "source_ids": [
+      "nov21-tool-retrieval-announcement"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-tool-retrieval-announcement",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+        "locator": "Article header and opening",
+        "passage": "Today we're launching Tool Retrieval in the Gemini API, available in preview in the",
+        "summary": "The announcement supplies the date and preview scope.",
+        "published_at": "2026-11-19",
+        "event_at": "2026-11-19",
+        "retrieved_at": "2026-11-21T19:06:22.128Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-article.json",
+        "captureSha256": "27108b780ce88b38f37606831a34a539b1f99b8f0c6e69646bf5034f1e4412c9",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-article.json",
+        "archive_sha256": "27108b780ce88b38f37606831a34a539b1f99b8f0c6e69646bf5034f1e4412c9"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-tool-interface",
+    "claim": "The documented integration requires v1beta and does not support generateContent.",
+    "source_ids": [
+      "nov21-tool-retrieval-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-tool-retrieval-docs",
+        "url": "https://aistudio.google.com/docs/tool-retrieval",
+        "locator": "Opening; Limitations",
+        "passage": "    - text: Supported on the Interactions API only (\n    - code: v1beta\n    - text: ).\n    - code: generateContent\n    - text: doesn't support tool retrieval.",
+        "summary": "The opening and Limitations section require v1beta and exclude generateContent. The preview contract can change.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:59.475Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "captureSha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "archive_sha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-tool-modes",
+    "claim": "Server retrieval keeps names and compact descriptions visible, loading schemas on demand; client retrieval delegates lookup to the application and adds a round trip.",
+    "source_ids": [
+      "nov21-tool-retrieval-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-tool-retrieval-docs",
+        "url": "https://aistudio.google.com/docs/tool-retrieval",
+        "locator": "Server-side; choosing mode; client-side",
+        "passage": "Client-side retrieval delegates search to your application.",
+        "summary": "The server path resolves search within a request. The client path returns declarations from an application registry. The two modes cannot be combined.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:59.475Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "captureSha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "archive_sha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26"
+      }
+    ],
+    "qualifiers": [
+      "One tool_search per request; defer_loading belongs to server mode.",
+      "Tool discovery does not replace execution-time authorization; that is an editorial application-design recommendation."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-tool-mcp",
+    "claim": "The API executes retrieved MCP tools remotely, while the application executes ordinary function calls.",
+    "source_ids": [
+      "nov21-tool-retrieval-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-tool-retrieval-docs",
+        "url": "https://aistudio.google.com/docs/tool-retrieval",
+        "locator": "Deferring remote MCP servers; Server response",
+        "passage": "When the model retrieves and calls a deferred MCP tool, the API executes it on the remote server and returns",
+        "summary": "MCP call and result steps come from remote execution. Ordinary function_call steps await application execution.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:59.475Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "captureSha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "archive_sha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-tool-multiturn",
+    "claim": "Applications must resend all tool declarations each turn and retain retrieval steps and signatures for stateless replay.",
+    "source_ids": [
+      "nov21-tool-retrieval-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-tool-retrieval-docs",
+        "url": "https://aistudio.google.com/docs/tool-retrieval",
+        "locator": "Multi-turn conversations; Stateless",
+        "passage": "The API doesn't persist tool declarations across turns. Pass your full",
+        "summary": "Missing search calls or signatures can produce 400 errors. Missing search results can silently drop schema context.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:59.475Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "captureSha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "archive_sha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26"
+      }
+    ],
+    "qualifiers": [
+      "SDK serialization must retain new step types.",
+      "Inspect function_call steps even when status is not requires_action."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-tool-persistent-schemas",
+    "claim": "Retrieved schemas remain in context for the rest of the conversation and cannot be unloaded.",
+    "source_ids": [
+      "nov21-tool-retrieval-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-tool-retrieval-docs",
+        "url": "https://aistudio.google.com/docs/tool-retrieval",
+        "locator": "Limitations",
+        "passage": "Loaded tools stay in context for the rest of the conversation and can't be unloaded.",
+        "summary": "A long conversation can accumulate many schemas. Deferral does not impose a fixed context cap.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:59.475Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "captureSha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "archive_sha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-tool-cost",
+    "claim": "There is no separate retrieval charge, but each server-side search adds an internal model call whose prompt tokens are billed.",
+    "source_ids": [
+      "nov21-tool-retrieval-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-tool-retrieval-docs",
+        "url": "https://aistudio.google.com/docs/tool-retrieval",
+        "locator": "Pricing and token usage",
+        "passage": "Each server-side search triggers an extra model call inside the request with the full context plus loaded schemas.",
+        "summary": "Prompt usage is reported in total_tool_use_tokens and billed at the input rate. Small libraries or long contexts may favor static loading.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:59.475Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "captureSha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "archive_sha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26"
+      }
+    ],
+    "qualifiers": [
+      "No measured savings or fixed percentage claimed.",
+      "Deferral can shrink a prompt below the minimum cacheable size."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-tool-support",
+    "claim": "The supported list contains Gemini 4 Carbon, Neon, Hydrogen and Argon, plus Gemini 3.8 Flash and 3.6 Flash.",
+    "source_ids": [
+      "nov21-tool-retrieval-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-tool-retrieval-docs",
+        "url": "https://aistudio.google.com/docs/tool-retrieval",
+        "locator": "Supported models; Common errors",
+        "passage": "  - list:\n    - link \"gemini-4-carbon\":\n      - /url: /docs/models/gemini-4-carbon\n      - code: gemini-4-carbon\n    - link \"gemini-4-neon\":\n      - /url: /docs/models/gemini-4-neon\n      - code: gemini-4-neon\n    - link \"gemini-4-hydrogen\":\n      - /url: /docs/models/gemini-4-hydrogen\n      - code: gemini-4-hydrogen\n    - link \"gemini-4-argon\":\n      - /url: /docs/models/gemini-4-argon\n      - code: gemini-4-argon\n    - link \"gemini-3.8-flash\":\n      - /url: /docs/models/gemini-3.8-flash\n      - code: gemini-3.8-flash\n    - link \"gemini-3.6-flash\":\n      - /url: /docs/models/gemini-3.6-flash\n      - code: gemini-3.6-flash",
+        "summary": "The six model links provide an explicit compatibility list. Unsupported targets return a deferred-loading error.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:59.475Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "captureSha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "archive_sha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-tool-errors",
+    "claim": "Unmatched server searches return text, explicit function references can bypass retrieval, and applications should inspect every response for calls.",
+    "source_ids": [
+      "nov21-tool-retrieval-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-tool-retrieval-docs",
+        "url": "https://aistudio.google.com/docs/tool-retrieval",
+        "locator": "Best practices; Limitations",
+        "passage": "A search query that matches no deferred tool produces a text response instead of a structured error.",
+        "summary": "Keep named or core functions loaded, preserve parameters, and handle no-match and later-turn outcomes explicitly.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:59.475Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "captureSha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/gemini-tool-retrieval-docs-repair.json",
+        "archive_sha256": "a18d4400c3513090b3d84790adffbf2e103ddd140e392c3bfe11f842caed7d26"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-genie-api-event",
+    "claim": "Google announced Genie 4 developer access through the Gemini API and AI Studio on November 19.",
+    "source_ids": [
+      "nov21-genie-api-announcement"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-genie-api-announcement",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/",
+        "locator": "Header; first paragraph",
+        "passage": "Genie 4 is now available for developers through the",
+        "summary": "API access follows the November 18 hosted release. Google says outputs include SynthID watermarking.",
+        "published_at": "2026-11-19",
+        "event_at": "2026-11-19",
+        "retrieved_at": "2026-11-21T19:06:22.636Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-api-article.json",
+        "captureSha256": "94e43f91b22b841c268deab9493f0491786575e6ded6da2f5f676fb2906a2f5a",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-api-article.json",
+        "archive_sha256": "94e43f91b22b841c268deab9493f0491786575e6ded6da2f5f676fb2906a2f5a"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-genie-hosted",
+    "claim": "Project Genie rollout covers eligible Ultra subscribers; Pro members can join a waitlist. Genie 3 additions have a separate scope.",
+    "source_ids": [
+      "nov21-genie-hosted-launch"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-genie-hosted-launch",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/",
+        "locator": "Try ProjectGenie; Discover new Genie3 capabilities",
+        "passage": "      - text: Eligible\n      - link \"Google AI Ultra\":\n        - /url: https://one.google.com/about/google-ai-plans/\n      - text: subscribers can\n      - link \"try the new Project Genie experience\":\n        - /url: https://labs.google/projectgenie\n      - text: starting today, and Google AI Pro members can join the waitlist on the same page.",
+        "summary": "The hosted agent and gallery orchestrate other models. Genie 3 receives three-minute runs, world chaining and panorama grounding. Genie 4 API has its own contract.",
+        "published_at": "2026-11-18",
+        "event_at": "2026-11-18",
+        "retrieved_at": "2026-11-21T19:06:46.145Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-launch.json",
+        "captureSha256": "75d36a0ddc682ecb70cd1fa24bfe83b7c2171561a85128e23945d220a7ef1861",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-launch.json",
+        "archive_sha256": "75d36a0ddc682ecb70cd1fa24bfe83b7c2171561a85128e23945d220a7ef1861"
+      }
+    ],
+    "qualifiers": [
+      "Announcement eligibility does not establish any particular user account access."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-genie-media",
+    "claim": "Genie 4 documents fixed 1280×720, 16:9, 24 fps video with 48 kHz stereo audio and text, image and keyboard inputs.",
+    "source_ids": [
+      "nov21-genie-api-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-genie-api-docs",
+        "url": "https://aistudio.google.com/docs/genie",
+        "locator": "Opening; Limitations",
+        "passage": "    - text: Output streams at\n    - code: 1280x720\n    - text: (\n    - code: 720p\n    - text: \",\"\n    - code: 16:9\n    - text: \",\"\n    - code: 24 fps",
+        "summary": "Frame rate and aspect ratio are fixed. The interface does not support live microphone or webcam input, function calling, Search grounding or structured output.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.762Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "captureSha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "archive_sha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27"
+      }
+    ],
+    "qualifiers": [
+      "Stream specification is documented, not measured."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-genie-controls",
+    "claim": "Google estimates native WASD and arrow responses at 0.2–0.5 seconds and text changes at 1–2 seconds. Extra accepted keys do not imply built-in game mechanics.",
+    "source_ids": [
+      "nov21-genie-api-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-genie-api-docs",
+        "url": "https://aistudio.google.com/docs/genie",
+        "locator": "Move/look; Steer world events; Limitations",
+        "passage": "    - strong: \"Two-speed responsiveness:\"\n    - text: Native\n    - code: WASD\n    - text: and arrow-key actions take effect within\n    - code: ~0.2-0.5s\n    - text: \", whereas mid-session text\"\n    - code: input\n    - text: prompts pass through world planning and take\n    - code: ~1-2s\n    - text: to appear on screen.",
+        "summary": "Native movement differs from client-mapped text actions. Additional key values do not implement built-in jump or interaction behavior.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.762Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "captureSha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "archive_sha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27"
+      }
+    ],
+    "qualifiers": [
+      "Latency depends on network and region.",
+      "No response-time benchmark run."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-genie-lifecycle",
+    "claim": "Applications must explicitly complete or cancel a session. Disconnecting or detaching is not a billing stop or supported pause.",
+    "source_ids": [
+      "nov21-genie-api-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-genie-api-docs",
+        "url": "https://aistudio.google.com/docs/genie",
+        "locator": "End vs.detach session",
+        "passage": "    - code: await session.complete()\n    - text: \": Sends\"\n    - code: interaction.complete\n    - text: \", stops server-side world generation and token billing, and emits a terminal\"\n    - code: interaction.completed",
+        "summary": "complete sends interaction.complete, stops generation and billing, and emits a terminal completion event. cancel aborts. detach disconnects without explicitly completing the server interaction.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.762Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "captureSha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "archive_sha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27"
+      }
+    ],
+    "qualifiers": [
+      "Session resumption is unsupported.",
+      "Cleanup and recovery recommendations are editorial implementation proposals."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-genie-auth-transport",
+    "claim": "Browser apps can use interaction-scoped ephemeral tokens, WebRTC media or WebSocket JPEG and PCM delivery.",
+    "source_ids": [
+      "nov21-genie-api-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-genie-api-docs",
+        "url": "https://aistudio.google.com/docs/genie",
+        "locator": "Authentication; transports; decoding",
+        "passage": "Never embed a long-lived",
+        "summary": "The backend creates the interaction and token. Long-lived API keys must remain on the server. WebSocket delivery requires decoding, ordering and audio scheduling.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.762Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "captureSha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "archive_sha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Documentation only; no SDK installed or transport tested."
+    ]
+  },
+  {
+    "claim_id": "nov21-genie-image-limit",
+    "claim": "The guide recommends WebRTC JPEG seeds under 48 KB before base64 encoding because control messages are limited to 64 KB.",
+    "source_ids": [
+      "nov21-genie-api-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-genie-api-docs",
+        "url": "https://aistudio.google.com/docs/genie",
+        "locator": "Initialize world; transports",
+        "passage": "- code: 65,536",
+        "summary": "Landscape seeds and compressed JPEGs are recommended. Larger image payloads can use WebSocket delivery.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.762Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "captureSha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "archive_sha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-genie-time-cost",
+    "claim": "The paid API overview documents 240 video tokens per frame, 5,760 tokens per second and approximately $0.10 per second with stereo audio included.",
+    "source_ids": [
+      "nov21-genie-api-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-genie-api-docs",
+        "url": "https://aistudio.google.com/docs/genie",
+        "locator": "Opening paidtiernotice",
+        "passage": "- code: ~$0.10/sec",
+        "summary": "Using that rounded output-only rate gives editorial estimates of $3 for 30 seconds, $6 for 60 seconds, or $30 for ten 30-second attempts.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.762Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "captureSha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "archive_sha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27"
+      }
+    ],
+    "qualifiers": [
+      "Observed November 21; other input and text charges, infrastructure and retries are excluded.",
+      "Planning estimate, not an invoice or an exact price quote."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-genie-continuity",
+    "claim": "Genie 4 uses a rolling temporal window with a 120-second cap; off-screen objects, text and counts can drift.",
+    "source_ids": [
+      "nov21-genie-api-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-genie-api-docs",
+        "url": "https://aistudio.google.com/docs/genie",
+        "locator": "Limitations",
+        "passage": "    - text: Genie 4 simulates frames over a rolling temporal window rather than maintaining a persistent 3D scene graph. Looking away from an object (\n    - code: 8+ seconds\n    - text: ) or turning\n    - code: 360 degrees\n    - text: can cause landmarks, doors, or buttons to shift or reset, and visual stability may degrade past\n    - code: 60-90 seconds\n    - text: (hard cap\n    - code: 120 seconds",
+        "summary": "Looking away for eight or more seconds or turning 360 degrees can shift or reset landmarks. Stability may degrade after 60–90 seconds. The stream is not persistent 3D geometry or verified physics.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.762Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "captureSha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "archive_sha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27"
+      }
+    ],
+    "qualifiers": [
+      "Vendor-described limits; not independently measured."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-genie-region",
+    "claim": "The documentation specifies serving from the United States, Western Europe and Japan, and warns about regional steering latency.",
+    "source_ids": [
+      "nov21-genie-api-docs"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-genie-api-docs",
+        "url": "https://aistudio.google.com/docs/genie",
+        "locator": "Regionalservingnotice;Limitations",
+        "passage": "Genie 4 serves from data centers in the United States, Western Europe, and Japan.",
+        "summary": "Testing the target network is an editorial recommendation. The documented optimal round-trip latency below 150 ms is not a service commitment or an observed benchmark.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.762Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "captureSha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-docs-repair.json",
+        "archive_sha256": "f4428c6b1db72c4d8531a6cf34d14b8e40acee0328e4916150bb055441c1be27"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-genie-prompts",
+    "claim": "Google’s prompt guide describes bounded visible cause and effect, landscape seeds, and short scenes that keep important objects in view.",
+    "source_ids": [
+      "nov21-genie-prompting"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-genie-prompting",
+        "url": "https://aistudio.google.com/docs/genie-prompting",
+        "locator": "Five testedpatterns",
+        "passage": "Five tested patterns for interactive worlds",
+        "summary": "Those patterns inform proposed creative and educational pilots. Google’s testing claims were not replicated.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:30.416Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-prompting.json",
+        "captureSha256": "83ca8afb718b6e0d4993888ca00dab7cc473175edd56044b5d07f2816645d94d",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/official/genie4-prompting.json",
+        "archive_sha256": "83ca8afb718b6e0d4993888ca00dab7cc473175edd56044b5d07f2816645d94d"
+      }
+    ],
+    "qualifiers": [
+      "Report examples are editorial proposals, not executed workflows."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Primary vendor documentation; no native API validation performed."
+    ]
+  },
+  {
+    "claim_id": "nov21-inkling-release",
+    "claim": "Thinking Machines explicitly announced Inkling 2 Mini on November 20, 2026.",
+    "source_ids": [
+      "nov21-inkling-mini-blog"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-inkling-mini-blog",
+        "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+        "locator": "Heading and opening",
+        "passage": "Nov 20, 2026",
+        "summary": "Thinking Machines explicitly announced Inkling 2 Mini on November 20, 2026.",
+        "published_at": "2026-11-20",
+        "event_at": "2026-11-20",
+        "retrieved_at": "2026-11-21T19:08:00.687031Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-blog.txt",
+        "captureSha256": "3f59e6235d69c8efe9c20b0563e2f824ece676d6ccc717c48e21b7f84304994a",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-blog.txt",
+        "archive_sha256": "3f59e6235d69c8efe9c20b0563e2f824ece676d6ccc717c48e21b7f84304994a",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-blog.html",
+        "originalCaptureSha256": "e1854daa015f0848b3188cdf3babac697ee5a928edd6560981dff1c1c51ef76b"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Thinking Machines and runtime maintainers",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-inkling-architecture",
+    "claim": "The model has 26.4B physical parameters, 3.4B active, and 5.4B weight activations per token when looping is counted.",
+    "source_ids": [
+      "nov21-inkling-mini-blog"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-inkling-mini-blog",
+        "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+        "locator": "Opening architecture description",
+        "passage": "26.4B total parameters, 3.4B active, and 5.4B weight activations per token",
+        "summary": "The model has 26.4B physical parameters, 3.4B active, and 5.4B weight activations per token when looping is counted.",
+        "published_at": "2026-11-20",
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.687031Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-blog.txt",
+        "captureSha256": "3f59e6235d69c8efe9c20b0563e2f824ece676d6ccc717c48e21b7f84304994a",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-blog.txt",
+        "archive_sha256": "3f59e6235d69c8efe9c20b0563e2f824ece676d6ccc717c48e21b7f84304994a",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-blog.html",
+        "originalCaptureSha256": "e1854daa015f0848b3188cdf3babac697ee5a928edd6560981dff1c1c51ef76b"
+      }
+    ],
+    "qualifiers": [
+      "The vLLM recipe rounds active parameters to 3.5B; use the originating card/blog values."
+    ],
+    "contradicts": [],
+    "source_family": "Thinking Machines and runtime maintainers",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-inkling-weights-hardware",
+    "claim": "The card describes an approximately 20GB mixed NVFP4/MXFP8 checkpoint and Apple silicon with at least 32GB memory, or recommends 32GB VRAM on other GPUs.",
+    "source_ids": [
+      "nov21-inkling-mini-card"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-inkling-mini-card",
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+        "locator": "Getting started / Required hardware",
+        "passage": "Apple silicon devices with 32GB or more memory",
+        "summary": "The card describes an approximately 20GB mixed NVFP4/MXFP8 checkpoint and Apple silicon with at least 32GB memory, or recommends 32GB VRAM on other GPUs.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.686183Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-card.txt",
+        "captureSha256": "f9b97812edb7faf212a8983a8c0645d46f6a4b9c39750e3e422e854a28fdb527",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-card.txt",
+        "archive_sha256": "f9b97812edb7faf212a8983a8c0645d46f6a4b9c39750e3e422e854a28fdb527",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-card.html",
+        "originalCaptureSha256": "5d5b3dd6103809fc6fba74e4862f1fd5d88d7778b62dcf9dbc7f51e5e174d2eb"
+      }
+    ],
+    "qualifiers": [
+      "Checkpoint size is not total runtime memory; 1M context not guaranteed on this hardware."
+    ],
+    "contradicts": [],
+    "source_family": "Thinking Machines and runtime maintainers",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-inkling-io",
+    "claim": "Inkling 2 Mini accepts text and images and outputs text, with architectural context up to 1M tokens.",
+    "source_ids": [
+      "nov21-inkling-mini-card"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-inkling-mini-card",
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+        "locator": "Model properties",
+        "passage": "Inkling 2 Mini supports a context window of up to 1M tokens.",
+        "summary": "Inkling 2 Mini accepts text and images and outputs text, with architectural context up to 1M tokens.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.686183Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-card.txt",
+        "captureSha256": "f9b97812edb7faf212a8983a8c0645d46f6a4b9c39750e3e422e854a28fdb527",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-card.txt",
+        "archive_sha256": "f9b97812edb7faf212a8983a8c0645d46f6a4b9c39750e3e422e854a28fdb527",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-card.html",
+        "originalCaptureSha256": "5d5b3dd6103809fc6fba74e4862f1fd5d88d7778b62dcf9dbc7f51e5e174d2eb"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Thinking Machines and runtime maintainers",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-inkling-runtime",
+    "claim": "The vLLM recipe requires a model-specific image until support enters a release and caps H100/DGX Spark context at 262144 tokens.",
+    "source_ids": [
+      "nov21-inkling-mini-vllm"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-inkling-mini-vllm",
+        "url": "https://recipes.vllm.ai/thinkingmachines/Inkling-2-Mini",
+        "locator": "Runtime and Configurations",
+        "passage": "Use the vllm/vllm-openai:inkling-2-mini image until Inkling 2 Mini support is in a vLLM release.",
+        "summary": "The vLLM recipe requires a model-specific image until support enters a release and caps H100/DGX Spark context at 262144 tokens.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.687991Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-vllm.txt",
+        "captureSha256": "34348f25536c61628e6a8e89cb8a8b4f0f8bf275a318c266a5199c8dd3296918",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-vllm.txt",
+        "archive_sha256": "34348f25536c61628e6a8e89cb8a8b4f0f8bf275a318c266a5199c8dd3296918",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-vllm.html",
+        "originalCaptureSha256": "8a3d28185f50f50176183429aee143cef23c87173f20a944fe4d0a6cd5222f61"
+      }
+    ],
+    "qualifiers": [
+      "Recipe dated 2026-11-20; 0.35.0+nightly badge alone is not released-wheel availability."
+    ],
+    "contradicts": [],
+    "source_family": "Thinking Machines and runtime maintainers",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-inkling-cache",
+    "claim": "Repeated loop passes each retain KV and convolution state, so weight sharing does not eliminate context memory.",
+    "source_ids": [
+      "nov21-inkling-mini-hf"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-inkling-mini-hf",
+        "url": "https://huggingface.co/blog/inkling2mini",
+        "locator": "Architecture",
+        "passage": "each visit keeps its own KV and short-convolution state.",
+        "summary": "Repeated loop passes each retain KV and convolution state, so weight sharing does not eliminate context memory.",
+        "published_at": "2026-11-20",
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.687386Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-hf.txt",
+        "captureSha256": "9fd4c7403c1d628d520b07426d822cd22a3d10aabeed7c13d96b7164619028f3",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-hf.txt",
+        "archive_sha256": "9fd4c7403c1d628d520b07426d822cd22a3d10aabeed7c13d96b7164619028f3",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-hf.html",
+        "originalCaptureSha256": "af3284c467ddf8f8779b2ececbef484558bb395513378e497ee8bb42078a8dc5"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Thinking Machines and runtime maintainers",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-inkling-variable",
+    "claim": "A separate research checkpoint supports configurable loop passes; the main Inkling Mini model uses fixed looping.",
+    "source_ids": [
+      "nov21-inkling-mini-hf"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-inkling-mini-hf",
+        "url": "https://huggingface.co/blog/inkling2mini",
+        "locator": "Inference support / Variable loop",
+        "passage": "model_id = \"thinkingmachines/TML-d24-varloop-research\"",
+        "summary": "A separate research checkpoint supports configurable loop passes; the main Inkling Mini model uses fixed looping.",
+        "published_at": "2026-11-20",
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.687386Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-hf.txt",
+        "captureSha256": "9fd4c7403c1d628d520b07426d822cd22a3d10aabeed7c13d96b7164619028f3",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-hf.txt",
+        "archive_sha256": "9fd4c7403c1d628d520b07426d822cd22a3d10aabeed7c13d96b7164619028f3",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-hf.html",
+        "originalCaptureSha256": "af3284c467ddf8f8779b2ececbef484558bb395513378e497ee8bb42078a8dc5"
+      }
+    ],
+    "qualifiers": [
+      "Do not apply variable-loop performance claims to standard checkpoint."
+    ],
+    "contradicts": [],
+    "source_family": "Thinking Machines and runtime maintainers",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-inkling-failures",
+    "claim": "The originating model card warns of repetitive reasoning and destructive or inaccurately reported tool actions.",
+    "source_ids": [
+      "nov21-inkling-mini-card"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-inkling-mini-card",
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+        "locator": "Bias, risks and limitations",
+        "passage": "We recommend setting limits on output tokens and agent turns.",
+        "summary": "The originating model card warns of repetitive reasoning and destructive or inaccurately reported tool actions.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.686183Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-card.txt",
+        "captureSha256": "f9b97812edb7faf212a8983a8c0645d46f6a4b9c39750e3e422e854a28fdb527",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-card.txt",
+        "archive_sha256": "f9b97812edb7faf212a8983a8c0645d46f6a4b9c39750e3e422e854a28fdb527",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-card.html",
+        "originalCaptureSha256": "5d5b3dd6103809fc6fba74e4862f1fd5d88d7778b62dcf9dbc7f51e5e174d2eb"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Thinking Machines and runtime maintainers",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-inkling-aup",
+    "claim": "The card labels the release Apache 2.0 and separately links an AUP whose text asserts conditions on model use and deployment.",
+    "source_ids": [
+      "nov21-inkling-aup"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-inkling-aup",
+        "url": "https://thinkingmachines.ai/model-acceptable-use-policy/",
+        "locator": "Opening and Disclosure",
+        "passage": "you agree to be bound by this Model AUP",
+        "summary": "The card labels the release Apache 2.0 and separately links an AUP whose text asserts conditions on model use and deployment.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:34.967253Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-aup.txt",
+        "captureSha256": "3f82086f8b6cb91a3505885ba45db92beff86c77f1c4f432fd66cc45bea20a11",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-aup.txt",
+        "archive_sha256": "3f82086f8b6cb91a3505885ba45db92beff86c77f1c4f432fd66cc45bea20a11",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-aup.html",
+        "originalCaptureSha256": "1b5b7b12a6826238c1c82e21dd01574d6a095bff3293f01d3cfb900f596e20bf"
+      }
+    ],
+    "qualifiers": [
+      "No legal reconciliation of Apache 2.0 and AUP is asserted; linked requirements must remain visible."
+    ],
+    "contradicts": [],
+    "source_family": "Thinking Machines and runtime maintainers",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-fastframes-date",
+    "claim": "The FastFrames paper was submitted November 17, while the hub public-release commit is dated November 20.",
+    "source_ids": [
+      "nov21-fastframes-paper"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-fastframes-paper",
+        "url": "https://arxiv.org/abs/2611.23226",
+        "locator": "Submission history",
+        "passage": "Tue, 17 Nov 2026 18:59:13 UTC",
+        "summary": "The FastFrames paper was submitted November 17, while the hub public-release commit is dated November 20.",
+        "published_at": "2026-11-17",
+        "event_at": "2026-11-17",
+        "retrieved_at": "2026-11-21T19:07:35.843811Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-paper.txt",
+        "captureSha256": "e3d6912d46b498d2f3a91b6f6dd73a49cf42de157e9d657bf784f2699ad5f147",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-paper.txt",
+        "archive_sha256": "e3d6912d46b498d2f3a91b6f6dd73a49cf42de157e9d657bf784f2699ad5f147",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-paper.html",
+        "originalCaptureSha256": "e66222abb0ce586a41392e6dffdd69db8c1bbb4b3fa743d4a8c4a544dd00ba7d"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Apple FastFrames",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-fastframes-release",
+    "claim": "The official model hub commit labeled Public release has HTML datetime 2026-11-20T02:22:20.",
+    "source_ids": [
+      "nov21-fastframes-commit"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-fastframes-commit",
+        "url": "https://huggingface.co/apple/FastFrames-L/commit/d18ec5f054bb03f6b8e561a63d52af3142b5b81d",
+        "locator": "Commit header and time element",
+        "passage": "Public release",
+        "summary": "The official model hub commit labeled Public release has HTML datetime 2026-11-20T02:22:20.",
+        "published_at": "2026-11-20",
+        "event_at": "2026-11-20",
+        "retrieved_at": "2026-11-21T19:08:33.072497Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-commit.txt",
+        "captureSha256": "5b5ca08b5dca8b8d3ab9d765f7ccb59a26d954d2949d818b787815d896e84d5b",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-commit.txt",
+        "archive_sha256": "5b5ca08b5dca8b8d3ab9d765f7ccb59a26d954d2949d818b787815d896e84d5b",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-commit.html",
+        "originalCaptureSha256": "06e80298cd04c8d702ca50596e032ddcbc09e32f8996be2b1ddf249868585b25"
+      }
+    ],
+    "qualifiers": [
+      "Exact datetime is retained in HTML; timezone not explicit in datetime value, so report uses date only."
+    ],
+    "contradicts": [],
+    "source_family": "Apple FastFrames",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-fastframes-size",
+    "claim": "FastFrames-S and L are 1.3B and 14B autoregressive two-step diffusion models for 480p generation.",
+    "source_ids": [
+      "nov21-fastframes-card"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-fastframes-card",
+        "url": "https://huggingface.co/apple/FastFrames-L",
+        "locator": "Opening",
+        "passage": "autoregressive, two-step video diffusion models that generate 480p video",
+        "summary": "FastFrames-S and L are 1.3B and 14B autoregressive two-step diffusion models for 480p generation.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:01.338903Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-card.txt",
+        "captureSha256": "5e6a1b8b7e9228175d1bd9dca121b26bd6c5ebbc5cbf2ca70f1ed8aa1cb7b474",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-card.txt",
+        "archive_sha256": "5e6a1b8b7e9228175d1bd9dca121b26bd6c5ebbc5cbf2ca70f1ed8aa1cb7b474",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-card.html",
+        "originalCaptureSha256": "6b3cd15bbcbc02c787cfc8c213be49b34f758f685da871376ca5bacdea5f623c"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Apple FastFrames",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-fastframes-timing",
+    "claim": "Reported FastFrames-S latency is 36ms on one B200 and FastFrames-L is 45ms on eight B200s.",
+    "source_ids": [
+      "nov21-fastframes-paper"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-fastframes-paper",
+        "url": "https://arxiv.org/abs/2611.23226",
+        "locator": "Abstract",
+        "passage": "on an 8x B200 GPU node",
+        "summary": "Reported FastFrames-S latency is 36ms on one B200 and FastFrames-L is 45ms on eight B200s.",
+        "published_at": "2026-11-17",
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:35.843811Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-paper.txt",
+        "captureSha256": "e3d6912d46b498d2f3a91b6f6dd73a49cf42de157e9d657bf784f2699ad5f147",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-paper.txt",
+        "archive_sha256": "e3d6912d46b498d2f3a91b6f6dd73a49cf42de157e9d657bf784f2699ad5f147",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-paper.html",
+        "originalCaptureSha256": "e66222abb0ce586a41392e6dffdd69db8c1bbb4b3fa743d4a8c4a544dd00ba7d"
+      }
+    ],
+    "qualifiers": [
+      "Author results; L one-GPU documented latency 158ms."
+    ],
+    "contradicts": [],
+    "source_family": "Apple FastFrames",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-fastframes-unit",
+    "claim": "The documented latency is warm steady-state component-median sum per latent frame, excluding text encoding, transfer and display; each latent frame produces four RGB frames.",
+    "source_ids": [
+      "nov21-fastframes-inference"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-fastframes-inference",
+        "url": "https://github.com/apple-aiml-research/ml-fastframes/blob/main/docs/inference.md",
+        "locator": "Latency profiling / measurement protocol",
+        "passage": "Step latency sums component medians and excludes text encoding, host\ntransfer and display.",
+        "summary": "The documented latency is warm steady-state component-median sum per latent frame, excluding text encoding, transfer and display; each latent frame produces four RGB frames.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:35.390927Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-inference.txt",
+        "captureSha256": "68d7c614010cb5fb615f86671f4e065870130bb322f8717fd41fcf1a651df152",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-inference.txt",
+        "archive_sha256": "68d7c614010cb5fb615f86671f4e065870130bb322f8717fd41fcf1a651df152",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-inference.html",
+        "originalCaptureSha256": "82e60399172800db36a02b6489e4702a14e3cd2d9fc829f193813510f6326f58"
+      }
+    ],
+    "qualifiers": [
+      "Batch 1, BF16/TF32, full 21-latent-frame cache, B200 targets."
+    ],
+    "contradicts": [],
+    "source_family": "Apple FastFrames",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-fastframes-output",
+    "claim": "Text-to-video generation writes 832×480 H.264 MP4 with 81 frames at 16fps.",
+    "source_ids": [
+      "nov21-fastframes-inference"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-fastframes-inference",
+        "url": "https://github.com/apple-aiml-research/ml-fastframes/blob/main/docs/inference.md",
+        "locator": "Generation / Single prompts and batches",
+        "passage": "Both produce 832 × 480 H.264 MP4s, with 81 frames at 16 fps.",
+        "summary": "Text-to-video generation writes 832×480 H.264 MP4 with 81 frames at 16fps.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:35.390927Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-inference.txt",
+        "captureSha256": "68d7c614010cb5fb615f86671f4e065870130bb322f8717fd41fcf1a651df152",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-inference.txt",
+        "archive_sha256": "68d7c614010cb5fb615f86671f4e065870130bb322f8717fd41fcf1a651df152",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-inference.html",
+        "originalCaptureSha256": "82e60399172800db36a02b6489e4702a14e3cd2d9fc829f193813510f6326f58"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Apple FastFrames",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-fastframes-install",
+    "claim": "The documented setup requires Linux x86-64, NVIDIA GPU, CUDA12.8-compatible driver, and variant-specific plus Wan dependencies.",
+    "source_ids": [
+      "nov21-fastframes-install"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-fastframes-install",
+        "url": "https://github.com/apple-aiml-research/ml-fastframes/blob/main/docs/installation.md",
+        "locator": "Installation and checkpoints",
+        "passage": "Use Linux x86-64 with an NVIDIA GPU and a CUDA 12.8-compatible driver.",
+        "summary": "The documented setup requires Linux x86-64, NVIDIA GPU, CUDA12.8-compatible driver, and variant-specific plus Wan dependencies.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:35.153754Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-install.txt",
+        "captureSha256": "890d2a23dc899882f9af0d585b027c8bbadef8dd5653367d4ccb3b2609c964d5",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-install.txt",
+        "archive_sha256": "890d2a23dc899882f9af0d585b027c8bbadef8dd5653367d4ccb3b2609c964d5",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-install.html",
+        "originalCaptureSha256": "0e98b94c2164ec5cbabf7ad4d2e86fdd58d875760c95a2030b95b6505457d2ef"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Apple FastFrames",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-fastframes-license",
+    "claim": "The downloaded L weights are restricted to noncommercial scientific research and academic development; product development and commercial services are excluded.",
+    "source_ids": [
+      "nov21-fastframes-weight-license"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-fastframes-weight-license",
+        "url": "https://huggingface.co/apple/FastFrames-L/blob/main/LICENSE",
+        "locator": "License Scope",
+        "passage": "product development or use in any commercial product or service.",
+        "summary": "The downloaded L weights are restricted to noncommercial scientific research and academic development; product development and commercial services are excluded.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:33.071832Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-weight-license.txt",
+        "captureSha256": "ef44b6e618551db8172f89749c9b57149d13c0b5d5d4ccd880c45732b9e6fee2",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-weight-license.txt",
+        "archive_sha256": "ef44b6e618551db8172f89749c9b57149d13c0b5d5d4ccd880c45732b9e6fee2",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-weight-license.html",
+        "originalCaptureSha256": "9e8148e6d343708e677c8f9e52c44ab9c7807471d8c941a4afd34066ac066dda"
+      }
+    ],
+    "qualifiers": [
+      "The separate code license is not permission to deploy the research weights commercially."
+    ],
+    "contradicts": [],
+    "source_family": "Apple FastFrames",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-fastframes-lingbot",
+    "claim": "The separate LingBot application is single-controller, binds to localhost by default and has no authentication for LAN exposure.",
+    "source_ids": [
+      "nov21-fastframes-lingbot"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-fastframes-lingbot",
+        "url": "https://github.com/apple-aiml-research/ml-fastframes/blob/main/docs/lingbot.md",
+        "locator": "Interactive demo",
+        "passage": "since there is no authentication.",
+        "summary": "The separate LingBot application is single-controller, binds to localhost by default and has no authentication for LAN exposure.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:33.072742Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-lingbot.txt",
+        "captureSha256": "7281252d0727e85623d6b1dac820ae2b53f13e0b6700d55c9c92f0178aed1f67",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-lingbot.txt",
+        "archive_sha256": "7281252d0727e85623d6b1dac820ae2b53f13e0b6700d55c9c92f0178aed1f67",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-lingbot.html",
+        "originalCaptureSha256": "cde59f313abd7c3c92887f3a2e3a4fa20918fde6fb855c2558e36fcedf5fafe6"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Apple FastFrames",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-fastframes-vram",
+    "claim": "The documented LingBot 1.3B demo observed 44.8GiB peak on one B200, with several minutes of first-start compilation.",
+    "source_ids": [
+      "nov21-fastframes-lingbot"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-fastframes-lingbot",
+        "url": "https://github.com/apple-aiml-research/ml-fastframes/blob/main/docs/lingbot.md",
+        "locator": "Interactive demo / memory",
+        "passage": "Observed peak device memory on B200 was 44.8 GiB for one GPU",
+        "summary": "The documented LingBot 1.3B demo observed 44.8GiB peak on one B200, with several minutes of first-start compilation.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:33.072742Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-lingbot.txt",
+        "captureSha256": "7281252d0727e85623d6b1dac820ae2b53f13e0b6700d55c9c92f0178aed1f67",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-lingbot.txt",
+        "archive_sha256": "7281252d0727e85623d6b1dac820ae2b53f13e0b6700d55c9c92f0178aed1f67",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-lingbot.html",
+        "originalCaptureSha256": "cde59f313abd7c3c92887f3a2e3a4fa20918fde6fb855c2558e36fcedf5fafe6"
+      }
+    ],
+    "qualifiers": [
+      "This is a LingBot demo measurement, not a minimum for FastFrames-S or L."
+    ],
+    "contradicts": [],
+    "source_family": "Apple FastFrames",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-fastframes-lingbot-timing",
+    "claim": "LingBot action chunks differ from T2V latent-frame steps and its 50fps browser playback differs from the 16fps model timeline.",
+    "source_ids": [
+      "nov21-fastframes-lingbot"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-fastframes-lingbot",
+        "url": "https://github.com/apple-aiml-research/ml-fastframes/blob/main/docs/lingbot.md",
+        "locator": "Interactive demo",
+        "passage": "Its 50-fps playback rate is independent of the model's 16-fps video timeline.",
+        "summary": "LingBot action chunks differ from T2V latent-frame steps and its 50fps browser playback differs from the 16fps model timeline.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:33.072742Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-lingbot.txt",
+        "captureSha256": "7281252d0727e85623d6b1dac820ae2b53f13e0b6700d55c9c92f0178aed1f67",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-lingbot.txt",
+        "archive_sha256": "7281252d0727e85623d6b1dac820ae2b53f13e0b6700d55c9c92f0178aed1f67",
+        "originalCapturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-lingbot.html",
+        "originalCaptureSha256": "cde59f313abd7c3c92887f3a2e3a4fa20918fde6fb855c2558e36fcedf5fafe6"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Apple FastFrames",
+    "status": "candidate",
+    "limitations": [
+      "Documentary inspection; no model installation, output generation or independent benchmark reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-inkling-effort",
+    "claim": "Hugging Face documents high as default reasoning effort; model-card minimum does not fully disable reasoning.",
+    "source_ids": [
+      "nov21-inkling-mini-hf"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-inkling-mini-hf",
+        "url": "https://huggingface.co/blog/inkling2mini",
+        "locator": "Reasoning effort",
+        "passage": "The default is high (0.9).",
+        "summary": "Hugging Face documents high as default reasoning effort; model-card minimum does not fully disable reasoning.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.687386Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-hf.txt",
+        "captureSha256": "9fd4c7403c1d628d520b07426d822cd22a3d10aabeed7c13d96b7164619028f3",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-hf.txt",
+        "archive_sha256": "9fd4c7403c1d628d520b07426d822cd22a3d10aabeed7c13d96b7164619028f3"
+      }
+    ],
+    "qualifiers": [
+      "Named none/minimum does not eliminate fixed layer-loop computation."
+    ],
+    "contradicts": [],
+    "source_family": "Primary model/runtime documentation",
+    "status": "candidate",
+    "limitations": [
+      "No independent execution or reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-inkling-deepswe",
+    "claim": "Originating table reports 48.2% DeepSWE v1.1 for Inkling versus42.2% for Qwen3.8-27B under listed harness.",
+    "source_ids": [
+      "nov21-inkling-mini-blog"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-inkling-mini-blog",
+        "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+        "locator": "Benchmark table / DeepSWE v1.1",
+        "passage": "DeepSWE v1.1mini-swe-agent v2.4.648.2%",
+        "summary": "Originating table reports 48.2% DeepSWE v1.1 for Inkling versus42.2% for Qwen3.8-27B under listed harness.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:00.687031Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-blog.txt",
+        "captureSha256": "3f59e6235d69c8efe9c20b0563e2f824ece676d6ccc717c48e21b7f84304994a",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-inkling-mini-blog.txt",
+        "archive_sha256": "3f59e6235d69c8efe9c20b0563e2f824ece676d6ccc717c48e21b7f84304994a"
+      }
+    ],
+    "qualifiers": [
+      "Vendor-published figures; full row in archived table retains comparator42.2%."
+    ],
+    "contradicts": [],
+    "source_family": "Primary model/runtime documentation",
+    "status": "candidate",
+    "limitations": [
+      "No independent execution or reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-fastframes-vbench",
+    "claim": "Repository reports VBench total84.23 for S,84.44 for L and84.11 for Causal Forcing++, under a documented modified/pinned scorer.",
+    "source_ids": [
+      "nov21-fastframes-inference"
+    ],
+    "support": [
+      {
+        "source_id": "nov21-fastframes-inference",
+        "url": "https://github.com/apple-aiml-research/ml-fastframes/blob/main/docs/inference.md",
+        "locator": "Results Table1",
+        "passage": "FastFrames-S\n84.23\n85.30\n79.92\nFastFrames-L\n84.44",
+        "summary": "Repository reports VBench total84.23 for S,84.44 for L and84.11 for Causal Forcing++, under a documented modified/pinned scorer.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:35.390927Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-inference.txt",
+        "captureSha256": "68d7c614010cb5fb615f86671f4e065870130bb322f8717fd41fcf1a651df152",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/repos/captures/nov21-fastframes-inference.txt",
+        "archive_sha256": "68d7c614010cb5fb615f86671f4e065870130bb322f8717fd41fcf1a651df152"
+      }
+    ],
+    "qualifiers": [
+      "Author-reported evaluation; all raw columns and protocol in captured source."
+    ],
+    "contradicts": [],
+    "source_family": "Primary model/runtime documentation",
+    "status": "candidate",
+    "limitations": [
+      "No independent execution or reproduction."
+    ]
+  },
+  {
+    "claim_id": "nov21-gradium-release",
+    "claim": "Gradium announced its hosted MCP beta on November 19 2026 with account-based access and voice/speech operations.",
+    "source_ids": [
+      "research-nov21-gradium-mcp-announcement"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-gradium-mcp-announcement",
+        "url": "https://gradium.ai/blog/gradium-mcp-beta",
+        "locator": "Article heading, date and opening paragraph",
+        "passage": "The Gradium MCP is available today in beta at",
+        "summary": "Gradium announced its hosted MCP beta on November 19 2026 with account-based access and voice/speech operations.",
+        "published_at": "2026-11-19",
+        "event_at": "2026-11-19",
+        "retrieved_at": "2026-11-21T19:07:41.796205Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-announcement.txt",
+        "captureSha256": "74f330dd039871f2d53539e5b4bd9ecf988842e081ce960ac8bc23e168d95615",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-announcement.txt",
+        "archive_sha256": "74f330dd039871f2d53539e5b4bd9ecf988842e081ce960ac8bc23e168d95615"
+      }
+    ],
+    "qualifiers": [
+      "No sign-in, installation or live call performed."
+    ],
+    "contradicts": [],
+    "source_family": "Gradium",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-gradium-paid-generation",
+    "claim": "The four tools cover catalogue browsing, one-voice details, speech generation and credits; speech costs one credit per character, and auditions consume credits.",
+    "source_ids": [
+      "research-nov21-gradium-mcp-announcement"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-gradium-mcp-announcement",
+        "url": "https://gradium.ai/blog/gradium-mcp-beta",
+        "locator": "What the Gradium MCP does; pricing FAQ",
+        "passage": "Auditioning a voice means generating audio with it, so auditions use credits too.",
+        "summary": "The four tools cover catalogue browsing, one-voice details, speech generation and credits; speech costs one credit per character, and auditions consume credits.",
+        "published_at": "2026-11-19",
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:41.796205Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-announcement.txt",
+        "captureSha256": "74f330dd039871f2d53539e5b4bd9ecf988842e081ce960ac8bc23e168d95615",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-announcement.txt",
+        "archive_sha256": "74f330dd039871f2d53539e5b4bd9ecf988842e081ce960ac8bc23e168d95615"
+      }
+    ],
+    "qualifiers": [
+      "Other three listed tools are free; currency depends on account plan.",
+      "One 1200-character request is an arithmetic 1200-credit example, not an invoice."
+    ],
+    "contradicts": [],
+    "source_family": "Gradium",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-gradium-search-metadata",
+    "claim": "Voice search is a name/ID substring search, not descriptive semantic search; voice rankings and metadata inform a shortlist.",
+    "source_ids": [
+      "research-nov21-gradium-mcp-docs"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-gradium-mcp-docs",
+        "url": "https://docs.gradium.ai/integrations/mcp",
+        "locator": "list_voices parameter table; Choose a voice",
+        "passage": "Substring of a voice name or ID. It doesn’t search descriptions.",
+        "summary": "Voice search is a name/ID substring search, not descriptive semantic search; voice rankings and metadata inform a shortlist.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:28.615696Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-docs.txt",
+        "captureSha256": "94e30398dca09ff85c5e0ca912232287508b48760b4247eeff2f04133392a1f1",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-docs.txt",
+        "archive_sha256": "94e30398dca09ff85c5e0ca912232287508b48760b4247eeff2f04133392a1f1"
+      }
+    ],
+    "qualifiers": [
+      "Pending voices are rejected; auditions are not catalogue metadata."
+    ],
+    "contradicts": [],
+    "source_family": "Gradium",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-gradium-input-output",
+    "claim": "The accepted text range is 1–9000 characters but output has a 16 MiB WAV cap, approximately 2m55s; long scripts must be chunked.",
+    "source_ids": [
+      "research-nov21-gradium-mcp-docs"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-gradium-mcp-docs",
+        "url": "https://docs.gradium.ai/integrations/mcp",
+        "locator": "generate_speech; Long scripts",
+        "passage": "The text to speak, from 1 to 9,000 characters. Above about 2,000 characters the audio can pass the size cap, so split long text.",
+        "summary": "The accepted text range is 1–9000 characters but output has a 16 MiB WAV cap, approximately 2m55s; long scripts must be chunked.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:28.615696Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-docs.txt",
+        "captureSha256": "94e30398dca09ff85c5e0ca912232287508b48760b4247eeff2f04133392a1f1",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-docs.txt",
+        "archive_sha256": "94e30398dca09ff85c5e0ca912232287508b48760b4247eeff2f04133392a1f1"
+      }
+    ],
+    "qualifiers": [
+      "48 kHz 16-bit mono WAV only.",
+      "Approximate text-to-duration relationship depends on voice and delivery.",
+      "Guide describes sequential chunks about 1200 characters and a 120-second timeout."
+    ],
+    "contradicts": [],
+    "source_family": "Gradium",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-gradium-audio-cap",
+    "claim": "Gradium documents a 16 MiB maximum response, about 2 minutes 55 seconds of its WAV format.",
+    "source_ids": [
+      "research-nov21-gradium-mcp-docs"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-gradium-mcp-docs",
+        "url": "https://docs.gradium.ai/integrations/mcp",
+        "locator": "Long scripts",
+        "passage": "Each call returns at most 16 MiB of audio, about 2 minutes and 55 seconds of 48 kHz, 16-bit mono WAV.",
+        "summary": "Gradium documents a 16 MiB maximum response, about 2 minutes 55 seconds of its WAV format.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:28.615696Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-docs.txt",
+        "captureSha256": "94e30398dca09ff85c5e0ca912232287508b48760b4247eeff2f04133392a1f1",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-docs.txt",
+        "archive_sha256": "94e30398dca09ff85c5e0ca912232287508b48760b4247eeff2f04133392a1f1"
+      }
+    ],
+    "qualifiers": [
+      "Documented behavior; not independently exercised."
+    ],
+    "contradicts": [],
+    "source_family": "Gradium",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-gradium-retry",
+    "claim": "A client that does not expose generated audio may already have spent credits; paid failures should not be retried automatically.",
+    "source_ids": [
+      "research-nov21-gradium-mcp-docs"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-gradium-mcp-docs",
+        "url": "https://docs.gradium.ai/integrations/mcp",
+        "locator": "Audio output; Credits",
+        "passage": "If your agent says it got no audio back, the credits are already spent.",
+        "summary": "A client that does not expose generated audio may already have spent credits; paid failures should not be retried automatically.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:28.615696Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-docs.txt",
+        "captureSha256": "94e30398dca09ff85c5e0ca912232287508b48760b4247eeff2f04133392a1f1",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-docs.txt",
+        "archive_sha256": "94e30398dca09ff85c5e0ca912232287508b48760b4247eeff2f04133392a1f1"
+      }
+    ],
+    "qualifiers": [
+      "Tool description says not to retry a failed generation automatically.",
+      "Replaying a saved file is different from generating another take."
+    ],
+    "contradicts": [],
+    "source_family": "Gradium",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-gradium-org",
+    "claim": "With multiple organisations, speech/catalogue tools without org_uid request a selection; selected organisation is reused for the chat.",
+    "source_ids": [
+      "research-nov21-gradium-mcp-docs"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-gradium-mcp-docs",
+        "url": "https://docs.gradium.ai/integrations/mcp",
+        "locator": "Organizations",
+        "passage": "Agents reuse the organization you picked for the rest of the chat.",
+        "summary": "With multiple organisations, speech/catalogue tools without org_uid request a selection; selected organisation is reused for the chat.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:28.615696Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-docs.txt",
+        "captureSha256": "94e30398dca09ff85c5e0ca912232287508b48760b4247eeff2f04133392a1f1",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-docs.txt",
+        "archive_sha256": "94e30398dca09ff85c5e0ca912232287508b48760b4247eeff2f04133392a1f1"
+      }
+    ],
+    "qualifiers": [
+      "When client sends a chat ID, server says it remembers the choice for 30 days.",
+      "get_credits lists memberships; cancelled selection is not a generation."
+    ],
+    "contradicts": [],
+    "source_family": "Gradium",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-gradium-mcp-scope",
+    "claim": "The MCP beta does not expose transcription, design, cloning or settings such as speed; broader repository API skills are distinct.",
+    "source_ids": [
+      "research-nov21-gradium-mcp-docs"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-gradium-mcp-docs",
+        "url": "https://docs.gradium.ai/integrations/mcp",
+        "locator": "Limits",
+        "passage": "It doesn’t include speech-to-text, voice design, voice cloning or voice settings such as speed.",
+        "summary": "The MCP beta does not expose transcription, design, cloning or settings such as speed; broader repository API skills are distinct.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:28.615696Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-docs.txt",
+        "captureSha256": "94e30398dca09ff85c5e0ca912232287508b48760b4247eeff2f04133392a1f1",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-mcp-docs.txt",
+        "archive_sha256": "94e30398dca09ff85c5e0ca912232287508b48760b4247eeff2f04133392a1f1"
+      }
+    ],
+    "qualifiers": [
+      "Those operations may exist through the API or Studio; this claim concerns MCP tools."
+    ],
+    "contradicts": [],
+    "source_family": "Gradium",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-gradium-durable-audio",
+    "claim": "Plugin documentation warns that Claude Code audio in its temporary tool-results folder is cleaned automatically and should be copied into the project.",
+    "source_ids": [
+      "research-nov21-gradium-plugin-readme"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-gradium-plugin-readme",
+        "url": "https://github.com/gradium-ai/skills/blob/main/plugins/README.md",
+        "locator": "Audio files",
+        "passage": "Claude Code cleans up that folder automatically. Ask Claude to copy the file into your project.",
+        "summary": "Plugin documentation warns that Claude Code audio in its temporary tool-results folder is cleaned automatically and should be copied into the project.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:10:01.537897Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-plugin-readme.txt",
+        "captureSha256": "cfb7e7025fa870328c45810d634c9be59435fb8281b1b8c1e0026ea2aa41bf22",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-plugin-readme.txt",
+        "archive_sha256": "cfb7e7025fa870328c45810d634c9be59435fb8281b1b8c1e0026ea2aa41bf22"
+      }
+    ],
+    "qualifiers": [
+      "Instruction-layer behavior, not a claim that this worker saved or listened to a generated file."
+    ],
+    "contradicts": [],
+    "source_family": "Gradium",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-gradium-license",
+    "claim": "The skills repository uses an MIT license; this does not itself license the hosted service or model weights.",
+    "source_ids": [
+      "research-nov21-gradium-skills-license"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-gradium-skills-license",
+        "url": "https://github.com/gradium-ai/skills/blob/main/LICENSE",
+        "locator": "LICENSE",
+        "passage": "MIT License\nCopyright (c) 2026 Gradium",
+        "summary": "The skills repository uses an MIT license; this does not itself license the hosted service or model weights.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:10:01.541977Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-skills-license.txt",
+        "captureSha256": "c6fbfc6c88cd290b4b9e3e4bec1e5b4d2a82c3f464e02db15d22cfbc6ea4ded9",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-skills-license.txt",
+        "archive_sha256": "c6fbfc6c88cd290b4b9e3e4bec1e5b4d2a82c3f464e02db15d22cfbc6ea4ded9"
+      }
+    ],
+    "qualifiers": [
+      "Separate hosted terms/output rights still apply."
+    ],
+    "contradicts": [],
+    "source_family": "Gradium",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-gradium-commercial",
+    "claim": "The pricing page places Commercial use under paid XS benefits beyond the Free plan.",
+    "source_ids": [
+      "research-nov21-gradium-pricing"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-gradium-pricing",
+        "url": "https://gradium.ai/pricing",
+        "locator": "Plan cards, XS",
+        "passage": "Everything in Free, plus\nCommercial use",
+        "summary": "The pricing page places Commercial use under paid XS benefits beyond the Free plan.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:28.619986Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-pricing.txt",
+        "captureSha256": "6977215f40a6bf3b6d2021f067734e35d529f5aa68d114bec743ea26e0339cb5",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/gradium-pricing.txt",
+        "archive_sha256": "6977215f40a6bf3b6d2021f067734e35d529f5aa68d114bec743ea26e0339cb5"
+      }
+    ],
+    "qualifiers": [
+      "Observed November 21; currency amounts shown with yearly/monthly controls were not normalised into a universal price."
+    ],
+    "contradicts": [],
+    "source_family": "Gradium",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-certification",
+    "claim": "Lean and Mathlib communities certified both the statement and proof of Alpöge’s RH result, endorsed by Lean FRO and Mathlib Initiative.",
+    "source_ids": [
+      "research-nov21-riemann-lean-statement"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-lean-statement",
+        "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+        "locator": "Joint statement and rationale",
+        "passage": "We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct.",
+        "summary": "Lean and Mathlib communities certified both the statement and proof of Alpöge’s RH result, endorsed by Lean FRO and Mathlib Initiative.",
+        "published_at": "2026-11-21T13:55:00Z",
+        "event_at": "2026-11-21",
+        "retrieved_at": "2026-11-21T19:08:52.572393Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-lean-statement.txt",
+        "captureSha256": "ba237c8bacdedb210087d09b8910a4774b242883b4d44bed574bb5702971cdbb",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-lean-statement.txt",
+        "archive_sha256": "ba237c8bacdedb210087d09b8910a4774b242883b4d44bed574bb5702971cdbb"
+      }
+    ],
+    "qualifiers": [
+      "Publication time confirmed in HTML datetime metadata.",
+      "This is the community conclusion; the Observatory did not run verification."
+    ],
+    "contradicts": [],
+    "source_family": "Lean community",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-release-size",
+    "claim": "The community describes Alpöge’s release on November 20 as a Lean library of 17 million lines, depending directly only on Mathlib.",
+    "source_ids": [
+      "research-nov21-riemann-lean-statement"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-lean-statement",
+        "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+        "locator": "Opening paragraphs",
+        "passage": "a proof of the Riemann Hypothesis as a Lean library comprising 17 million lines of code.",
+        "summary": "The community describes Alpöge’s release on November 20 as a Lean library of 17 million lines, depending directly only on Mathlib.",
+        "published_at": "2026-11-21T13:55:00Z",
+        "event_at": "2026-11-20",
+        "retrieved_at": "2026-11-21T19:08:52.572393Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-lean-statement.txt",
+        "captureSha256": "ba237c8bacdedb210087d09b8910a4774b242883b4d44bed574bb5702971cdbb",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-lean-statement.txt",
+        "archive_sha256": "ba237c8bacdedb210087d09b8910a4774b242883b4d44bed574bb5702971cdbb"
+      }
+    ],
+    "qualifiers": [
+      "Size is source-reported, not worker-counted."
+    ],
+    "contradicts": [],
+    "source_family": "Lean community",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-target-match",
+    "claim": "The community isolated a Mathlib-only RH target and reports that comparator and con-leche comparison matched the submitted theorem to it.",
+    "source_ids": [
+      "research-nov21-riemann-lean-statement"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-lean-statement",
+        "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+        "locator": "The code proves the correct statement",
+        "passage": "both confirming that the theorem proved in Alpöge’s library is exactly Mathlib’s statement of the Riemann Hypothesis.",
+        "summary": "The community isolated a Mathlib-only RH target and reports that comparator and con-leche comparison matched the submitted theorem to it.",
+        "published_at": "2026-11-21T13:55:00Z",
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:52.572393Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-lean-statement.txt",
+        "captureSha256": "ba237c8bacdedb210087d09b8910a4774b242883b4d44bed574bb5702971cdbb",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-lean-statement.txt",
+        "archive_sha256": "ba237c8bacdedb210087d09b8910a4774b242883b4d44bed574bb5702971cdbb"
+      }
+    ],
+    "qualifiers": [
+      "Statement matching is separate from source compilation and proof validity."
+    ],
+    "contradicts": [],
+    "source_family": "Lean community",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-inert-export",
+    "claim": "The community reports multiple checker implementations operating on an inert proof export outside potential source-code interference.",
+    "source_ids": [
+      "research-nov21-riemann-lean-statement"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-lean-statement",
+        "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+        "locator": "The Lean proof is valid",
+        "passage": "These checks ran on an inert export of the proof, out of reach of hypothetical malicious code in the Lean proof sources.",
+        "summary": "The community reports multiple checker implementations operating on an inert proof export outside potential source-code interference.",
+        "published_at": "2026-11-21T13:55:00Z",
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:52.572393Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-lean-statement.txt",
+        "captureSha256": "ba237c8bacdedb210087d09b8910a4774b242883b4d44bed574bb5702971cdbb",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-lean-statement.txt",
+        "archive_sha256": "ba237c8bacdedb210087d09b8910a4774b242883b4d44bed574bb5702971cdbb"
+      }
+    ],
+    "qualifiers": [
+      "Community names Lean kernel, con-leche, con-ron and independent implementations.",
+      "Formal checker soundness guarantees are described relative to set theory."
+    ],
+    "contradicts": [],
+    "source_family": "Lean community",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-ai-role",
+    "claim": "Alpöge attributes the discovery to working with Claude and describes his own direction-setting plus model contributions; no controlled autonomy attribution is supplied.",
+    "source_ids": [
+      "research-nov21-riemann-alpoge-origin"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-alpoge-origin",
+        "url": "https://alpo.ge/remark.pdf",
+        "locator": "PDF page 1, second paragraph",
+        "passage": "I believe I have, working with Claude, discovered a proof1 of the Riemann",
+        "summary": "Alpöge attributes the discovery to working with Claude and describes his own direction-setting plus model contributions; no controlled autonomy attribution is supplied.",
+        "published_at": null,
+        "event_at": "2026-11-20",
+        "retrieved_at": "2026-11-21T19:07:41.800943Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-alpoge-origin.pdf.txt",
+        "captureSha256": "9b4d7b036542308f2b619defd2d7c46ebb401df358da5efc53733b7a5f71c170",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-alpoge-origin.pdf.txt",
+        "archive_sha256": "9b4d7b036542308f2b619defd2d7c46ebb401df358da5efc53733b7a5f71c170"
+      }
+    ],
+    "qualifiers": [
+      "PDF has no independently established publication timestamp; release date is attributed by the community statement.",
+      "Author narrative is not a full transcript, ablation or model-capability benchmark."
+    ],
+    "contradicts": [],
+    "source_family": "riemann-alpoge-origin",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-exposition",
+    "claim": "Alpöge says he intends to understand, explain, simplify and properly write the argument; formal certification does not certify a future prose exposition.",
+    "source_ids": [
+      "research-nov21-riemann-alpoge-origin"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-alpoge-origin",
+        "url": "https://alpo.ge/remark.pdf",
+        "locator": "PDF page 1, penultimate full paragraph",
+        "passage": "do my best to understand and impart understanding of this argument and its",
+        "summary": "Alpöge says he intends to understand, explain, simplify and properly write the argument; formal certification does not certify a future prose exposition.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:41.800943Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-alpoge-origin.pdf.txt",
+        "captureSha256": "9b4d7b036542308f2b619defd2d7c46ebb401df358da5efc53733b7a5f71c170",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-alpoge-origin.pdf.txt",
+        "archive_sha256": "9b4d7b036542308f2b619defd2d7c46ebb401df358da5efc53733b7a5f71c170"
+      }
+    ],
+    "qualifiers": [
+      "No full independent human exposition was acquired."
+    ],
+    "contradicts": [],
+    "source_family": "riemann-alpoge-origin",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-mit-time",
+    "claim": "Sutherland’s MIT verification record identifies its snapshot as November 21 at 12:55 UTC and distinguishes completed from running checks.",
+    "source_ids": [
+      "research-nov21-riemann-mit-verification"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-mit-verification",
+        "url": "https://math.mit.edu/~drew/grh/",
+        "locator": "Opening byline and Summary",
+        "passage": "Page last updated 2026-11-21 12:55 UTC.",
+        "summary": "Sutherland’s MIT verification record identifies its snapshot as November 21 at 12:55 UTC and distinguishes completed from running checks.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:52.579189Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "captureSha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "archive_sha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f"
+      }
+    ],
+    "qualifiers": [
+      "Public update time, not original publication time.",
+      "Community statement is dated 13:55 UTC; do not merge every detailed table row into an all-finished claim."
+    ],
+    "contradicts": [],
+    "source_family": "riemann-mit-verification",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-mit-modules",
+    "claim": "MIT reports all 175187 modules compiled, standard-axiom audit, replay of modules, full-export acceptance by nanoda/current con-leche and all-module lean4lean acceptance.",
+    "source_ids": [
+      "research-nov21-riemann-mit-verification"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-mit-verification",
+        "url": "https://math.mit.edu/~drew/grh/",
+        "locator": "Summary and result table",
+        "passage": "All 175,187 modules compile (Lean v4.33.1, Mathlib v4.33.1)",
+        "summary": "MIT reports all 175187 modules compiled, standard-axiom audit, replay of modules, full-export acceptance by nanoda/current con-leche and all-module lean4lean acceptance.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:52.579189Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "captureSha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "archive_sha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f"
+      }
+    ],
+    "qualifiers": [
+      "Only propext, Classical.choice, Quot.sound for headline theorem axioms.",
+      "Five lean4lean module timeouts passed with a raised deterministic step limit.",
+      "Compiled modules and raw proof export are distinct verification representations.",
+      "All outcomes attributed to Sutherland, not independently rerun."
+    ],
+    "contradicts": [],
+    "source_family": "riemann-mit-verification",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-mit-running",
+    "claim": "At MIT’s snapshot the default/paranoid Lean export kernels and end-to-end comparator were still running.",
+    "source_ids": [
+      "research-nov21-riemann-mit-verification"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-mit-verification",
+        "url": "https://math.mit.edu/~drew/grh/",
+        "locator": "Summary",
+        "passage": "The\nlake comparator\nrun and the Lean-kernel replay of the export are still in progress.",
+        "summary": "At MIT’s snapshot the default/paranoid Lean export kernels and end-to-end comparator were still running.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:52.579189Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "captureSha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "archive_sha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f"
+      }
+    ],
+    "qualifiers": [
+      "A table row states statement comparison and axiom check already passed in one run while kernels remained in progress."
+    ],
+    "contradicts": [],
+    "source_family": "riemann-mit-verification",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-mit-compatibility",
+    "claim": "Older bundled con-leche/con-ron binaries declined an unsupported type, explicitly not a proof rejection; an older-core lean4lean mismatch was inapplicable.",
+    "source_ids": [
+      "research-nov21-riemann-mit-verification"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-mit-verification",
+        "url": "https://math.mit.edu/~drew/grh/",
+        "locator": "Result table, bundled checker rows",
+        "passage": "exit 2, not a rejection: those older binaries do not support one reflexive inductive type in the proof.",
+        "summary": "Older bundled con-leche/con-ron binaries declined an unsupported type, explicitly not a proof rejection; an older-core lean4lean mismatch was inapplicable.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:52.579189Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "captureSha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "archive_sha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f"
+      }
+    ],
+    "qualifiers": [
+      "Current con-leche master acceptance is separately recorded.",
+      "Do not confuse compatibility with validity."
+    ],
+    "contradicts": [],
+    "source_family": "riemann-mit-verification",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-dirichlet-scope",
+    "claim": "MIT’s five checked statements cover RH and GRH for all Dirichlet moduli/characters; Dedekind, Hecke and general automorphic L-functions were not checked.",
+    "source_ids": [
+      "research-nov21-riemann-mit-verification"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-mit-verification",
+        "url": "https://math.mit.edu/~drew/grh/",
+        "locator": "What was verified, Scope",
+        "passage": "Dedekind zeta functions, Hecke L-functions and automorphic L-functions in general are not among the statements that were checked.",
+        "summary": "MIT’s five checked statements cover RH and GRH for all Dirichlet moduli/characters; Dedekind, Hecke and general automorphic L-functions were not checked.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:52.579189Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "captureSha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "archive_sha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f"
+      }
+    ],
+    "qualifiers": [
+      "Initial author expectations about broader results are not substituted for checked scope."
+    ],
+    "contradicts": [],
+    "source_family": "riemann-mit-verification",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-arithmetic",
+    "claim": "MIT also checked arithmetic consequences using a separate Robin/Lagarias equivalence formalisation, retaining dependencies on that formalisation and Mathlib arithmetic definitions.",
+    "source_ids": [
+      "research-nov21-riemann-mit-verification"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-mit-verification",
+        "url": "https://math.mit.edu/~drew/grh/",
+        "locator": "Arithmetic consequences",
+        "passage": "These statements still rely on Mathlib's definitions",
+        "summary": "MIT also checked arithmetic consequences using a separate Robin/Lagarias equivalence formalisation, retaining dependencies on that formalisation and Mathlib arithmetic definitions.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:52.579189Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "captureSha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "archive_sha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f"
+      }
+    ],
+    "qualifiers": [
+      "Arithmetic-consequence checks do not remove dependencies on their own definitions and equivalence proof."
+    ],
+    "contradicts": [],
+    "source_family": "riemann-mit-verification",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-resources",
+    "claim": "MIT describes roughly 100 GB RAM/70 GB disk for its export route and about 50 GB RAM for a separate current con-leche check.",
+    "source_ids": [
+      "research-nov21-riemann-mit-verification"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-mit-verification",
+        "url": "https://math.mit.edu/~drew/grh/",
+        "locator": "Check it yourself",
+        "passage": "You need roughly 100 GB of RAM and 70 GB of disk.",
+        "summary": "MIT describes roughly 100 GB RAM/70 GB disk for its export route and about 50 GB RAM for a separate current con-leche check.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:52.579189Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "captureSha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "archive_sha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f"
+      }
+    ],
+    "qualifiers": [
+      "Reported workflow-specific resource needs, not universal minima or worker measurements.",
+      "No large artifact download or compute run performed."
+    ],
+    "contradicts": [],
+    "source_family": "riemann-mit-verification",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-build-caveats",
+    "claim": "MIT discloses unsandboxed cloud builds, direct Lean invocation, limited lake-build comparisons and path-dependent compiled-file hashes.",
+    "source_ids": [
+      "research-nov21-riemann-mit-verification"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-mit-verification",
+        "url": "https://math.mit.edu/~drew/grh/",
+        "locator": "Caveats",
+        "passage": "The build ran on cloud machines without a sandbox",
+        "summary": "MIT discloses unsandboxed cloud builds, direct Lean invocation, limited lake-build comparisons and path-dependent compiled-file hashes.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:08:52.579189Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "captureSha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-mit-verification.txt",
+        "archive_sha256": "2a33c8c612b0cbeaf5549d612547356bcc1ca77a2ad13340576126a790e7057f"
+      }
+    ],
+    "qualifiers": [
+      "No full-set lake build comparison was claimed by source.",
+      "Export was produced from that build; worker did not independently validate provenance."
+    ],
+    "contradicts": [],
+    "source_family": "riemann-mit-verification",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-four-tests",
+    "claim": "Xena distinguishes statement meaning, compilation, equality/axioms and independent kernel checks; a checked formal proof does not validate a prose write-up automatically.",
+    "source_ids": [
+      "research-nov21-riemann-xena-checks"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-xena-checks",
+        "url": "https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/",
+        "locator": "Questions 1–4; One final remark",
+        "passage": "this does not mean that any corresponding pdf also contains a correct proof!",
+        "summary": "Xena distinguishes statement meaning, compilation, equality/axioms and independent kernel checks; a checked formal proof does not validate a prose write-up automatically.",
+        "published_at": "2026-11-12",
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:10:01.537584Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-xena-checks.txt",
+        "captureSha256": "35a2790a5d5c1ac436b2e177a8b29decd84601e641735ed70aeb92416b8423f6",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-xena-checks.txt",
+        "archive_sha256": "35a2790a5d5c1ac436b2e177a8b29decd84601e641735ed70aeb92416b8423f6"
+      }
+    ],
+    "qualifiers": [
+      "Used as explanatory framework; unrelated mathematical claims in article are not adopted."
+    ],
+    "contradicts": [],
+    "source_family": "riemann-xena-checks",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "nov21-rh-masullo-separate",
+    "claim": "Vakil’s separate Masullo announcement was updated with reports of problems found with different AI models and no endorsement of correctness of the strategy.",
+    "source_ids": [
+      "research-nov21-riemann-vakil-origin"
+    ],
+    "support": [
+      {
+        "source_id": "research-nov21-riemann-vakil-origin",
+        "url": "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/",
+        "locator": "Update about 8 hours later",
+        "passage": "Several people have contacted me to report problems in the proposed proof, identified with the assistance of different AI models.",
+        "summary": "Vakil’s separate Masullo announcement was updated with reports of problems found with different AI models and no endorsement of correctness of the strategy.",
+        "published_at": "2026-11-20",
+        "event_at": null,
+        "retrieved_at": "2026-11-21T19:07:41.800729Z",
+        "capturePath": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-vakil-origin.txt",
+        "captureSha256": "c3f6b106de5d924198d9796ce0ae9506fb5904d051b787d19647cdf1ba098b05",
+        "archive_path": ".state/scan-20261121T190024Z-ed19e1/research/research/riemann-vakil-origin.txt",
+        "archive_sha256": "c3f6b106de5d924198d9796ce0ae9506fb5904d051b787d19647cdf1ba098b05"
+      }
+    ],
+    "qualifiers": [
+      "Source-attributed concerns, not our mathematical disproof.",
+      "Not the artifact certified by Lean/Mathlib."
+    ],
+    "contradicts": [],
+    "source_family": "riemann-vakil-origin",
+    "status": "candidate",
+    "limitations": []
   }
 ]

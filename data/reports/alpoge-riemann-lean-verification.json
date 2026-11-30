@@ -1,0 +1,140 @@
+{
+  "id": "alpoge-riemann-lean-verification",
+  "title": "Alpöge’s Claude-assisted Riemann proof receives Lean community certification: what the checks establish",
+  "entity": "Levent Alpöge / Lean and Mathlib communities",
+  "category": "Research",
+  "tags": [
+    "formal verification",
+    "mathematics",
+    "Lean",
+    "AI-assisted research",
+    "proof checking"
+  ],
+  "summary": "The Lean and Mathlib communities certified the Riemann Hypothesis statement and Alpöge’s proof on November 21. A detailed MIT verification record separates theorem matching, axiom audits, compiled-module replay and independent export checks; its GRH scope is Dirichlet L-functions, while readable explanation remains further work.",
+  "changeType": "new",
+  "publishedAt": "2026-11-21T13:55:00Z",
+  "discoveredAt": "2026-11-21T19:15:57.272803Z",
+  "updatedAt": "2026-11-21T19:15:57.272803Z",
+  "officialUrl": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+  "sections": [
+    {
+      "id": "certification",
+      "title": "The material event is the verification statement",
+      "html": "<p>On November 21, the Lean and Mathlib communities published a joint statement, endorsed by the Lean FRO and the Mathlib Initiative, certifying both the statement and the proof of the Riemann Hypothesis in Levent Alpöge’s released Lean library. The announcement credits Alpöge and describes a library of 17 million lines released the previous day. This is a substantially stronger event than a researcher announcing a proposed proof: the community identifies the target statement, reports compilation and describes checks intended to establish that the submitted argument proves that target.</p><p>Alpöge’s own account attributes the work to collaboration with Claude. It describes human choices of direction and mathematical setting, followed by contributions he found extraordinary, and says that explaining and simplifying the argument remains work he intends to do. That account supports describing the result as Claude-assisted research. It does not supply a controlled experiment, a reproducible record of every interaction, or a basis for assigning an exact fraction of the discovery to the model. This report makes no claim that a model solved the problem autonomously.</p><p>We inspected the community announcement, Alpöge’s statement, Andrew Sutherland’s MIT verification record and the linked explanation of proof-checking criteria. We did not compile the library, download the multi-gigabyte proof export or execute a checker. The result reported here is named researchers’ and communities’ documented verification, with its stated scope and remaining tasks. The practical significance is that an AI-assisted mathematical claim is accompanied by public artifacts and several distinct checks that others can examine.</p><p><a href=\"https://leanprover-community.github.io/blog/posts/riemann-hypothesis/\">Community certification, November 21</a>.</p>"
+    },
+    {
+      "id": "statement",
+      "title": "First establish which mathematical sentence was proved",
+      "html": "<p>The Riemann Hypothesis concerns the locations of the nontrivial zeros of the Riemann zeta function. The MIT page displays the formal statement using Mathlib’s existing definition: apart from the specified trivial zeros and the convention at the pole, a zero has real part one half. That is the claim whose formal identity matters here. A headline about a huge successful computation would be much less useful if nobody established what mathematical proposition the computation actually checked.</p><p>The community statement says Lean and number-theory experts vetted this Mathlib definition. It also says a separate file was added which isolates the target and imports only Mathlib. Two tools compared that target with the theorem supplied by the submission. The purpose is to avoid accepting a theorem whose familiar name masks a different meaning introduced somewhere in the larger proof library. A name such as RiemannHypothesis is a useful pointer; a comparison of definitions and dependencies provides the consequential evidence.</p><p>This distinction matters well beyond this particular theorem. An agent can generate impeccable reasoning for the wrong specification. A proof checker does not decide whether a formal definition captures what a human intended merely because a file has an impressive title. The translation from an informal mathematical question into a formal statement remains a reviewable part of the work. Here, reuse of an established library definition and isolation of the target provide a concrete way to inspect that boundary. They do not eliminate the need to understand the definition and its conventions.</p><p><a href=\"https://math.mit.edu/~drew/grh/\">MIT record: What was verified</a>.</p>"
+    },
+    {
+      "id": "four-checks",
+      "title": "Compilation, meaning, axioms and validity answer different questions",
+      "html": "<p>The community certification follows four questions explained in the Xena project’s November 12 article. Does the formal statement match the informal claim? Does the submitted code compile? Does the proof establish the intended statement without quietly changing its meaning or adding unjustified assumptions? Can other proof-checking implementations accept the argument as well? These questions are complementary. Passing one does not automatically answer the others.</p><p>Compilation is necessary because a repository of plausible-looking files may not produce a checked proof. But definitions can compile even when they merely describe a false proposition: defining a statement and proving it are different actions. The Xena article uses that distinction to explain why a successful build badge alone is an inadequate summary of a consequential mathematical claim. The target, its proof and the trusted dependencies need to be connected explicitly.</p><p>For this submission, the MIT record reports an axiom audit of five headline theorems, with only the standard entries propext, Classical.choice and Quot.sound. It also reports no axioms declared outside Lean core. This is more precise than interpreting Alpöge’s phrase about formalisation without assumptions as a claim that mathematics has no foundational commitments. The audit says which formal foundations the checked result uses and checks that the submission has not inserted a new assumption that simply grants the desired conclusion.</p><p>An app builder can borrow the structure of these questions without pretending ordinary software tests are mathematical proofs. State the required behaviour separately, verify that the submitted artifact runs, establish which assertions are actually checked, and record the assumptions. That is a proposed engineering practice inspired by this evidence, not a guarantee that the same machinery can verify an arbitrary application.</p><p><a href=\"https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/\">Four proof-checking questions</a>.</p>"
+    },
+    {
+      "id": "independent-checks",
+      "title": "The exported proof changes what must be trusted",
+      "html": "<p>The certification describes checks on an inert export of the proof. Instead of asking every verifier to execute all the source-level machinery that helped produce the artifact, this approach gives checkers a representation of the argument to validate. The community says these checks were outside the reach of hypothetical malicious code in the submitted proof sources. This separates the environment that builds the library from the environment that checks the resulting proof representation.</p><p>Multiple implementations are useful because dependence on a single implementation leaves its particular defects inside the trust boundary. The community names Lean’s kernel, con-leche, con-ron and other independently contributed checkers in different programming languages. It describes formal guarantees for con-leche and con-ron relative to set theory. That qualifier matters: these are claims about specified systems under stated foundations, not an assertion that every possible hardware, toolchain, specification or deployment error has become impossible.</p><p>The MIT page offers concrete artifact provenance, versions, export hashes and checker logs. Those details make the claims inspectable without asking readers to trust a model’s explanation of its own work. A matching artifact hash establishes which bytes a check concerned; it does not, by itself, establish mathematical truth. Its role is to keep the evidence attached to the object being discussed. The force of the verification comes from the checked statement and argument, the checker results and the foundations, considered together.</p><p>This is a useful model for research infrastructure: preserve the final artifact and enough environment information for another group to challenge the result. A fluent retrospective narrative is valuable for understanding, but it cannot replace that inspectable record.</p><p><a href=\"https://leanprover-community.github.io/blog/posts/riemann-hypothesis/\">Export and checker rationale</a>.</p>"
+    },
+    {
+      "id": "verification-snapshot",
+      "title": "Read the two November 21 records at their own timestamps",
+      "html": "<p>The community page’s publication metadata is November 21 at 13:55 UTC. Sutherland’s MIT page labels its own verification snapshot November 21 at 12:55 UTC. Their descriptions should be reported separately rather than flattened into one claim that every listed process had finished. The community statement certifies the proof and describes several successful checks. The MIT snapshot gives a more granular status table, including tasks still running at its stated update time.</p><p>In that snapshot, all 175,187 modules compile under Lean and Mathlib v4.33.1. The table reports successful kernel replay of every module and acceptance of the full export by nanoda and a specified current con-leche build. It reports con-leche statement comparison for all five theorems. It also reports lean4lean acceptance of the compiled modules, with five modules requiring a higher step limit after an initial deterministic timeout. These are different check paths over different representations, so they should not be counted as interchangeable copies of one test.</p><p>The MIT snapshot still marks the default and paranoid Lean kernels on the export, and an end-to-end comparator run, as in progress. Older con-leche and con-ron binaries bundled with Lean v4.36.0 declined an unsupported reflexive inductive type. The page explicitly distinguishes that compatibility outcome from rejection of the proof. Another bundled lean4lean configuration was inapplicable to the older core-library version. None of those labels should be silently converted into either a pass or a mathematical counterexample.</p><p>The report therefore preserves the certification as the community’s conclusion and the detailed table as Sutherland’s stated snapshot. We did not rerun or reconcile every later log. Readers reproducing the work should use the current primary record and retain the precise versions and statuses they actually observe.</p><p><a href=\"https://math.mit.edu/~drew/grh/\">MIT summary, result table and provenance</a>.</p>"
+    },
+    {
+      "id": "grh-scope",
+      "title": "The verified generalisation has an explicit boundary",
+      "html": "<p>The MIT page lists five checked statements. Two express the Riemann Hypothesis itself, using the established definition and an expanded equivalent form. The remaining statements concern Dirichlet L-functions: absence of zeros to the right of the critical line under the listed conditions, zeros within the critical strip lying on that line, and the corresponding form for primitive characters. The page says this covers all moduli and all characters in that Dirichlet setting.</p><p>It explicitly excludes Dedekind zeta functions, Hecke L-functions and general automorphic L-functions from the statements checked there. Consequently, an unqualified claim that every version of the Generalized Riemann Hypothesis has been verified would exceed this record. Alpöge’s initial account discusses broader expectations; those expectations and the formal statements the verification page enumerates belong in different categories.</p><p>The record also describes combining the proof with a separately formalised set of equivalences to obtain Robin and Lagarias inequalities about divisor sums. This is a useful additional audit route: it examines arithmetic consequences expressed without directly mentioning the zeta function. It does not remove all dependencies. The page says these results still depend on Mathlib’s arithmetic definitions and on the separate equivalence formalisation, which it also subjected to checks.</p><p>For readers who do not work in number theory, the transferable point is the handling of scope. A broad family name is not an adequate substitute for a list of the actual checked propositions. A research summary should make that list discoverable, preserve the exclusions and resist treating a nearby unverified generalisation as a minor wording detail.</p><p><a href=\"https://math.mit.edu/~drew/grh/\">Scope and Arithmetic consequences</a>.</p>"
+    },
+    {
+      "id": "explanation",
+      "title": "A verified argument and an understandable exposition are separate products",
+      "html": "<p>Alpöge’s statement says the formal argument is finished while his work on understanding, simplifying and explaining it continues. He chose to release Lean material rather than an enormous prose document. The community announcement similarly looks forward to work explaining the ideas in the proof. These statements leave a substantial scientific task open even after the formal certification: making the reasoning useful to mathematicians who want to learn from it, adapt it or identify its essential ideas.</p><p>That task is not just shortening seventeen million lines. An exposition needs to reveal the meaningful intermediate claims, why they were chosen and how the dependencies fit together. A generated explanation could introduce a misleading simplification or omit a condition even if the formal artifact remains correct. The Xena article explicitly warns that a checked formal proof does not automatically certify an accompanying natural-language paper. A future explanation needs its own connection back to the checked argument.</p><p>For a research team, a sensible next artifact would be a map of a small portion of the proof: named definitions, one intermediate result, the dependencies it uses and an explanation reviewed by a relevant expert. Keep formal identifiers and exact artifact versions attached. Ask the reviewer to flag every sentence that cannot be mapped back to a checked statement or a clearly labelled interpretation. Success would be an accurate, usable account of that portion, not merely a shorter model-generated paraphrase.</p><p>This is an editorial workflow proposal. We have not inspected the entire library or produced such a map, and this report does not claim to explain the mathematical strategy itself.</p><p><a href=\"https://alpo.ge/remark.pdf\">Alpöge’s statement, pages 1–2</a>.</p>"
+    },
+    {
+      "id": "separate-claim",
+      "title": "Keep Masullo’s announcement on a separate evidence track",
+      "html": "<p>The news cycle also carried a separate proposed GRH proof by Alessandro Maria Masullo. Ravi Vakil’s November 20 post described Brian Conrad’s close reading and feedback and said the work had been done without AI. That announcement is not the object certified in the Lean community statement. Combining the two into a headline about two settled independent proofs would conceal a material difference in their evidence.</p><p>Vakil later added an update, described on the page as about eight hours later, saying several people had reported problems identified with assistance from different AI models. He said issues needed resolution to the community’s satisfaction and disclaimed a correctness claim about the strategy. This is an attributed report of concerns, not our independent evaluation of the manuscript and not a conclusion that every possible version of its approach is invalid.</p><p>The distinction illustrates why research monitoring must follow the underlying records after the first announcement. A proposed proof, a later correction, a community certification and a verification-log update are separate events. They can occur close together without having the same status. The proper response is to keep provenance and dates attached, update the claim that changed, and avoid transferring confidence between unrelated artifacts because they concern the same famous problem.</p><p><a href=\"https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/\">Vakil announcement and later update</a>.</p>"
+    },
+    {
+      "id": "education",
+      "title": "Teach the evidence chain with a small theorem",
+      "html": "<p>A classroom exercise need not attempt to compile this enormous library. Start with an elementary statement appropriate to the students, a formal version and a short proof. Have students identify what each quantifier and condition says before looking at the proof. Then compare a deliberately altered statement with the original. The inspectable output is a short table linking the informal sentence, formal definition, dependencies and checker result.</p><p>The teacher’s acceptance check should include both successful formal checking and a reviewed explanation of why the statement matches the intended problem. A common failure mode is accepting a superficially similar proposition with a missing restriction. Another is letting a fluent AI explanation stand in for the actual result. Using a small example makes these errors visible and keeps the exercise centred on reasoning rather than on access to a large machine.</p><p>An educational website could turn the same structure into an evidence explorer. Show an announcement date, formal target, artifact version, verification status and explanation side by side, with direct source links and an explicit unknown state. A video explainer could animate that sequence using the small classroom example, then describe how the published Riemann verification scales the process. Neither output should imply that watching the demonstration independently verifies the large proof. The success criterion is that learners can distinguish a statement, an argument, a checker result and a human interpretation.</p><p><a href=\"https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/\">Statement-versus-proof distinctions</a>.</p>"
+    },
+    {
+      "id": "ai-evaluation",
+      "title": "An achieved proof is not a general model benchmark",
+      "html": "<p>The certification is evidence about a particular achieved result, rather than a score for an entire model family. It demonstrates that the released artifact can be connected to an important mathematical target through the reported verification process. It does not reveal how frequently the same human-model team would succeed on a new problem, how many unsuccessful approaches were tried, or whether another model could reach a comparable result under the same conditions. Those are different research questions requiring their own observations.</p><p>For AI evaluation, the compelling feature is the separation between producing an argument and judging its formal validity. The final check does not depend on asking the generating model whether its reasoning sounds convincing. Yet the checker also cannot supply every judgment that matters. Choosing an important question, translating it faithfully, recognising which intermediate ideas are useful and communicating the result still require attention outside the final acceptance verdict. A research programme should measure those contributions separately rather than compressing them into one claim about intelligence.</p><p>A practical evaluation set could use smaller, already understood theorems with independently reviewed formal targets. Record successful proofs, incorrect targets, additional assumptions, resource limits and failures to finish. Keep the target fixed while changing the model or workflow, and include the time experts spend on reviewing definitions and explanations. This would test a narrower, reproducible capability. It would not reproduce the originality or mathematical significance of this discovery, but it could reveal which parts of the workflow transfer reliably to a teaching tool or research assistant.</p><p>No such comparison was performed for this report. We therefore draw a bounded inference: formal artifacts and independent checks can make some AI-assisted research outcomes unusually inspectable. We do not infer a general success rate, commercial readiness, a particular model ranking, or the disappearance of human mathematical judgment from this single documented achievement.</p>"
+    },
+    {
+      "id": "reproduction",
+      "title": "Reproduction requires an explicit computing and trust plan",
+      "html": "<p>Sutherland’s page provides substantial practical information for reproduction, including Lean versions, exporter and checker revisions, hashes, commands and resource estimates. Its described export-based route needs roughly 100 GB of RAM and 70 GB of disk. The separately described con-leche route reports about 50 GB of RAM. These are requirements and observations for the published verification workflows, not minimum requirements for every future implementation or for learning Lean.</p><p>The page also discloses that its build ran on cloud machines without a sandbox and invoked Lean directly with the relevant inputs rather than using a complete lake build. It describes limited comparisons of those build paths and notes that compiled-file hashes can depend on the source-directory path because linter messages retain it. Those qualifications explain why byte-for-byte comparison of every compiled file is not automatically a portable reproduction test. The exported proof is the artifact the independent kernels checked.</p><p>A team planning its own check should choose the artifact and checker deliberately, reserve resources, use an isolated environment appropriate for untrusted source, and retain the exact outputs. This report did not execute those commands or establish a runtime, cost or successful reproduction of its own. The material advance is the public combination of a certified target, a huge AI-assisted argument and inspectable verification evidence. Its value for builders lies in that discipline: attach confidence to specific claims and artifacts, while leaving explanation quality, broader generalisations and application reliability to their own tests.</p><p><a href=\"https://math.mit.edu/~drew/grh/\">Check it yourself, Provenance and Caveats</a>.</p>"
+    }
+  ],
+  "useCases": [
+    "A teacher-reviewed exercise separating informal statements, formal targets and proof-checker results",
+    "An evidence explorer preserving artifact versions, checker statuses and source dates",
+    "A research workflow mapping small formal dependencies into an expert-reviewed explanation",
+    "A video lesson using an elementary theorem to explain the certification process"
+  ],
+  "limitations": [
+    "No independent compilation, proof download, kernel execution or mathematical review of the complete argument by this Observatory.",
+    "AI contribution is described by Alpöge; no complete interaction audit or controlled autonomy attribution was acquired.",
+    "MIT snapshot contains running export/comparator checks and version-specific compatibility declines; these are preserved separately from community certification.",
+    "Verified GRH statements on the MIT page cover Dirichlet L-functions, not every broader generalisation.",
+    "Readable explanation and simplification are further work; formal correctness does not certify an accompanying prose account.",
+    "Public availability of artifacts does not by itself establish licence permissions for every component; no unified proof-library licence was verified."
+  ],
+  "sources": [
+    {
+      "id": "research-nov21-riemann-lean-statement",
+      "title": "Lean verification of the Riemann Hypothesis",
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "accessedAt": "2026-11-21T19:08:52.572393Z",
+      "publishedAt": "2026-11-21T13:55:00Z",
+      "locator": "Joint statement and four verification criteria",
+      "supports": "Community certification, scope of statement matching, inert proof export and named checkers"
+    },
+    {
+      "id": "research-nov21-riemann-mit-verification",
+      "title": "Andrew Sutherland: RH Lean proof verification files",
+      "url": "https://math.mit.edu/~drew/grh/",
+      "accessedAt": "2026-11-21T19:08:52.579189Z",
+      "publishedAt": null,
+      "locator": "Summary; What was verified; Arithmetic consequences; Check it yourself; Caveats",
+      "supports": "Detailed statuses as of November 21 12:55 UTC, Dirichlet scope, artifact provenance and resource qualifications"
+    },
+    {
+      "id": "research-nov21-riemann-alpoge-origin",
+      "title": "Levent Alpöge: Riemann proof statement",
+      "url": "https://alpo.ge/remark.pdf",
+      "accessedAt": "2026-11-21T19:07:41.800943Z",
+      "publishedAt": null,
+      "locator": "PDF pages 1–2; timeline pages 3–4",
+      "supports": "Author-attributed Claude collaboration and intended explanation work; release November 20 per community announcement"
+    },
+    {
+      "id": "research-nov21-riemann-xena-checks",
+      "title": "Xena: “…and the proof is checked in Lean”",
+      "url": "https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/",
+      "accessedAt": "2026-11-21T19:10:01.537584Z",
+      "publishedAt": "2026-11-12",
+      "locator": "Questions 1–4 and One final remark",
+      "supports": "Framework for checking statement, compilation, target equality, assumptions and independent kernels"
+    },
+    {
+      "id": "research-nov21-riemann-vakil-origin",
+      "title": "Ravi Vakil: Hurried Announcement: Alessandro Masullo GRH",
+      "url": "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/",
+      "accessedAt": "2026-11-21T19:07:41.800729Z",
+      "publishedAt": "2026-11-20",
+      "locator": "Opening announcement and update about eight hours later",
+      "supports": "Separate human proposed proof and subsequently reported problems"
+    }
+  ],
+  "images": [],
+  "judgment": "A major documented AI-assisted research milestone whose credibility comes from an identified theorem, public artifacts and multiple verification paths; preserve the exact certified scope and distinguish formal checking from explanation and autonomous-discovery claims.",
+  "researchNote": "Public-source research on November 21 2026 using an owned Chrome tab, public HTTP captures and local PDF text extraction. Community metadata confirms 13:55 UTC; MIT page states a 12:55 UTC update. No proof-library installation, export download, compilation, checker run, native benchmark or independent proof review. The formal library’s complete licence was not verified. Applications and teaching examples are editorial proposals, not completed demonstrations."
+}

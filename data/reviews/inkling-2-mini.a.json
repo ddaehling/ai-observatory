@@ -1,0 +1,32 @@
+{
+  "reportId": "inkling-2-mini",
+  "reviewerId": "/root/nov30_astra_inkling_final_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-11-30T11:01:02.355464Z",
+  "reportHash": "8899e24a30095780ad908170d15ea76ccfe8b9156aa143017cf5e52994d3c188",
+  "evidenceHash": "225c57bee52b9d4aa504bb08a1305c8f52f41b2d6d0180951adb091750fe4d82",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 7,
+    "novelty": 7,
+    "maturity": 5,
+    "openness": 7
+  },
+  "rationale": {
+    "usefulness": "The model card documents text/image input, text output, downloadable weights and local configurations with at least 32GB Apple-silicon memory or recommended 32GB VRAM elsewhere. These give educational and creative builders a credible evaluation candidate. The report translates that access into concrete, explicitly proposed workflows: teacher-reviewed lesson and diagram drafts, document answers with checked supporting spans, restricted website patches verified in the rendered interface, and shot logs from supplied frames and transcripts. Each has inspectable outputs and meaningful failure checks. Prose is clear and practical, and the video example correctly requires external extraction, transcription and rendering. A 7 reflects substantial actionable potential rather than demonstrated success in these workflows; no checkpoint was run or output quality independently assessed.",
+    "impact": "A locally accessible 26.4B model combining sparse experts, three shared middle-layer passes, multimodal input and a separately released variable-loop research checkpoint is a meaningful contribution to efficient inference and study of internal computation. The originating DeepSWE v1.1 table supports the quoted 48.2% versus 42.2% comparison under mini-swe-agent v2.4.6, but this remains author-published evidence. The report preserves that attribution and the theoretical BF16, batch-one nature of the coding-efficiency plot rather than converting it into measured laptop speed. Wider significance remains prospective, so 7 is appropriate rather than exceptional field-wide impact. The November 20 event date is supported by the announcement and card; November 21 source inspection remains separate from the clearly disclosed November 30 editorial recovery. The independently counted 2,172 body words fall within the 1,800–2,200 band associated with this impact rating; the rating was based on evidence, not length.",
+    "novelty": "The inspected announcement and Hugging Face guide substantiate 24 stored decoder layers, 48 layer applications, learned cross-pass messages and gates, and separate KV/convolution state on repeated visits. The distinction between 3.4B active parameters and 5.4B weight activations per token is accurate and useful. A public variable-loop research artifact adds meaningful experimental access beyond the fixed three-pass release. This is demonstrated architectural differentiation worth 7, while the sources themselves acknowledge earlier looped-transformer work; it is not evidence that this release invented looping or that greater internal depth universally improves knowledge or monitorability. The report avoids those overclaims and does not transfer variable-loop results to the standard checkpoint.",
+    "maturity": "The model card, file tree, Hugging Face integration guide and vLLM recipe establish available artifacts and documented runtime paths, supporting usable-with-material-limits maturity. The report accurately preserves the approximately 20GB mixed-precision checkpoint versus total runtime memory distinction, the 20.2GB repository observation, the model-specific vLLM image requirement, opt-in tool parser and separate reasoning parser, and the 262,144-token H100/DGX Spark cap versus the full GB200 configuration. It also reflects default high reasoning effort and the fact that minimum effort does not eliminate the fixed loop computation. Documented hallucination, weaker multilingual output, repetitive checking, destructive tool actions and inaccurate completion reporting preclude a stronger reliability rating. No installation, model execution, latency measurement or benchmark reproduction was performed; 5 therefore reflects documented usability rather than proven dependable deployment.",
+    "openness": "Downloadable model weights, visible configuration and tokenizer artifacts, multiple integration paths and a separate research checkpoint offer strong inspectability and portability. The archived card and hub metadata identify Apache 2.0 and link the standard license, while the separately captured Model AUP explicitly asserts conditions on model access/use, downstream responsibility and disclosure of material limitations. The report correctly retains both without asserting a legal reconciliation or unrestricted use, and distinguishes Tinker service terms. Training-data descriptions do not establish public access to the actual training corpus or complete training reproducibility. These substantial forms of access with material terms and reproducibility limits justify 7 rather than maximal openness."
+  },
+  "confidence": "high",
+  "concerns": [
+    "No substantive publication blocker found in this exact report. All three canonical hashes match both the frozen packet and current report, report-scoped evidence and rubric. Referenced text/original-HTML capture hashes were checked, and decisive passages were inspected in the originating announcement, model card, Hugging Face guide, vLLM recipe and AUP; the file tree and linked Apache text were also inspected.",
+    "Non-blocking scope limit: this is documentary review of November 21 captures during November 30 editorial recovery, not fresh verification of current runtime support, model availability or terms. The report discloses this distinction.",
+    "Non-blocking evidence limit: practical workflows are proposals and benchmark/monitorability results remain author or maintainer claims. This approval is an editorial judgment, not independent experimental validation, and does not resolve the relationship between Apache 2.0 and the linked AUP."
+  ]
+}

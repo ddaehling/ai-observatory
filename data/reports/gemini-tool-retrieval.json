@@ -1,0 +1,94 @@
+{
+  "id": "gemini-tool-retrieval",
+  "title": "Gemini Tool Retrieval: load the tools an agent needs, then count the whole request",
+  "entity": "Gemini Tool Retrieval",
+  "category": "Tools",
+  "tags": [
+    "agents",
+    "function calling",
+    "Gemini",
+    "API",
+    "developer tools"
+  ],
+  "summary": "A new Interactions API preview defers function schemas until an agent needs them. The useful details are in the execution trace, multi-turn contract and token bill.",
+  "changeType": "new",
+  "publishedAt": "2026-11-19",
+  "discoveredAt": "2026-11-21T19:00:24Z",
+  "updatedAt": "2026-11-21T19:00:24Z",
+  "officialUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+  "sections": [
+    {
+      "id": "what-changed",
+      "title": "A smaller active tool set",
+      "html": "<p>Google introduced Tool Retrieval on November 19, 2026, giving Gemini agents a way to work with a large catalogue of functions without placing every complete parameter schema into the initial model context. The release is a preview in the Interactions API. Its documentation requires <code>v1beta</code> and explicitly says that <code>generateContent</code> does not support it. An application already using that older method therefore needs an API integration change, not just a new Boolean flag. <a href=\"https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/\">Announcement</a>; <a href=\"https://aistudio.google.com/docs/tool-retrieval\">implementation guide</a>.</p>\n<p>The practical problem is familiar to anyone connecting an agent to several services. A calendar, a document store, a content system and a media library can each contribute many functions. Full schemas contain argument names, descriptions, constraints and nested objects. Sending all of them supplies flexibility, but makes the model process information unrelated to most requests. Tool Retrieval keeps the catalogue available while delaying those larger definitions.</p>\n<p>That distinction matters. In server-side retrieval, the model still receives the names and compact descriptions of deferred tools. This is not a way to hide the existence of a tool or enforce permissions. It changes when the parameter schema becomes active. The useful target is a substantial, known library whose typical task touches only a few functions. Google's guide suggests ordinary static loading for fewer than twenty stable tools; that is guidance to evaluate, not a universal cutoff.</p>"
+    },
+    {
+      "id": "server-path",
+      "title": "What happens inside one request",
+      "html": "<p>To use the server-managed path, the application adds a <code>tool_search</code> entry and sets <code>defer_loading: true</code> on selected functions. It still supplies their complete declarations. When Gemini needs one, it requests the function by name, the service loads its schema, and the model emits a function call. A frequently used tool can remain loaded normally while less common tools are deferred. The documentation supports one search entry per request. <a href=\"https://aistudio.google.com/docs/tool-retrieval#server-side\">Server-side retrieval</a>.</p>\n<p>The response exposes <code>tool_search_call</code>, <code>tool_search_result</code> and <code>function_call</code> steps. Those steps offer a useful debugging boundary: first inspect what was requested, then which schema entered context, then the arguments the model produced. A wrong action can originate from an ambiguous description, a bad schema or later model reasoning. Treating all three as a single unexplained tool call makes that diagnosis harder.</p>\n<p>For an ordinary function, your application executes the returned call and submits its result. Retrieving a schema does not execute arbitrary local code on its own. Remote MCP tools have a different execution path: when server-side retrieval is configured on an <code>mcp_server</code> entry, the API can retrieve and execute its tools remotely, returning MCP call and result steps. Builders should distinguish these paths when deciding where validation and approval belong.</p>\n<p>The guide also supports <code>short_description</code> for a deferred function. This provides a compact retrieval description while keeping the longer documentation with the full schema. Service-qualified names such as a library-specific search function help distinguish otherwise similar tools. A short description must preserve the difference that matters: searching an approved catalogue and searching unpublished drafts may sound alike but imply different access.</p>"
+    },
+    {
+      "id": "client-path",
+      "title": "When the registry belongs to your application",
+      "html": "<p>Client-side retrieval is the alternative for a dynamic registry, custom ranking or a per-user filter. Here the search tool uses <code>execution: \"client\"</code>. The application performs the lookup and returns matching function declarations as objects. Those functions need not have appeared in the initial request, so a newly connected integration can become discoverable during a conversation. Each search adds a client round trip. <a href=\"https://aistudio.google.com/docs/tool-retrieval#client-side\">Client-side retrieval</a>.</p>\n<p>This is a useful boundary for a teaching-resource platform. A teacher may have permission to search a department's shared lesson collection but not another class's unpublished assessment material. A registry can apply that permission before returning candidate functions. The application still needs to authorize the eventual action and its arguments. A search filter helps control discovery; it should not become the only enforcement point.</p>\n<p>The two modes cannot be mixed in one request, and <code>defer_loading</code> applies to server-side retrieval only. For a small, stable set of functions, static declarations may remain simpler. For a large catalogue already known to the application, server retrieval avoids a separate client lookup. For changing namespaces or user-specific integrations, client retrieval provides more control at the price of more application logic and network travel.</p>\n<p>An empty search deserves a deliberate product response. The documented server behavior is a text response when no deferred tool matches, rather than a structured search error. For client retrieval, Google suggests returning a short explanation of available categories. A builder can turn this into an understandable limitation: the requested capability is unavailable in this workspace, and no action has been completed.</p>"
+    },
+    {
+      "id": "state",
+      "title": "The conversation is part of the integration",
+      "html": "<p>The API does not persist tool declarations across turns. Even when chaining with <code>previous_interaction_id</code>, the application must resend the full tools array on every request, including follow-up requests carrying function results. The initial declaration is therefore not a durable registration step. Forgetting the search entry on a later turn can break an otherwise correct first request. <a href=\"https://aistudio.google.com/docs/tool-retrieval#multi-turn\">Multi-turn requirements</a>.</p>\n<p>Applications that manage history themselves have another responsibility. With <code>store=false</code>, they must preserve the model-generated retrieval steps in their original order and retain the encrypted signatures. The guide documents a 400 error when a search call or a required signature is missing. Omitting a search result is subtler: the request may not fail, but the loaded schema disappears from context. A serializer that silently drops unfamiliar step types can therefore create a difficult, delayed defect.</p>\n<p>Loaded tools remain in context for the rest of the conversation and cannot be unloaded. Deferral controls the initial and incremental footprint, not an indefinitely fixed tool budget. A long session that eventually touches most services may accumulate much of the original catalogue. Measure representative conversations, including late turns, rather than judging the feature from the first prompt alone.</p>\n<p>One further trap concerns explicit function names in instructions or tool results. Google advises leaving these functions loaded, because the model may call a named deferred function without first searching. The guide also says to inspect every response's function-call steps instead of relying only on <code>interaction.status</code>: a call may appear when the status is not <code>requires_action</code>. These are concrete compatibility conditions worth checking before broader rollout.</p>"
+    },
+    {
+      "id": "cost",
+      "title": "No separate fee does not mean no retrieval cost",
+      "html": "<p>Google says Tool Retrieval has no separate charge; normal model token rates apply. The detailed documentation adds the accounting distinction that a short announcement can obscure. Each server-side search triggers an additional model call inside the request, using the full context plus loaded schemas. Its prompt tokens appear in <code>total_tool_use_tokens</code> and are billed at the input rate. A single client request can therefore contain extra billable model work. <a href=\"https://aistudio.google.com/docs/tool-retrieval#pricing\">Pricing and token usage</a>.</p>\n<p>Before retrieval, deferred tools contribute their names and short descriptions, or the first sentence of the longer description, to input tokens. Their parameter schemas are not billed until loaded. Once retrieved, schemas join the conversation. Whether the feature saves money depends on the definitions avoided, the context carried into internal searches, how often searches happen and which tools accumulate over the session.</p>\n<p>Caching is similarly conditional. Retrieved schemas append within the conversation rather than changing the prompt prefix, which supports prefix reuse. But deferral can also shrink a medium-sized prompt below a model's minimum cacheable size. The documentation explicitly notes that static loading can cost less for small libraries or long contexts that search on every turn. Neither the announcement nor this report establishes a fixed percentage saving for an application.</p>\n<p>A useful comparison keeps the model, task set and permissions constant. Run static declarations, a mixed core-plus-deferred library, and client retrieval where appropriate. Record correct task completion, total billed usage, latency and recovery behavior. Compare cost per accepted result as well as cost per request. A cheaper trace that picks the wrong tool or requires a second attempt is not necessarily a cheaper workflow.</p>"
+    },
+    {
+      "id": "use-cases",
+      "title": "Two bounded projects worth trying",
+      "html": "<p>For an educational resource assistant, begin with a synthetic lesson catalogue, a citation lookup function and a draft-outline function. A request such as finding two source-backed activities for a particular concept becomes an observable chain: retrieve the catalogue schema, search permitted records, inspect source identifiers, then draft an outline. The acceptance check is whether the chosen records match the request and whether every supporting source exists. Teacher review remains necessary for the resulting lesson.</p>\n<p>A creative production assistant offers a second example. Give it distinct functions for searching licensed clips, reading duration metadata and preparing a draft edit list. Defer the less common functions, then ask it to assemble a short sequence from a constrained brief. The inspectable output is a list of clip identifiers and proposed timings, not an assertion that a finished video was rendered. An integration still has to enforce rights, validate durations and invoke the editing software separately.</p>\n<p>These examples are editorial pilot designs, not demonstrations we ran. Both make retrieval errors visible without requiring a high-consequence external action. They also let the builder test whether concise tool descriptions help or hurt when similar capabilities exist. A deliberately confusing pair of search functions is valuable: if the model consistently chooses the wrong source, improve the descriptions or registry before adding more tools.</p>\n<p>For a website exposing such an assistant, show the selected capability and the resulting evidence in ordinary language. A no-match search should lead to a useful explanation or a request for a narrower task. The interface should distinguish a proposed function call from a completed operation. Tool Retrieval changes discovery and context management; the application still owns execution, feedback and recovery.</p>"
+    },
+    {
+      "id": "instrumentation",
+      "title": "Keep a trace that explains the result",
+      "html": "<p>A useful evaluation record should separate user intent, the permitted tool set, the retrieved declarations and the eventual result. Record the number of searches and all reported usage fields alongside wall-clock time. That makes it possible to see whether a slow task spent its time in retrieval, model reasoning, a remote service or an application-side lookup. A single combined latency number cannot answer that question.</p>\n<p>For client retrieval, preserve the registry version and the returned candidate set. If a tool disappears after an integration is disconnected, the next lookup should reflect that change; any pending call still needs current authorization. Test this transition using synthetic accounts. It is an application design check, not a behavior guaranteed by the retrieval feature.</p>\n<p>Finally, define what counts as an accepted output before comparing modes. For the lesson catalogue, that might mean two accessible records, correct metadata and citations that resolve to the intended source. For the media example, it might mean valid clip identifiers and timings within each clip's duration. This avoids rewarding a cheap answer that only sounds complete. The API's visible steps make such checks easier to implement, but the acceptance criteria come from the product.</p>"
+    },
+    {
+      "id": "evaluation",
+      "title": "A practical adoption threshold",
+      "html": "<p>A small acceptance set should cover a common tool, a rarely used tool, two similarly named tools, a request with no available match, a multi-turn follow-up and a permission-restricted capability. Include a long conversation that retrieves several schemas. For a stateless integration, verify that its serializer preserves all step types and signatures; use controlled fixtures to test missing-history handling before it affects users.</p>\n<p>The currently documented supported models are Gemini 4 Carbon, Neon, Hydrogen and Argon, plus Gemini 3.8 Flash and 3.6 Flash. That explicit list is more useful than assuming every later or similarly named model will work. The guide warns that the preview API may change before general availability. Pin an integration version where possible and repeat the relevant checks when changing SDK or model. <a href=\"https://aistudio.google.com/docs/tool-retrieval#supported-models\">Supported models and limitations</a>.</p>\n<p>Tool Retrieval is a promising convenience for builders whose agents genuinely have a large tool surface. Its strongest advantage is an inspectable, supported way to delay schemas while preserving access to the wider catalogue. Adopt it when a representative comparison shows useful task completion with acceptable total cost and response time. This evaluation is documentary: we inspected the announcement and public documentation, but did not call the paid API, install an SDK or benchmark a working agent.</p>"
+    }
+  ],
+  "useCases": [
+    "A permission-filtered lesson-resource assistant that returns source identifiers and a teacher-reviewed outline.",
+    "A media-library assistant that produces a checked draft edit list from licensed clips."
+  ],
+  "limitations": [
+    "Preview requires the Interactions API v1beta; generateContent is unsupported.",
+    "Internal server-side searches add billable model calls; savings are workload-dependent.",
+    "Loaded schemas cannot be unloaded; full tool declarations must be resent each turn.",
+    "Documentation inspected; no live API, SDK or cost benchmark performed."
+  ],
+  "sources": [
+    {
+      "id": "nov21-tool-retrieval-announcement",
+      "title": "Introducing Tool Retrieval in the Gemini API",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+      "accessedAt": "2026-11-21T19:06:22.128Z",
+      "publishedAt": "2026-11-19",
+      "locator": "Article body; How it works; pricing/models",
+      "supports": "Announcement date and public feature scope"
+    },
+    {
+      "id": "nov21-tool-retrieval-docs",
+      "title": "Gemini API Tool retrieval",
+      "url": "https://aistudio.google.com/docs/tool-retrieval",
+      "accessedAt": "2026-11-21T19:07:59.475Z",
+      "publishedAt": null,
+      "locator": "Server/client modes; multi-turn; pricing; errors; limitations",
+      "supports": "Implementation contract, billable internal calls, supported models and recovery constraints"
+    }
+  ],
+  "images": [],
+  "judgment": "A useful preview for large agent tool libraries, provided evaluation counts internal retrieval work and tests the multi-turn contract.",
+  "researchNote": "Primary announcement and rendered public documentation inspected November 21. No paid calls, installations, native benchmarks or independent performance replication. Use cases are proposed tests."
+}
