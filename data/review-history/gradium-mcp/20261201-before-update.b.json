@@ -1,0 +1,31 @@
+{
+  "reportId": "gradium-mcp",
+  "reviewerId": "/root/nov30_astra_recovery_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-11-30T10:56:27.930692Z",
+  "reportHash": "bf87d535b029eec8149d00f35a0e39bce6da15cf69d6c341b38811356b590779",
+  "evidenceHash": "915cf131c5f5e1115c48586731621100d53ee94e59271760b94b95bf53ff08d4",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 4,
+    "novelty": 4,
+    "maturity": 5,
+    "openness": 4
+  },
+  "rationale": {
+    "usefulness": "The four-tool account integration provides a concrete way to move from script and metadata-based casting to a saved narration WAV. The report makes auditions, chunking, durable files, organisation choice and paid retries reviewable, with useful lesson, app and video pilots. Audio quality itself was not tested.",
+    "impact": "This is a focused workflow convenience that connects an existing hosted speech service to coding agents. It can reduce friction for particular creative tasks but does not evidence a new speech model capability or a major change in AI development.",
+    "novelty": "OAuth account access and bundled casting/speech instructions are useful packaging of established speech and MCP functions. The captured material supports an incremental integration release, not a novel generation method or independently demonstrated quality advance.",
+    "maturity": "The beta has explicit tool schemas, credit semantics, audio limits and instructions for two clients. Client-dependent audio handling, timeout and response caps, and lack of an installed/authenticated listening trial leave substantial operational uncertainty.",
+    "openness": "The MIT skills repository makes the instruction layer inspectable and adaptable, and MCP provides a documented interface. The hosted server, model and output permissions are separate, account/credit access remains necessary, and commercial use is a paid-plan feature in the capture."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Nonblocking evidence limit: no installation, authentication, generation or listening test was performed. The report’s success criteria are proposed trials.",
+    "Preserve the distinction between the 9,000-character input ceiling, approximately 2m55s output cap and 120-second request timeout; credits may already be spent after a client-side audio failure."
+  ]
+}

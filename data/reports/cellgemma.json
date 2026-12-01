@@ -1,0 +1,103 @@
+{
+  "id": "cellgemma",
+  "title": "CellGemma turns cellular-response predictions into testable laboratory hypotheses",
+  "entity": "CellGemma",
+  "category": "Research",
+  "tags": [
+    "biology",
+    "open weights",
+    "perturbation prediction",
+    "research workflows"
+  ],
+  "summary": "Google’s December 1 model predicts treatment-specific changes in gene activity and helped prioritize compounds for a tumor-cell laboratory demonstration. Local artifacts make research evaluation possible; the evidence does not establish clinical benefit.",
+  "changeType": "new",
+  "publishedAt": "2026-12-01",
+  "discoveredAt": "2026-12-01T19:49:09.207Z",
+  "updatedAt": "2026-12-01T20:01:34.651814Z",
+  "officialUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+  "sections": [
+    {
+      "id": "release",
+      "title": "A research model that helps choose the next experiment",
+      "html": "<p>Google DeepMind’s <a href=\"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/\">December 1 announcement</a> introduces CellGemma, a model for predicting how human cells change their gene activity after an intervention. Its useful promise is narrower and more concrete than a general system for discovering medicines: given a starting cell state and a proposed perturbation, it can help researchers decide which hypotheses deserve laboratory attention. Google reports training on more than 564 million cell states and describes support for small molecules, immune signaling proteins, CRISPR interventions and treatments represented in patient tumor datasets.</p><p>The release combines an accessible model claim with an experimental demonstration. Google says CellGemma builds on the Gemma 4 E4B architecture, can run on a modern workstation GPU and is released under Apache 2.0. In collaboration with academic researchers, it was used to prioritize compounds for a particular tumor-cell experiment. That combination matters: downloadable artifacts can make computational screening inspectable, while a follow-up experiment tests whether at least some predictions survive contact with biology. Neither component establishes broad reliability across diseases.</p><p>The immediate audience is computational biology researchers and educators able to interpret single-cell data. A useful result is a ranked, documented hypothesis, with its input context and uncertainty attached. This report does not treat the output as a prescription, a clinical decision or evidence that a patient will benefit. The laboratory result concerns cultured cells; the model’s inclusion of patient-derived training data does not turn its predictions into validated patient-level forecasts.</p><p>The card separates broad pretraining from perturbation fine-tuning. Unperturbed single-cell data from scBaseCount, Human Cell Atlas and CELLxGENE support initial learning; ten public perturbation datasets supply the specialized training. Consequently, the headline count of cell states should not be read as 564 million independently tested treatment conditions. For a replication, the relevant provenance includes the intervention dataset and held-out split, as well as the much larger pretraining corpus.</p>"
+    },
+    {
+      "id": "representation",
+      "title": "Two stages turn a gene list into an expression prediction",
+      "html": "<p>The <a href=\"https://huggingface.co/google/cellgemma-e4b\">model card</a> makes an important distinction explicit: CellGemma is non-conversational. It is not a biology chatbot that becomes a reliable predictor when prompted with an interesting question. Nearly 20,000 dedicated tokens preserve human protein-coding genes as whole units. A fixed input template supplies the perturbation, experimental conditions, the top 1,000 expressed genes in a baseline sample and a dataset-wide mean-shift prediction. The output is a ranked list of residual differentially expressed genes, marked with plus or minus signs.</p><p>That is only the first stage. A lightweight, dataset-specific ExpressionDecoder combines the ranked output with baseline expression to reconstruct continuous expression and change vectors. The repository provides decoders associated with ten public perturbation datasets. The card warns that decoders do not transfer across assays with different normalization or sequencing technology; a new assay needs a decoder retrained on matched data. This calibration requirement is central to deployment, not an optional finishing step.</p><p>The residual target asks what distinguishes a response from the average change shared across interventions. That can prevent a model from receiving too much credit for unchanged background genes or common stress responses. But a predicted transcriptional change remains different from a measured protein level, cell survival or therapeutic effect. The reported laboratory work moved through those additional measurements; the model output alone does not establish them.</p><p>The card also specifies preprocessing: pseudobulk raw counts, retain protein-coding genes, normalize by library size and apply log1p. Its fixed prompt order, gene ranking and matching mean-shift file matter. It explicitly discourages free-form questions, a system prompt or a thinking token. A research application should validate these inputs and preserve their transformation history rather than expose a generic chat box and hope that conversational instructions produce the required format.</p>"
+    },
+    {
+      "id": "benchmarks",
+      "title": "The average-response baseline is the crucial comparison",
+      "html": "<p>Google reports that CellGemma outperformed a mean-shift baseline across 32 held-out splits drawn from ten perturbation benchmarks. The <a href=\"https://huggingface.co/google/cellgemma-e4b\">card’s table</a> identifies its metric as Pearson Δ and distinguishes unseen perturbations, drug mechanisms, cell lines, donors and combinations. For example, the Tahoe unseen-perturbation row reports 0.56 ± 0.02 versus 0.26 ± 0.02 for the baseline, while the L1000 unseen-cell-line row gives 0.15 ± 0.01 versus 0.13 ± 0.01. The absolute performance and size of improvement vary substantially by setting.</p><p>Those examples are publisher-reported measurements, not independently reproduced results. The announcement’s broader “nearly 50%” signal claim should not become a claim of 50% better clinical outcomes or 50% fewer experiments. The table is more useful because it reveals which task was evaluated and how much the model improved on that task. A positive aggregate story can coexist with a modest margin in a particular deployment context.</p><p>A simple average is a meaningful comparator when many genes remain stable or share a common response. A local evaluation should retain that baseline and inspect treatment-specific changes. It should also match the intended generalization question: a familiar intervention in a new cell context is different from an unfamiliar compound or an unseen genetic combination. Choose the corresponding held-out split and decoder before drawing conclusions. This report has not replicated the suite or inspected the full scientific preprint, so it preserves the card’s study-specific boundaries.</p>"
+    },
+    {
+      "id": "laboratory",
+      "title": "A laboratory proof of concept with a specific causal chain",
+      "html": "<p>For the experimental demonstration, the team sought to increase expression of GPNMB, a surface target relevant to the CAR T cells used in the study. Google reports more than one million virtual simulations spanning a genetic screen of nearly 20,000 human genes and a chemical screen of 15,000 compounds. Combining the screens produced candidate drugs predicted to increase the target’s expression. The number of virtual simulations describes computational search volume; it is not the number of independently successful biological experiments.</p><p>Researchers then tested prioritized compounds in thyroid cancer cell lines with low or undetectable GPNMB. According to the announcement, several increased GPNMB protein expression. In the reported co-cultures, pretreating tumor cells with selected compounds allowed human GPNMB CAR T cells to eliminate them, whereas CAR T cells alone did not. The accompanying demonstration is described as live-cell fluorescence microscopy over 48 hours. This is a stronger result than a computational score alone because it connects a prediction with observed changes in living cells.</p><p>Its scope remains a laboratory proof of concept. The report does not establish a clinically effective combination, dosing schedule, durability, patient safety or success across tumor types. It also does not show that every high-ranked prediction works, or that the computational screen is superior to every alternative selection method. A reader should preserve the full chain: predicted transcriptional effect, measured protein change and observed co-culture outcome. Each step answers a different question, and the last step here still takes place outside a patient.</p>"
+    },
+    {
+      "id": "access",
+      "title": "The checkpoint is available; hardware requirements remain unmeasured",
+      "html": "<p>The saved <a href=\"https://huggingface.co/google/cellgemma-e4b/tree/main\">Hugging Face file listing</a> shows an approximately 15.6 GB repository, three main safetensors shards, a decoders directory, sampled controls and gene-context files. The card lists BF16 tensors, 8 billion total parameters including embeddings, 4.5 billion effective parameters and a 16K-token text context. Effective parameters describe computation; they do not shrink the checkpoint to a 4.5-billion-parameter download or establish total GPU memory use. The announcement’s workstation-GPU claim is not a tested minimum specification.</p><p>The model card and announcement declare Apache 2.0. No separate LICENSE file was visible in the inspected repository root, and this edition did not perform a full legal review of artifact or upstream-data terms. The public listing was accessible without a visible acceptance gate. That establishes observable file availability, not a successful weight download. The card also states that no Hugging Face Inference Provider had deployed the model at capture time; linked demos and a downloadable checkpoint are distinct access paths.</p><p>The card’s specialized Getting Started recipe loads the model with Transformers and PyTorch in BF16, then loads an ExpressionDecoder and its mean-shift data. Its documented sampling example uses temperature 0.7 and up to 8,192 new tokens. Generic hub-generated chat or serving snippets should not replace that two-stage recipe. Record the artifact revision, dependencies, preprocessing and sampling settings before comparing outputs. No installation, weight download, inference or memory measurement was performed here.</p><p>The card explicitly limits use to research and excludes clinical diagnosis, patient care and medical decision-making. It calls for laboratory validation and appropriate baseline controls. Local execution can help keep research data on local infrastructure, but institutional handling requirements still apply. The accessible artifact makes evaluation possible; it does not mean the system has already been validated for an institution’s assay or data.</p>"
+    },
+    {
+      "id": "education",
+      "title": "Teach prediction, measurement and uncertainty together",
+      "html": "<p>A strong classroom exercise would begin with an attributable public cell-state example and a small set of held-out perturbation outcomes. Students could inspect the model’s predicted up- and down-regulated genes, compare them with a simple baseline, then explain disagreements with measured results. The teacher would supply the answer data and distinguish an expected transcriptional change from a demonstrated protein effect. Success means students can identify where the evidence supports an inference and where another experiment is needed.</p><p>The inspectable deliverable could be a short comparison table containing the input context, intervention, predicted changes, measured changes and source reference. Keep an explicit missing-data state when an outcome is unavailable. The likely failure is an attractive biological narrative that explains a prediction after the fact while ignoring an incorrect direction or an unsuitable cell context. A scored exercise should reward clear uncertainty and faithful comparison, rather than only fluent explanations.</p><p>A short educational video could animate that same sequence: cell-state input, computational ranking, protein measurement and laboratory follow-up. CellGemma would supply research content, not generate the animation or certify its narration. A domain expert should review labels and the distinction between experiment and inference. The 48-hour source demonstration should not be re-presented as newly produced footage or a clinical treatment result.</p>"
+    },
+    {
+      "id": "research-interface",
+      "title": "A useful research app preserves the screening trail",
+      "html": "<p>For an internal research application, the proposed workflow is public or appropriately governed cell-state data plus candidate interventions, followed by model inference, followed by a ranked hypothesis table. Each row should retain the checkpoint revision, preprocessing description, cell context and predicted gene changes. Add filters and export only after preserving those fields. This is an integration proposal; the announcement does not establish a ready-made application API or a supported laboratory information-system connector.</p><p>The acceptance check should focus on a small known dataset before a large screen: can the team reproduce the input transformation, identify missing genes, obtain stable outputs under the documented settings and compare those outputs with the baseline? Failed or out-of-scope examples should remain visible. A polished dashboard that silently drops incompatible samples could make a weak evaluation look strong, especially when users see only the highest-ranked candidates.</p><p>A public explainer website could instead use a fixed, reviewed set of examples. Let readers move between the baseline response, model prediction and observed result, with source links beside each panel. Label extrapolated or unmeasured outcomes clearly and provide a text table for accessibility. Such a site can explain what the model contributes without accepting patient data or implying that a visitor should choose a treatment. The research value lies in traceable prioritization and clearer questions for the next experiment.</p><p>The card’s output handling also has an interface consequence: gene order carries predicted magnitude information, and tokens outside the dataset’s gene list are discarded. Preserve the raw ranked output and count those exclusions before showing a clean table. Otherwise, a formatting or vocabulary mismatch can disappear during postprocessing and become difficult to diagnose later.</p>"
+    },
+    {
+      "id": "judgment",
+      "title": "Promising for hypothesis prioritization, early for broad reliance",
+      "html": "<p>CellGemma’s most interesting contribution is the combination of intervention-specific prediction, a manageable local-model proposition and an experimental follow-through. The average-response comparison addresses a genuine evaluation trap, and the tumor-cell demonstration gives one concrete example of computational screening leading to a measurable biological result. For research teams already equipped to work with these data, that is sufficient reason to inspect the artifacts and design a focused replication.</p><p>It is not sufficient reason to assume reliable predictions across unfamiliar biological settings. The next decisive evidence would include independent evaluations on clearly separated cell contexts and interventions, full accounting of failed predictions, and reproducible hardware and runtime measurements. Broader experimental follow-up would test whether the reported laboratory chain generalizes. Until then, the defensible output is a prioritized, auditable research hypothesis, with a plan for testing it and a clear statement of what remains unknown.</p>"
+    }
+  ],
+  "useCases": [
+    "Compare predicted transcriptional changes with held-out measured results in a teacher-reviewed exercise.",
+    "Build an auditable research screening table with checkpoint, cell context and baseline comparison.",
+    "Publish a reviewed explainer separating computational prediction, protein measurement and laboratory outcomes."
+  ],
+  "limitations": [
+    "No model download, execution, runtime measurement or benchmark reproduction was performed.",
+    "Laboratory proof of concept concerns thyroid cancer cell lines and human CAR T co-cultures, not patient efficacy or a treatment recommendation.",
+    "The announcement’s performance and workstation-GPU statements are publisher claims.",
+    "Independent generalization evidence across cell contexts and interventions was not acquired for this edition."
+  ],
+  "sources": [
+    {
+      "id": "official-dec1-cellgemma",
+      "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "accessedAt": "2026-12-01T19:49:09.207Z",
+      "publishedAt": "2026-12-01",
+      "locator": "Announcement; Our approach; Under the hood; laboratory proof of concept; Getting started",
+      "supports": "December 1 release, model design, attributed benchmarks, laboratory demonstration and announced access routes"
+    },
+    {
+      "id": "cellgemma-card",
+      "title": "google/cellgemma-e4b · Hugging Face",
+      "url": "https://huggingface.co/google/cellgemma-e4b",
+      "accessedAt": "2026-12-01T19:50:37.878Z",
+      "publishedAt": null,
+      "locator": "Description; Inputs and Outputs; Model Overview; Benchmark Results; Getting Started; Best Practices; Usage and Limitations",
+      "supports": "Non-conversational two-stage model, parameters/context, exact input and decoder requirements, study splits, research-only limits and Apache declaration"
+    },
+    {
+      "id": "cellgemma-files",
+      "title": "google/cellgemma-e4b at main",
+      "url": "https://huggingface.co/google/cellgemma-e4b/tree/main",
+      "accessedAt": "2026-12-01T19:51:26.932Z",
+      "publishedAt": null,
+      "locator": "Files and versions root listing at revision 6212145",
+      "supports": "Observed safetensors and supporting artifact availability, repository size and absence of a standalone root LICENSE listing"
+    }
+  ],
+  "images": [],
+  "judgment": "A concrete open-model research lead for prioritizing laboratory hypotheses. The biological representation and average-response comparison are meaningful, but dependable use requires local validation and experimental follow-through.",
+  "researchNote": "Synthesized from saved primary evidence collected December 1, 2026. No hands-on model test, laboratory experiment or independent replication was performed. Practical examples are editorial proposals and should not be read as supported product integrations."
+}

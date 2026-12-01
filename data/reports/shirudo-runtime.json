@@ -1,0 +1,122 @@
+{
+  "id": "shirudo-runtime",
+  "title": "Shirudo adds signed eBPF shields to the Linux patching gap",
+  "entity": "OpenAI and Cisco / Shirudo",
+  "category": "Open source",
+  "tags": [
+    "cybersecurity",
+    "Linux",
+    "eBPF",
+    "defensive AI",
+    "runtime protection",
+    "attestation"
+  ],
+  "summary": "Shirudo lets operators evaluate and deploy temporary, signed eBPF protections while preparing permanent patches. Its VM guide is useful for learning, but specialized kernel requirements and limited validation evidence favor an isolated pilot.",
+  "changeType": "new",
+  "publishedAt": "2026-11-23",
+  "discoveredAt": "2026-12-01T19:46:14.505Z",
+  "updatedAt": "2026-12-01T19:51:26.283Z",
+  "officialUrl": "https://openai.com/index/introducing-shirudo/",
+  "sections": [
+    {
+      "id": "patching-gap",
+      "title": "A temporary protection while the real fix is prepared",
+      "html": "<p>OpenAI and Cisco announced Shirudo on November 23, 2026 as an open-source runtime for protecting running Linux systems during the interval between discovering a vulnerability and deploying a permanent patch. Its central object is a shield: a targeted, temporary intervention implemented with eBPF. The proposed benefit is operational continuity. Teams can evaluate whether a shield suppresses vulnerable behavior while preserving legitimate requests, then have an operator approve deployment without restarting the protected service. <a href=\"https://openai.com/index/introducing-shirudo/\">OpenAI announcement</a></p><p>That distinction matters for AI-assisted software development. Generating a candidate fix does not establish that it is compatible with every production workload or ready for fleet deployment. Shirudo gives defenders another artifact to assess during that interval. The announcement describes agent controls for investigation, shield generation and validation, with deployment decisions retained by security teams. It does not document a generally autonomous service that discovers every vulnerability and safely remediates it without supervision.</p><p>The practical audience is Linux infrastructure and security engineers with the ability to manage kernels, signing authority and target boot configuration. Application builders may eventually consume the resulting protections, but the inspected requirements make this a specialized infrastructure project today. A useful first decision is whether the organization can operate its trust model at all; the ability to generate an eBPF program is only one part of that decision. <a href=\"https://docs.shirudo.dev/operate/plan/system-requirements.html\">Target and operator requirements</a></p>"
+    },
+    {
+      "id": "shield-lifecycle",
+      "title": "What a shield changes, and who remains responsible",
+      "html": "<p>The architecture uses eBPF programs at selected operating-system attachment points to observe activity or enforce targeted behavior. OpenAI describes a workflow in which teams first monitor a proposed shield's effect, validate it against attacks and real workloads, and approve enforcement. Signed artifacts, the kernel's eBPF verifier and kernel security controls serve different purposes: artifact authorization, compliance with verifier safety rules and restriction of unauthorized changes. These mechanisms cannot substitute for application-level regression testing. <a href=\"https://openai.com/index/introducing-shirudo/#how-shirudo-works\">How Shirudo works</a></p><p>The VM guide makes the lifecycle concrete through an artifact called an upatch. An operator-side helper compiles a program and signs its loader and data; the signing implementation is kept out of the target binary. Loading checks the signature, attaches the program, retains the artifact and records the event. The tutorial says retained artifacts are restored at the next boot. Removal also uses a signed artifact identifying the expected payload, so unloading the wrong payload under a reused name is rejected. <a href=\"https://docs.shirudo.dev/start/quickstart.html#build-and-sign-a-upatch\">Build, load and unload lifecycle</a></p><p>For an engineering team, the useful unit of review is therefore larger than generated code. It includes the intended behavior, attachment assumptions, approved artifact digest, representative workload results and removal plan. This is an editorial operating proposal, not a workflow we executed. A temporary shield should have a named owner and a condition for retirement once the permanent fix is verified; otherwise an emergency intervention can become an unexplained dependency in the service's future behavior.</p>"
+    },
+    {
+      "id": "controlled-demonstration",
+      "title": "What the Java4Shell example actually establishes",
+      "html": "<p>OpenAI reports a controlled test in which a Codex-generated shield added an input check to Java's Base64 decoder and attached to a running Elasticsearch process. In that account, the shield rejected the malicious input used in the test while Elasticsearch kept running. This supports a narrowly stated possibility: a generated, targeted intervention can block a demonstrated vulnerable path without a service restart in that controlled setup. <a href=\"https://openai.com/index/introducing-shirudo/#how-shirudo-works\">Vendor account of the demonstration</a></p><p>The inspected material does not supply independent replication, a broad vulnerability benchmark or production workload measurements. It does not establish how many shield candidates were attempted, how often generation failed, or how the shield behaves across other application versions. Continuing to run is also a weaker condition than preserving all legitimate application behavior. A successful demonstration should prompt a workload-specific evaluation, not become an aggregate reliability claim.</p><p>The linked Cisco/Isovalent page was visited, but its accessible captures contained the announcement title, publication date and, after a repair attempt, authors and surrounding site content. Its technical article body was not available in the saved evidence. Consequently this report does not count it as a second technical confirmation of the experiment. <a href=\"https://isovalent.com/blog/post/cisco-openai-shirudo/\">Cisco/Isovalent announcement metadata</a></p>"
+    },
+    {
+      "id": "deployment-boundary",
+      "title": "The target requires a particular kernel and boot foundation",
+      "html": "<p>The system-requirements reference is more restrictive than the phrase “protect Linux systems” might suggest. A target needs a bpf-next kernel with Shirudo's signed-loader ABI and required patches; the documentation explicitly provides no compatibility mode for older kernels. It identifies test commit 57fae4059380, but also lists required changes beyond the ABI. A release number alone does not establish compatibility. Operators must retain source-commit and patch provenance from the actual kernel build. <a href=\"https://docs.shirudo.dev/operate/plan/system-requirements.html#target-kernel\">Target kernel requirements</a></p><p>One consequential x86-64 requirement is upstream fix 31ac959c915c. The reference explains that, without it, detaching a BPF program from a shared hook can crash tasks under the described kernel and compiler conditions. Because unloading an upatch detaches programs, removal safety belongs in compatibility review. This is a documented prerequisite, not a crash reproduced by the Observatory. Required LSM hooks and configuration also constrain which kernels can initialize the runtime.</p><p>Targets require TPM 2.0; the reference offers no TPM-free mode. Target userspace includes systemd 256 or later, a systemd initrd built with dracut, and a unified kernel image booted through systemd-stub. Root authority and sufficient locked-memory allowance are required on the target. Operator tooling has a different boundary: it does not itself load BPF or use a TPM, but needs the specified Linux libraries and compiler. <a href=\"https://docs.shirudo.dev/operate/plan/system-requirements.html#tpm\">TPM and userspace requirements</a></p><p>These requirements make an isolated VM pilot a defensible starting point. They do not justify assuming that an existing managed host, distribution kernel or container platform can accept Shirudo unchanged. Integration effort includes owning the kernel and boot configuration, not merely adding a package to an application deployment.</p>"
+    },
+    {
+      "id": "documented-quickstart",
+      "title": "A useful VM exercise with deliberate limitations",
+      "html": "<p>The quickstart builds Shirudo from a checkout and uses a Linux x86-64 or arm64 host with readable and writable KVM access. It calls for unlimited locked memory, network access, a staged test-kernel artifact, a C build toolchain, LLVM and clang 23 with the BPF target, OpenSSL 3.5 or later, and additional VM and library dependencies. It points Mac users to a Linux VM route. These are documented prerequisites, not installation results from this report. <a href=\"https://docs.shirudo.dev/start/quickstart.html#before-you-begin\">Quickstart prerequisites</a></p><p>The first exercise intentionally uses a program that attaches to a kernel function and performs no intervention. It is suitable for learning artifact signing, load records and removal without treating a successful load as proof of defensive effectiveness. An evaluator can retain the artifact digest, status output and attestation evidence as inspectable outputs, then compare them across load and unload events.</p><p>The VM uses a software TPM, swtpm. QEMU starts its kernel and initrd directly rather than booting a signed unified kernel image, so the guide says boot phases are not measured into PCR 11. That difference limits how far the exercise demonstrates the production boot trust chain. The guide also separates the trusted runtime-image executable from an identical copy elsewhere on the target: executable location and runtime authority affect access to protected state. <a href=\"https://docs.shirudo.dev/start/quickstart.html#boot-a-test-target\">VM boot and trusted runtime</a></p><p>The Observatory did not install Shirudo, boot this VM or run any of the documented commands. The tutorial's sample output is vendor documentation, not a local test log.</p>"
+    },
+    {
+      "id": "attestation-boundary",
+      "title": "Attestation proves recorded state, not the shield’s correctness",
+      "html": "<p>Shirudo's attestation path lets the operator compare a fresh, TPM-signed response with an expected sequence of events. In the quickstart, a nonce ties the response to the request; an event log is replayed to a certified register value; the operator predicts that value from enrolled certificates and the expected payload event. After removal, the register advances again rather than reverting to its boot value. A record of removal is different from an erased record of prior loading. <a href=\"https://docs.shirudo.dev/start/quickstart.html#verify-with-the-tpm\">TPM verification and event history</a></p><p>This provides evidence about authorized artifacts and measured state within the documented trust assumptions. It does not establish that a shield understands the application, covers every attack path, has acceptable overhead or preserves every valid request. Nor does an eBPF verifier's acceptance answer those semantic questions. Those are separate evaluations requiring service-specific inputs and observable outcomes.</p><p>The tutorial explicitly leaves important checks for later guides. Its sample verification takes the attestation key's name from the returned evidence itself, which does not establish which target TPM signed it. Establishing identity requires an independent enrollment and key-pinning process. The sample also leaves approved configuration-image checking incomplete and notes that recorded configuration selection does not alone prove operation completion. A green tutorial verdict should therefore be described with its exact scope.</p><p>Automation has another small but significant trap: ordinary status output can indicate a bad verdict while the command still exits successfully. The guide directs scripts to the JSON verdict and documents the optional check behavior. A proposed dashboard should parse the documented state, identify stale or unverifiable evidence and display an unknown state when identity or configuration expectations are absent. It should not equate a process exit code with a healthy target. <a href=\"https://docs.shirudo.dev/start/quickstart.html#check-enforcement\">Status semantics</a></p>"
+    },
+    {
+      "id": "application-pilot",
+      "title": "A concrete evaluation for an application or website team",
+      "html": "<p>An appropriate proposed pilot is a non-production Linux service with a documented, authorized defensive test case and a representative regression corpus. Inputs would include the exact kernel and application versions, a candidate shield, normal request examples and the team's latency budget. The action is to compare observed behavior before and after the approved shield in an isolated environment. The output should be a compact evaluation record tying artifact digest and measured target state to application results. This proposal builds on the monitoring and validation workflow described by OpenAI; it is not evidence that such a pilot already succeeded. <a href=\"https://openai.com/index/introducing-shirudo/#how-shirudo-works\">Documented validation intent</a></p><p>For an educational website, normal cases might include lesson navigation, account sessions, search, form submission and permitted file uploads. For an app backend, include background jobs and error handling as well as successful API requests. A success criterion could require all predefined legitimate cases to retain expected results and stay inside the team's chosen latency budget, while the authorized defensive case is blocked. No universal threshold is implied by that example.</p><p>Likely failure modes include a wrong attachment assumption, version mismatch, disruption of an unusual valid input or an inability to remove the intervention safely. Capture those outcomes even if the primary defensive case passes. The permanent application patch remains the destination. After that patch is deployed and validated, verify retirement of the shield and retain the evidence linking both changes to the service owner.</p>"
+    },
+    {
+      "id": "teaching-and-explaining",
+      "title": "Teaching the difference between authorization and effectiveness",
+      "html": "<p>For a systems-security class, the documented no-op upatch offers a focused exercise. Provide students with the prepared VM, attributable documentation and instructor-approved artifacts; have them map the boot, load and unload records to predicted measurements. Their deliverable is an annotated timeline explaining what each check establishes and what remains unknown. An answer key should require them to notice that the software TPM exercise and its attestation-key shortcut do not prove production hardware identity. <a href=\"https://docs.shirudo.dev/start/quickstart.html\">Documented training workflow</a></p><p>A website explainer could present the same evidence as three separate panels: approved artifact, measured deployment history and application-test outcome. Inputs would be sanitized, instructor-provided sample records; a small parser would connect events to payload digests and show missing evidence explicitly. This is a proposed educational interface, not a documented Shirudo integration. Its acceptance test is whether readers can distinguish “this artifact was measured” from “this artifact solves our problem.”</p><p>A short instructional video could follow those panels through a three-minute worked example, using a clear label for documentation-derived sample output and original diagrams. The producer would need to verify command labels, obtain rights for reused footage or graphics, and have a security instructor review narration. Shirudo supplies the technical subject, not a video-generation capability. The useful creative output is an accurate explanation of layered evidence, with the limitations visible on screen.</p>"
+    },
+    {
+      "id": "adoption-judgment",
+      "title": "What would change the adoption decision",
+      "html": "<p>The promising contribution is a structured bridge between AI-assisted defensive code generation and operator-controlled deployment, with signed removal and measurable artifact history. The current evidence supports learning and bounded evaluation. Broader adoption would need workload regression results, performance measurements, supported kernel configurations and an independently assessed recovery story. In particular, teams should seek evidence covering failed loads, failed identity checks and retirement after a permanent patch.</p><p>OpenAI describes the main runtime as BSD 2-Clause and its BPF programs as dual BSD/GPL licensed. That is the publisher's licensing statement; the actual repository license files and all dependency terms were not independently inspected for this report. Public code availability improves the opportunity to investigate, but does not demonstrate maturity or remove integration costs. No pricing, support commitment or measured total operating cost is established by these captures. <a href=\"https://openai.com/index/introducing-shirudo/#building-in-the-open\">Published openness statement</a></p><p>This assessment uses the announcement and current quickstart and requirements documentation captured on December 1, plus the limited Cisco/Isovalent page metadata. Documentation change timestamps are not treated as original publication dates. The proposed application, lesson and video exercises are editorial examples. No kernel changes, exploit reproduction, benchmark, production deployment or hands-on verification were performed.</p>"
+    }
+  ],
+  "useCases": [
+    "Isolated application-regression pilot linking a candidate shield to an approved digest, target evidence and normal request outcomes.",
+    "Instructor-reviewed systems-security lesson on signing, event histories and the limits of attestation.",
+    "Educational website or short video explaining artifact authorization, measured state and application effectiveness as separate checks."
+  ],
+  "limitations": [
+    "Java4Shell result is a single vendor-described controlled test; no independent replication, broad benchmark or performance measurement was inspected.",
+    "Targets require a supported bpf-next signed-loader ABI, carried patches, mandatory TPM 2.0 and specific boot/userspace configuration; ordinary distribution compatibility is not established.",
+    "The VM uses a software TPM and direct QEMU boot, and the tutorial leaves target-identity and approved-configuration checks incomplete.",
+    "Signing, verifier acceptance and attestation do not establish semantic shield correctness or application compatibility.",
+    "Cisco/Isovalent technical article body remained unavailable in the saved captures; its metadata is not independent technical corroboration.",
+    "Repository licenses and dependency terms were not independently inspected; licensing is attributed to the announcement.",
+    "No installation, VM execution, exploit reproduction, performance measurement or production deployment was performed."
+  ],
+  "sources": [
+    {
+      "id": "dec1-shirudo-announcement",
+      "title": "OpenAI and Cisco introduce Shirudo | OpenAI",
+      "url": "https://openai.com/index/introducing-shirudo/",
+      "accessedAt": "2026-12-01T19:46:14.505Z",
+      "publishedAt": "2026-11-23",
+      "locator": "Announcement; How Shirudo works; Building in the open",
+      "supports": "Launch, temporary shields, operator control, controlled demonstration and publisher licensing statement"
+    },
+    {
+      "id": "dec1-shirudo-quickstart",
+      "title": "Quickstart · shirudo docs",
+      "url": "https://docs.shirudo.dev/start/quickstart.html",
+      "accessedAt": "2026-12-01T19:47:17.110Z",
+      "publishedAt": null,
+      "locator": "Before you begin; Boot a test target; Check enforcement; Build and sign a upatch; Verify with the TPM; Unload it",
+      "supports": "Documented VM lifecycle, prerequisites, attestation semantics and explicit tutorial limitations"
+    },
+    {
+      "id": "dec1-shirudo-requirements",
+      "title": "System requirements · shirudo docs",
+      "url": "https://docs.shirudo.dev/operate/plan/system-requirements.html",
+      "accessedAt": "2026-12-01T19:51:26.283Z",
+      "publishedAt": null,
+      "locator": "Target kernel; Kernel source; TPM; Target userspace; Operator host",
+      "supports": "Kernel ABI and patch requirements, mandatory TPM, boot integration and target/operator distinction"
+    },
+    {
+      "id": "dec1-shirudo-cisco",
+      "title": "Cisco and OpenAI introduce Shirudo",
+      "url": "https://isovalent.com/blog/post/cisco-openai-shirudo/",
+      "accessedAt": "2026-12-01T19:47:14.382Z",
+      "publishedAt": "2026-11-23",
+      "locator": "Title and publication metadata only",
+      "supports": "Announcement date; technical article body was not captured"
+    }
+  ],
+  "images": [],
+  "judgment": "Worth an isolated Linux engineering and teaching pilot. The defensible promise is an inspectable temporary-protection workflow under operator control; the available evidence does not establish general autonomous defense or turnkey production compatibility.",
+  "researchNote": "Synthesis of saved public Chrome captures from December 1, 2026: OpenAI announcement, Shirudo quickstart and system-requirements reference, and partial Cisco/Isovalent announcement metadata. Cisco body repair did not recover technical content. No new discovery or execution by the synthesis worker. Report distinguishes vendor claims, documented procedures and original evaluation proposals. Unknown documentation publication dates remain null; page change timestamps are not substituted for publication dates."
+}

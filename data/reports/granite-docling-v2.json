@@ -1,0 +1,115 @@
+{
+  "id": "granite-docling-v2",
+  "title": "Granite Docling V2 turns page images into structured documents, with benchmarks to read carefully",
+  "entity": "IBM Granite Docling V2",
+  "category": "Models",
+  "tags": [
+    "document conversion",
+    "OCR",
+    "DocLang",
+    "open weights",
+    "education",
+    "Apple silicon"
+  ],
+  "summary": "IBM released Apache 2.0 models in 2B and 500M sizes for structured page conversion. Public weights and specific runtime recipes make a local pilot practical; vendor accuracy and H100 speed figures need their full conditions.",
+  "changeType": "new",
+  "publishedAt": "2026-11-30",
+  "discoveredAt": "2026-12-01T19:51:28.308Z",
+  "updatedAt": "2026-12-01T20:05:02.302903Z",
+  "officialUrl": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+  "sections": [
+    {
+      "id": "release-and-access",
+      "title": "Open document conversion with two model sizes",
+      "html": "<p>IBM released Granite Docling V2 on November 30, 2026: two downloadable document conversion models, named 2B and 500M. They turn an image of a page into a structured representation containing text, tables, formulas, pictures and reading order. The practical opportunity is better source material for searchable archives, educational resources and applications that answer questions about documents. Both models are published under Apache 2.0 according to the <a href=\"https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models\">official announcement</a> and model cards. This report evaluates their documented interfaces and evidence; it does not report an inference test.</p><p>The 2B <a href=\"https://huggingface.co/ibm-granite/granite-docling-v2-2b/tree/main\">file listing</a> confirms a 5.37 GB safetensors checkpoint alongside tokenizer, processor and configuration files. Its initial model upload is dated November 30; the evaluation and parameter breakdown were updated December 1. This is an available artifact rather than an announcement awaiting weights. The Hub showed no deployed Inference Provider for this model when inspected. Separately, IBM advertises 2B Flash and 500M Flash through its watsonx editions of Docling. Those commercial variants should not be treated as identical downloadable checkpoints, and their prices or operational terms were not inspected.</p>"
+    },
+    {
+      "id": "structured-output",
+      "title": "What a page becomes, and what still needs checking",
+      "html": "<p>The output format, DocLang, is an XML vocabulary that couples each element's type and content with its position and reading order. Headings, paragraphs, lists, page furniture, code and pictures can remain distinguishable. Tables retain cells and merge information; formulas use LaTeX. Four coordinate tokens locate each element on a 512 by 512 grid. That structure can preserve distinctions that a plain OCR text stream loses, such as which caption belongs to a figure or which heading precedes a paragraph. The <a href=\"https://huggingface.co/ibm-granite/granite-docling-v2-2b\">model card</a> describes conversion through <code>docling-core</code> into Markdown, HTML or JSON.</p><p>IBM calls conversion from DocLang into a DoclingDocument lossless. That describes a representation conversion, not a guarantee that the model read the original page correctly. Likewise, mechanical validation establishes whether markup can be parsed; it does not certify a number, symbol, table association or reading order. Preserve the source page alongside the structured output. An application can then show the relevant region when a reader questions an extracted value.</p><p>Pictures can retain their captions and printed text; the optional detailed task adds generated descriptions. Such descriptions need comparison with the image, particularly when a diagram communicates direction, scale or scientific relationships. Structured HTML is a useful starting point for accessibility work, but does not by itself establish correct alternative text, heading hierarchy or an accessible table.</p>"
+    },
+    {
+      "id": "runtime-contract",
+      "title": "Use the model-specific recipe",
+      "html": "<p>The 2B card supplies a Transformers recipe using version 5.23.0 or later, PyTorch, torchvision, Pillow and docling-core. Its example loads bfloat16 weights on CUDA, accepts an RGB page image and generates greedily with a 16,384-token output allowance. The crucial decoding setting is <code>skip_special_tokens=False</code>: removing special tokens removes DocLang structure and coordinates. Generic chat examples supplied by a hosting interface are a poor substitute for these model-specific instructions.</p><p>The supported prompt is <code>&lt;doclang&gt;</code>, optionally followed by a task list. For example, <code>&lt;doclang&gt; [&lt;table&gt;, &lt;formula&gt;]</code> requests tables and formulas. Keep exactly one space before the list and a comma followed by a space between tasks; the card warns that alternative punctuation or spacing reduces quality. The model accepts these constrained tasks and does not answer free-form questions. A document tutor therefore needs a separate retrieval and answering component after conversion. An empty result for a requested element also deserves application-level handling rather than an automatic conclusion that the document contains no useful evidence.</p><p>Apple silicon has a specific 2B recipe using <code>mlx-vlm&gt;=0.8.1</code>, loading the same checkpoint without conversion. This establishes documented support, not measured Mac performance or a minimum memory requirement. The vLLM recipe uses prerelease/nightly packages, Transformers 5.23.0 and three-token speculative decoding. Pin and test the complete environment before depending on it. None of these installation or serving paths was executed for this report. <a href=\"https://huggingface.co/ibm-granite/granite-docling-v2-2b\">The card's Quick start and Prompts sections</a> are the operational references.</p><p>The serving example also limits each request to one image and sets a 32,768-token model length and 16,384-token batched-token budget. These are documented configuration choices, not a measured guarantee for arbitrary page density. Treat output termination as part of conversion quality: a page that exhausts its generation allowance can leave incomplete structure even when the visible beginning looks correct. Multi-page document assembly belongs to the surrounding pipeline, which must retain page order and handle tables or sections continuing across page boundaries.</p>"
+    },
+    {
+      "id": "size-and-routing",
+      "title": "Choose on document difficulty as well as model size",
+      "html": "<p>The 2B name describes a model counted at 2.2 billion parameters. A separate output head and three multi-token prediction heads bring all stored weights to 2.68 billion. That explains why the Hub rounds its size differently. The 5.37 GB checkpoint is a download size, not a complete runtime memory budget: preprocessing, activations, generation state and concurrency also consume resources. The captured documentation does not establish a minimum GPU or unified-memory configuration.</p><p>The <a href=\"https://huggingface.co/ibm-granite/granite-docling-v2-500m\">500M card</a> lists 0.54 billion model parameters, or 0.58 billion including prediction heads. Its density router chooses 64 vision tokens per tile for ordinary pages and 256 for dense pages, at the cost of an extra vision-encoder pass. The serving client must transmit that route through multimodal processor arguments; without them, every page uses the 64-token route. This is an integration detail that can affect difficult documents, not an automatic benefit of merely selecting the smaller model.</p><p>Start model selection from representative pages. In IBM's comparison, the larger model's advantage varies substantially by dataset: 92.5 versus 83.3 on MDPBench, compared with an aggregate gap of 1.8 percentage points. A collection dominated by difficult tables or dense print can make a different tradeoff from ordinary lecture handouts. Those are vendor results, not a prediction of either model's accuracy on a particular archive. <a href=\"https://huggingface.co/ibm-granite/granite-docling-v2-2b\">The parameter and evaluation tables</a> expose that distinction.</p><p>IBM also reports improved multilingual and handwritten-document handling over the older 258M model, while saying printed text remains more accurate than handwriting. That supports including these cases in a pilot, not assuming equivalent quality across languages or writing styles. Use examples from the actual collection, including unusual symbols and mixed scripts, rather than evaluating only clean English pages.</p>"
+    },
+    {
+      "id": "accuracy-evidence",
+      "title": "Read the accuracy score with its evaluation rules",
+      "html": "<p>IBM reports content similarity scores of 95.8% for 2B and 94.0% for 500M, compared with 76.7% for Granite-Docling 258M. The metric is one minus normalized edit distance, pooled by character count across 20,502 pages in ten benchmarks. It covers page text including table cells, formulas and code, and penalizes missing or invented text. This is substantial reported progress over the earlier model, but 95.8% is not the percentage of perfectly converted pages, correct answers or error-free tables. <a href=\"https://huggingface.co/ibm-granite/granite-docling-v2-2b\">The model card's Evaluation section</a> defines the measurement.</p><p>The ground truth was converted into DocLang and revised by hand. Other systems' outputs were also converted through Docling's public converters; an output that could not be read as DocLang received zero. The card explicitly says these results cannot be compared directly with the original benchmark leaderboards. Two datasets, DocLayNet v2 and Creative Layouts, are internal held-out collections whose pages and references are not released. The numbers use a November 26 Explorer snapshot and greedy decoding with the default prompt.</p><p>The 2B model leads the reported aggregate among the compared systems, not every dataset. MinerU 2.5 Pro scores higher on OmniDocBench 1.6, while dots.mocr leads on several individual columns. Character weighting can also conceal a small but consequential error: one changed minus sign or deadline might barely move the aggregate. Adoption should therefore include checks for the specific mistakes that matter in the intended workflow, alongside any overall similarity measure.</p>"
+    },
+    {
+      "id": "throughput-and-cost",
+      "title": "Published speed comes from a concurrent H100 workload",
+      "html": "<p>The reported throughput uses one NVIDIA H100 with 80 GB memory and 32 CPU cores, taking the best result at 8, 64 or 256 pages in flight. All systems process the same 2,078 ParseBench pages, without prefix or image caching. Timing includes image-file reading, each system's preprocessing and requests through final output. Under those conditions, 2B reaches 10.1 pages per second with multi-token prediction and 6.8 without it; 500M with its router reaches 18.5 and 14.2 respectively. These <a href=\"https://huggingface.co/ibm-granite/granite-docling-v2-2b\">throughput measurements</a> describe capacity under load, not single-page latency or personal-computer speed.</p><p>The comparison also gives each system its documented serving settings, including its own speculative decoding. Nemotron 3.5 Parse reaches 20.4 pages per second in that table, so the smaller Docling model is not universally fastest. IBM says the prediction heads draft tokens that the model checks and preserve the resulting output; that statement was not independently reproduced here.</p><p>Downloadable weights permit a local deployment without an inherent model API charge, but operating costs remain. Include page rendering, CPU work, accelerator occupancy, storage, retries and manual correction. A lightly used archive may spend more on idle capacity than a busy batch job. Measure cost per acceptably converted page and review time, alongside latency and throughput. No hosted price or break-even point is established by the inspected sources.</p>"
+    },
+    {
+      "id": "practical-workflows",
+      "title": "Apply it where document structure has a job to do",
+      "html": "<p>For education, a bounded experiment could convert approved worksheets and lecture notes into searchable HTML, retaining page links and original scans. Check equations, table headings, footnotes and answer keys against the originals before giving learners the new material. A separate tutor can retrieve from the reviewed content and cite the source; the converter itself supplies neither pedagogical explanations nor trustworthy answers to arbitrary questions. Generated figure descriptions should be labeled and reviewed rather than silently substituted for the source illustration.</p><p>For an application, place conversion behind an ingestion queue. Rasterize pages, record document and page identifiers, store raw DocLang, validate it, and retain errors before exporting or indexing. Keep the model revision and prompt with each result so corrections can be reproduced. A searchable website can show structured text with a route back to the original page region. Preserve access controls and source versions through indexing, especially when an updated document replaces an earlier policy or course handout.</p><p>For video production, the useful role is preparation: extract tables, formulas and captions from approved research or presentation PDFs into a source library for an explainer. An editor can verify a quoted figure and keep its page reference in the storyboard. This is a proposed document workflow, not demonstrated video or audio processing. The model does not generate footage, establish media rights or guarantee that a description of a chart captures its intended argument.</p>"
+    },
+    {
+      "id": "pilot-and-judgment",
+      "title": "A bounded pilot can answer the remaining questions",
+      "html": "<p>Begin with 20 to 30 representative pages spanning ordinary text, dense print, multiple columns, merged tables, formulas, mixed languages and handwriting if relevant. Fix expected values and reading order before inspecting results. Compare both models with the current conversion pipeline, then keep a small unseen set for a final check. Record parse failures, omitted elements, numeral and symbol errors, incorrect cell associations, manual correction time and end-to-end resource use. Measure single-page latency separately from batch throughput.</p><p>Set acceptance rules around the task. An archive intended for keyword discovery may tolerate minor punctuation errors that would be unacceptable when publishing a worksheet solution or transcribing a formula. Count silent omissions separately from visibly invalid output, and keep a manual correction route. If the larger model is only needed on a small difficult subset, test an explicit escalation policy using fixed criteria; do not assume the smaller model exposes a calibrated confidence signal that makes this automatic.</p><p>Granite Docling V2 is a credible candidate for that experiment because its public artifacts, specific prompts and export path make the proposed integration concrete. Its strongest promise is preserving document structure in a form other software can use. The evidence remains publisher documentation and vendor evaluation: the technical paper, live Explorer predictions, demo and production runtimes were not independently examined or executed for this report. The recommended workflows are implementation proposals, and successful deployment remains contingent on local accuracy, reliable parsing and an affordable review process.</p>"
+    }
+  ],
+  "useCases": [
+    "Convert reviewed worksheets and lecture notes into searchable, source-linked educational resources.",
+    "Build structured document ingestion and website archives with original-page recovery.",
+    "Prepare verified tables, equations and caption references for factual video storyboards."
+  ],
+  "limitations": [
+    "Documentary analysis only; no model, demo, package or serving runtime executed.",
+    "Accuracy uses publisher-converted ground truth, character weighting and two unreleased internal datasets; original leaderboards are not directly comparable.",
+    "Throughput requires the stated H100/CPU/concurrency setup; Mac speed, minimum memory and per-page latency were not established.",
+    "The model follows task prompts and does not answer arbitrary questions; generated picture descriptions and extracted content require review.",
+    "Flash variants are separate watsonx offerings; hosted pricing and operational terms were not inspected."
+  ],
+  "sources": [
+    {
+      "id": "granite-docling-card",
+      "title": "IBM Granite Docling V2 2B model card",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+      "accessedAt": "2026-12-01T19:51:28.308Z",
+      "publishedAt": null,
+      "locator": "Model description; Quick start; Prompts; Model size; Evaluation; Throughput; License; Inference Providers",
+      "supports": "Output format, runtime requirements, parameter counts, vendor evaluation and limits."
+    },
+    {
+      "id": "granite-docling-files",
+      "title": "Granite Docling V2 2B files and versions",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b/tree/main",
+      "accessedAt": "2026-12-01T19:52:42.738Z",
+      "publishedAt": null,
+      "locator": "Root file tree; model.safetensors; latest commit and per-file timestamps",
+      "supports": "Observed checkpoint, processor/tokenizer artifacts and dated file history."
+    },
+    {
+      "id": "granite-docling-launch",
+      "title": "IBM — Granite Docling V2 launch",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+      "accessedAt": "2026-12-01T19:52:43.275Z",
+      "publishedAt": "2026-11-30",
+      "locator": "Publication header and article body",
+      "supports": "November 30 launch, model family, Apache 2.0 publication and separate watsonx Flash variants."
+    },
+    {
+      "id": "granite-docling-500m-card-web",
+      "title": "IBM Granite Docling V2 500M model card",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
+      "accessedAt": "2026-12-01T20:00:05.841Z",
+      "publishedAt": null,
+      "locator": "Parser lines 292–325, 425 and 454–465",
+      "supports": "Smaller model parameter count and density-router integration detail."
+    }
+  ],
+  "images": [],
+  "judgment": "Worth a bounded comparison against an existing document pipeline. The tangible gain is structured, reusable page content; select the model using local error severity, review time and total operating cost rather than aggregate accuracy alone.",
+  "researchNote": "Synthesized from frozen public primary captures collected December 1, 2026: the full rendered IBM launch, 2B card and file tree, plus partial web-parser windows from the 500M card. No new acquisition, inference or independent benchmark replication was performed. The technical report and Explorer are linked by the publishers but were not inspected. Model-card license assertions were observed; a separate license-file text was not inspected. No exhaustive historical coverage is claimed."
+}

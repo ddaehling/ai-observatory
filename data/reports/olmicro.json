@@ -1,0 +1,170 @@
+{
+  "id": "olmicro",
+  "title": "Olmicro: five small base models with inspectable training histories",
+  "entity": "Ai2 Olmicro",
+  "category": "Models",
+  "tags": [
+    "Open models",
+    "Research",
+    "Education",
+    "Long context",
+    "Reproducibility"
+  ],
+  "summary": "Ai2 released five hybrid base models, 1,707 intermediate checkpoints and training/evaluation artifacts on November 30. Their value is controlled small-model research and adaptation; custom runtimes, benchmark scope and imperfect data reproducibility matter before adoption.",
+  "changeType": "new",
+  "publishedAt": "2026-11-30",
+  "discoveredAt": "2026-12-01T19:49:26.226677+00:00",
+  "updatedAt": "2026-12-01T20:05:42.294Z",
+  "officialUrl": "https://allenai.org/blog/olmicro",
+  "sections": [
+    {
+      "id": "release",
+      "title": "What was released",
+      "html": "<p>Ai2 announced Olmicro on November 30, 2026: five base language models at 275M, 450M, 810M, 1.4B and 2.7B parameters, accompanied by training code, data references, logs, evaluation outputs and 1,707 intermediate checkpoints. The useful change is access to a modern model family whose development can be examined across sizes and training stages. Researchers can compare checkpoints or restart an experiment from a known point instead of treating a final weight file as the entire research artifact. <a href=\"https://allenai.org/blog/olmicro\">Ai2 announcement</a>.</p><p>These are <strong>base models</strong>. They continue text and ship no chat template; an instruction prompt does not turn them into a dependable assistant. The paper demonstrates post-training experiments, but the inspected model collection and cards identify the released checkpoints as base models. The final model lives on each repository’s <code>main</code> branch, while named branches identify stage and training step. Full Olmo-core checkpoints include optimizer and data-loader state; Hugging Face checkpoints serve inference and evaluation. <a href=\"https://github.com/allenai/olmicro/blob/main/docs/inference.md\">Inference documentation</a> and <a href=\"https://huggingface.co/collections/allenai/olmicro\">model collection</a>.</p><p>That makes the immediate audience researchers, advanced educators and developers willing to adapt a component. Downloadable weights are available, but this release alone does not provide a hosted classroom tutor or a finished application.</p><p>The artifact choice affects the first download. A complete Hugging Face branch contains weights, configuration, tokenizer and modeling code; the training buckets retain much larger histories and optimizer state. Select the format needed for the question instead of downloading an entire trajectory by default. The inspected 275M and 2.7B cards label both checkpoints as base models and show the same 65,536-token context limit. Their descriptions do not establish a general hosted inference service. <a href=\"https://huggingface.co/allenai/olmicro-275m-base\">275M card</a> and <a href=\"https://huggingface.co/allenai/olmicro-2.7b-base\">2.7B card</a>.</p>"
+    },
+    {
+      "id": "control",
+      "title": "What the controlled suite makes possible",
+      "html": "<p>All five sizes use repeated blocks of four Gated DeltaNet recurrent layers followed by one full-attention layer: 80% recurrence and 20% attention. The attention layers use no positional encoding. Training follows three stages: pretraining, 100 billion tokens of mid-training, and another 100 billion tokens extending context to 65,536 tokens. Total training ranges from 623 billion tokens for 275M to 5.27 trillion for 2.7B. <a href=\"https://allenai.org/papers/olmicro\">Technical report, Section 2</a>.</p><p>The recurrent layers retain fixed-size state, while the attention layers retain a cache that grows with context. This is the architectural reason long-context experiments can require less context memory. It does not remove all sequence-length costs or establish a particular device’s throughput.</p><p>Checkpoint access supports questions such as when a benchmark becomes learnable, whether mid-training improves an extraction task, and how context extension changes short-context performance. However, the family is not a pure parameter-count experiment: training budgets, batch sizes and some learning-rate choices vary with size. A classroom scaling plot should label those variables. The paper itself notes untuned choices and suggests future schedules that would make intermediate checkpoints more comparable across token budgets. <a href=\"https://allenai.org/papers/olmicro\">Sections 2, 6 and Appendix B</a>.</p>"
+    },
+    {
+      "id": "results",
+      "title": "Reading the results without enlarging the claim",
+      "html": "<p>Ai2 evaluates the suite against 37 other open base models on OlmoBaseEval. Olmicro 2.7B averages 56.5 across five task clusters, close to SmolLM3 3B at 56.7, using 5.27 trillion rather than 11.2 trillion training tokens. Generative question answering is a relative strength; math and code lag stronger alternatives. These are publisher measurements under one evaluation setup. Token totals and estimated training compute do not establish equivalent deployment cost or a universal efficiency advantage. <a href=\"https://allenai.org/blog/olmicro\">Base-model results</a>.</p><p>The headline long-context comparison uses <strong>32,768 tokens</strong>, a common length for the compared models. Olmicro is trained to 65,536; experiments extending to 128K test extrapolation. The repository’s larger evaluation context allowance is harness configuration, not a new advertised context capability. Newer hybrid or sliding-window models, including Qwen3.5, Gemma 4 and Granite 4.0 H, achieve higher aggregate long-context scores at similar or lower state cost, although Olmicro wins particular long-document and in-context-learning comparisons. <a href=\"https://allenai.org/papers/olmicro\">Section 3.2 and Appendix D</a>.</p><p>At 64K, Ai2 estimates 1.55 GiB of context state for 2.7B, versus 7.50 GiB for an equivalent all-attention design. This excludes model weights, workspaces and other runtime allocations; it is <strong>not a total VRAM requirement</strong>. Concurrency and the selected backend also change a deployment’s memory demand. <a href=\"https://allenai.org/blog/olmicro\">Context-memory comparison</a>.</p><p>Benchmark definitions matter. RULER-10 excludes three of RULER’s thirteen tasks. HELMET uses a GPT-5.4 judge and revised truncation, and the authors explicitly say its scores are not comparable with published HELMET numbers. Harness fixes also change code and math scores. A fair replication needs the released task definitions, model revisions and prompts, rather than numbers copied from unrelated leaderboards. <a href=\"https://allenai.org/papers/olmicro\">Appendices D and E</a>.</p>"
+    },
+    {
+      "id": "posttraining",
+      "title": "Post-training results establish a research opportunity",
+      "html": "<p>The paper’s RL-Zero experiment starts from the final base checkpoints and applies correctness-reward training for 400 steps. Every size at least doubles MATH-500 accuracy; 2.7B rises from 37.4% to 77.3%, while its AIME 2026 pass@1 rises from 1.5% to 14.5%. This demonstrates substantial adaptation potential, not equivalent gains on arbitrary classroom questions or software tasks. <a href=\"https://allenai.org/papers/olmicro\">Section 4.1, Tables 5 and 6</a>.</p><p>Table 5 selects the best run at each size by final MATH-500 accuracy. Evaluations use four samples per prompt, temperature 1.0, top-p 0.95 and a 32K response limit; truncated answers count as incorrect. Prompt pools and filtering differ across sizes. The 2.7B run takes 11.1 hours across eight then sixteen B300 GPUs. “Overnight” therefore describes substantial laboratory hardware, not a laptop experiment.</p><p>Supervised fine-tuning provides another adaptation route, but it does not yield uniformly smooth scaling: the 810M model outperforms 1.4B on some math evaluations. The paper also distinguishes safety behavior before and after post-training. Base checkpoints have no targeted safety training, and increasing capability can worsen harmful-knowledge measures. A downstream developer must evaluate the adapted system’s behavior rather than infer suitability from parameter count. <a href=\"https://allenai.org/papers/olmicro\">Sections 4.2 and 5</a>.</p>"
+    },
+    {
+      "id": "runtime",
+      "title": "Runtime requirements that can change the result",
+      "html": "<p>The current architecture needs custom integration. The repository pins PyTorch 2.11.0, Transformers at least 5.12 but below 5.16, and Flash Linear Attention 0.5.2. The documented Transformers path uses <code>trust_remote_code=True</code>; this loads checkpoint-provided implementation code and deserves ordinary dependency review and revision pinning. vLLM requires the Olmicro vLLM and Transformers plugins at a matching repository revision. Generic model-hub launch snippets do not establish support for this custom architecture. <a href=\"https://github.com/allenai/olmicro/blob/main/README.md\">README</a> and <a href=\"https://github.com/allenai/olmicro/blob/main/docs/inference.md\">inference guide</a>.</p><p>For vLLM, the inference guide requires <code>mamba_ssm_cache_dtype=\"float32\"</code> while keeping weights in bfloat16: its default recurrent-state precision can silently change outputs. There is a source difference worth preserving: the paper describes float32 as a precaution and reports no difference in its checks; the current integration guide gives the stronger correctness requirement. Follow the documented runtime configuration, and test output parity before attributing a changed score to the model.</p><p>FlashAttention 4 training and vLLM cannot share the documented environment because dependency pins conflict. The training setup additionally pins FlashAttention 4 and quack-kernels; newer combinations can fail. The evaluation harness uses its own environment, vLLM 0.19.1 and per-bundle commits, distinct from the current vLLM 0.25 inference path. The tokenizer should come from the selected model repository because a seemingly equivalent tokenizer source can split text differently. These constraints affect reproducibility, not merely installation convenience. <a href=\"https://github.com/allenai/olmicro/blob/main/docs/evaluation.md\">Evaluation guide</a>.</p><p>For the documented Blackwell training path, the explicit extras include FlashAttention <code>4.0.0b19</code> and quack-kernels <code>0.5.3</code>. First use of the fast recurrent kernels may compile and autotune for minutes on a new GPU. Distinguish that cold start from steady-state serving measurements. The authors report checks on A100 and B300 hardware; this research pass did not establish CPU, laptop, quantized or alternative-backend performance. The operational checklist should come from the captured documentation version, since these plugins are temporary bridges to upstream support.</p>"
+    },
+    {
+      "id": "reproducibility",
+      "title": "What “open” and “reproducible” mean here",
+      "html": "<p>The public release is unusually inspectable, but exact replay has boundaries. The training guide says pretraining uses the original public data in the same order with matching hyperparameters and seeds. Results are not bitwise identical across GPU types, kernels or GPU counts. Mid-training data match for 275M, 450M and 2.7B; for 810M and 1.4B, 0.18% of tokens differ. The public long-context mix is a different sample, and the original exact sample is not public. Calling every released trajectory exactly reproducible would overstate the evidence. <a href=\"https://github.com/allenai/olmicro/blob/main/docs/training.md\">Training documentation</a>.</p><p>Resuming a full checkpoint and starting a new stage are different operations: a resume restores optimizer, step and data state, whereas a stage transition loads weights and resets training state. Data-fingerprint checks help detect a changed stream. Ignoring a mismatch can enable an experiment, but it cannot make that experiment an exact continuation. Full pretraining also involves approximately 24 TB of public files, so “small model” does not imply a small replication budget.</p><p>The evaluation guide’s template smoke tests used the first twenty instances per task on one B300 on November 24, at an earlier harness commit. They are explicitly not benchmark results, and the guide says they had not been rerun at the newer per-bundle pins. This limits validation of the runnable template, without invalidating the separately released publisher evaluations. <a href=\"https://github.com/allenai/olmicro/blob/main/docs/evaluation.md\">What was tested</a>.</p><p>Code and model weights are Apache 2.0; training data use ODC-BY 1.0. Ai2 also states intended research and educational use. Those are distinct statements: do not transfer the code license to the corpus or rewrite intended use as a verified blanket license restriction. <a href=\"https://github.com/allenai/olmicro/blob/main/README.md\">License and data sections</a> and <a href=\"https://github.com/allenai/olmicro/blob/main/LICENSE\">repository license</a>.</p>"
+    },
+    {
+      "id": "workflows",
+      "title": "Concrete experiments for education and development",
+      "html": "<p><strong>Advanced education.</strong> Give students a fixed set of public questions, several named checkpoints and the released evaluation outputs. They compare error types before and after mid-training and produce a reproducible notebook, plotted learning curves and an annotated error catalogue. Acceptance means another group can regenerate the tables from the same revisions and task definitions. A failure is an apparent improvement caused by altered prompts, answer parsing or sampling; require those settings beside every chart. This teaches experimental control without requiring a full training run.</p><p><strong>A bounded application component.</strong> Start with consented, labeled course-catalogue descriptions and a small extraction target such as prerequisites. Adapt one checkpoint, validate its structured outputs, and compare it with a deterministic baseline and an existing instruction model. The artifact is an extraction service plus held-out error and resource measurements. Set exact-match, missing-field and latency thresholds before the pilot. Unsupported prerequisites, malformed records or any unmeasured memory assumption fail acceptance. This is a proposed adaptation experiment, not evidence that the base model already follows a schema.</p><p><strong>A web research explorer.</strong> Use released prompts, predictions and scores to build a checkpoint comparison page with filters for size, stage, task and context length. Each plotted point should expose its model revision and harness configuration. The artifact is a sourced interactive teaching or lab website; acceptance means selected points reconcile with the underlying records and missing results remain visibly missing. Mixing altered HELMET scores with an upstream leaderboard, or treating a blank result as zero, would make the comparison misleading.</p><p>A video explainer can reuse those verified plots and a diagram of recurrent state versus attention cache. Its useful output is an educational narrative grounded in the artifacts; Olmicro itself supplies no video-generation capability. Human review must check the narration’s numbers and distinguish measured results from the proposed workflows above.</p><p>For any document-based pilot, add a context-length stress test. Take public material with known answer locations, place the relevant passage near the beginning, middle and end, and record both answer correctness and whether the supplied context was truncated. The artifact is a length-by-position error matrix alongside the application’s resource measurements. Accept a longer context setting only when it preserves the required evidence and improves the chosen task. A model that loads a longer prompt but answers from the wrong passage has failed the workflow, regardless of its nominal window.</p>"
+    },
+    {
+      "id": "decision",
+      "title": "A sensible first evaluation",
+      "html": "<p>Begin with one small checkpoint and a narrow, public test set. Freeze the model branch, tokenizer, plugin and harness revisions; verify loading and output behavior before expanding the task suite. Then measure total memory, latency and task failures on the intended hardware. Comparing final, mid-trained and selected intermediate checkpoints can answer a research question with much less work than reproducing pretraining.</p><p>Olmicro merits attention because it connects accessible model sizes to unusually extensive training evidence. Its practical value is strongest for controlled research, advanced instruction and deliberate component adaptation. A successful pilot should demonstrate the specific artifact and acceptance criteria needed by its users; neither a benchmark average nor a compact context-state estimate substitutes for that evidence.</p><p>Keep the experiment’s costs in the same record as its scores: selected checkpoint storage, peak device memory, initialization time, steady-state throughput and adaptation hours. These measurements make the choice between a smaller specialized model and an existing hosted system reviewable. The release provides a strong starting point for that comparison, while leaving its outcome to the actual task.</p>"
+    }
+  ],
+  "useCases": [
+    "Compare capability emergence across model sizes, training stages and checkpoint branches in an advanced language-model course.",
+    "Prototype a bounded extraction component after task adaptation, with measured accuracy, latency and total GPU memory.",
+    "Build a public checkpoint comparison explorer or research explainer from released evaluation outputs."
+  ],
+  "limitations": [
+    "The released models are base text continuers, with no chat template or instruction/safety tuning.",
+    "Publisher benchmarks use a particular harness, altered HELMET settings and RULER-10; results do not establish universal superiority.",
+    "64K is the trained context length; the headline common-length comparison is 32K and longer evaluations are extrapolation.",
+    "The 1.55 GiB figure is context-state memory, not total GPU memory or a hardware minimum.",
+    "Current Transformers/vLLM integration needs custom code or plugins and carefully matched dependencies.",
+    "Public long-context data are a different sample; 0.18% of the mid-training tokens differ for 810M and 1.4B.",
+    "No installation, inference, training, latency, cost or learning-outcome tests were performed for this report."
+  ],
+  "sources": [
+    {
+      "id": "research-dec1-olmicro-blog",
+      "title": "Ai2: Introducing Olmicro",
+      "url": "https://allenai.org/blog/olmicro",
+      "accessedAt": "2026-12-01T19:49:26.226677+00:00",
+      "publishedAt": "2026-11-30",
+      "locator": "Announcement date; How Olmicro is built; How Olmicro performs; hybrid architecture and memory",
+      "supports": "Release date, five base models, 1,707 checkpoints, training scale, benchmark comparisons and context-memory estimate"
+    },
+    {
+      "id": "research-dec1-olmicro-paper",
+      "title": "Olmicro: Scaling Down to Accelerate the Science of Language Models",
+      "url": "https://allenai.org/papers/olmicro",
+      "accessedAt": "2026-12-01T19:52:19.660904+00:00",
+      "publishedAt": null,
+      "locator": "Sections 2–5; Appendix A–B; Appendix D–F; Tables 3, 5, 6, 20; conclusion",
+      "supports": "Architecture, recipe, evaluation design and caveats, RL/SFT results, hardware scope, safety and released artifacts"
+    },
+    {
+      "id": "research-dec1-olmicro-readme",
+      "title": "Olmicro repository README",
+      "url": "https://github.com/allenai/olmicro/blob/main/README.md",
+      "accessedAt": "2026-12-01T19:53:08.144Z",
+      "publishedAt": null,
+      "locator": "Quickstart; Data and reproducibility; Plugins; License",
+      "supports": "Runtime pins, plugin requirements, environment conflicts, public-data differences and licenses"
+    },
+    {
+      "id": "research-dec1-olmicro-license",
+      "title": "Olmicro repository Apache 2.0 license",
+      "url": "https://github.com/allenai/olmicro/blob/main/LICENSE",
+      "accessedAt": "2026-12-01T19:53:09.252Z",
+      "publishedAt": null,
+      "locator": "License heading and Sections 2–4",
+      "supports": "Repository code license and redistribution terms; not the training-data license"
+    },
+    {
+      "id": "research-dec1-olmicro-inference",
+      "title": "Olmicro inference documentation",
+      "url": "https://github.com/allenai/olmicro/blob/main/docs/inference.md",
+      "accessedAt": "2026-12-01T19:54:33.029Z",
+      "publishedAt": null,
+      "locator": "Opening base-model description; transformers; vLLM; recommended settings; Tokenizer",
+      "supports": "Base continuation behavior, remote code, plugins, recurrent-state precision, hardware tests and tokenizer caveat"
+    },
+    {
+      "id": "research-dec1-olmicro-evaluation",
+      "title": "Olmicro evaluation reproduction guide",
+      "url": "https://github.com/allenai/olmicro/blob/main/docs/evaluation.md",
+      "accessedAt": "2026-12-01T19:54:32.932Z",
+      "publishedAt": null,
+      "locator": "Setup; task bundle pins; model arguments; What was tested",
+      "supports": "Separate evaluation environment, earlier first-20-instance smoke-test scope and rerun limitations"
+    },
+    {
+      "id": "research-dec1-olmicro-training",
+      "title": "Olmicro training documentation",
+      "url": "https://github.com/allenai/olmicro/blob/main/docs/training.md",
+      "accessedAt": "2026-12-01T19:54:32.782Z",
+      "publishedAt": null,
+      "locator": "Setup; data table; From a checkpoint; Reproducibility and provenance",
+      "supports": "Data volume, exact-data boundaries, resume versus weights loading and numerical differences"
+    },
+    {
+      "id": "research-dec1-olmicro-models",
+      "title": "Ai2 Olmicro model and training-state collection",
+      "url": "https://huggingface.co/collections/allenai/olmicro",
+      "accessedAt": "2026-12-01T19:52:19.665348+00:00",
+      "publishedAt": null,
+      "locator": "Collection description and five base-model / full-state entries",
+      "supports": "Current artifact inventory and distinction between final inference weights and full training history"
+    },
+    {
+      "id": "research-dec1-olmicro-model27",
+      "title": "Olmicro 2.7B Base model card",
+      "url": "https://huggingface.co/allenai/olmicro-2.7b-base",
+      "accessedAt": "2026-12-01T19:54:36.920688+00:00",
+      "publishedAt": null,
+      "locator": "Models / Architecture; Size and cost; Training; Intended uses and limitations; License",
+      "supports": "Context, model size, total training tokens and base-model limitations"
+    },
+    {
+      "id": "research-dec1-olmicro-model275",
+      "title": "Olmicro 275M Base model card",
+      "url": "https://huggingface.co/allenai/olmicro-275m-base",
+      "accessedAt": "2026-12-01T19:54:36.926246+00:00",
+      "publishedAt": null,
+      "locator": "Models / Architecture; Size and cost; Intended uses and limitations",
+      "supports": "Smallest checkpoint metadata and same context-length/base-model boundaries"
+    }
+  ],
+  "images": [],
+  "judgment": "A substantial open research release for laboratories and advanced education: unusually useful for controlled checkpoint studies and targeted adaptation, with production usefulness dependent on task-specific post-training and independent evaluation.",
+  "researchNote": "Synthesized on December 1, 2026 from saved public primary captures of the Ai2 announcement, technical report, repository documentation, Apache license, model collection and two model cards. Relevant paper sections and repository limitations were inspected; no software was installed or executed. Benchmarks and runtime checks are publisher-reported. Practical workflows are proposed experiments, not validated deployments."
+}

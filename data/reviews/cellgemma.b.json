@@ -1,0 +1,28 @@
+{
+  "reportId": "cellgemma",
+  "reviewerId": "/root/dec1_astra_batch1_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:18:00.385994Z",
+  "reportHash": "74971b0de76a6f2642940ef9c284f1583f146eaa70195d5897dca4f5fa67de9e",
+  "evidenceHash": "c735bdc8edbbb589f71aa09d8b06ade95f32a378021946945ecf00aee9ebe40c",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 6,
+    "impact": 7,
+    "novelty": 7,
+    "maturity": 5,
+    "openness": 7
+  },
+  "rationale": {
+    "usefulness": "Useful for computational biology teaching and hypothesis-prioritization applications with expert supervision. The report explains the fixed prompt, baseline inputs, dataset-specific decoder and output-rank handling well enough to plan a bounded evaluation. Domain expertise and assay calibration substantially narrow broad creative-builder utility.",
+    "impact": "A model spanning perturbation types, reported gains over a meaningful mean-shift baseline across 32 splits and a laboratory follow-through make this a significant domain research contribution. Modest gains in some settings, no independent replication and cell-culture rather than patient outcomes limit the inference.",
+    "novelty": "Gene-native tokens, prediction of perturbation-specific residuals and subsequent expression reconstruction make a meaningful specialized approach. The computational-to-protein-to-co-culture chain is a substantive demonstration, although evidence does not establish an exceptional field-wide breakthrough.",
+    "maturity": "Available artifacts and a specific two-stage recipe support a research pilot. Dataset-dependent decoders, variable absolute correlations and unmeasured runtime requirements remain material limits. The report safely preserves research-only intended use and does not turn the laboratory result into a clinical claim.",
+    "openness": "Public weights, supporting decoder artifacts, named public training datasets and an Apache 2.0 declaration offer meaningful inspectability. A standalone license file was not inspected, upstream data terms were not fully reviewed and full experimental reproducibility was not established. The report states those limits accurately; hashes and cited capture passages verified."
+  },
+  "confidence": "medium",
+  "concerns": []
+}

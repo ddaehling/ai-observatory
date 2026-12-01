@@ -1,0 +1,28 @@
+{
+  "reportId": "granite-docling-v2",
+  "reviewerId": "/root/dec1_astra_batch1_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:17:38.215057Z",
+  "reportHash": "3e50a6d7b57f2f1e437953cb151af2725298f564c2835434caf448c7db4067b8",
+  "evidenceHash": "4c9a52e801a0a62e1c7c48382de3584a2fccd2fa221007e09eca4b0fff937138",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 6,
+    "novelty": 5,
+    "maturity": 6,
+    "openness": 7
+  },
+  "rationale": {
+    "usefulness": "Structured conversion with coordinates, reading order, tables and formulas is broadly useful for educational resources, searchable websites and research-backed video preparation. The report explains concrete pipeline and review requirements, including preserving source pages, task prompts and special tokens, without implying the converter is itself a tutor.",
+    "impact": "The vendor-reported improvement over 258M is substantial within document ingestion and could improve downstream retrieval quality. Altered reference conversion, character weighting, unreleased internal datasets and absent independent replication limit the evidence for broader significance; the article handles these qualifications clearly.",
+    "novelty": "A shared structured representation, prediction-head acceleration and a density-sensitive smaller model form a useful advance in an existing document-conversion line. The evidence supports a meaningful iteration rather than a new class of AI capability.",
+    "maturity": "Specific CUDA and Apple-silicon recipes, explicit task syntax, export tooling and detailed benchmark methodology make this more operationally documented than an announcement-only release. Prerelease serving dependencies, no execution by this research and unknown local memory/accuracy prevent a high reliability score. The article carefully separates syntax validity, recognition correctness, batch throughput and single-page latency.",
+    "openness": "Downloadable weights, Apache 2.0 declarations, documented output formats and public conversion tooling provide considerable inspectability and portability. No separate license-file text was inspected, two evaluation datasets remain unavailable and full training reproduction is not established. Packet hashes, cited capture hashes/passages and launch/update-date distinctions checked consistently."
+  },
+  "confidence": "medium",
+  "concerns": []
+}

@@ -1,0 +1,28 @@
+{
+  "reportId": "gemini4-neon",
+  "reviewerId": "/root/dec1_astra_neon_final_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:27:43.239754Z",
+  "reportHash": "2096dc84247e4afff2099939cea13e6ace62ed7759e53430e4a2b912d38cdd48",
+  "evidenceHash": "746bed208250f4695c3fcee0f85ba4cc02cf311df95914e9d986d079294e1fb1",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 5,
+    "maturity": 6,
+    "openness": 2
+  },
+  "rationale": {
+    "usefulness": "The documented multimodal context, effort controls and coding integration offer substantial practical value across educational and creative work. The report makes this actionable through a teacher-reviewed lesson and answer key, a withheld-fix repository trial, a source-linked website extraction workflow and a timestamp-checked video paper edit. Each specifies an inspectable deliverable and acceptance checks. These remain proposals rather than demonstrated Neon workflows, and missing detailed API and pricing documentation limits immediate reproducibility.",
+    "impact": "A paid model positioned for frequent complex work, with broad reported agent and reasoning performance and task-cost advantages, is a meaningful development for deployment economics. The cited launch figures support significance beyond a narrow feature release. Rankings and cost reductions are attributed to Google, remain workload- and harness-dependent, and were not independently reproduced or checked against original leaderboard snapshots; the evidence does not establish an exceptional field-wide change.",
+    "novelty": "The combination of a unified million-token multimodal window, long background output, four effort levels and integrated orchestration provides meaningful differentiation as a product offering. However, the model card identifies Neon as adapted from Carbon and defers architecture and training detail to that model. The captured evidence demonstrates a differentiated capability/cost package more clearly than a fundamentally new method or category of capability.",
+    "maturity": "The dated launch announcement documents paid API, business and subscription access, and the model card specifies context/output behavior, cutoff, distribution and safety limitations. This is stronger readiness evidence than a speculative announcement alone. Nevertheless, account entitlement, quotas, detailed model identifiers, feature support, background-job behavior, actual billing and representative task reliability were not verified. Vendor benchmark and finite safety results cannot establish production dependability by themselves.",
+    "openness": "Hosted access and a public model card provide limited inspectability and a route for downstream application use. The inspected sources supply no downloadable weights, open-weight license or local execution route; architecture and training information are indirect, and channel-specific terms constrain portability. Neither the report nor its sources establish reproducibility of the model or the reported evaluations."
+  },
+  "confidence": "high",
+  "concerns": []
+}

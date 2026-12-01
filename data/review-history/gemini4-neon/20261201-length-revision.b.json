@@ -1,0 +1,31 @@
+{
+  "reportId": "gemini4-neon",
+  "reviewerId": "/root/dec1_astra_batch2_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:22:57.800981Z",
+  "reportHash": "77885a76298cca2ef0dab9053cc4476b91e073bb561e9fb7e878ff8c95239e39",
+  "evidenceHash": "746bed208250f4695c3fcee0f85ba4cc02cf311df95914e9d986d079294e1fb1",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 7,
+    "novelty": 6,
+    "maturity": 6,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "Documented multimodal input, a unified million-token window, effort settings and paid access support a broad set of coding, lesson, evidence-library and video-paper-edit tasks. The proposed workflows have inspectable deliverables and acceptance checks; practical value still requires local evaluation and missing API details.",
+    "impact": "The reported capability/cost balance across coding, knowledge work and agent workflows could significantly expand recurring use of strong models. However, the supplied evidence is a vendor announcement plus model card, with no independent leaderboard inspection or task replication; it supports substantial significance but not an exceptional field-wide breakthrough.",
+    "novelty": "The combination of task-level efficiency, effort controls and long-context multimodal operation is meaningfully differentiated. Neon is adapted from Carbon, and the cited material offers limited architectural detail; many capabilities are improvements to established model and agent patterns rather than wholly new capabilities.",
+    "maturity": "Commercial API and product distribution, a model card and multiple configuration-specific evaluations support usability beyond a research preview. Readiness is limited by unverified account availability, omitted detailed API/pricing supplements, vendor-only benchmark evidence and documented hallucination and safety boundaries.",
+    "openness": "A public model card and hosted API make behavior accessible for external testing, but the inspected distribution information provides neither downloadable weights nor a reproducible training path. Channel-specific paid access and terms, and architecture/data references deferred to Carbon, constrain inspectability and portability."
+  },
+  "confidence": "medium",
+  "concerns": [
+    "Publication length is conditional on the independent final mean impact. This review assigns impact 7 without regard to draft length; if the final mean is 7 or below, the 3,062-word body must be reduced to the applicable band and the changed report re-reviewed.",
+    "Detailed API model identifiers, feature semantics and context-pricing thresholds remain unverified. The draft explicitly discloses this and avoids presenting its arithmetic example as an actual invoice."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "reportId": "unlimited-svg",
+  "reviewerId": "/root/dec1_astra_batch1_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:17:38.214155Z",
+  "reportHash": "24991b63e7f66ba721f6c662cceec78b9608356364d6b1b9f1227deac803a7c8",
+  "evidenceHash": "10be3ed2ac652bb6d872f38ec9c207dca735a76c528a5507605c4436b6305b12",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 5,
+    "novelty": 5,
+    "maturity": 4,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "Editable reconstruction can directly help teaching diagrams, web illustrations and motion-graphics preparation. The article gives useful acceptance criteria for geometry, text, transparency, editability and human correction time, but the value remains contingent on output quality that this research has not tested.",
+    "impact": "A downloadable, locally runnable image-to-SVG system is a meaningful contribution within creative tooling. No controlled quality or speed comparison substantiates a larger advance, and the report appropriately refuses to convert active-parameter or real-time marketing into measured product advantages.",
+    "novelty": "The compact visual prefix and sparse decoder provide a distinctive implementation for long SVG output. Image-to-vector reconstruction is an existing task, and neither a novel user capability nor decisive differentiation from competing methods has been empirically demonstrated in the acquired evidence.",
+    "maturity": "Public scripts and precise recipes make a pilot possible, but the serving path includes a processor modification and constrained NVIDIA/Linux setup. There is no verified minimum memory, successful execution, SVG fidelity assessment or cleanup-time result; XML parsing alone cannot establish a dependable conversion workflow.",
+    "openness": "The actual MIT license, public Safetensors checkpoint, custom model code and inference scripts provide strong access and portability. The release does not establish full training-data/method reproducibility. Checked packet and cited capture hashes, release-date evidence and passages are consistent; the article also distinguishes model terms from input-image rights and recommends SVG sanitization."
+  },
+  "confidence": "medium",
+  "concerns": []
+}

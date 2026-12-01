@@ -1,0 +1,121 @@
+{
+  "id": "unlimited-svg",
+  "title": "Baidu releases Unlimited-SVG for image-to-SVG conversion",
+  "entity": "Baidu Unlimited-SVG",
+  "category": "Models",
+  "tags": [
+    "SVG",
+    "Open weights",
+    "Design",
+    "Education",
+    "Local inference"
+  ],
+  "summary": "Baidu releases an image-to-SVG model with public weights and MIT terms. Editable reconstruction could help lessons, web assets and video graphics, but the documented NVIDIA setup and human cleanup burden matter more than the active-parameter headline.",
+  "changeType": "new",
+  "publishedAt": "2026-12-01",
+  "discoveredAt": "2026-12-01T19:50:38.535Z",
+  "updatedAt": "2026-12-01T20:01:00.881979Z",
+  "officialUrl": "https://huggingface.co/baidu/Unlimited-SVG",
+  "sections": [
+    {
+      "id": "release",
+      "title": "A released model for rebuilding images as editable graphics",
+      "html": "<p>Baidu released Unlimited-SVG on December 1, 2026, with a specific promise: convert a raster image into structured SVG that a person can inspect and edit. For a teacher rebuilding a diagram, a designer preparing a web illustration, or an editor separating an infographic into animation elements, that is a useful target. The output is source code for a graphic, opening a different workflow from simply generating another bitmap.</p><p>The release is more than an announcement. The public Hugging Face repository lists a Safetensors checkpoint, tokenizer, configuration and custom model code; the GitHub repository includes inference scripts. The model card links a community demonstration, while its Inference Providers panel reported no deployed provider at inspection. A demo link, downloadable weights and a production hosted API are different availability claims. This report verifies the checkpoint listing and the existence of the demo link, without claiming the demo or inference was tested. See the <a href=\"https://huggingface.co/baidu/Unlimited-SVG\">model card</a>.</p><p>The clearest initial use is a reviewed conversion assistant. Neither the saved documentation nor this research establishes that arbitrary images become accurate, cleanly grouped, accessible vector files. The useful question is how much correct reconstruction it contributes before human cleanup.</p>"
+    },
+    {
+      "id": "architecture",
+      "title": "A small active model still has a substantial checkpoint",
+      "html": "<p>The architecture combines an image encoder with sparse text generation. Baidu says DeepEncoder represents a complete 2048 × 2048 image using 1,024 vision tokens, and that the mixture-of-experts decoder activates approximately 0.5 billion parameters per generated token. The intended advantage is a shorter image prefix followed by relatively inexpensive decoding, because detailed SVG can require well over 10,000 output tokens. These are publisher descriptions of the mechanism, not independently measured advantages.</p><p>Active parameters should not be read as the model download or memory requirement. The inspected hub labels the model approximately 3B parameters and lists <code>model-00001-of-000001.safetensors</code> at 6.67 GB; the repository total is 6.69 GB. That is a much firmer planning fact than assuming the 0.5B headline means a tiny installation. Weight storage also excludes runtime buffers, image processing, the attention cache and other allocations. No minimum VRAM requirement was verified. The <a href=\"https://huggingface.co/baidu/Unlimited-SVG/tree/main\">artifact listing</a> is the source for file sizes.</p><p>Baidu describes generation beyond 10,000 tokens as real time, but the inspected material does not supply a reproducible speed table with hardware, precision, workload and concurrency. Keep that claim separate from a product latency promise. A long correct conversion may still be useful as an asynchronous editing job.</p>"
+    },
+    {
+      "id": "runtime",
+      "title": "The documented route needs a prepared NVIDIA environment",
+      "html": "<p>The model-specific instructions require x86-64 Linux, uv, a compatible NVIDIA driver and an available GPU supporting BF16. They provide distinct Transformers and vLLM environments. The Transformers example pins Python 3.12, PyTorch 2.6.0 and Transformers 4.46.3 alongside further dependencies. It loads custom code with <code>trust_remote_code=True</code>, selects BF16 and eager attention, and moves the model to CUDA. This is a documented recipe, not evidence that the packages or complete installation were tested here.</p><p>The serving example is more involved than the hub's generic “use this model” snippets. It pins vLLM 0.33.0 and PyTorch 2.14.0, modifies the installed DeepSeek OCR processor to use 2048-pixel global input without cropping, and specifies additional environment and compilation settings. It allows one image per prompt and one sequence, with a 32,768-token model length and a 30,000-token output limit. The supplied server binds to loopback; a separate client sends a streaming chat-completions request. The <a href=\"https://github.com/baidu/Unlimited-SVG\">repository's Inference section</a> contains the actual setup.</p><p>For a pilot, preserve the package versions, model revision and processor change together. Moving an existing inference service onto these dependencies without testing would combine several changes at once. The saved evidence establishes neither a supported Mac or CPU route nor compatibility with every runtime advertised by generic hub integrations.</p>"
+    },
+    {
+      "id": "input",
+      "title": "Preprocessing changes what the model sees",
+      "html": "<p>The examples first correct image orientation, composite transparent pixels onto white, and preserve the aspect ratio while fitting the image onto a gray 2048 × 2048 canvas. They use global inference without tiling. This detail matters for logos and web assets: transparency in the input does not simply pass through the pipeline. A graphic intended for a dark background needs inspection on that background after conversion, including edges and any reconstructed background shape.</p><p>Default decoding is greedy: sampling is disabled in Transformers and temperature is zero in vLLM. Baidu suggests low temperatures, around 0–0.3, for diagrams, charts and CAD-like material where geometry and text should remain consistent. For photographs and natural scenes, it suggests approximately 0.5–0.8 to reduce repetitive loops and encourage varied strokes. These are operating suggestions, not demonstrated accuracy guarantees. In particular, a low temperature does not prove that labels, measurements or proportions were preserved.</p><p>An evaluation should retain both the original and the exact prepared image. Otherwise, a changed margin, flattened transparency or loss of a small label could be attributed to the wrong stage. Start with a clear input and a single intended editing task, such as recoloring a region or changing a label. The <a href=\"https://huggingface.co/baidu/Unlimited-SVG\">Inference and Temperature sections</a> describe the preparation that should be reproduced.</p>"
+    },
+    {
+      "id": "output",
+      "title": "Successful generation still needs a useful SVG",
+      "html": "<p>The reference scripts save the raw response, extract an opening-to-closing SVG block, parse it as XML, and then write the SVG file. Missing closure produces an explicit incomplete-output error. That is a useful minimum distinction between receiving text and obtaining a syntactically complete graphic. It does not check whether the drawing matches the input or whether its object structure makes editing straightforward.</p><p>A proposed application should make those checks visible. Keep the original, prepared input, raw response, parsed file and rendered preview as separate artifacts. Present the preview beside the source and let the user approve the conversion before replacing an asset. Inspect whether text remains editable text, whether shapes are sensibly separated, whether external or embedded images remain, and whether scaling exposes missing details. These are recommended acceptance checks; this research did not inspect generated files or establish vector purity.</p><p>Long output also argues for explicit job states. A service could distinguish waiting, generating, parsing, review-ready and failed results, retain partial output for diagnosis, and offer a deliberate retry. That queue and recovery behavior would be application work, not a feature supplied by the two example scripts. Before embedding generated SVG in a website, a builder should apply an appropriate SVG validation and sanitization policy. XML validity alone does not establish suitability for the destination.</p>"
+    },
+    {
+      "id": "education",
+      "title": "Use conversion to create an inspectable teaching asset",
+      "html": "<p>A concrete educational pilot would start with a teacher-owned circuit sketch or a permitted textbook-style diagram. The proposed sequence is image preparation, SVG generation, side-by-side checking, correction in a vector editor, and export into a lesson. The inspectable deliverable is the corrected source graphic, accompanied by the original and a short record of changes. A teacher can then enlarge labels, improve contrast or create a version with selected labels removed for an exercise.</p><p>The success test should concern the lesson rather than visual resemblance alone. In a circuit, check every connection, component label and arrow. In a geometry figure, check the stated lengths and relationships. In a chart, verify the axis labels, units and represented quantities against the authoritative data. If a number or relationship is wrong, a polished rendering is a failed teaching asset. Where the source data is available, rebuilding a chart directly from that data may be more controllable than inferring it from pixels.</p><p>There is also a useful learner exercise: compare the generated reconstruction with the original and identify what was preserved, approximated or invented. That makes the model's interpretation examinable. It should not be presented as evidence that the underlying scientific explanation is correct. Neither educational accuracy nor accessibility has been tested by this research.</p>"
+    },
+    {
+      "id": "creative-workflows",
+      "title": "Web illustrations and video graphics need different checks",
+      "html": "<p>For a website, a plausible feature is an asset-conversion workspace: a designer supplies a permitted raster illustration, receives a reviewable SVG, adjusts it, and exports an approved version. Check rendering at both small and large sizes, file weight, color behavior on the intended backgrounds, and keyboard or screen-reader treatment where the illustration conveys information. A converted drawing does not create alternative text, semantic page structure or a responsive interaction by itself. Those remain website implementation tasks.</p><p>For an app team, the useful integration boundary is a conversion job returning the source file plus a preview and validation result. The application can keep its own user interface and storage while a dedicated worker handles inference. Compare the total time to an approved asset against the team's current tracing or manual redraw process. If cleanup takes longer than recreating the image, the model's ability to emit SVG has not translated into value for that asset type.</p><p>For video production, a proposed use is rebuilding a static explanatory graphic so an editor can animate selected elements. The output would be a corrected graphic prepared for import into the chosen motion tool, followed by a short test render. Check import compatibility, grouping, font treatment and visual continuity across frames. Unlimited-SVG is not documented as generating an animation, timeline or editable motion project. Whether its generated structure saves animation preparation time remains an experiment; it cannot be inferred from the SVG extension.</p>"
+    },
+    {
+      "id": "evaluation",
+      "title": "Measure complete conversions and human cleanup",
+      "html": "<p>A useful first acceptance set could contain twelve permitted images: four diagrams with small text, four flat illustrations, and four photographs or complex scenes. This is a proposed pilot, not a published benchmark. Freeze the inputs and expected checks before generating outputs. Include at least one transparent image and one image with an unusual aspect ratio so the documented preparation is exercised deliberately.</p><p>Record the model revision, environment, GPU, decoding settings, input preparation, output length and elapsed time. Separate model loading from warm generation, and distinguish time to the first token from time to a complete parsed SVG. Measure peak memory rather than estimating it from the download. Report failures and retries alongside successes. If production requires concurrent jobs, test that separately; the supplied vLLM recipe's one-sequence setting does not establish multi-user throughput.</p><p>Then measure the task that matters: minutes until a human accepts the graphic. Count wrong or missing labels, geometry errors, unwanted backgrounds, uneditable text and grouping changes. Render at the intended delivery sizes and compare with the current workflow on the same inputs. A small successful subset can justify a narrowly scoped feature. It would not substantiate the broader claim that any image can be converted accurately, or that the model outperforms a frontier service. No such controlled comparison is included in this report.</p><p>Set a stopping rule before the trial. For example, a teacher might require every label and connection to be correct after a short, fixed correction budget; a design team might require a specific reduction in editing time. Those thresholds belong to the user of the asset. A conversion that meets a visual goal but fails the required edit should be recorded as unsuccessful.</p>"
+    },
+    {
+      "id": "license-and-fit",
+      "title": "Permissive terms make experimentation possible; fit remains empirical",
+      "html": "<p>The actual license file in the model repository contains the MIT License and identifies Baidu as the 2026 copyright holder. It permits use, modification and distribution subject to preserving the notice, and provides the material without warranty. The GitHub repository also identifies MIT licensing. That is stronger evidence than relying on the hub badge alone. It does not establish rights to every input image or automatically resolve the rights associated with a reconstructed graphic. See the <a href=\"https://huggingface.co/baidu/Unlimited-SVG/blob/main/LICENSE\">inspected model-repository license</a>.</p><p>No per-image hosted price was verified. A local pilot still has download, compute, engineering and review costs, and an external demonstration should not be treated as a guaranteed production service. The best current fit is a small trial on asset types where editable reconstruction would remove real manual work. The release provides inspectable artifacts and detailed starting recipes; quality, speed, memory use and cleanup burden still need measurement in the intended environment.</p><p>For budgeting, record GPU time per attempted conversion and multiply by the actual machine rate, then add retries and human correction time. Keep that separate from the initial engineering and setup effort. Dividing the combined trial cost by the number of accepted assets gives a more useful decision measure than cost per request. This is a proposed accounting method, not a quoted Unlimited-SVG price.</p>"
+    }
+  ],
+  "useCases": [
+    "Convert permitted teaching diagrams into corrected SVG assets, checking every label and relationship before use.",
+    "Prototype a web-asset conversion workspace with original/preview comparison and explicit approval of the generated source.",
+    "Prepare static graphics for a motion editor, measuring whether correction and grouping take less time than a manual redraw."
+  ],
+  "limitations": [
+    "Documentary research only: no installation, inference, generated SVG inspection, independent benchmark or output-quality test.",
+    "Approximately 0.5B active parameters is not total model size; the inspected checkpoint is 6.67 GB and minimum VRAM is unknown.",
+    "The documented recipes use x86-64 Linux and a BF16-capable NVIDIA GPU; the vLLM path includes a processor modification and pinned dependencies.",
+    "Generic hub integration snippets do not establish tested compatibility with other runtimes or operating systems.",
+    "The inspected Hugging Face provider panel listed no deployed Inference Provider; linked demonstrations were not tested and production hosted pricing is unknown.",
+    "No guarantee of accurate geometry, correct text, semantic grouping, accessibility, pure-vector content or animation-editor compatibility was established.",
+    "Source and model-repository terms were inspected; rights to particular input images and resulting assets require their own assessment."
+  ],
+  "sources": [
+    {
+      "id": "unlimited-svg-card",
+      "title": "Baidu Unlimited-SVG model card",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG",
+      "accessedAt": "2026-12-01T19:50:38.535Z",
+      "publishedAt": null,
+      "locator": "Release; Overview; Inference; Temperature; provider availability",
+      "supports": "Release date, architecture claims, documented runtime and input/output workflow; provider panel observed at retrieval."
+    },
+    {
+      "id": "unlimited-svg-repo",
+      "title": "Baidu Unlimited-SVG repository",
+      "url": "https://github.com/baidu/Unlimited-SVG",
+      "accessedAt": "2026-12-01T19:51:27.461Z",
+      "publishedAt": null,
+      "locator": "README Release, Inference, Transformers and vLLM sections; root file listing",
+      "supports": "Public inference scripts, package and serving recipes, input processing and output validation."
+    },
+    {
+      "id": "unlimited-svg-files",
+      "title": "Baidu Unlimited-SVG public artifact listing",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG/tree/main",
+      "accessedAt": "2026-12-01T19:52:42.063Z",
+      "publishedAt": null,
+      "locator": "Files and versions, main",
+      "supports": "Checkpoint, tokenizer and custom-code availability; file sizes and dated artifact uploads."
+    },
+    {
+      "id": "unlimited-svg-license",
+      "title": "Baidu Unlimited-SVG model repository MIT License",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG/blob/main/LICENSE",
+      "accessedAt": "2026-12-01T19:53:52.547Z",
+      "publishedAt": null,
+      "locator": "LICENSE, MIT License text",
+      "supports": "Actual license terms and Baidu copyright notice."
+    }
+  ],
+  "images": [],
+  "judgment": "Worth a narrowly scoped, human-reviewed conversion pilot where editable reconstruction could save manual work. Treat runtime preparation and time to an approved asset as the deciding measures.",
+  "researchNote": "Synthesized from four frozen public primary captures acquired in Chrome on December 1, 2026. The model card explicitly dates the release December 1; artifact upload timestamps include November 30. These are separate events. The repository and card are one Baidu source family. Architecture and performance promises are attributed; all proposed workflows and acceptance tests are editorial proposals. No fresh acquisition or software execution was performed by this synthesis worker."
+}

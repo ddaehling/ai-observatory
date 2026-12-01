@@ -1,0 +1,28 @@
+{
+  "reportId": "shirudo-runtime",
+  "reviewerId": "/root/dec1_astra_batch2_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:22:46.501291Z",
+  "reportHash": "93a4f8333a4c94ba90f78b0de771e5d3ecd7c7cef3cb923afcf28a7af9431894",
+  "evidenceHash": "f1f29241cb42798fe4067f69a9530168ba4615cbc6e86c1700a6c2acc72c2ff5",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 6,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 4,
+    "openness": 7
+  },
+  "rationale": {
+    "usefulness": "A concrete signed-artifact lifecycle, no-op VM exercise and source-linked attestation limits make this useful for advanced security education and bounded service-regression pilots. Kernel, TPM and boot ownership sharply narrow its immediate usefulness for ordinary app or creative builders.",
+    "impact": "Connecting AI-assisted shield creation to operator-approved temporary runtime protection could materially improve the patching gap. The evidence supports a meaningful defensive-infrastructure contribution, but only one publisher-described controlled exploit test and no broad production effectiveness or overhead measurements.",
+    "novelty": "The combination of signed loading and removal, measured deployment history and agent-oriented shield workflows is meaningfully differentiated. The captures do not establish that eBPF protection or attestation themselves are new, or that autonomous general defense has been demonstrated.",
+    "maturity": "The detailed quickstart and requirements establish an inspectable implementation path, while a specialized bpf-next ABI, required carried patches, removal-crash prerequisite and deliberately incomplete tutorial identity/configuration checks limit readiness. No local execution or independent workload validation was performed.",
+    "openness": "Public implementation links and detailed operational documentation, together with the announcement-attributed BSD 2-Clause and dual BSD/GPL statement, provide substantial inspectability. Actual repository license files and dependency terms remain explicitly unverified, and the specialized target stack limits portability."
+  },
+  "confidence": "high",
+  "concerns": []
+}

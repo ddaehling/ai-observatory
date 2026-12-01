@@ -1,0 +1,28 @@
+{
+  "reportId": "unlimited-svg",
+  "reviewerId": "/root/dec1_astra_batch1_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:18:00.386991Z",
+  "reportHash": "24991b63e7f66ba721f6c662cceec78b9608356364d6b1b9f1227deac803a7c8",
+  "evidenceHash": "10be3ed2ac652bb6d872f38ec9c207dca735a76c528a5507605c4436b6305b12",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 6,
+    "impact": 5,
+    "novelty": 5,
+    "maturity": 4,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "Raster-to-editable-SVG conversion has a clear role in teaching diagrams, web illustrations and motion-graphics preparation. The original pilot guidance measures correctness and human cleanup, rather than trusting a parsed file. Unverified output fidelity, grouping and text editability keep practical value provisional.",
+    "impact": "An accessible specialized checkpoint with sparse active compute and detailed local recipes is a meaningful contribution within vector-asset conversion. No controlled quality or speed comparison substantiates broad superiority or wider field impact.",
+    "novelty": "The combination of compact visual encoding and sparse long-form SVG decoding is a useful differentiation. Image-to-vector reconstruction itself is established, and the inspected evidence does not demonstrate a qualitatively new editing capability.",
+    "maturity": "The release has weights and concrete scripts, but no executed inference or generated-output inspection was acquired. The NVIDIA/Linux requirements, processor patch, dependency pins, unknown memory floor and absence of reproducible performance results warrant an early-stage readiness rating.",
+    "openness": "The inspected MIT license, public checkpoint, tokenizer, custom code and inference scripts make local use and adaptation substantially open. Training-data and full training-process reproducibility are not established. The report properly separates artifact terms from image rights, and it calls for SVG sanitization as well as fidelity checks. Packet and source-capture hashes verified."
+  },
+  "confidence": "medium",
+  "concerns": []
+}

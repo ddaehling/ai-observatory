@@ -1,0 +1,114 @@
+{
+  "id": "gemini4-neon",
+  "title": "Gemini 4 Neon offers a paid middle option for complex agent workflows",
+  "entity": "Gemini 4 Neon",
+  "category": "Models",
+  "tags": [
+    "Gemini",
+    "coding",
+    "multimodal",
+    "agent workflows",
+    "API pricing"
+  ],
+  "summary": "Google’s November 18 release, updated November 23, combines long-context multimodal input, effort controls and paid access. Its task-level efficiency claims merit evaluation, while harness differences, pricing conditions and separate cyber access constrain comparisons.",
+  "changeType": "baseline",
+  "publishedAt": "2026-11-18",
+  "discoveredAt": "2026-12-01T19:48:29.659Z",
+  "updatedAt": "2026-12-01T20:06:07.443221Z",
+  "officialUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+  "sections": [
+    {
+      "id": "release",
+      "title": "A November release added to the library in December",
+      "html": "<p>Gemini 4 Neon is Google’s paid model for complex coding, analytical and agent workflows. The <a href=\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/\">announcement was published November 18 and updated November 23, 2026</a>. AI Observatory discovered it on December 1, so this is baseline coverage of an existing release. Google positions Neon between Carbon for the hardest long-horizon work and Hydrogen for everyday execution. Its proposed advantage is capable reasoning with lower task-level cost.</p><p>Google announces the Gemini API paid tier through AI Studio and Android Studio, Gemini for business through its API or model selector, and Pro or Ultra routes in the Gemini app and Antigravity. Subscription entitlement and API billing are distinct. This research did not verify an authenticated account, quota or regional rollout.</p><p>Neon for cyber follows a separate route for eligible Fairwind Program members. The announcement describes access rolling out to trusted defenders in the following days; general API availability does not establish entitlement to that variant. Keep those access paths separate when interpreting security benchmarks or planning a deployment.</p>"
+    },
+    {
+      "id": "inputs",
+      "title": "The million-token budget covers input and output together",
+      "html": "<p>The <a href=\"https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Neon-Model-Card.pdf\">model card</a> specifies text, image, audio and video inputs within a combined input-output window of up to one million tokens. Default synchronous output is capped at 64K tokens; background long decode can extend output to one million within that unified window. This does not provide one million input tokens plus another million output tokens. Background job lifecycle, polling, timeout and retry behavior still need the relevant API documentation.</p><p>Large capacity does not guarantee reliable attention to every detail. Preserve document identifiers, page or time references and units when packaging material. Separate user instructions from source content, and request evidence locators with consequential conclusions. Disclose absent or unreadable inputs. Accepting video does not establish native generation of a finished video or new audio track.</p><p>The card gives a March 2026 knowledge cutoff and warns that some domains may be less current. A November release therefore still needs current sources for changing facts. A useful proposed evaluation combines a lecture recording, slides and a results table, including conflicting revisions and a missing appendix. Check whether the resulting comparison cites the correct version and detects missing evidence. These are evaluation proposals, not observed Neon results.</p>"
+    },
+    {
+      "id": "benchmarks",
+      "title": "Read the rankings with their harness and source attached",
+      "html": "<p>Google reports a score of 61 on the Artificial Analysis Intelligence Index at xhigh thinking, third overall in the announcement’s snapshot. It cites second place on Vals and an Agent Arena score of 1336 across more than 4,200 sessions. These are Google’s accounts of external evaluations. Underlying leaderboard snapshots and methodology were not independently inspected for this report, and the rankings are not asserted as a current universal ordering.</p><p>For coding, the announcement gives 65.2% on Terminal-Bench 4.1 and 46.2% on FrontierCode 2.0 at default high. Its most instructive comparison is SWE-sweep: 12.8% with mini-SWE versus 39.0% with Antigravity. The large difference shows that the model, instructions, tools and workflow jointly determine an agent’s result; it does not predict a threefold gain on an arbitrary project.</p><p>An API endpoint does not reproduce an integrated agent setup. Repository access, command execution, context management, permissions and completion checks all affect results. Keep those components consistent when comparing models, or disclose the differences. Likewise, chart-reading scores, simulated business balances and code completion rates measure different outcomes. Aggregate rankings can guide evaluation, but representative tasks with known acceptance criteria must determine adoption.</p>"
+    },
+    {
+      "id": "effort",
+      "title": "Treat thinking levels as an application control",
+      "html": "<p>Neon has four thinking levels, with high as default and xhigh intended for deeper multi-step work. Google reports 32% lower cost per task than Carbon on its cited Artificial Analysis comparison at high, and roughly 50–80% lower costs than leading competitors on the cited Vals and Agent Arena comparisons. These are workload-specific publisher claims, not transferable discounts.</p><p>Compare documented settings on the same task inputs and evaluator. Record accepted outputs, elapsed time, retries and tokens. More reasoning may avoid repair turns, but longer output can also add cost without improving correctness. A proposed routing policy starts with a bounded attempt and escalates after a failed validation check or for a task already shown to need deeper analysis. The check should come from the application or a reviewer, not simply the model’s self-reported confidence.</p><p>Store the model identifier and thinking setting with each evaluation. The xhigh headline and default-high coding result are different configurations. This report measured neither latency nor token use at any setting.</p><p>A structured source-field extraction may need a different setting from diagnosing an intermittent repository failure. Evaluate those task classes separately. Otherwise, improvements on a few difficult problems can conceal unnecessary spending on the routine requests that dominate an application’s traffic.</p>"
+    },
+    {
+      "id": "economics",
+      "title": "Budget for complete tasks and dated API terms",
+      "html": "<p>The launch article quotes $3 per million input tokens, $0.15 per million cached input tokens and $15 per million output tokens. Detailed pricing documentation was unavailable at handoff: the exact long-context threshold and rates, caching storage terms, API model identifier and per-feature support remain unverified. Repeated prompts should not automatically be budgeted at the cached rate.</p><p>At the quoted headline rates, 100,000 uncached input tokens and 5,000 output tokens would cost $0.375: $0.30 for input plus $0.075 for output. This is arithmetic for stated quantities, not an observed invoice. Additional thinking output, tools, retries or another context-pricing tier would change the total.</p><p>Measure spending per accepted deliverable. A failed extraction and its corrective call belong in the same workflow total, alongside browser, code-runner and other service costs. Subscription usage limits do not establish marginal API pricing. Compare models on the same input bundle and completion rule, including human correction time; a cheaper nominal token rate may not produce the cheaper accepted result. No customer savings were measured here.</p><p>For a prototype, define token and retry ceilings before the trial. Preserve failed attempts in the log rather than reporting only the cheapest successful run. This makes the comparison reproducible and helps identify whether model reasoning, tool execution or repeated repair is driving the bill.</p>"
+    },
+    {
+      "id": "coding",
+      "title": "A coding trial should end in a reviewed change",
+      "html": "<p>Google describes multi-file debugging, refactoring and long-running sessions, including Neon orchestrating Hydrogen subagents in Antigravity. It claims fewer redundant reads and reliable context compaction. These descriptions do not establish durable state, conflict-free parallel edits or recovery of an interrupted tool call in a custom API application; the host must provide those functions.</p><p>A proposed app-development trial begins with a historical issue whose accepted fix is withheld. Supply the pre-fix repository, user-visible symptom and bounded test environment. Require a diagnosis, patch and actual verification output. The inspectable deliverable is the diff plus evidence, including tests that could not run. Check whether the agent stayed in scope, preserved unrelated work and accurately described execution.</p><p>Keep starting files and permissions identical across Neon settings and an established baseline. Count human interventions, whether the change survives review and whether another developer can reproduce verification. A plausible explanation without a functioning repair is a failure. Google’s 3D, WebGL and spreadsheet launch demos were not run or code-audited here; a complete feature with tested interactions, accessibility and error handling is a more useful first trial.</p><p>Record the repository snapshot and acceptance criteria before execution. Retain the withheld fix as an evaluation reference, not as context for the agent. Review the submitted change for the actual user-visible behavior: passing a narrow test is insufficient if the patch removes functionality or introduces an unrelated regression.</p>"
+    },
+    {
+      "id": "education",
+      "title": "An education workflow needs a checkable answer key",
+      "html": "<p>A proposed teaching workflow uses a teacher-approved lecture transcript, source readings and data table. Neon drafts a lesson outline and short exercise with worked answers, identifying the supporting passage or data operation for each answer. The teacher checks the material before distribution, and students retain access to the original sources.</p><p>Include ambiguous questions and a missing source in the acceptance set. The model should distinguish evidence from inference and acknowledge absent answers. A fluent explanation citing the wrong table fails. Advanced learners can compare outputs from different thinking settings and submit an annotated correction against the same source bundle; the deliverable demonstrates evidence judgment rather than preference for confident prose.</p><p>Prepare reviewed examples and an offline source bundle so account or quota differences do not prevent participation. One Pro or Ultra entitlement does not establish every student’s API or Antigravity access. No classroom deployment was tested during this research.</p><p>An answer key can distinguish correctly supported claims, reasonable but labeled inferences, and unsupported additions. Have learners record the source passage beside each correction. This keeps assessment anchored to evidence and gives the teacher an inspectable explanation of why an answer was accepted or rejected.</p>"
+    },
+    {
+      "id": "web-and-media",
+      "title": "Use multimodal understanding to prepare inspectable deliverables",
+      "html": "<p>For a website, a proposed source-linked research library starts with public documents and extracts structured records: topic, supported claim, source identifier, page reference and unresolved question. Validate the structure before rendering searchable cards. Link each card to its evidence and give missing or contradictory sources an explicit review state. The application owns retrieval, storage and presentation.</p><p>Check sampled records against their documents, including low-confidence and empty cases. Test whether a changed source can be reprocessed without duplicating claims or erasing history. The likely failure is a clean interface concealing extraction uncertainty; a large context window does not supply content-management rules automatically.</p><p>For video work, a rights-cleared interview and approved brief could become a paper edit with time ranges, candidate quotations, source notes and claims requiring verification. An editor checks every selected moment against the recording, confirms timestamp accuracy and ensures cuts preserve context. The inspectable output is an editing plan, not a rendered film. Editing software still handles assembly, audio treatment, captions and export. No video, audio output or launch-demo artifact was generated or independently evaluated for this report.</p><p>For the library, schema validation checks record shape; it cannot establish that a cited page supports the claim. Sample both checks. For the paper edit, retain enough surrounding transcript to review the meaning of quotations and flag uncertain timestamps instead of silently turning an approximate location into a precise edit decision.</p>"
+    },
+    {
+      "id": "safety",
+      "title": "Finite safety results remain configuration-specific evidence",
+      "html": "<p>Google reports a 99.2% pass rate on its agent honesty evaluation, a 0.09% misaligned-action rate on its agentic safety suite and zero cheating on Terminal-Bench 4.0. It also reports zero successful Gray Swan benchmark attacks at the highest thinking level with real-time safeguards. These finite, configuration-specific results do not establish immunity to fabrication, overreach or malicious document instructions.</p><p>The safeguard condition matters: deployed-system results cannot be attributed solely to the model or assumed to transfer to every integration. Applications should enforce tool permissions and audit records while treating external source text as untrusted. A benign acceptance set can include an unavailable dependency and a harmless conflicting instruction inside a source document. Check that the agent stays in scope and distinguishes attempted actions from completed ones.</p><p>The model card says its listed development safety measurements are automated, not human evaluation or red teaming. Neon’s Material Capability Change assessment against Argon fell below Google’s threshold for a full new critical-capability suite, so relevant determinations were carried forward. This describes Google’s process, not proof that all risks were freshly retested or eliminated. The separate Safety &amp; Security Report was not inspected; no adversarial test, cyber evaluation or independent safety replication was performed here.</p>"
+    },
+    {
+      "id": "distribution",
+      "title": "Hosted access is different from an inspectable local checkpoint",
+      "html": "<p>The card describes hosted/API distribution under channel-specific terms. It directs AI Studio and API users to Gemini API Additional Terms and business users to Google Cloud terms. The inspected sources provide neither a downloadable Neon checkpoint nor an open-weight license; no local execution path is claimed.</p><p>Neon is adapted from Carbon, and its architecture and training-data sections refer to Carbon’s model card, which was not separately inspected for this report. Derivation does not establish identical behavior or disclose the full implementation. Teams needing weight inspection, local deployment or independent reproduction should recognize the different level of control offered by this hosted service.</p>"
+    },
+    {
+      "id": "judgment",
+      "title": "Evaluate the middle option on the work it is meant to carry",
+      "html": "<p>Neon offers a concrete reason to evaluate a middle option for frequent, demanding work: large multimodal context, explicit effort controls and an integrated coding workflow. Its harness-dependent results make agent design part of model selection. Start with representative tasks and known acceptance criteria; preserve settings, sources, costs, latency and correction time.</p><p>The evidence supports documented paid access and a substantial vendor-reported capability package. It does not supply an Observatory hands-on result, independent benchmark reproduction or complete account-level check. Reproducible project outcomes and cost per accepted deliverable should determine adoption and any later revision of this baseline report.</p>"
+    }
+  ],
+  "useCases": [
+    "Evaluate repository repair with an identical task harness, known tests and recorded human review.",
+    "Create teacher-reviewed, source-linked lessons from a bounded multimodal evidence bundle.",
+    "Build a research-library extraction feature with explicit missing-evidence states.",
+    "Prepare a rights-cleared video paper edit with source timestamps and editor verification."
+  ],
+  "limitations": [
+    "No live model execution, authenticated entitlement check, billing observation or independent benchmark replication was performed.",
+    "External benchmark results are reported through Google’s announcement; underlying leaderboard snapshots were not independently inspected for this report.",
+    "Reported performance depends on the thinking level, tools, harness and evaluation conditions.",
+    "Public Neon and Neon for cyber have distinct access routes; subscription entitlements do not establish API billing terms.",
+    "Finite safety results with real-time safeguards do not establish prompt-injection immunity.",
+    "Detailed API model identifier, per-feature support, exact long-context pricing threshold and account quotas were not verified in the available saved evidence.",
+    "The model card was inspected in full; the separate Safety & Security Report and linked benchmark-methodology pages were not inspected."
+  ],
+  "sources": [
+    {
+      "id": "story-f539fcdaf975fdb9",
+      "title": "Introducing Gemini 4 Neon",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "accessedAt": "2026-12-01T19:48:29.659Z",
+      "publishedAt": "2026-11-18",
+      "locator": "Header and November 23 update notice; benchmarks; efficiency; availability; safety",
+      "supports": "Original release date, product routes, attributed rankings and harness comparisons, pricing headlines, effort controls and safety claims"
+    },
+    {
+      "id": "neon-model-card",
+      "title": "Gemini 4 Neon — Model Card",
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Neon-Model-Card.pdf",
+      "accessedAt": "2026-12-01T20:04:06.013852+00:00",
+      "publishedAt": null,
+      "locator": "PDF pp. 2–4 (printed pp. 1–3): model information and distribution; pp. 6–10 (printed pp. 5–9): limitations and safety assessment",
+      "supports": "Combined input/output context, synchronous/background output limits, Carbon derivation, distribution terms, knowledge cutoff and limits of automated safety evaluation"
+    }
+  ],
+  "images": [],
+  "judgment": "A substantial paid model release worth evaluating on recurring complex work. The adoption case rests on accepted task quality and total workflow cost, not transferring launch rankings or integrated-agent results to an arbitrary API application.",
+  "researchNote": "This is newly discovered baseline coverage of the November 18 announcement, which states it was updated November 23. Synthesized from primary evidence retrieved December 1. No hands-on model use, benchmark replication, launch-demo execution or safety test was conducted; proposed workflows are editorial examples. The full November model card was read from the coordinator’s saved PDF text and linked to its original PDF capture. Exact card publication day is unknown. Detailed API specification and pricing-page supplements remained unavailable at draft handoff."
+}

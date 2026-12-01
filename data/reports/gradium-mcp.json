@@ -1,6 +1,6 @@
 {
   "id": "gradium-mcp",
-  "title": "Gradium MCP puts voice casting beside the script, with paid auditions and short audio limits",
+  "title": "Gradium MCP: telephony voice discovery, new prices and the limits that remain",
   "entity": "Gradium MCP",
   "category": "Creative workflows",
   "tags": [
@@ -10,54 +10,58 @@
     "coding agents",
     "educational audio"
   ],
-  "summary": "Gradium’s November 19 beta lets coding agents browse voices and generate WAV audio through account sign-in. Its useful boundary is a short, reviewed speech file: auditions cost credits, long scripts need chunks, and failed paid calls should not be retried automatically.",
-  "changeType": "new",
+  "summary": "Gradium’s November 25 telephony shortlist and November 26–27 pricing changes alter voice selection and budgeting. The blog advertises an MCP filter absent from its parameter table; WAV limits, paid auditions and controlled retries remain important.",
+  "changeType": "update",
   "publishedAt": "2026-11-19",
   "discoveredAt": "2026-11-21T19:15:57.272803Z",
-  "updatedAt": "2026-11-21T19:15:57.272803Z",
+  "updatedAt": "2026-12-01T20:04:26.390328Z",
   "officialUrl": "https://gradium.ai/blog/gradium-mcp-beta",
   "sections": [
     {
       "id": "release",
-      "title": "Choose the voice where you revise the script",
-      "html": "<p>Gradium’s November 19 beta brings voice selection and speech generation into a coding-agent conversation. A builder can revise narration, inspect candidate voices and request an audio file without separately moving between a script editor and a voice catalogue. The hosted MCP server connects to an existing Gradium account through OAuth; its advertised Claude Code and Codex paths do not require managing an API key.</p><p>This is a useful workflow release, not evidence of a newly improved speech model. It combines account access with a narrow set of operations: browse voices, inspect one voice, generate speech and inspect credit balances. Gradium’s announcement says the company tested those two coding agents. We inspected the announcement, integration guide, plugin documentation and licence, but did not install the integration, authenticate, spend credits or listen to generated audio. Quality and setup success therefore remain things for a pilot to establish.</p><p><a href=\"https://gradium.ai/blog/gradium-mcp-beta\">November 19 announcement</a>.</p>"
+      "title": "A material update to the November 19 beta",
+      "html": "<p>Gradium MCP lets a coding agent browse voices, inspect their metadata, generate speech and check account credits through account sign-in. The November 19 beta remains a narrow workflow for casting and producing reviewed audio files. Two later announcements change its practical context: November 25 adds a phone-oriented voice shortlist, and November 26 pricing, amended November 27, changes allowances and account conditions. <a href=\"https://gradium.ai/blog/phone-ready-voices\">Telephony announcement</a>; <a href=\"https://gradium.ai/blog/new-pricing-2026\">pricing announcement</a>.</p><p>This update preserves the original release date. No integration was installed or authenticated, no credits were spent, and no generated audio or phone call was heard. New findings come from public articles and documentation; proposed applications below still need a small, listener-reviewed pilot.</p>"
     },
     {
       "id": "casting",
-      "title": "A shortlist is free; hearing it is a generation",
-      "html": "<p>The catalogue tools return descriptions, language and locale, tags, identifiers and rankings. Filters can narrow the list, while pagination uses the returned next offset. The search parameter matches a name or identifier substring; it does not search descriptive prose. A request for a reassuring voice therefore needs the agent to read returned descriptions, rather than assume the server performs semantic casting.</p><p>The guide distinguishes hand-picked flagship voices, other recommended voices and unranked entries. These are Gradium’s ordering choices, not a guarantee that the first voice suits a lesson. Pending custom voices cannot yet generate speech. The plugin’s casting instructions ask for a shortlist supported by actual metadata and generate auditions only when requested. This makes a practical review boundary: approve a shortlist, then listen to the same short line from each candidate. Each audition consumes credits even though browsing and reading voice details are free.</p><p><a href=\"https://docs.gradium.ai/integrations/mcp\">Casting parameters and voice rankings</a>.</p>"
+      "title": "A phone shortlist is a starting point for listening",
+      "html": "<p>Gradium reports selecting 60 voices through native-speaker listening tests after converting recommended voices to phone quality. Tests covered language and gender groups in US English, French, German, Brazilian Portuguese, and Spanish from Spain and Mexico. The resulting Telephony list is unranked: it reflects vendor listener preferences within those groups, not a universal ordering or proof of intelligibility for every caller. <a href=\"https://gradium.ai/blog/phone-ready-voices\">Listening-test scope</a>.</p><p>The article says MCP <code>list_voices</code> accepts <code>channel=telephony</code>. However, the current MCP reference parameter table omits <code>channel</code>. Treat support as announced, not independently exercised or consistently documented; inspect the connected tool schema before depending on it. The direct voice API documents the filter. <a href=\"https://docs.gradium.ai/integrations/mcp\">MCP parameters</a>; <a href=\"https://docs.gradium.ai/guides/recipes/telephony-audio\">telephony guide</a>.</p><p>Existing name/ID search does not search descriptive prose. Build a shortlist from actual metadata, then audition the same line across candidates. Browsing is free; hearing each voice requires paid generation. The telephony tag applies to catalog voices, and an untagged voice is not thereby proven unsuitable. Test the final choice through the intended phone provider.</p>"
     },
     {
       "id": "audio",
-      "title": "Design around the returned file, not the input ceiling",
-      "html": "<p>The documented input range reaches 9,000 characters, but the audio response is capped at 16 MiB. At the documented 48 kHz, 16-bit mono WAV format, the guide describes roughly two minutes and 55 seconds of audio, often around 2,000 characters depending on delivery. A script that fits the input schema can still exceed the audio limit. The speech skill consequently aims for chunks of about 1,200 characters at sentence boundaries, generated sequentially and optionally joined locally.</p><p>For a narrated lesson, assign each chunk a script identifier and keep its text beside the saved WAV. Check that every file decodes, ends at the intended sentence and uses the intended speaker before joining it. A successful decode does not establish pronunciation or completeness. The plugin documentation also distinguishes a temporary client result from a durable project file; retain the latter before relying on a replay. Replaying that file avoids another generation charge.</p><p><a href=\"https://github.com/gradium-ai/skills/blob/main/plugins/README.md\">Plugin audio handling</a>.</p>"
+      "title": "Phone-ready discovery does not change MCP audio format",
+      "html": "<p>MCP still returns 48 kHz, 16-bit mono WAV. Its accepted text range is 1–9,000 characters, but output is capped at 16 MiB, approximately two minutes and 55 seconds. A request can fit the text schema yet exceed the audio cap; requests also have a 120-second timeout. The plugin recommends sequential chunks around 1,200 characters at sentence boundaries. <a href=\"https://docs.gradium.ai/integrations/mcp\">Audio output and limits</a>.</p><p>Preserve each script version beside its durable WAV, verify decoding and the final sentence, and listen for pronunciation before joining chunks. Replay the saved file rather than generating another take. The separate voice API can emit phone formats such as 8 kHz μ-law; discovering a Telephony voice through MCP does not make MCP emit that format or implement a production telephone bridge. <a href=\"https://docs.gradium.ai/guides/recipes/telephony-audio\">Direct API telephony formats</a>; <a href=\"https://github.com/gradium-ai/skills/blob/main/plugins/README.md\">plugin file handling</a>.</p>"
     },
     {
       "id": "cost",
-      "title": "Make retries and organisation selection explicit",
-      "html": "<p>Speech generation is documented at one credit per character, with the other three tools free. An illustrative 1,200-character segment therefore uses 1,200 credits; three complete takes use 3,600. This arithmetic is a planning example, not a measured invoice. It excludes the coding agent’s own usage and says nothing about the quality of those takes. Currency cost depends on the account plan and additional-credit rules.</p><p>The server can ask which organisation to bill when membership is ambiguous. Confirm that selection before a paid call. The guide warns that credits can already be spent even when the client fails to expose the returned audio, and tells agents not to retry failed generation automatically. A timeout or missing attachment should trigger inspection of the existing result and balance, followed by an explicit decision about another attempt. The pricing page lists commercial use as a paid-plan feature; free credits should not be assumed to cover a client deliverable.</p><p><a href=\"https://docs.gradium.ai/integrations/mcp\">Organisation, credit and error semantics</a>.</p>"
+      "title": "Monthly allowances, additional credits and migration differ",
+      "html": "<p>The dated announcement gives monthly prices of $9 for XS and $39 for S. The pricing page lists 180,000 included credits for XS, one million for S, and 20,000 monthly Free credits, reduced from 45,000. Commercial use is a paid-plan feature. The page initially displays annual billing and rounded monthly equivalents; those are not the monthly subscription prices above. <a href=\"https://gradium.ai/blog/new-pricing-2026\">Monthly-price announcement</a>; <a href=\"https://gradium.ai/pricing\">allowances and billing basis</a>.</p><p>Additional 100,000-credit quantities are listed at $5.50 on XS and $4.20 on S. Do not substitute the included-plan average rate for these additional-credit prices. MCP speech still costs one credit per character: three 1,200-character takes use 3,600 credits, a planning calculation rather than an invoice. The announcement’s two-credits-per-second transcription rate concerns the separate speech-to-text service; MCP does not expose transcription.</p><p>Existing XS, S and M customers can opt into new pricing until February 26, 2027; otherwise migration occurs at their first renewal after that date. Existing L and Enterprise customers are unchanged. The announcement therefore does not show that every existing bill has already changed.</p><p>Confirm the billed organization before generation. A missing client audio attachment can occur after credits are spent, so paid failures should not be retried automatically. Inspect available results and balances before explicitly authorizing another take. <a href=\"https://docs.gradium.ai/integrations/mcp\">Credits, organizations and errors</a>.</p><p>Included plan credits expire at the monthly refresh; remaining pay-as-you-go credits roll over. Usage-based billing must be enabled to continue beyond the allowance. For a small casting exercise, choose explicitly whether exhaustion should stop work or permit additional charges, and retain the credit balance before and after the approved audition batch. <a href=\"https://gradium.ai/pricing\">Credit and overage FAQ</a>.</p>"
     },
     {
       "id": "applications",
-      "title": "Three small outputs make a useful first pilot",
-      "html": "<p>For education, begin with a teacher-approved paragraph containing the names, dates and vocabulary students must hear accurately. Generate a short narration and preserve the written version as the accessible alternative. The success check is correct spoken content and an understandable pace, assessed by the teacher. A fluent but mispronounced technical term fails that check.</p><p>For an app or website, generate an optional prerecorded explanation for one screen. Save the reviewed asset with its script version and provide visible playback controls. The integration work is asset handling and an accessible interface; this MCP release does not itself implement a production streaming voice assistant. Measure whether the asset helps users complete the screen’s task rather than treating speech as an automatic improvement.</p><p>For video, create a temporary narration track for one scene, import the WAV into the editor and check the actual duration against the cut. The beta does not expose speed controls, captions, lip synchronisation or video rendering. If the timing fails, revise the script or use a separately documented workflow. These are proposed trials, not outputs produced during this research.</p><p><a href=\"https://docs.gradium.ai/integrations/mcp\">Current tools and limits</a>.</p>"
+      "title": "Evaluate the output in its actual channel",
+      "html": "<p>For education, start with a teacher-approved paragraph containing difficult names and technical vocabulary. Keep a written alternative, and require correct pronunciation and understandable pacing. For a website or app, save one reviewed explanation as a versioned asset with visible playback controls; this is asset integration, not a streaming assistant.</p><p>For a phone-support prototype, use the same short script with names, numbers and easily confused letters across three shortlisted voices. Route approved samples through the intended provider and have representative listeners check accurate read-back. Record failures instead of choosing from headphones alone. This is a proposed test, not a result of Gradium’s study. <a href=\"https://gradium.ai/blog/phone-ready-voices\">Vendor advice on real-call evaluation</a>.</p><p>For video, import one WAV narration into the editor and check its actual duration against the scene. The beta does not provide captions, lip synchronization or video rendering. A mismatch requires script revision or a separate workflow; additional takes consume credits.</p>"
     },
     {
       "id": "boundaries",
-      "title": "The inspectable layer is the plugin",
-      "html": "<p>The public skills repository uses an MIT licence, which makes the instruction layer available for inspection and adaptation. That licence does not make Gradium’s hosted speech service, model weights or output rights open under the same terms. The repository also contains broader API and avatar workflows; their presence must not be read as capabilities of this four-tool MCP beta.</p><p>Current MCP scope excludes transcription, voice design, cloning and adjustable voice settings. The announcement describes transcription and voice design as possible next additions, not shipped tools. Start with a single short script, one chosen organisation and a small audition allowance. Continue only after the client reliably saves the audio and a listener approves the result. The value is reducing friction between writing and casting while preserving a clear moment to inspect and accept the sound.</p><p><a href=\"https://github.com/gradium-ai/skills/blob/main/LICENSE\">Skills repository licence</a>.</p>"
+      "title": "Keep account features separate from MCP capabilities",
+      "html": "<p>The November 27 update caps custom voices at three on Free, ten on XS and 25 on S. Catalog voices do not consume those slots; a downloaded custom voice can keep its slot until the next monthly credit refresh even after deletion. These account conditions do not mean MCP can design or clone voices. <a href=\"https://gradium.ai/blog/new-pricing-2026\">Updated voice limits</a>; <a href=\"https://gradium.ai/pricing\">slot rules</a>.</p><p>The MCP reference still excludes transcription, voice design, cloning and settings such as speed. The skills repository’s MIT license covers its instruction/software layer, not hosted models or service/output terms. Start with one organization, a short script and a fixed audition allowance; continue only after the client saves files reliably and listeners approve them. <a href=\"https://docs.gradium.ai/integrations/mcp\">MCP scope</a>; <a href=\"https://github.com/gradium-ai/skills/blob/main/LICENSE\">repository license</a>.</p>"
     }
   ],
   "useCases": [
-    "Teacher-reviewed short lesson narration with a written alternative",
-    "Versioned prerecorded guidance for one app or website screen",
-    "Temporary narration for a video scene"
+    "Teacher-reviewed lesson narration with a written alternative",
+    "Reviewed prerecorded explanation for one app or website screen",
+    "Phone-channel voice comparison using representative scripts and actual provider playback",
+    "Temporary WAV narration for a video scene"
   ],
   "limitations": [
-    "Documentary research only; no install, sign-in, paid generation, listening test or measured latency.",
-    "9,000-character input ceiling does not override the 16 MiB audio output cap or 120-second request timeout.",
-    "Auditions consume credits; a missing client attachment can occur after credits are spent.",
-    "MCP beta excludes transcription, voice design, cloning, speed controls, subtitles and video generation.",
+    "Documentary research only; no install, sign-in, paid generation, listening test, phone call or measured latency.",
+    "Telephony article advertises MCP channel filtering, but the inspected MCP parameter table omits channel; runtime acceptance is unverified.",
+    "The 60-voice phone shortlist is vendor-curated from its listening tests and unranked; no independent quality replication.",
+    "9,000-character input ceiling does not override the 16 MiB WAV cap or 120-second request timeout.",
+    "Auditions consume credits; client output failures can occur after payment, so no automatic paid retries.",
+    "Monthly list prices, annual display equivalents and additional-credit rates differ; existing subscribers have a migration window.",
+    "MCP still excludes transcription, voice design, cloning, speed settings, subtitles and video generation; direct API telephony output is separate.",
     "MIT applies to the skills repository; hosted service access and output terms are separate."
   ],
   "sources": [
@@ -74,10 +78,10 @@
       "id": "research-nov21-gradium-mcp-docs",
       "title": "Gradium MCP integration guide",
       "url": "https://docs.gradium.ai/integrations/mcp",
-      "accessedAt": "2026-11-21T19:08:28.615696Z",
+      "accessedAt": "2026-12-01T20:01:16.798849+00:00",
       "publishedAt": null,
-      "locator": "Tools; Choose a voice; Organizations; Audio output; Long scripts; Credits; Errors; Limits",
-      "supports": "Tool parameters, audio format, cap, retry and organisation behavior"
+      "locator": "list_voices table; Audio output; Long scripts; Credits; Limits",
+      "supports": "Current parameter-table omission of channel; retained WAV, charging, retry and scope constraints"
     },
     {
       "id": "research-nov21-gradium-plugin-readme",
@@ -101,13 +105,40 @@
       "id": "research-nov21-gradium-pricing",
       "title": "Gradium pricing",
       "url": "https://gradium.ai/pricing",
-      "accessedAt": "2026-11-21T19:08:28.619986Z",
+      "accessedAt": "2026-12-01T20:01:16.799109+00:00",
       "publishedAt": null,
-      "locator": "Plans; Commercial use; credits FAQ",
-      "supports": "Plan-specific commercial use and credit pricing"
+      "locator": "Plan cards; Compare plans; Additional 100k credits; pricing FAQ",
+      "supports": "Annual static display, included credits, commercial use, additional-credit prices and custom-voice slot rules"
+    },
+    {
+      "id": "dec1-gradium-telephony-announcement",
+      "title": "Phone-ready voices: which AI voices hold up on a call",
+      "url": "https://gradium.ai/blog/phone-ready-voices",
+      "accessedAt": "2026-12-01T19:59:37.807Z",
+      "publishedAt": "2026-11-25",
+      "locator": "How we ran the test; Find phone-ready voices in Studio, the MCP, and the API",
+      "supports": "Vendor listening study, 60 unranked voices and announced MCP channel filter"
+    },
+    {
+      "id": "dec1-gradium-pricing-announcement",
+      "title": "Gradium's new pricing: lower list prices from $9 a month",
+      "url": "https://gradium.ai/blog/new-pricing-2026",
+      "accessedAt": "2026-12-01T19:59:37.337Z",
+      "publishedAt": "2026-11-26",
+      "locator": "What it means for builders; Already a customer; November 27 update notice",
+      "supports": "Monthly list-price changes, migration timing and amended custom-voice caps"
+    },
+    {
+      "id": "dec1-gradium-telephony-docs",
+      "title": "Telephony Audio Formats",
+      "url": "https://docs.gradium.ai/guides/recipes/telephony-audio",
+      "accessedAt": "2026-12-01T20:01:16.799215+00:00",
+      "publishedAt": null,
+      "locator": "Recommended Formats; Choose a Voice for Phone Calls; TTS WebSocket Setup",
+      "supports": "Direct API phone audio formats and catalog-filter scope"
     }
   ],
   "images": [],
-  "judgment": "Worth a short narration pilot when script revision and voice selection already happen in a coding workflow; require audible review, durable files and controlled paid retries.",
-  "researchNote": "Public-source inspection on November 21 2026 using an owned Chrome tab and public HTTP captures. No software installation, authentication, audio generation, playback test or purchase. Applications are editorial proposals, and service behavior is documented rather than independently exercised."
+  "judgment": "Worth a short narration or phone-voice selection pilot with listener review and a fixed audition budget. Verify the advertised MCP channel parameter against the connected schema, and budget using the actual account billing basis and additional-credit rules.",
+  "researchNote": "Public-source inspection on November 21 2026 using an owned Chrome tab and public HTTP captures. No software installation, authentication, audio generation, playback test or purchase. Applications are editorial proposals, and service behavior is documented rather than independently exercised. December 1, 2026 update: inspected saved public Chrome captures of the November 25 telephony and November 26 pricing announcements (including the November 27 amendment), plus public HTTP captures of the current pricing, MCP and telephony-format references. The pricing page static display is annual; monthly amounts are grounded in the dated announcement. Preserved original release/discovery dates and all six section anchors. Old evidence claims remain historical; new claims are additional. No audio generation, listening or live MCP schema test was performed."
 }

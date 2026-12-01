@@ -1,0 +1,28 @@
+{
+  "reportId": "dr-tulu2",
+  "reviewerId": "/root/dec1_astra_batch1_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:17:38.216116Z",
+  "reportHash": "6de638085b1330801af66e89d78f6c0d0ff831b76272d00e9ed45c85f5b28207",
+  "evidenceHash": "e5511d3375c54309c8488c19ddf38954ad3f49d8cce74e3d60849dbd2d84c4cf",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 7,
+    "novelty": 7,
+    "maturity": 5,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "A small specialized research model with an inspectable search harness and reusable training environments has strong practical value for educational evidence comparisons, research-job apps and source-linked editorial work. The proposed pilots include measurable citation support, missing evidence and stopped-job states, correctly treating web/search infrastructure as necessary rather than assuming the checkpoint alone performs research.",
+    "impact": "The reported gains, tool ablation and matched simulated-versus-live training comparison support a potentially important domain advance in research-agent training. This remains a publisher evaluation with heterogeneous scoring and modified baselines; the report explains these boundaries and does not equate aggregate scores with report correctness.",
+    "novelty": "Automatically constructing bounded research environments with distractors and task-specific verification, combined with direct RL of a 4B model, is a meaningfully differentiated approach supported by concrete released artifacts and ablations. It is not evidence that simulation transfer works in every corpus or that source synthesis has become reliably autonomous.",
+    "maturity": "The released client, tools, checkpoint and detailed runtime recommendations make a controlled pilot credible. Heavy dependence on retrieval, no independent execution, and contradictory training/checkpoint lineage keep reliability and full reproduction provisional. The article contributes substantive original scrutiny by comparing the paper with actual configuration initialization paths and preserving the discrepancy.",
+    "openness": "Code, weights, training instructions and multiple corpora offer unusually broad inspection and adaptation access. Differing dataset/source-document terms, generated supervision and unresolved stage/data lineage prevent an exceptional reproducibility score. All frozen packet hashes and twelve cited original-capture hashes checked, including the PDF hash; paper tables, configuration paths and release evidence support the report."
+  },
+  "confidence": "medium",
+  "concerns": []
+}

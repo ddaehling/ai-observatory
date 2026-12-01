@@ -1,0 +1,28 @@
+{
+  "reportId": "clipstral",
+  "reviewerId": "/root/dec1_astra_batch1_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:17:38.211204Z",
+  "reportHash": "28e167e8b0719ebe95675058d882413a21a837e12d34a61b33b919541f8b4d31",
+  "evidenceHash": "acfe425c3cec9423c5a34a01260a71c01e4c517048815329a147663387fb5923",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "A shared image, short-video and multilingual-text representation is directly useful for teaching libraries, asset-search applications and footage retrieval. The report turns those documented capabilities into concrete pilots with source permissions, temporal sampling, relevance checks and explicit failure cases; no production integration or hands-on success is implied.",
+    "impact": "The inspected release and card support a meaningful retrieval-domain advance through a relatively compact joint model, broad vendor comparisons and useful long-text/multilingual results. The evidence does not establish a field-wide breakthrough, universal superiority or independent replication, and the report correctly preserves those distinctions.",
+    "novelty": "The particular combination of image/video/text alignment, multilingual long-text handling and variable-shape processing is meaningfully differentiated. Contrastive embedding and cross-modal retrieval themselves are established approaches, so the documented combination warrants a moderate-positive score rather than a claim of a wholly new capability.",
+    "maturity": "Weights, custom inference code, preprocessing and vendor-tested software configurations give a credible starting point. Practical memory minima, collection-specific quality, long-video coverage and end-to-end reliability remain unmeasured; the article correctly distinguishes a 16-frame benchmark from dependable event retrieval.",
+    "openness": "The actual Apache 2.0 LICENSE, accessible weights, tokenizer, processing code and detailed card make inspection and local migration practical. Complete training-data reconstruction and independent experimental reproduction are not established. Canonical packet hashes and cited capture hashes/passages checked consistently; dates and attributed claims agree with the inspected records."
+  },
+  "confidence": "medium",
+  "concerns": []
+}

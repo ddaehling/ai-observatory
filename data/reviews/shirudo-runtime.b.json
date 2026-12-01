@@ -1,0 +1,30 @@
+{
+  "reportId": "shirudo-runtime",
+  "reviewerId": "/root/dec1_astra_batch2_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:22:57.799561Z",
+  "reportHash": "93a4f8333a4c94ba90f78b0de771e5d3ecd7c7cef3cb923afcf28a7af9431894",
+  "evidenceHash": "f1f29241cb42798fe4067f69a9530168ba4615cbc6e86c1700a6c2acc72c2ff5",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 5,
+    "impact": 6,
+    "novelty": 7,
+    "maturity": 4,
+    "openness": 6
+  },
+  "rationale": {
+    "usefulness": "The signed-load, signed-removal and attestation walkthrough supplies a concrete systems-security lesson and an actionable isolated service pilot. Applicability to educational and creative builders is indirect and requires unusual Linux kernel, TPM and boot expertise; the report appropriately does not present it as an application package.",
+    "impact": "A bridge from AI-generated defensive interventions to operator-approved live deployment could materially improve the patching interval. The evidence supports a meaningful infrastructure advance, but only a vendor-described controlled Java4Shell example, not general protection, production reliability or field-wide adoption.",
+    "novelty": "The documented combination of signed eBPF deployment, payload-bound signed removal, protected runtime state and a measured event history is distinctly useful. Existing eBPF and attestation concepts are combined rather than replaced, and the evidence does not establish priority over every other runtime-defense approach.",
+    "maturity": "The detailed requirements and VM guide expose real implementation work, but a special bpf-next ABI, required patches, strict boot stack and incomplete tutorial identity/configuration checks materially limit readiness. No measured application compatibility, performance or independent deployment validation is supplied.",
+    "openness": "Public technical documentation and the publisher statement of BSD 2-Clause runtime plus dual BSD/GPL BPF code provide meaningful inspectability. Actual repository license files and dependency terms were not inspected, and specialized kernel/boot dependencies restrict portability and straightforward reproduction."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Non-blocking evidence boundary: licensing is a publisher statement, and the Cisco capture is announcement metadata rather than independent technical corroboration. The report states both limits accurately."
+  ]
+}

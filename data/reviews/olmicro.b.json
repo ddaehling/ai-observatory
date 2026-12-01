@@ -1,0 +1,31 @@
+{
+  "reportId": "olmicro",
+  "reviewerId": "/root/dec1_astra_batch2_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:22:57.802843Z",
+  "reportHash": "ae1cd1ecbe61ccda0b32fd750422c95a4b1699230a84e2ac2ebc22b0962f5660",
+  "evidenceHash": "72ac46a4622e89eca51782a6b2b90268872ef65a26eedd01e49a4f709c290020",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "Five modest-sized base models, intermediate checkpoints and released evaluation artifacts offer strong practical value for controlled teaching, checkpoint studies and targeted adaptation. The proposed extraction service and research explorer are concrete, but these base continuers require adaptation and specialist infrastructure before ordinary application use.",
+    "impact": "The extensive trajectories and runnable research materials can meaningfully lower barriers to studying modern hybrid language models. This is substantial for open small-model research, while existing stronger long-context competitors and the absence of independent downstream results limit claims of broader capability disruption.",
+    "novelty": "The controlled multi-size suite and unusually extensive checkpoint history distinguish the release. Gated DeltaNet/attention hybrids and staged context extension build on existing methods, and different training budgets across sizes mean this is not a pure parameter-scaling experiment.",
+    "maturity": "Detailed runtime, training and evaluation documentation, model cards and publisher checks establish usable research artifacts. Temporary plugins, dependency conflicts, precision-sensitive state, unrerun template smoke tests and lack of instruction/safety tuning are material limits for dependable deployment.",
+    "openness": "Apache-licensed code and weights, ODC-BY training data, optimizer/data-loader state, intermediate checkpoints and evaluation outputs provide unusually strong inspectability. Public long-context data are a different sample, two mid-training streams differ slightly, and exact numerical replay depends on hardware and kernels; these prevent an exceptional reproducibility score."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Non-blocking reproducibility boundary: exact long-context training data are not public and two mid-training mixtures differ. The draft states these limitations and distinguishes state-memory estimates from total VRAM.",
+    "Publisher benchmark results depend on altered HELMET/RULER definitions and selected RL runs. The report retains those qualifications and does not claim hands-on replication."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "reportId": "cellgemma",
+  "reviewerId": "/root/dec1_astra_batch1_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:17:38.212730Z",
+  "reportHash": "74971b0de76a6f2642940ef9c284f1583f146eaa70195d5897dca4f5fa67de9e",
+  "evidenceHash": "c735bdc8edbbb589f71aa09d8b06ade95f32a378021946945ecf00aee9ebe40c",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 5,
+    "impact": 7,
+    "novelty": 7,
+    "maturity": 4,
+    "openness": 7
+  },
+  "rationale": {
+    "usefulness": "Useful for a defined, technically demanding research and teaching task: compare perturbation-specific predictions with a baseline and measured outcomes. The report offers concrete educational, research-app and explanatory-video uses while correctly requiring assay-matched decoding and excluding patient-care decisions; applicability to general creative builders is limited.",
+    "impact": "The combination of intervention-specific prediction, broad publisher evaluation and a concrete protein-expression/co-culture follow-through could materially advance computational screening. Evidence remains publisher-reported and narrowly biological; cultured-cell results and transcription correlations do not establish clinical benefit or broad generalization.",
+    "novelty": "Gene-native residual sequence prediction followed by dataset-specific continuous reconstruction is a distinctive and consequential adaptation of a language-model architecture. The paired computational and experimental chain adds substance beyond a benchmark-only announcement, while the available evidence does not prove a uniquely unprecedented biological method.",
+    "maturity": "Accessible checkpoint shards, specialized inference instructions and benchmark tables support research evaluation. Stochastic generation, dataset-specific calibration, no local runtime test and no independently acquired generalization study keep dependable deployment early. The report adequately explains those limits and distinguishes prediction, protein measurement and cell-survival evidence.",
+    "openness": "Public weights, supporting decoders and source-data descriptions allow meaningful inspection and portability, with Apache 2.0 declared in the announcement and card. A standalone artifact license text, full training reproducibility and upstream data-term analysis were not established and are not represented as verified. Frozen hashes and cited capture passages were checked; release and experiment claims are accurately attributed."
+  },
+  "confidence": "medium",
+  "concerns": []
+}

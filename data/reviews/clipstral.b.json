@@ -1,0 +1,28 @@
+{
+  "reportId": "clipstral",
+  "reviewerId": "/root/dec1_astra_batch1_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:18:00.384408Z",
+  "reportHash": "28e167e8b0719ebe95675058d882413a21a837e12d34a61b33b919541f8b4d31",
+  "evidenceHash": "acfe425c3cec9423c5a34a01260a71c01e4c517048815329a147663387fb5923",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 6,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "A shared image, short-video and multilingual-text representation is actionable for media libraries, teaching collections and footage search. The report supplies concrete inputs, integration boundaries and acceptance tests. It correctly excludes OCR-heavy documents and joint image-plus-text encoding; effectiveness on an actual collection remains untested.",
+    "impact": "The documented 37-benchmark comparison and useful combination of modalities support a meaningful retrieval-domain advance. Vendor-only results, task-specific competitors that score higher and no demonstrated production deployment limit a broader significance claim.",
+    "novelty": "Native-aspect-ratio vision, a lightweight temporal encoder and long multilingual text form a distinctive practical combination. The evidence supports integration and efficiency differentiation, rather than a fundamentally new retrieval paradigm.",
+    "maturity": "The self-contained package, custom inference code, tested-version declarations, explicit preprocessing and CPU/GPU recipes provide a credible evaluation path. No execution, minimum-memory measurement or application-level reliability test was performed, so benchmark strength alone cannot establish production readiness.",
+    "openness": "Public weights and custom inference assets with an inspected Apache 2.0 LICENSE make local inspection and migration practical. Complete training-data access and end-to-end retraining reproducibility are not established. Report and evidence hashes match, and source passages and capture hashes checked consistently."
+  },
+  "confidence": "medium",
+  "concerns": []
+}

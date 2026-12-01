@@ -1,0 +1,189 @@
+{
+  "id": "dr-tulu2",
+  "title": "DR Tulu 2 opens a small research agent and its simulated training environments",
+  "entity": "DR Tulu 2",
+  "category": "Models",
+  "tags": [
+    "deep research",
+    "open weights",
+    "retrieval",
+    "education",
+    "research agents"
+  ],
+  "summary": "Ai2 releases a 4B research agent, search harness, and simulated training environments, with strong publisher benchmarks and an unresolved training-order discrepancy in the release instructions.",
+  "changeType": "new",
+  "publishedAt": "2026-12-01",
+  "discoveredAt": "2026-12-01T19:49:26.048113+00:00",
+  "updatedAt": "2026-12-01T19:59:54.940704+00:00",
+  "officialUrl": "https://allenai.org/blog/dr-tulu2",
+  "sections": [
+    {
+      "id": "release",
+      "title": "A research agent with downloadable parts",
+      "html": "<p>Ai2 released DR Tulu 2 on December 1, 2026: a specialized research model, the tools that let it search and read, and DR-Anything, a framework for constructing simulated research environments. The release matters because it exposes several parts of a deep research system for inspection and adaptation. A builder can examine the checkpoint, training tasks, document collections, tool interfaces, and evaluation recipe. <a href=\"https://allenai.org/blog/dr-tulu2\">Ai2 announcement</a>.</p><p>The model, DR-Tulu2-4B, starts from Qwen3.5-4B and receives reinforcement learning directly, without supervised fine-tuning or teacher-model distillation. Its documented input is an English text question plus a search environment; its outputs include tool calls and a final answer or report. Training used a 128K-token context and up to 150 tool calls per rollout. These are research-process capabilities, not evidence that the checkpoint is a general coding agent or video model. The Hugging Face page's generic image-related interface does not establish a validated multimodal workflow. <a href=\"https://huggingface.co/allenai/DR-Tulu2-4B\">Model card</a>.</p><p>The immediate opportunity is a research feature whose intermediate evidence remains visible. Downloading the weights alone does not provide that feature: search, document access, orchestration, hosting, and the reader-facing interface remain separate components.</p>"
+    },
+    {
+      "id": "simulation",
+      "title": "What the simulated environment contributes",
+      "html": "<p>DR-Anything begins with a document collection and seed questions or entities. It constructs questions, reference answers or weighted assessment criteria, and a searchable local corpus. It also mines likely search queries and adds highly ranked web results, giving the agent distracting material alongside useful evidence. The resulting environment exercises repeated searching and reading rather than supplying only ideal answer passages. <a href=\"https://allenai.org/papers/dr-tulu2\">Technical paper, sections 3–4</a>.</p><p>The released datasets contain 1,131 general-web questions, 100 science questions, and 100 finance questions. Their corpora contain 258,477, 13,501, and 3,939 documents respectively. Science seeds span biology, chemistry, and physics; finance questions use SEC filings. These are bounded training environments, not comprehensive knowledge bases. Their generated answers and rubrics can omit valid interpretations. <a href=\"https://huggingface.co/datasets/allenai/dr-tulu2-web\">Web dataset</a>, <a href=\"https://huggingface.co/datasets/allenai/dr-tulu2-science\">science dataset</a>, <a href=\"https://huggingface.co/datasets/allenai/dr-tulu2-finance\">finance dataset</a>.</p><p>Local retrieval removes repeated live-search charges and waiting during training. Ai2 reports search API costs of $17.52 versus $4,548 and average search waits of 0.8 versus 186 seconds in its comparison. Those figures describe search expenses and waiting, not complete GPU training costs, hosted inference prices, or end-to-end report latency. Constructing the environment also involves gathering source material. The useful engineering proposal is to make repeated research training cheaper and more reproducible; it does not make the entire system free. <a href=\"https://allenai.org/blog/dr-tulu2\">Reported cost comparison</a>.</p><p>The supervision is also inspectable. For short-answer web and finance tasks, the training judge first extracts an answer and then compares it with a reference; the authors introduced that separation to avoid rewarding responses that hedge across multiple answers. Science responses are scored against weighted criteria. A missing final answer receives a penalty. These choices explain why a new domain needs more than a folder of documents: its questions and reward rules must capture what a useful answer actually requires. A mistaken reference or incomplete rubric can teach the wrong behavior consistently. <a href=\"https://huggingface.co/allenai/DR-Tulu2-4B\">Training objective</a>.</p>"
+    },
+    {
+      "id": "evaluation",
+      "title": "Strong reported results, with important boundaries",
+      "html": "<p>Ai2 reports wins over the evaluated open deep research agents on nine of ten benchmarks. The ten-task average is 49.3, compared with 39.6 for Tongyi-DR with its summarizer and 30.8 for the starting Qwen3.5-4B. This average combines different tasks and scoring methods; it is not a probability that a report is correct. The comparison also includes stronger overall frontier results: GPT-6.1-sol averages 67.9. On BrowseComp-Plus, Tongyi-DR scores 53.6 against DR Tulu 2's 53.1, the exception to the nine wins. <a href=\"https://allenai.org/papers/dr-tulu2\">Paper, main evaluation table</a>.</p><p>Ai2 reran the comparisons and standardized the external summarizer where used. It also omitted certain baseline context-compaction and retry mechanisms. The results therefore describe this evaluation protocol, rather than every baseline's complete original operating setup. <a href=\"https://allenai.org/papers/dr-tulu2\">Paper, inference details</a>.</p><p>The suite ranges from fact finding and finance calculations to scientific research and long reports. GAIA uses 127 text-only questions, FrontierScience-Research uses 59 deduplicated subtasks averaged over five runs, and DeepResearch Bench II uses 130 rubric-scored report tasks. Most scores rely on model judges. HSCodeComp instead checks exact ten-digit tariff codes, while the report benchmark assesses information, analysis, and presentation. GAIA specifically uses an LLM judge instead of its official quasi-exact-match scorer, so its score should not be casually compared with official leaderboard values. <a href=\"https://huggingface.co/allenai/DR-Tulu2-4B\">Evaluation scope and metrics</a>.</p><p>Nine benchmarks use live web tools; BrowseComp-Plus uses a fixed BM25 corpus. Blocking Hugging Face domains and specified benchmark URLs is a contamination mitigation, not proof that no benchmark information entered the evidence. These are publisher experiments, not an independent replication.</p><p>The strongest practical qualifier is the tool ablation. Across nine benchmarks, excluding the overlapping BrowseComp-Plus task, DR Tulu 2 averages 48.8 with search and 7.9 without it. It has learned to use a research environment; its small checkpoint is not a substitute for one. The paper's matched simulation-versus-live training comparison supports transfer in the tested settings, but cannot establish that every new corpus or domain will transfer equally well. <a href=\"https://allenai.org/papers/dr-tulu2\">Paper, transfer experiments and tool ablation</a>.</p><p>The transfer comparison is narrower than the full ten-benchmark result: matched training experiments average 38.2 for simulation training versus 35.4 for live-web training over three tasks. It is encouraging evidence for the training method. It does not show that live web services can be removed from deployment while preserving access to changing information. <a href=\"https://allenai.org/papers/dr-tulu2\">Matched training comparison</a>.</p>"
+    },
+    {
+      "id": "deployment",
+      "title": "What running it actually involves",
+      "html": "<p>The public release provides downloadable weights and a self-hosting recipe. At inspection, the Hugging Face page listed no Inference Provider deployment. The documented client separates a GPU inference service from CPU search and terminal services, with a rollout driver coordinating the interaction. The Linux instructions use Docker or Apptainer and a specified vLLM image; they are more concrete than a generic model-loading snippet. <a href=\"https://github.com/allenai/dr-tulu2/blob/main/drtulu2-client/README.md\">Client instructions</a>.</p><p>Live web operation requires Serper and Jina API keys. Local search instead requires a document corpus and its BM25 index. A separate grading stage can require an OpenAI API key; grading charges are distinct from serving the research model. An application therefore needs to account for model hosting, search, page retrieval, evaluation, and retries separately. The saved release evidence does not establish current per-report production pricing or a latency guarantee.</p><p>For one concurrent BF16 research session at the paper's 128K context, the model card recommends one BF16-capable GPU with 24 GB VRAM, 32 GB system RAM, and 10 GB disk for model files. Additional software, corpus, and index storage are required. This is the publisher's recommendation, not a measured minimum or a tested concurrency budget. Long contexts and simultaneous sessions require their own capacity measurements. <a href=\"https://huggingface.co/allenai/DR-Tulu2-4B\">Hardware requirements</a>.</p><p>Reproducing training is a larger undertaking. The training instructions specify a native Linux/CUDA environment, a pinned training framework, services, and a separate judge model. Their two-GPU smoke run performs only two optimizer steps; it does not demonstrate that full published training fits that setup. A first pilot should exercise inference and retrieval before attempting domain adaptation. <a href=\"https://github.com/allenai/dr-tulu2/blob/main/drtulu2-training/README.md\">Training instructions</a>.</p><p>A practical product would also need explicit job budgets. The published training allowance of 150 tool calls is not a suitable default promise for an interactive interface. Set a pilot limit, record why a run stopped, and distinguish an exhausted search budget from an answered question. Keep the underlying source URL and retrieved passage together so a later reviewer can tell what the model actually saw, even when a live page changes.</p>"
+    },
+    {
+      "id": "reproducibility",
+      "title": "The release contains an unresolved training-order conflict",
+      "html": "<p>The paper, announcement, and model card describe sequential training as General Web, then Science, then Finance, with 400, 200, and 100 selected steps. The current repository README instead documents General Web, then Finance, then Science. Its finance configuration starts from <code>/runs/general-web/weights/step_400</code>; its science configuration starts from <code>/runs/finance/weights/step_200</code>. Those observed configuration paths support the repository's stated sequence. <a href=\"https://allenai.org/papers/dr-tulu2\">Paper, section 4.2 and Figure 6</a>; <a href=\"https://github.com/allenai/dr-tulu2\">repository instructions</a>; <a href=\"https://github.com/allenai/dr-tulu2/blob/main/drtulu2-training/configs/finance.toml\">finance config</a>; <a href=\"https://github.com/allenai/dr-tulu2/blob/main/drtulu2-training/configs/science.toml\">science config</a>.</p><p>This discrepancy should remain visible. The inspected materials do not establish which sequence produced the distributed checkpoint. The configurations' 300-step caps also should not be mistaken for the selected checkpoints. The training README describes 1,215 bundled general-web training rows, whereas the released dataset card describes 1,131 questions. Anyone reproducing the results needs to resolve dataset and checkpoint lineage before treating a successful script run as the published experiment. These gaps limit reproducibility claims without negating the availability of the artifacts.</p>"
+    },
+    {
+      "id": "licensing",
+      "title": "Code, weights, and source documents have different terms",
+      "html": "<p>The repository's inspected license is Apache 2.0, with retained third-party notices, and the model card identifies the weights as Apache 2.0. The card also states an intended research and educational use. That language should be recorded without rewriting Apache 2.0 as a noncommercial-only license. <a href=\"https://github.com/allenai/dr-tulu2/blob/main/LICENSE\">Code license</a>; <a href=\"https://huggingface.co/allenai/DR-Tulu2-4B\">weight terms</a>.</p><p>All three dataset cards identify ODC-BY 1.0. The web card additionally identifies underlying Wikipedia content as CC BY-SA, and the cards discuss GPT-generated questions and applicable terms. Dataset packaging does not settle every right in collected webpages, papers, figures, or other source materials. A public teaching site or video project should preserve attribution and assess permission for the particular material it republishes. <a href=\"https://huggingface.co/datasets/allenai/dr-tulu2-web\">Dataset licensing section</a>.</p>"
+    },
+    {
+      "id": "uses",
+      "title": "Four bounded pilots with inspectable outputs",
+      "html": "<p>The following are proposed workflows, not tested deployments. Each makes the evidence trail part of the deliverable rather than accepting a fluent report as its own validation.</p><h3>Education: an evidence-comparison exercise</h3><p>An instructor supplies twenty approved papers and a question about conflicting experimental results. A local search environment lets the agent gather passages and draft a comparison table with claim, study, method, result, and uncertainty columns. The deliverable is a teacher-reviewed worksheet and source-linked answer key. Integration requires reliable document extraction, citation identifiers, and a way to open the cited passage. Accept the pilot only if every factual cell is supported and the worksheet preserves disagreements. Missing tables, ambiguous measures, or an incomplete corpus can otherwise produce a tidy but misleading consensus.</p><h3>Apps: an asynchronous research request</h3><p>A small application could accept a bounded question and return a research job with status, sources, draft answer, and unresolved points. The agent searches approved public documents; the application stores tool results and presents supporting passages alongside claims. This interface and output schema would be custom integration work. An initial acceptance set could contain twenty questions, including deliberately unanswerable and conflicting cases. Measure citation support, completeness, time, and total cost per completed job. A stopped or failed search should produce an incomplete result state, not an apparently finished answer.</p><h3>Websites: maintaining a source-linked explainer</h3><p>A public learning site could use a curated document collection as input to a periodic draft of changes in a research topic. The agent proposes updated explanations and an evidence table; an editor compares them with the existing page before publication. Keep retrieval and generation behind a job queue, and show readers dates and source links. Success means detecting a planted substantive change without rewriting unchanged conclusions. A stale local index may miss the change entirely, so corpus refresh and failed-fetch reporting are essential integration boundaries.</p><h3>Video: a factual script preparation pack</h3><p>For a six-minute educational video, provide the topic, audience, and approved sources. The agent can research a text outline, proposed narration claims, and a passage-linked fact sheet. A producer checks each statement before recording and records separate permissions for proposed visuals. The acceptance check is that every substantive spoken claim maps to supporting evidence, while uncertainties survive compression into narration. This produces planning text, not footage, speech, subtitles, or verified image analysis. The likely failure is an attractive narrative that removes the qualifications making the underlying science accurate.</p>"
+    },
+    {
+      "id": "assessment",
+      "title": "A practical research system to evaluate in a narrow setting",
+      "html": "<p>DR Tulu 2 offers a substantial inspectable release for teams building source-based research features. Its appeal combines a relatively small specialist checkpoint with explicit tool interfaces and reusable training environments. The benchmark evidence justifies a bounded pilot, especially where a team can inspect the complete source collection and evaluate citations directly.</p><p>The next useful test is a comparison on the team's own held-out questions, using the same corpus and tool budget for DR Tulu 2 and a baseline. Include conflicting evidence, unavailable pages, and questions the corpus cannot answer. Retain intermediate searches and passages so failures can be attributed to retrieval, reasoning, or writing. Neither the published average nor a successful local launch replaces that evaluation. This report involved source inspection only: no installation, inference, training, measured runtime cost, or educational outcome testing was performed.</p><p>One useful failure analysis separates absent evidence from missed evidence. If the required fact never entered the corpus, improve collection coverage; if it was retrieved but misinterpreted, examine the reasoning and final claim. If the answer is correct but its citation points elsewhere, the publication workflow still fails. This distinction makes a small pilot actionable: it identifies which component needs work before increasing model size or adding training tasks.</p>"
+    }
+  ],
+  "useCases": [
+    "Teacher-reviewed evidence-comparison worksheets over a bounded paper collection",
+    "Asynchronous app research jobs with supporting passages and incomplete-result states",
+    "Draft updates for source-linked educational websites",
+    "Text research packs and fact sheets for educational video scripts"
+  ],
+  "limitations": [
+    "Publisher benchmarks were not independently replicated; heterogeneous scoring and modified GAIA grading limit simple leaderboard comparisons.",
+    "Search tools are central to performance; the checkpoint alone performs poorly on the reported tool ablation.",
+    "Paper and model card describe Web→Science→Finance training, while release README and actual config paths describe Web→Finance→Science. Final checkpoint lineage remains unresolved.",
+    "Hardware figures are publisher recommendations for one BF16 session, not tested minimums. Full training is materially more demanding.",
+    "Live search and grading can carry separate API charges; no production cost or latency was measured.",
+    "Generated dataset answers and rubrics can omit evidence; underlying source-document rights differ from code, weights, and dataset licenses.",
+    "No installation, inference, deployment, or educational outcome was tested."
+  ],
+  "sources": [
+    {
+      "id": "research-dec1-dr-tulu2-blog",
+      "title": "Ai2: Introducing DR Tulu 2",
+      "url": "https://allenai.org/blog/dr-tulu2",
+      "accessedAt": "2026-12-01T19:49:26.048113+00:00",
+      "publishedAt": "2026-12-01",
+      "locator": "Announcement date; overview; simulated search costs",
+      "supports": "Release event and publisher framing"
+    },
+    {
+      "id": "research-dec1-dr-tulu2-paper",
+      "title": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+      "url": "https://allenai.org/papers/dr-tulu2",
+      "accessedAt": "2026-12-01T19:52:19.660477+00:00",
+      "publishedAt": null,
+      "locator": "Sections 3–5; main results table; Figures 6–7; dataset appendix",
+      "supports": "Method, benchmark scope, ablations, and stated training sequence"
+    },
+    {
+      "id": "research-dec1-dr-tulu2-model",
+      "title": "DR-Tulu2-4B model card",
+      "url": "https://huggingface.co/allenai/DR-Tulu2-4B",
+      "accessedAt": "2026-12-01T19:52:19.660739+00:00",
+      "publishedAt": null,
+      "locator": "Model Details; Uses; Training Details; Evaluation; Hardware requirements",
+      "supports": "Text research scope, license declaration, results, hardware recommendations"
+    },
+    {
+      "id": "research-dec1-dr-tulu2-repo",
+      "title": "DR Tulu 2 repository README",
+      "url": "https://github.com/allenai/dr-tulu2",
+      "accessedAt": "2026-12-01T19:53:08.027Z",
+      "publishedAt": null,
+      "locator": "Training section and checkpoint table",
+      "supports": "Released components and conflicting training sequence"
+    },
+    {
+      "id": "research-dec1-dr-tulu2-license",
+      "title": "DR Tulu 2 code LICENSE",
+      "url": "https://github.com/allenai/dr-tulu2/blob/main/LICENSE",
+      "accessedAt": "2026-12-01T19:53:08.099Z",
+      "publishedAt": null,
+      "locator": "Apache License Version 2.0; additional third-party notice",
+      "supports": "Actual repository code license"
+    },
+    {
+      "id": "research-dec1-dr-tulu2-client",
+      "title": "DR Tulu 2 client and inference instructions",
+      "url": "https://github.com/allenai/dr-tulu2/blob/main/drtulu2-client/README.md",
+      "accessedAt": "2026-12-01T19:54:32.933Z",
+      "publishedAt": null,
+      "locator": "Build images; Run an evaluation; Local Python install",
+      "supports": "Linux serving, tools, API keys, and pinned runtime instructions"
+    },
+    {
+      "id": "research-dec1-dr-tulu2-training",
+      "title": "DR Tulu 2 training instructions",
+      "url": "https://github.com/allenai/dr-tulu2/blob/main/drtulu2-training/README.md",
+      "accessedAt": "2026-12-01T19:54:32.806Z",
+      "publishedAt": null,
+      "locator": "Run General Web on one node; Training services; Training data",
+      "supports": "Two-step smoke run, full-training prerequisites, and dataset-row discrepancy"
+    },
+    {
+      "id": "research-dec1-dr-tulu2-finance-config",
+      "title": "DR Tulu 2 finance training configuration",
+      "url": "https://github.com/allenai/dr-tulu2/blob/main/drtulu2-training/configs/finance.toml",
+      "accessedAt": "2026-12-01T19:54:32.952Z",
+      "publishedAt": null,
+      "locator": "[trainer.model] name; max_steps",
+      "supports": "Finance initialization from General Web step 400"
+    },
+    {
+      "id": "research-dec1-dr-tulu2-science-config",
+      "title": "DR Tulu 2 science training configuration",
+      "url": "https://github.com/allenai/dr-tulu2/blob/main/drtulu2-training/configs/science.toml",
+      "accessedAt": "2026-12-01T19:54:32.959Z",
+      "publishedAt": null,
+      "locator": "[trainer.model] name; max_steps",
+      "supports": "Science initialization from Finance step 200"
+    },
+    {
+      "id": "research-dec1-dr-tulu2-web-data",
+      "title": "DR Tulu 2 General Web dataset card",
+      "url": "https://huggingface.co/datasets/allenai/dr-tulu2-web",
+      "accessedAt": "2026-12-01T19:54:36.934432+00:00",
+      "publishedAt": null,
+      "locator": "Dataset structure; Other known limitations; Licensing information",
+      "supports": "Dataset size, construction limits, ODC-BY and underlying Wikipedia terms"
+    },
+    {
+      "id": "research-dec1-dr-tulu2-science-data",
+      "title": "DR Tulu 2 Science dataset card",
+      "url": "https://huggingface.co/datasets/allenai/dr-tulu2-science",
+      "accessedAt": "2026-12-01T19:54:36.947821+00:00",
+      "publishedAt": null,
+      "locator": "Dataset structure; Other known limitations; Licensing information",
+      "supports": "Science task and corpus scope; dataset terms"
+    },
+    {
+      "id": "research-dec1-dr-tulu2-finance-data",
+      "title": "DR Tulu 2 Finance dataset card",
+      "url": "https://huggingface.co/datasets/allenai/dr-tulu2-finance",
+      "accessedAt": "2026-12-01T19:54:36.954665+00:00",
+      "publishedAt": null,
+      "locator": "Dataset structure; Other known limitations; Licensing information",
+      "supports": "Finance task and corpus scope; dataset terms"
+    }
+  ],
+  "images": [],
+  "judgment": "Worth a bounded research-feature pilot where tool traces, supporting passages, and held-out questions can be inspected. Strong publisher results and reusable artifacts do not settle real-world reliability or the conflicting checkpoint lineage.",
+  "researchNote": "Synthesized from public primary evidence captured on December 1, 2026: Ai2 announcement and technical paper, Hugging Face model and dataset cards, and repository README, license, client, training instructions, and configuration files. Parent acquisition used public HTTP and GitHub connector captures; this synthesis child made no network requests. Release claims, observed documentation conflicts, and original workflow proposals are distinguished. No installation or model execution was performed."
+}

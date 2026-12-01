@@ -1,5 +1,13 @@
 {
   "reportId": "gradium-mcp",
+  "reviewerId": "/root/dec1_astra_batch2_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:22:46.504944Z",
+  "reportHash": "5aef3959158edeb03706ef023c070b2daee2271778e0b0eaa989c8b4be7ecae0",
+  "evidenceHash": "42d9030b236a2acd34bc1dc3dc5aef706e291a4e2a9f4a6b175cd840c7afe279",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
   "verdict": "approve",
   "scores": {
     "usefulness": 7,
@@ -9,24 +17,12 @@
     "openness": 4
   },
   "rationale": {
-    "usefulness": "The four-tool workflow is directly useful for short lesson narration, interface audio and temporary voice tracks. Metadata-based casting, sequential chunks, durable WAV storage, listening review and controlled paid retries make the proposed pilots concrete.",
-    "impact": "This improves integration convenience within coding-agent workflows but does not establish a new speech-model capability, broad research advance or measured productivity gain.",
-    "novelty": "OAuth account access and casting beside script revision are useful packaging. The underlying operations are catalogue lookup, credit inspection and existing speech generation, so demonstrated differentiation is modest.",
-    "maturity": "The beta documents client setup, organization selection, error cases, audio size and request-time limits, and its plugin has mocked evaluations. No authenticated call, listening test or successful setup was performed; spent credits after missing results and output caps remain material limits.",
-    "openness": "MIT-licensed skills expose an adaptable instruction layer and standard MCP integration. The hosted speech service, weights and commercial output permissions remain separate and account-dependent."
+    "usefulness": "Voice metadata, paid auditions and durable WAV generation fit concrete lesson narration, website assets, phone-channel comparisons and video voiceovers. The report correctly makes listener review, actual-channel testing and a fixed credit allowance part of each useful pilot.",
+    "impact": "The material update improves discovery and budgeting for an existing narrow speech-production integration. A telephony shortlist and pricing changes are useful operational changes, but the inspected evidence does not establish a major model advance or broad effect on AI development.",
+    "novelty": "The native-speaker-tested phone shortlist and coding-agent voice workflow offer modest differentiation. Neither the underlying TTS capability nor MCP integration is established as a new general approach, and the advertised channel parameter is not consistently documented.",
+    "maturity": "The tools, WAV limits, organization selection, pricing and failure behavior are documented, providing a credible small-pilot path. Beta scope, the channel-table discrepancy, paid failures and no generated-audio/client execution test keep readiness moderate.",
+    "openness": "MIT-licensed skills and documented MCP/direct API interfaces are inspectable, and standard WAV outputs can move into other production tools. The hosted speech service, model implementation and service/output terms are separate; repository openness does not make the complete service locally reproducible."
   },
   "confidence": "high",
-  "concerns": [
-    "No substantive publication blocker found. The November 19 beta event, four-tool scope, 16 MiB cap and paid-audition/retry behavior are supported by the recovered captures.",
-    "The report avoids equating the 9,000-character input maximum with usable audio duration or the repository MIT licence with service/output rights. Free-plan commercial permission is not assumed.",
-    "Packet/current hashes, capture hashes, supporting passages and safe semantic HTML were checked; no sign-in, paid generation or listening test was performed."
-  ],
-  "reviewerId": "/root/nov30_astra_recovery_a",
-  "model": "gpt-6-astra",
-  "effort": "high",
-  "reviewedAt": "2026-11-30T10:56:26.652721Z",
-  "rubricVersion": "1.0",
-  "reportHash": "bf87d535b029eec8149d00f35a0e39bce6da15cf69d6c341b38811356b590779",
-  "evidenceHash": "915cf131c5f5e1115c48586731621100d53ee94e59271760b94b95bf53ff08d4",
-  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098"
+  "concerns": []
 }

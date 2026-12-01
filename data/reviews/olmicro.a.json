@@ -1,0 +1,28 @@
+{
+  "reportId": "olmicro",
+  "reviewerId": "/root/dec1_astra_batch2_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:22:46.504179Z",
+  "reportHash": "ae1cd1ecbe61ccda0b32fd750422c95a4b1699230a84e2ac2ebc22b0962f5660",
+  "evidenceHash": "72ac46a4622e89eca51782a6b2b90268872ef65a26eedd01e49a4f709c290020",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 7,
+    "novelty": 6,
+    "maturity": 6,
+    "openness": 9
+  },
+  "rationale": {
+    "usefulness": "Five small base-model sizes, intermediate and full-state checkpoints and released evaluation outputs enable concrete advanced teaching, checkpoint comparisons and task-adaptation experiments. Custom runtime configuration and the need for post-training limit direct use as a classroom assistant or finished app.",
+    "impact": "Extensive modern small-model training trajectories can materially broaden research on learning dynamics, adaptation and evaluation beyond a final-checkpoint release. This is a substantial research-enabling contribution, although competitive base scores and selected post-training gains do not establish a general new capability frontier.",
+    "novelty": "The contribution is a modern, highly inspectable hybrid model suite with long-context training and checkpoint histories across sizes. Gated DeltaNet/attention hybrids and controlled suites have precedents; changing training budgets also prevents treating all size comparisons as a single-variable experiment.",
+    "maturity": "Model cards, pinned inference and evaluation paths, parity information, training recipes and released artifacts provide a usable research foundation. Temporary custom plugins, conflicting dependency environments, limited template smoke tests and untested deployment hardware prevent a stronger dependability assessment.",
+    "openness": "Inspected Apache 2.0 code/model licensing, ODC-BY data statements, public training references, full optimizer/data-loader state and per-instance evaluation outputs offer unusually extensive inspectability and reproducibility. Exact long-context data are unavailable and two mid-training streams differ slightly, so complete exact replay and a maximum openness rating are not justified."
+  },
+  "confidence": "high",
+  "concerns": []
+}

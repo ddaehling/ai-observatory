@@ -1,0 +1,28 @@
+{
+  "reportId": "antigravity-scientific-literature",
+  "reviewerId": "/root/dec1_astra_batch2_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:22:46.503319Z",
+  "reportHash": "382cada461446f8b71fe24ea5d48df8b3da2aea0dd78d94ba678383030c88204",
+  "evidenceHash": "3813c5ce15175a19045ac49a516e80742152c76829685a84f440e4e0b326b024",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 4
+  },
+  "rationale": {
+    "usefulness": "Schema-first curation, source-linked inspection, export and separate bibliography/claim checks address practical educator and research-builder tasks. The proposed answer-key and omitted-row audits are actionable, while component error rates and retrieval gaps make domain review essential.",
+    "impact": "The integrated workbench can meaningfully improve scientific evidence preparation and downstream research datasets. Reported curation F1 near 0.65 and incomplete citation recall support supervised productivity potential rather than autonomous scientific validation or a field-wide reliability breakthrough.",
+    "novelty": "The distinctive contribution is the integrated extraction, deterministic provenance recovery and interactive citation inspection workflow. The methods combine established retrieval, schema extraction and NLI components; the sources do not show uniformly improved extraction accuracy merely from adding the skill.",
+    "maturity": "The announcement and two detailed whitepapers establish documented availability, methods and meaningful evaluation. Provenance defaults change beyond ten documents/100 pages, labels and judges have methodological limitations, and no installation, viewer trial or independent benchmark replication was performed. This supports a bounded pilot.",
+    "openness": "Published methods, denominators, schemas and open-access benchmark source descriptions improve inspectability, and CSV/Excel exports aid portability. Plugin licensing, API/automation interfaces and organization-specific access/data terms remain unverified; the hosted workflow and underlying models are not established as freely reproducible."
+  },
+  "confidence": "high",
+  "concerns": []
+}

@@ -1,0 +1,28 @@
+{
+  "reportId": "gemini4-neon",
+  "reviewerId": "/root/dec1_astra_batch2_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:22:46.502526Z",
+  "reportHash": "77885a76298cca2ef0dab9053cc4476b91e073bb561e9fb7e878ff8c95239e39",
+  "evidenceHash": "746bed208250f4695c3fcee0f85ba4cc02cf311df95914e9d986d079294e1fb1",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 7,
+    "novelty": 5,
+    "maturity": 6,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "Documented multimodal inputs, a unified million-token window, effort controls and paid product/API routes support many concrete coding, teaching, source-library and video-analysis trials. The report gives checkable deliverables and separates media understanding from media generation; account access and detailed API support still need verification.",
+    "impact": "A broadly distributed model claiming strong complex-task performance at lower task cost has substantial potential significance for agent deployment. The evidence is principally a publisher announcement and model card, with no independent reproduction or observed customer economics, so it does not establish an exceptional field-wide advance.",
+    "novelty": "The demonstrated differentiator is the capability/cost position within the existing Gemini family and associated agent harnesses. Long context, multimodality and effort controls are useful but not themselves established as new capabilities; the card describes adaptation from Carbon and defers architecture/training details.",
+    "maturity": "The model card, multiple commercial distribution routes and configuration-specific benchmark and safety disclosures support usable documented access. Rollout/account conditions, precise API feature support, pricing tiers and real workflow reliability were not exercised; finite safeguard-dependent results cannot establish general dependability.",
+    "openness": "Public cards and dated benchmark disclosures provide limited inspectability and API access. The inspected material supplies no downloadable weights, local execution path or reproducible training process, and channel-specific commercial terms constrain portability and independent inspection."
+  },
+  "confidence": "high",
+  "concerns": []
+}

@@ -1,0 +1,28 @@
+{
+  "reportId": "dr-tulu2",
+  "reviewerId": "/root/dec1_astra_batch1_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:18:00.388383Z",
+  "reportHash": "6de638085b1330801af66e89d78f6c0d0ff831b76272d00e9ed45c85f5b28207",
+  "evidenceHash": "e5511d3375c54309c8488c19ddf38954ad3f49d8cce74e3d60849dbd2d84c4cf",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 7,
+    "novelty": 7,
+    "maturity": 5,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "A small research checkpoint plus a search harness, datasets and training environments gives builders an actionable starting point for source-linked education, apps, websites and script research. The report provides auditable deliverables and failure criteria. Hosting, retrieval, tool budgets and citation review remain substantial integration work.",
+    "impact": "Reported improvements across diverse research tasks and matched simulation-to-live transfer support a significant contribution to economical research-agent training. Mixed scoring, modified baseline execution and lack of independent replication limit the strength of the general claim.",
+    "novelty": "Automatically co-constructing tasks, verifiers and distracting search corpora is a substantive methodological contribution. The controlled transfer comparison and tool ablation provide more support than headline benchmark position alone, while remaining publisher experiments.",
+    "maturity": "The client, training instructions and configuration files make experimentation possible, but conflicting training order and differing dataset counts leave checkpoint lineage unresolved. Reported hardware recommendations were not tested, and live services add operational dependencies. The report explicitly documents these gaps and avoids treating a smoke run as full reproduction.",
+    "openness": "Code licensing, public weights, three released task/corpus datasets and actual training configuration files provide unusually broad inspectability. Underlying source-document rights and unresolved checkpoint lineage prevent an exceptional reproducibility rating. I verified the cited PDF/capture hashes and the contradictory primary sequences; the report represents them candidly rather than silently choosing one."
+  },
+  "confidence": "medium",
+  "concerns": []
+}

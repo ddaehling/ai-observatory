@@ -1,0 +1,28 @@
+{
+  "reportId": "granite-docling-v2",
+  "reviewerId": "/root/dec1_astra_batch1_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:18:00.387589Z",
+  "reportHash": "3e50a6d7b57f2f1e437953cb151af2725298f564c2835434caf448c7db4067b8",
+  "evidenceHash": "4c9a52e801a0a62e1c7c48382de3584a2fccd2fa221007e09eca4b0fff937138",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 6,
+    "novelty": 5,
+    "maturity": 6,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "Page-to-structured-content conversion with documented Markdown, HTML and JSON export has broad practical use in educational archives, ingestion applications and factual video preparation. The report clearly explains task prompts, retained special tokens, source recovery and error-sensitive acceptance criteria.",
+    "impact": "The publisher reports a substantial improvement over its 258M predecessor and competitive throughput, making this a meaningful document-processing release. Converted references, character-weighted scoring, unreleased internal sets and task-specific competitor wins constrain broader claims.",
+    "novelty": "Structured page output, two model sizes, density routing and multi-token prediction form useful engineering differentiation. The evidence primarily supports an improved implementation within an established document-conversion approach, rather than an exceptional new capability.",
+    "maturity": "Specific inference and export recipes, documented Apple silicon support and detailed benchmark methodology enable a credible local pilot. Prerelease serving dependencies, no hands-on checks, unknown minimum memory and unverified error behavior prevent a stronger reliability judgment.",
+    "openness": "Public weights, Apache 2.0 declarations, documented output structure and multiple runtime paths enable inspection and portability. No separate license-file text was inspected, full training reproducibility was not established and two benchmark datasets are private. The report preserves these caveats and separates commercial Flash variants. Packet hashes, capture hashes and quoted support checked consistently."
+  },
+  "confidence": "medium",
+  "concerns": []
+}

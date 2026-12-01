@@ -1,0 +1,31 @@
+{
+  "reportId": "antigravity-scientific-literature",
+  "reviewerId": "/root/dec1_astra_batch2_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:22:57.801913Z",
+  "reportHash": "382cada461446f8b71fe24ea5d48df8b3da2aea0dd78d94ba678383030c88204",
+  "evidenceHash": "3813c5ce15175a19045ac49a516e80742152c76829685a84f440e4e0b326b024",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 4
+  },
+  "rationale": {
+    "usefulness": "Schema-first extraction, source-linked review and separate existence/entailment checks are directly useful for supervised educational and research workflows. The report specifies concrete classroom, dataset and website-import pilots, including omitted records and apparently clean claims; it correctly avoids promising unattended correctness.",
+    "impact": "Combining literature retrieval, structured curation and citation review with source provenance is a meaningful advance in a valuable research domain. Publisher F1 and recall results leave substantial errors, and the evidence does not establish broad scientific productivity gains or an independently validated end-to-end system.",
+    "novelty": "The integrated evidence viewer, deterministic source-coordinate recovery and distinct attribution/entailment workflow provide meaningful differentiation. Extraction, bibliographic lookup and natural-language inference are established methods, so the evidence supports an effective combination rather than a wholly new scientific capability.",
+    "maturity": "Announced app availability and two detailed whitepapers support bounded practical trials. Incomplete recall, partly automated labels, task-dependent benchmark denominators, larger-batch provenance defaults and no hands-on verification prevent a stronger reliability assessment.",
+    "openness": "Public methods, evaluation details, exports and primary-source links offer useful transparency and portability of reviewed records. Plugin licensing, automation/API interfaces, full pricing and organization controls remain unverified, while operation depends on the hosted Antigravity environment."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Non-blocking source conflict: the existence-evaluation paper says ICLR 2025 and the announcement says ICLR 2026. The draft preserves the discrepancy rather than silently selecting a year.",
+    "The report correctly limits automated citation verification to support from the cited source; it does not establish source quality, current scientific consensus or all-in project cost."
+  ]
+}

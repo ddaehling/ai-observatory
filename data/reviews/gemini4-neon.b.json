@@ -1,0 +1,28 @@
+{
+  "reportId": "gemini4-neon",
+  "reviewerId": "/root/dec1_astra_neon_final_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-01T20:28:02.352574Z",
+  "reportHash": "2096dc84247e4afff2099939cea13e6ace62ed7759e53430e4a2b912d38cdd48",
+  "evidenceHash": "746bed208250f4695c3fcee0f85ba4cc02cf311df95914e9d986d079294e1fb1",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 4,
+    "maturity": 5,
+    "openness": 2
+  },
+  "rationale": {
+    "usefulness": "The documented multimodal context, configurable thinking and hosted coding routes offer substantial practical value across repository repair, evidence-based lessons, research-library extraction and video paper editing. The report makes each proposal inspectable through concrete inputs, outputs and acceptance checks, and accurately distinguishes video understanding from media generation. These workflows were not executed, so their proposed value does not justify an exceptional score.",
+    "impact": "A model positioned between Carbon and Hydrogen with a documented million-token shared context and publisher-reported near-frontier task results could meaningfully broaden use of complex agent workflows. The reported task-cost advantages and harness-sensitive SWE-sweep results are relevant, but neither independent benchmark replication nor measured customer outcomes establish field-wide transformative significance.",
+    "novelty": "Neon combines long-context multimodal input, effort controls and an integrated orchestrator role, but the inspected sources describe adaptation from Carbon rather than a demonstrated new architecture or fundamentally new capability. Its principal differentiation is the claimed quality-cost tradeoff. Four thinking levels and hosted agent integration are useful refinements whose comparative novelty remains only partly established.",
+    "maturity": "The launch announcement and model card document paid access channels, supported modalities, output limits, known hallucination risk and an explicit knowledge cutoff. This supports a usable service with material limitations. Account entitlement, quotas, detailed model identifiers, feature support, background-job behavior and pricing conditions were not verified; benchmark and automated safety claims cannot establish operational dependability on their own.",
+    "openness": "Hosted API access and a public model card allow some examination and external task evaluation. However, the inspected distribution information provides no downloadable checkpoint or open-weight license, channel-specific terms constrain access, and architecture and training details defer to another uninspected card. Independent reproduction, local deployment and control over the implementation are therefore very limited."
+  },
+  "confidence": "high",
+  "concerns": []
+}
