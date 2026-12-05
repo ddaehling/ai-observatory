@@ -1,0 +1,142 @@
+{
+  "id": "krea-bots",
+  "title": "Krea Bots: reusable creative work needs memory boundaries and a spending plan",
+  "entity": "Krea Bots",
+  "category": "Creative workflows",
+  "tags": [
+    "creative agents",
+    "persistent memory",
+    "API",
+    "video",
+    "education"
+  ],
+  "summary": "Krea Bots turns creative roles into persistent agents that can work together, keep lessons and run scheduled jobs. Its practical value rests on controls that are easy to miss: shared bot state, separately billed reasoning, optional spending limits and an asynchronous API.",
+  "changeType": "new",
+  "publishedAt": "2026-12-03",
+  "discoveredAt": "2026-12-05T05:39:43.192Z",
+  "updatedAt": "2026-12-05T05:50:22.982063Z",
+  "officialUrl": "https://www.krea.ai/blog/introducing-krea-bots",
+  "sections": [
+    {
+      "id": "release",
+      "title": "A creative role that survives the session",
+      "html": "<p><a href=\"https://www.krea.ai/blog/introducing-krea-bots\">Krea Bots</a>, announced December 3, 2026, packages creative work into persistent agents with a role, instructions and memory. Krea says they can use its image, video, sound and 3D tools, work together in projects and continue after a browser tab closes. Access is included in Max, Business and Enterprise plans. Sharing a bot with teammates requires a plan with multiple seats.</p><p>The distinction from Krea Agent is explicit: Agent is presented as a session for one job, while a bot is a role the user keeps. This is also a separate product story from Krea 3, the image model already covered by the observatory. A persistent art director or storyboard assistant can call creative tools without being the model that generates every asset. Assess the orchestration and the resulting media separately.</p><p>We inspected the launch and current official API, billing, security, pricing and terms material on December 5. We did not create a bot, connect an account, generate media or run an API integration. The proposed workflows below are supervised experiments. The documentation provides enough detail to design them; it does not demonstrate that an autonomous crew reliably delivers finished client work.</p>"
+    },
+    {
+      "id": "roles",
+      "title": "Give memory a narrow job",
+      "html": "<p>The launch describes three memory scopes: lessons about a bot's craft, notes attached to a project and workspace house style. Teammates' craft lessons await the owner's approval, and an owner can freeze learning. That is a useful starting point for a repeatable role, but remembered preferences do not establish factual knowledge or guarantee that instructions will always be followed.</p><p>Start with one deliverable whose success can be checked. A storyboard assistant might turn an approved script into six shot descriptions and reference stills. Its standing instructions can specify the frame shape, the role of captions and the requirement to preserve named product details. The current project's notes should hold the script and deadline. Avoid turning every correction into a permanent rule: a client's preference for muted colors may belong to one project, rather than the bot's general craft.</p><p>Keep an external acceptance sheet alongside the bot. Record what the role is supposed to produce, which references govern identity and what requires a human decision. Review a new memory lesson before applying it to unrelated work. If the role begins making too many assumptions, narrow its instructions or freeze learning while diagnosing the failure. These are editorial operating recommendations, not controls we exercised in Krea.</p>"
+    },
+    {
+      "id": "sharing",
+      "title": "Private chats do not isolate a shared bot's state",
+      "html": "<p>The <a href=\"https://www.krea.ai/docs/user-guide/bots/enterprise\">enterprise guide</a> qualifies the launch's privacy language. Chat transcripts are restricted to their participants, but a bot's lessons, files and computer disk span its chats. People who can use a bot can clone it, including its memory and skills. Workspace admins can use private bots. Those distinctions matter when one creative role serves several clients.</p><p>A studio should therefore decide what is safe to put into a reusable role before sharing it. A generic rule about caption readability may travel well; an unreleased campaign brief may not. Separate project conversations alone do not establish separate bot memory. A sensible first pilot uses nonconfidential references and a deliberately limited role, then checks what another authorized participant sees and what a clone carries. That inspection remains to be performed.</p><p>Connected apps are another boundary. The docs say a bot acts through the apps connected by the person it is working for; sharing a bot does not share those connections. Krea also states that it does not train models on customer data, while listing outside providers for reasoning, generation, computer hosting, research and monitoring. No-training and no-sharing are different promises. The guide is a vendor description of the data path, not an independent security audit.</p>"
+    },
+    {
+      "id": "billing",
+      "title": "Price generation and reasoning together",
+      "html": "<p>The <a href=\"https://www.krea.ai/docs/user-guide/bots/plans-and-credits\">plans and credits guide</a> says there is no fee per bot. Generations consume the same compute units as the equivalent manual operation, while language-model steps are charged separately unless the selected model is included. The documented default reasoning model is not included in a plan's free model allowance. The computer, web search and browsing are listed as uncharged.</p><p>This makes the whole job the useful unit of comparison. A short video brief can involve planning, several discarded stills, a motion attempt and revisions. Record reasoning and generation spend together with accepted outputs and review time. Do not compare a bot's total charge with the price of one image and call the difference overhead without checking what work occurred. Conversely, do not treat a subscription as permission for unlimited unattended iteration.</p><p>The current <a href=\"https://www.krea.ai/pricing\">pricing FAQ</a> lists Max 40k at $70 monthly, or $42 per month billed yearly, and Business 20k at $50 monthly, or $40 per month billed yearly. Business includes up to 50 members. These are US-dollar list prices before discounts; the annual equivalents are not monthly billing offers. The Bots guide documents 10,000 introductory units for eligible users' language-model spend, valid for 30 days. Trial credits do not establish a production cost per deliverable.</p>"
+    },
+    {
+      "id": "limits",
+      "title": "Set limits before leaving a job unattended",
+      "html": "<p>Bot and project spending limits are off until someone enables them. The documented starting value is 20,000 compute units per day, with day, week or month periods measured in UTC. A step already running can finish and slightly exceed the limit. Those facts make the setting a useful control, but not a promise of an exact hard ceiling on every in-flight operation.</p><p>Use a smaller pilot budget that fits the proposed deliverable and inspect the first job while it runs. The guide allows three simultaneous turns per bot, three background helpers per chat and six per bot, plus ten active routines. Repeating routines can run as often as every 15 minutes. A limit of 20 bot-to-bot handoffs after the last human message bounds one coordination pattern; it does not prove that the resulting work is useful.</p><p>When the workspace runs out of compute, the docs say bots and helpers stop, routines wait and nothing retries automatically. Someone must replenish the balance and request another attempt. The application or team process should make that hold visible rather than describing it as completion. Record who owns a routine and when its next run is due. A recurring creative task should remain easy to stop when the brief, permission or budget changes.</p>"
+    },
+    {
+      "id": "api",
+      "title": "Build around a conversation, not a single response",
+      "html": "<p>The <a href=\"https://www.krea.ai/docs/developers/bots\">Bots HTTP API</a> works with an existing bot. It can start chats, send messages, read replies and control work, but does not create bots. Krea's launch attributes bot creation from other agents to its MCP route; that is a different interface. API keys act as their owning person, and bot turns spend the workspace balance rather than the separate API balance.</p><p>Work proceeds in the background. The client polls with a cursor and accumulates the new text, media and files across responses; there is no streaming or webhook interface documented here. A practical asset-review app should retain the chat ID, cursor and collected outputs on the server. It should show whether the bot is working, needs input, has finished, failed or stopped. A client timeout means the client stopped waiting, not that the bot stopped working.</p><p>Use the supported idempotency key when retrying a send whose response was lost. A message starts a billed turn, so a blind second send can duplicate work and cost. The API also has a stop endpoint. A recovery test should deliberately interrupt the client, resume polling and verify that the interface reconstructs the job without sending it again. We have not run that test; it is an acceptance requirement for the proposed integration.</p>"
+    },
+    {
+      "id": "questions",
+      "title": "Keep questions and billing holds visible",
+      "html": "<p>A successful HTTP response is only one part of the job state. The API can accept a send with HTTP 202 when there are no compute units or a usage limit is exhausted; the hold then appears when reading the chat. The docs distinguish those billing holds from other failures. Retain the error code and explain the next action instead of retrying every failure as though it were a transient network problem.</p><p>Bots may also ask questions or request approvals. Some cards can be answered through the API, while other kinds require opening the Krea chat. A website should route these decisions to the person responsible for the job. Do not turn a natural-language request for a draft into automatic permission for every connected-app action. Show the proposed action and preserve the user's answer with the conversation record.</p><p>For a first app, limit the output to an internal review queue. Use a brief form, a waiting view, a question view and a result comparison. Keep original references visible next to generated assets and let the reviewer reject a result without losing the source. This creates a useful integration boundary: the bot proposes media, and the application records whether it meets the brief. Publishing and distribution can remain a separate explicit workflow.</p>"
+    },
+    {
+      "id": "education",
+      "title": "Prepare a lesson pack with a teacher-owned answer key",
+      "html": "<p>An educational pilot could start with a teacher's lesson objective, verified source notes, an approved script and a small set of owned illustrations. A specialist bot proposes visual alternatives and a short storyboard. The inspectable output is an asset pack with the brief, references, draft images and scene descriptions. The teacher checks factual details, reading level and whether each visual supports the learning objective before any student sees it.</p><p>The reusable role might remember a preference for clear silhouettes and generous caption space. The answer key should remain outside that memory. If the bot changes a number, invents a label or makes an impossible scientific diagram, a consistent visual style does not rescue the result. Keep exact labels and assessment text in editable authoring tools. Use the first pilot for staff preparation with nonidentifying materials rather than assuming a product subscription establishes classroom suitability.</p><p>A useful success measure is whether the teacher can approve a small asset set with fewer total preparation steps while retaining its provenance. Count correction rounds and rejected outputs. If the bot repeatedly applies a rule from another lesson, inspect the memory scope before expanding the task. The result may be a narrower role, such as storyboard suggestions only, rather than a larger collection of automatically generated teaching materials.</p>"
+    },
+    {
+      "id": "production",
+      "title": "Test a short creative chain before an autonomous campaign",
+      "html": "<p>For app and website artwork, supply an approved reference, target component dimensions and a list of protected features. Ask for a small onboarding or empty-state set, then review the images at their actual display size. The outputs should carry enough context to identify which brief and source produced them. Keep interface text, logos and accessibility descriptions editable. A coherent set is more useful than many individually attractive images with incompatible proportions.</p><p>For video, begin with a short launch brief, owned product assets and an exact caption script. Assign storyboard, stills, motion and sound as distinct tasks in one project with a budget. The deliverable is a draft cutdown for a human editor, not evidence that the whole production chain is solved. Inspect the exported media for timing, caption legibility, continuity and audio rights. No cutdown or export was produced during this research.</p><p>The failure test is as important as the attractive demo. Stop when repeated handoffs cease to improve the draft, a protected detail drifts or spend rises without an accepted asset. Save the approved media outside the bot and retain an editable project in the finishing tool. Persistence is valuable when it carries a well-defined craft forward; it is less useful when it preserves assumptions nobody has reviewed.</p>"
+    },
+    {
+      "id": "rights",
+      "title": "Keep access, privacy and output rights separate",
+      "html": "<p>Krea's paid-plan FAQ advertises commercial use, while its <a href=\"https://www.krea.ai/terms\">general Terms of Use</a> make rights dependent on plans, require rights in submissions and grant broad submission licenses. The terms page displays a May 20, 2024 update date. New product documentation does not by itself reconcile the legal scope of every model, reference or connected application.</p><p>Before using a client asset, establish the applicable plan and agreements and confirm that the material can be submitted. For the pilot, choose references whose provenance is clear and keep a record of acceptance. Krea Bots has enough documented controls to justify that experiment, especially for repeatable creative preparation. Its practical maturity still depends on observed output quality, recoverable failures, sensible memory boundaries and the total cost of approved work.</p>"
+    }
+  ],
+  "useCases": [
+    "Teacher-reviewed lesson asset packs built from verified source notes",
+    "Internal app and website artwork queues with cursor-based recovery and human acceptance",
+    "Budgeted storyboard, motion and sound preparation for short video drafts"
+  ],
+  "limitations": [
+    "Documentary research only; no bot, connected-app action, generation, export or HTTP integration executed.",
+    "No latency, per-job cost or reliable autonomous completion measured.",
+    "Shared bot memory, files and disk can cross chats despite transcript access rules.",
+    "Provider-specific data handling and general Terms were not independently reconciled.",
+    "HTTP API does not create bots; MCP creation is supported here by the announcement only."
+  ],
+  "sources": [
+    {
+      "id": "dec5-krea-bots-announcement",
+      "title": "Introducing Krea Bots",
+      "url": "https://www.krea.ai/blog/introducing-krea-bots",
+      "accessedAt": "2026-12-05T05:39:43.192Z",
+      "publishedAt": "2026-12-03",
+      "locator": "Date; What is a bot; FAQ L13–32 and L118–123; It remembers what works L92–98; FAQ L129–130",
+      "supports": "Krea announced Bots December 3 for Max, Business and Enterprise: reusable role-based agents using creative tools, projects and schedules. The announcement distinguishes them from a single-job Krea Agent session. Bots have craft lessons, project notes and workspace house style; owners can freeze learning, and teammates' craft lessons await owner approval."
+    },
+    {
+      "id": "dec5-krea-bots-api",
+      "title": "Krea Bots API",
+      "url": "https://www.krea.ai/docs/developers/bots",
+      "accessedAt": "2026-12-05T05:41:20.945Z",
+      "publishedAt": null,
+      "locator": "Billing L59–63; Overview; Authentication; Send message L23–66; Safe retry L278–309; Stop L412–429; Question cards L323–358; Billing holds and errors L430–459",
+      "supports": "There is no per-bot fee. Generations use usual compute prices; language-model steps are separately billed unless included. The default reasoning model is not included. Computer, search and browsing are listed as uncharged. The API draws the workspace balance. Bots HTTP API requires an eligible account and existing bot; it can list/chat/control work but cannot create bots. Keys act with the owning person's access. Background work uses cursor polling, with no streaming or webhooks. Sends start billed turns; an idempotency key protects retrying a lost response. Polls distinguish working, needs_input, done, failed and stopped; client timeout does not stop work. A separate stop endpoint exists. HTTP 202 does not prove execution: empty balance or usage cap appears later as a failed billing hold. Answerable question/approval cards have documented answer forms; some card types require the Krea app."
+    },
+    {
+      "id": "dec5-krea-bots-enterprise",
+      "title": "Krea Bots data, security and admin controls",
+      "url": "https://www.krea.ai/docs/user-guide/bots/enterprise",
+      "accessedAt": "2026-12-05T05:40:17.015Z",
+      "publishedAt": null,
+      "locator": "Who can use a bot L58–72; Isolation L80–86; Where your data goes L36–47; FAQ L89–94",
+      "supports": "Docs separate chat visibility from reusable bot state: memory, files and computer disk span a bot's chats, and cloning copies memory/skills. Private bots remain accessible to workspace admins. Krea says it does not train models on customer data, while its enterprise guide lists external model providers, gateways, computer hosting, research services and monitoring processors."
+    },
+    {
+      "id": "dec5-krea-bots-limits",
+      "title": "Krea Bots plans, credits and limits",
+      "url": "https://www.krea.ai/docs/user-guide/bots/plans-and-credits",
+      "accessedAt": "2026-12-05T05:40:43.584Z",
+      "publishedAt": null,
+      "locator": "How bots use compute units L41–50; Usage limits; Out of compute L54–64; Limits L76–86; Welcome credits L51–53",
+      "supports": "There is no per-bot fee. Generations use usual compute prices; language-model steps are separately billed unless included. The default reasoning model is not included. Computer, search and browsing are listed as uncharged. The API draws the workspace balance. Bot/project limits are off until configured; enabling starts at 20,000 units/day. An in-progress step may overshoot. Bots stop on exhausted compute, helpers stop and routines wait; retry is manual after replenishment. Docs cap each bot at three simultaneous turns, three helpers per chat/six per bot, ten routines with a 15-minute minimum repeat interval, and 20 bot handoffs after the last human message. Eligible new users receive 10,000 introductory compute units for bot language-model spend, valid for 30 days; Enterprise/custom deals are excluded."
+    },
+    {
+      "id": "creative-source-f086ed15b6432281",
+      "title": "Krea pricing observed December 5",
+      "url": "https://www.krea.ai/pricing",
+      "accessedAt": "2026-12-05T05:41:16.316Z",
+      "publishedAt": null,
+      "locator": "Pricing FAQ L1068–1109; Difference between plans L1125–1127; Commercial-license FAQ L1144–1145",
+      "supports": "Pricing FAQ lists Max 40k at $70 monthly or $42/month billed yearly; Business 20k at $50 monthly or $40/month billed yearly, and says Business includes up to 50 members. The Free FAQ explicitly excludes Bots. Paid plan FAQ advertises commercial use, while Krea's general Terms make rights dependent on plans, require rights in submissions and grant broad submission licenses."
+    },
+    {
+      "id": "creative-source-2d317096a6f5611d",
+      "title": "Krea Terms of Use",
+      "url": "https://www.krea.ai/terms",
+      "accessedAt": "2026-12-05T05:41:18.742Z",
+      "publishedAt": "2024-05-20",
+      "locator": "Basics L85–86; Rights L111–129",
+      "supports": "Paid plan FAQ advertises commercial use, while Krea's general Terms make rights dependent on plans, require rights in submissions and grant broad submission licenses."
+    }
+  ],
+  "images": [],
+  "judgment": "A substantive creative-workflow release with concrete documentation for persistent state, costs and asynchronous integration. It merits a small supervised pilot; reusable roles do not establish reliable autonomous delivery.",
+  "researchNote": "Launch and current official documentation inspected on December 5, 2026 through owned Chrome tabs and public parsers. Complete relevant text captures and hashes retained privately; truncated captures completed once. All practical workflows are original proposals and were not executed. No account creation, upload, connected-app action, generation or purchase. Existing Krea 3 report preserved."
+}

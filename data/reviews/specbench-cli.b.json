@@ -1,0 +1,31 @@
+{
+  "reportId": "specbench-cli",
+  "reviewerId": "/root/dec5_astra_final_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T06:04:25.090257Z",
+  "reportHash": "aa42a5d288c85d8d7277b826b8ce949d92d25c962436e6b7d30a53804ba5fb58",
+  "evidenceHash": "12c0430fba0479cc5cb964f2baa5a2c667d783af0cff9010e4cc227ab2409aae",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 4,
+    "novelty": 5,
+    "maturity": 4,
+    "openness": 7
+  },
+  "rationale": {
+    "usefulness": "The README supplies a zero-draft baseline, decoder-aware sweeps, requested/effective lengths, loaded-quantization checks and local sample-level outputs. Those are actionable for a compatible local classroom or creative coding server. The report correctly adds separate correctness and staging checks; actual workload benefit remains untested.",
+    "impact": "This is a focused measurement utility for existing speculative decoding in llama.cpp. It can improve configuration decisions, but the inspected material establishes neither a new decoding method nor broad adoption or transferable efficiency gains. The narrow integration and unreplicated author observations support incremental significance below the domain-advance midpoint.",
+    "novelty": "Choosing candidate lengths by decoder and exposing effective lengths, fallback and quantization metadata is a meaningful distinctive combination for this task. The sources do not establish that the approach is unique or that its heuristic sweep finds the optimum.",
+    "maturity": "Installation, suite inspection, result schemas and plotting are documented, including the zero baseline and opt-in upload behavior. No installation or benchmark was run, and the original author hardware post lacks a complete reproduction packet. This remains an early utility with useful documentation rather than demonstrated reliability.",
+    "openness": "Public repository code, an Apache-2.0 declaration, local JSON/Parquet artifacts and configurable local suites make the workflow comparatively inspectable and portable. The actual license file, versioned dependencies and model/dataset rights were not audited, so exceptional reproducibility is not established."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Non-blocking: the December 4 DGX Spark/M5 percentages remain author-reported, with incomplete setup details and an uninspected chart; the report preserves these limits.",
+    "Non-blocking: the proposed app, website and subtitle-code pilots are not executions, and no correctness grader or concurrency validation is established."
+  ]
+}

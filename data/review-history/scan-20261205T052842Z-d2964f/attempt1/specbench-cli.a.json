@@ -1,0 +1,32 @@
+{
+  "reportId": "specbench-cli",
+  "reviewerId": "/root/dec5_astra_batch2_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:53:59.821793Z",
+  "reportHash": "ef9c38a7bd5e1546e096e6a00956efc5546577c27e228c918feab1f970af1e43",
+  "evidenceHash": "12c0430fba0479cc5cb964f2baa5a2c667d783af0cff9010e4cc227ab2409aae",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 4,
+    "novelty": 4,
+    "maturity": 5,
+    "openness": 7
+  },
+  "rationale": {
+    "usefulness": "The decoder-aware sweep, zero baseline, effective-versus-requested settings, quantization checks and local result schema address a concrete local-serving decision. The report supplies useful pilot and acceptance boundaries while keeping answer-quality grading and application concurrency separate from documented measurements.",
+    "impact": "This is a useful incremental benchmarking wrapper for existing llama.cpp speculative decoders. The evidence supports better local configuration decisions, but neither a new decoding method, broad adoption nor independently established efficiency gains demonstrate a meaningful advance in AI development itself. Its practical utility is stronger than its demonstrated wider impact.",
+    "novelty": "Hardware-specific sweeps and provenance fields are a worthwhile integration of established benchmarking practices. The packet does not demonstrate a new optimization algorithm or capability, and the documented heuristic candidates do not claim to find a global optimum.",
+    "maturity": "A public package recipe, examples, result schemas and custom input support make the tool plausibly usable with material limits. No installation, runtime check or benchmark was performed, and author posts lack complete configurations and repeated-run variability, so reliability beyond the documentation is unproven.",
+    "openness": "A public repository, local JSON/Parquet checkpoints, custom prompt inputs and opt-in publishing support inspectability and portability within llama.cpp. Apache-2.0 is a repository declaration whose full license file was not inspected; model, dataset and dependency terms remain distinct and prevent an exceptional openness rating."
+  },
+  "confidence": "high",
+  "concerns": [
+    "No blocking factual defect found in the report-to-source comparison; both hardware percentages are appropriately attributed and the attached chart is explicitly uninspected.",
+    "Length gate must be decided after combining independent impact ratings: my impact is 4 on the merits. If the final mean impact is below 5, the current 1809-word body must be revised to 900–1100 words and reviewed again. This approval does not waive that final-mean publication gate.",
+    "Canonical and both capture hashes verified. No software execution or experimental validation was performed."
+  ]
+}

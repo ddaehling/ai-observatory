@@ -1,0 +1,31 @@
+{
+  "reportId": "flux-3-1-image",
+  "reviewerId": "/root/dec5_astra_batch3_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:58:26.154688Z",
+  "reportHash": "3af0417c62682e663b122b46d23b5c96463315eb36830fa9762bcd13fe865c75",
+  "evidenceHash": "ecc0c4fd10293b5e0541553ebb52edfaa3928049ac06249551bb07965f5c8cb4",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 6,
+    "novelty": 5,
+    "maturity": 6,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "The editing guide distinguishes verbatim black-mask compositing from box guidance, and the overview specifies geometry, references, polling/webhooks and one-hour result expiry. These controls support the report’s concrete educational, website-asset and storyboard pilots; outputs have not been tested.",
+    "impact": "A documented generation/editing release with fast/quality modes and precise boundaries can materially improve creative production. The announcement and API availability establish a meaningful domain advance, but unverified rankings and task-dependent latency do not establish field-wide significance.",
+    "novelty": "The combination of mask preservation, normalized layout boxes, reference inputs and explicit sizing is meaningfully differentiated as a product interface. Captures do not show that these controls are industry firsts or establish a novel model architecture.",
+    "maturity": "Current official guides expose request behavior, constraints, moderation states and signed-result expiry, making implementation feasible. Detailed documentation merits above-moderate readiness, while absent execution, reliability measurements and account-specific limits prevent a stronger dependability score.",
+    "openness": "Public technical documentation makes the hosted contract inspectable. No downloadable 3.1 checkpoint or permissive model license was established; commercial-weight evaluation is separately negotiated and API terms restrict relay access and grant broad input/output usage rights."
+  },
+  "confidence": "medium",
+  "concerns": [
+    "No generation, independent speed comparison or original benchmark-chart inspection was performed; the report appropriately limits the claims.",
+    "December 5 promotional prices expire December 17 and should remain dated. The older shared pricing claim describes Klein, not FLUX 3.1."
+  ]
+}

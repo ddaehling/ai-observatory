@@ -1,0 +1,32 @@
+{
+  "reportId": "krea-3",
+  "reviewerId": "/root/dec5_astra_batch3_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:58:26.157793Z",
+  "reportHash": "e9f59fadd1cefbb3d25128a9f0ecfee6430218e116a30bae5892ec8bab19205a",
+  "evidenceHash": "2e968804790d1ce30367577ff73c8e6872823bc08271d374c0ace8cd0322f18b",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 5,
+    "novelty": 4,
+    "maturity": 5,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "Native 2K reference-driven editing is useful for targeted visual variants, and the report provides concrete preservation briefs and acceptance checks for teaching, sites and storyboards. No preservation or timing test was performed, so broad actionability is less established than the marketing suggests.",
+    "impact": "A hosted editing model emphasizing iteration speed and retained identity is a meaningful development within creative image work. The evidence does not establish a general quality lead, broad scientific advance or proven downstream productivity gain.",
+    "novelty": "Targeted editing and multi-reference composition are useful but not shown to be novel methods. Claimed preservation and under-eight-second editing are vendor evidence, while the product comparison uses illustrative playback and partly unvalidated competitor pricing.",
+    "maturity": "Public availability, partner routes and practical prompting guidance support a usable pilot. The six-versus-eight reference discrepancy and absence of an inspected exact Krea 3 API schema, measured consistency or runtime error behavior keep readiness moderate.",
+    "openness": "Hosted access and published terms offer some transparency, but no Krea 3 checkpoint or permissive self-hosting grant was verified. Plan-dependent rights, broad submission licenses and incomplete endpoint-specific reproducibility materially constrain openness."
+  },
+  "confidence": "medium",
+  "concerns": [
+    "The original October 24 observation date governs this unchanged report; newly overlapping December Bots pricing/terms claims do not establish a new Krea 3 release or change its own model limits.",
+    "Six versus eight references, illustrative playback and unvalidated comparative prices remain appropriately unresolved.",
+    "The December shared plans claim points to the first pricing fragment although its numerical details occur in pricing-tail.json; that tail is available within the frozen envelope and does not change this report’s stated plan facts."
+  ]
+}

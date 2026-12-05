@@ -1,0 +1,32 @@
+{
+  "reportId": "voxtral-3",
+  "reviewerId": "/root/dec5_astra_batch3_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:58:26.157183Z",
+  "reportHash": "63d9ec9f5ba9f4c4a2a46491b8e2941bed83b9e4d5768eb4b1f0e16cdc6ae6d7",
+  "evidenceHash": "d27cc24e11d07a42029f03a41d787d36fda61a1cf534438bf272fcb77b586d0e",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 7,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "The update turns speech capabilities into testable transcription, captioning and read-only voice workflows. It accurately separates tentative endpointing, final turn detection and trailing text, and gives concrete glossary, speaker-attribution and cancellation checks supported by the current docs.",
+    "impact": "The multilingual transcription family, contextual terminology support and real-time turn integration have substantial potential across learning and speech applications. December evaluation detail supports a significant domain contribution, while vendor measurements, preview endpoints and untested downstream outcomes limit the inference.",
+    "novelty": "The technical article explains contextual biasing, semantic turn detection and inspectable normalization, adding meaningful differentiation and evaluation clarity. These are extensions of a known audio-encoder/decoder and cascaded speech stack, not demonstrated first-of-kind capabilities.",
+    "maturity": "Current Mini, Small and realtime pages explicitly say Public Preview. Integration details are concrete, but Mini pricing conflicts, unreconciled historical TTS specifications and no API/audio tests make moderate readiness the justified rating.",
+    "openness": "Public model/API descriptions and the FLEURS normalizer increase inspectability. The normalizer tree has no visible LICENSE, transcription pages expose no downloadable weights, and customer infrastructure requires an expressly authorized agreement; neither repository visibility nor deployment discussion establishes permissive model access."
+  },
+  "confidence": "medium",
+  "concerns": [
+    "Mini’s December article price ($0.003/min) differs from its model page ($0.0035/min); the report preserves the conflict and uses the latter only as the documented budgeting reference.",
+    "Retained October captures substantiate the $13/$16 TTS and 9/35-language conflicts, SDK versioning and telephony limitations. These are correctly marked historical rather than current.",
+    "No independent benchmark reproduction or runtime test supports reliability claims. Reference-derived Earnings22 hints and the 45-language comparison subset are properly qualified."
+  ]
+}

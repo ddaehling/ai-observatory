@@ -1,0 +1,32 @@
+{
+  "reportId": "qwen4-35b-a3b",
+  "reviewerId": "/root/dec5_astra_batch2_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:54:20Z",
+  "reportHash": "222be49b57a56e1c37c417fecdcb72fd702c2a4f158c774c03fbbfbb2db31db4",
+  "evidenceHash": "af815faf467d21453d4282b4669f3bf5eeb2f299f3ef2ffa3d6c33cef31c6cf9",
+  "rubricVersion": "1.0",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "verdict": "approve",
+  "confidence": "medium",
+  "scores": {
+    "usefulness": 7,
+    "impact": 7,
+    "novelty": 6,
+    "maturity": 6,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "The released text/image/video checkpoint, four effort settings and documented serving routes support several concrete educational and creative integrations. Token-ID compatibility, substantial stored size and unexecuted workflows prevent treating this as broadly turnkey value.",
+    "impact": "A downloadable multimodal model with native 1,048,576-token capacity, a sparse architecture and an established serving ecosystem is a significant deployment option. The captured specification supports that potential, while absent numerical chart inspection and external replication do not support exceptional field-wide performance impact.",
+    "novelty": "The combined Gated DeltaNet/Qwen Sparse Attention architecture, n-gram capacity, four residual branches and reference tokenizer offer meaningful technical differentiation. The README locates much architectural lineage in Qwen3.8-Flash-Next; neither the components nor the reasoning controls establish an entirely new capability by themselves.",
+    "maturity": "The model card supplies exact tokenizer requirements, multimodal request examples, preserved reasoning state, sampling guidance and engine-specific routes. A public file inventory supports release availability. No route was executed, no hardware minimum established and no production reliability demonstrated, so readiness remains materially conditional.",
+    "openness": "The inspected complete LICENSE is Apache 2.0 with the Alibaba Cloud notice, and visible model, tokenizer and processor artifacts plus multiple documented runtimes support inspectability and portability. The 114 GB inventory is not a tensor audit; complete training data, retraining reproducibility and hosted-service terms are not established."
+  },
+  "concerns": [
+    "No blocking factual defect found in the frozen report. Canonical report/evidence/rubric hashes and every evidence-linked archive hash were recomputed and matched.",
+    "Architecture and runtime benefits remain publisher claims; benchmark chart values, external evaluations, quantized behavior, long-context quality and hosted terms were not verified. These limitations are accurately disclosed.",
+    "This approval concerns documentary accuracy and rubric assessment. Agreement between reviewers would not validate a model run or an experimental result."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "reportId": "krea-bots",
+  "reviewerId": "/root/dec5_astra_batch3_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:57:52.117111Z",
+  "reportHash": "f7bec77b14945ccb713be03b4582cc0928f7532ded92cd0b3b10821812e698a7",
+  "evidenceHash": "88529c4dcdf6d84eceec87ad6d46a9f8de8e57ca5cf23eb41f46683451549cab",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 6,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "Persistent creative roles, explicit memory scopes and an HTTP control interface support useful recurring lesson preparation and asset-review workflows. The report makes unusually actionable distinctions about shared bot state, reasoning charges, idempotency, billing holds and recovering cursor-based output.",
+    "impact": "The integration of reusable roles, creative tools, scheduled routines and bot collaboration can materially change small-team production workflows. It is an orchestration product rather than evidence of a foundational model advance, and autonomous delivery has not been demonstrated.",
+    "novelty": "The launch and enterprise documentation establish a meaningful product combination of craft/project/workspace memory, owner-approved learning, cloning and creative tool orchestration. Persistence and agents themselves are established patterns; no superiority or novel underlying algorithm is verified.",
+    "maturity": "The archived API and limits docs are concrete about states, retries, stop controls, budgets and concurrent work. However, the product is newly launched, default limits are off, in-flight work can overshoot, and no integration, export or completion reliability was tested.",
+    "openness": "A documented HTTP API and exportable media provide useful integration access. Bot creation is outside that HTTP interface, reusable state is platform-owned, models and orchestration are not released, and paid-plan/data-processing conditions constrain portability and reproducibility."
+  },
+  "confidence": "high",
+  "concerns": [
+    "No blocking content issue found. The pricing numbers are verified in the separately archived pricing-tail capture at lines 1078 and 1085, and team seats at 1126; the main pricing capture ends at 1073. That tail is already present in the packet via the rights claim, although adding it directly to the plans claim would improve provenance precision. Shared-state exposure and vendor no-training versus broad submission-license scope are appropriately disclosed."
+  ]
+}

@@ -1,0 +1,1057 @@
+[
+  {
+    "claim_id": "voxtral3-release-date",
+    "claim": "Voxtral 3 was announced on October 20, 2026.",
+    "source_ids": [
+      "seed-mistral-ai",
+      "voxtral3-realtime"
+    ],
+    "support": [
+      {
+        "source_id": "seed-mistral-ai",
+        "url": "https://mistral.ai/news/",
+        "locator": "Voxtral 3 news card",
+        "passage": "October 20, 2026",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      },
+      {
+        "source_id": "voxtral3-realtime",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+        "locator": "Model header",
+        "passage": "October 20, 2026",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": []
+  },
+  {
+    "claim_id": "voxtral3-pipeline",
+    "claim": "The voice-agent SDK coordinates capture, transcription, a reasoning model, tools, speech and playback; it builds on LiveKit with Python and TypeScript bindings.",
+    "source_ids": [
+      "voxtral3-agents"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-agents",
+        "url": "https://docs.mistral.ai/studio/audio/voice-agents/overview",
+        "locator": "Introduction; How a session unfolds",
+        "passage": "The SDK builds on LiveKit",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Documentation of capability, not a runtime test"
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": []
+  },
+  {
+    "claim_id": "voxtral3-access",
+    "claim": "The launch offers hosted API access and directs full private-stack deployment inquiries to Mistral; no public weight/license release was verified.",
+    "source_ids": [
+      "voxtral3-release"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-release",
+        "url": "https://mistral.ai/news/voxtral-3/",
+        "locator": "Get started; private-cloud/on-premises paragraph",
+        "passage": "talk to our team",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "No inference of open weights from self-deployment language"
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": [
+      "Private deployment contract and hardware requirements were not inspected."
+    ]
+  },
+  {
+    "claim_id": "voxtral3-preview",
+    "claim": "Realtime transcription and the inspected TTS model are Public Preview.",
+    "source_ids": [
+      "voxtral3-realtime",
+      "voxtral3-tts"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-realtime",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+        "locator": "Model header",
+        "passage": "Public Preview",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      },
+      {
+        "source_id": "voxtral3-tts",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-tts-3-0",
+        "locator": "Model header",
+        "passage": "Public Preview",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": []
+  },
+  {
+    "claim_id": "voxtral3-realtime-features",
+    "claim": "Realtime transcription documents 80–2,400 ms configurable latency, end-of-turn detection, context biasing and diarization in a WebSocket session.",
+    "source_ids": [
+      "voxtral3-realtime"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-realtime",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+        "locator": "Model overview",
+        "passage": "configurable latency (80 ms to 2,400 ms)",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Component setting, not a guaranteed end-to-end voice-agent delay"
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": []
+  },
+  {
+    "claim_id": "voxtral3-languages-conflict",
+    "claim": "The language matrix lists 50 languages for both file models, 45 languages/dialects for realtime, and 35 languages/50+ dialects for TTS; the TTS model page instead says 9 languages.",
+    "source_ids": [
+      "voxtral3-languages",
+      "voxtral3-tts"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-languages",
+        "url": "https://docs.mistral.ai/studio/audio/specs-and-limits/languages",
+        "locator": "Supported languages by model; voxtral-mini-tts-3-0 row",
+        "passage": "35 languages, 50+ dialects",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      },
+      {
+        "source_id": "voxtral3-tts",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-tts-3-0",
+        "locator": "Model overview",
+        "passage": "Supports 9 languages",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Coverage differs by model and mode"
+    ],
+    "contradicts": [
+      "The linked TTS model page and model-specific language matrix disagree."
+    ],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": [
+      "Launch-day discrepancy unresolved; do not promise a particular locale from the aggregate list."
+    ]
+  },
+  {
+    "claim_id": "voxtral3-price-conflict",
+    "claim": "The announcement lists TTS at $13 per million characters, while its linked TTS model page displays $16; the report preserves both.",
+    "source_ids": [
+      "voxtral3-release",
+      "voxtral3-tts"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-release",
+        "url": "https://mistral.ai/news/voxtral-3/",
+        "locator": "Get started; pricing table; Voxtral Speech 3",
+        "passage": "$13/1M chars",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      },
+      {
+        "source_id": "voxtral3-tts",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-tts-3-0",
+        "locator": "Price",
+        "passage": "$16",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Published prices at retrieval; account terms were not checked"
+    ],
+    "contradicts": [
+      "$13 announcement versus $16 model page"
+    ],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": [
+      "Applicable billing rate unresolved."
+    ]
+  },
+  {
+    "claim_id": "voxtral3-transcription-prices",
+    "claim": "Published transcription rates are $0.0035/min Mini batch, $0.0040/min Small, and $0.008/min realtime Mini.",
+    "source_ids": [
+      "voxtral3-release",
+      "voxtral3-realtime"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-release",
+        "url": "https://mistral.ai/news/voxtral-3/",
+        "locator": "Get started; pricing table",
+        "passage": "Voxtral Mini Transcribe 3 (batch)",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      },
+      {
+        "source_id": "voxtral3-realtime",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+        "locator": "Price",
+        "passage": "$0.008",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Report's 100-hour arithmetic is 6,000 minutes times each rate.",
+      "Excludes reasoning, speech output, tools, infrastructure and other charges."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": [
+      "No bill was observed."
+    ]
+  },
+  {
+    "claim_id": "voxtral3-tts-controls",
+    "claim": "Offline TTS guide documents emotion/pace tags, pronunciation, streaming, and formats; natural-language style instructions are unavailable at launch.",
+    "source_ids": [
+      "voxtral3-tts-guide"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-tts-guide",
+        "url": "https://docs.mistral.ai/studio/audio/text-to-speech/overview",
+        "locator": "Features by mode; Style instructions row",
+        "passage": "No (not available at launch)",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Offline feature table; do not transfer every control to realtime automatically"
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": []
+  },
+  {
+    "claim_id": "voxtral3-channel-limit",
+    "claim": "Browser sessions are created by a server; launch telephony is enterprise-only, and phone lines cannot run client-side tools.",
+    "source_ids": [
+      "voxtral3-agents"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-agents",
+        "url": "https://docs.mistral.ai/studio/audio/voice-agents/overview",
+        "locator": "Choose your path; Telephony row",
+        "passage": "Available to enterprise customers at launch",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Phone-line restriction is explicitly stated under How it works"
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": [
+      "No browser session or phone call was run."
+    ]
+  },
+  {
+    "claim_id": "voxtral3-versioning",
+    "claim": "Agents are versioned configuration; sessions are individual conversations, and production sessions can pin a version.",
+    "source_ids": [
+      "voxtral3-agents"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-agents",
+        "url": "https://docs.mistral.ai/studio/audio/voice-agents/overview",
+        "locator": "When to save an agent",
+        "passage": "you can pin one",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": []
+  },
+  {
+    "claim_id": "voxtral3-latency-accounting",
+    "claim": "End-to-end voice response includes multiple stages, and fillers do not shorten time to the useful answer.",
+    "source_ids": [
+      "voxtral3-latency"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-latency",
+        "url": "https://docs.mistral.ai/studio/audio/concepts/latency",
+        "locator": "Voice agents; Measure fillers separately",
+        "passage": "The filler makes the wait easier to bear but doesn't shorten it.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Vendor launch sub-second claim is not reproduced or generalized",
+      "Proposed pilot should measure first sound and useful answer separately"
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": []
+  },
+  {
+    "claim_id": "voxtral3-use-cases",
+    "claim": "Educational, website, hands-free creative and video examples are editorial proposals grounded in documented components.",
+    "source_ids": [
+      "voxtral3-agents",
+      "voxtral3-tts-guide"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-agents",
+        "url": "https://docs.mistral.ai/studio/audio/voice-agents/overview",
+        "locator": "Introduction",
+        "passage": "which tools it can call",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      },
+      {
+        "source_id": "voxtral3-tts-guide",
+        "url": "https://docs.mistral.ai/studio/audio/text-to-speech/overview",
+        "locator": "Choose your mode",
+        "passage": "The complete text, such as a script, an article, or a message to read out",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Inference and application design, not observed deployments or measured outcomes"
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": [
+      "No classroom study, listening test or implementation performed."
+    ]
+  },
+  {
+    "claim_id": "dec5-voxtral3-technical-update",
+    "claim": "December1 technical evidence updates the original October20 Voxtral3release rather than establishing a new launch.",
+    "source_ids": [
+      "dec1-source-9e45f8192bad7237"
+    ],
+    "support": [
+      {
+        "source_id": "dec1-source-9e45f8192bad7237",
+        "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+        "locator": "Article title and date",
+        "passage": "December 1, 2026",
+        "summary": "December1 technical evidence updates the original October20 Voxtral3release rather than establishing a new launch.",
+        "published_at": "2026-12-01",
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:33:05.549Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-transcribe3-article.json",
+        "captureSha256": "b245dbf277eb0199ac9806d7759a32151c04cc80e68824c01f3e1b326174bc1e",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-transcribe3-article.json",
+        "archive_sha256": "b245dbf277eb0199ac9806d7759a32151c04cc80e68824c01f3e1b326174bc1e"
+      }
+    ],
+    "qualifiers": [
+      "Original publishedAt/discoveredAt remain October20."
+    ],
+    "limitations": [
+      "Original publishedAt/discoveredAt remain October20."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-offline-language-subset",
+    "claim": "The article describes53offline languages and a45-language FLEURS comparison intersection; support and benchmark coverage are separate.",
+    "source_ids": [
+      "dec1-source-9e45f8192bad7237"
+    ],
+    "support": [
+      {
+        "source_id": "dec1-source-9e45f8192bad7237",
+        "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+        "locator": "Multilingual transcription",
+        "passage": "45 languages supported by all baselines",
+        "summary": "The article describes53offline languages and a45-language FLEURS comparison intersection; support and benchmark coverage are separate.",
+        "published_at": "2026-12-01",
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:33:05.549Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-transcribe3-article.json",
+        "captureSha256": "b245dbf277eb0199ac9806d7759a32151c04cc80e68824c01f3e1b326174bc1e",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-transcribe3-article.json",
+        "archive_sha256": "b245dbf277eb0199ac9806d7759a32151c04cc80e68824c01f3e1b326174bc1e"
+      }
+    ],
+    "qualifiers": [
+      "Vendor evaluation, not independently reproduced.",
+      "Macro-averages do not predict audience-weighted results."
+    ],
+    "limitations": [
+      "Vendor evaluation, not independently reproduced.",
+      "Macro-averages do not predict audience-weighted results."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-context-bias-method",
+    "claim": "Mistral reports Earnings22 keyphrase recall81.4%to94.6% with hints extracted from reference transcripts and controlled distractors; groundtruth is noisy.",
+    "source_ids": [
+      "dec1-source-9e45f8192bad7237"
+    ],
+    "support": [
+      {
+        "source_id": "dec1-source-9e45f8192bad7237",
+        "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+        "locator": "Context biasing",
+        "passage": "81.4 to 94.6%",
+        "summary": "Mistral reports Earnings22 keyphrase recall81.4%to94.6% with hints extracted from reference transcripts and controlled distractors; groundtruth is noisy.",
+        "published_at": "2026-12-01",
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:33:05.549Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-transcribe3-article.json",
+        "captureSha256": "b245dbf277eb0199ac9806d7759a32151c04cc80e68824c01f3e1b326174bc1e",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-transcribe3-article.json",
+        "archive_sha256": "b245dbf277eb0199ac9806d7759a32151c04cc80e68824c01f3e1b326174bc1e"
+      }
+    ],
+    "qualifiers": [
+      "Reference-derived hints are not a teacher-supplied pre-recording glossary.",
+      "No claim of equivalent classroom recall."
+    ],
+    "limitations": [
+      "Reference-derived hints are not a teacher-supplied pre-recording glossary.",
+      "No claim of equivalent classroom recall."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-stream-delay",
+    "claim": "The article describes realtime delays80–1200ms and a separate2400ms setting, recommending480ms; lower delays increase error.",
+    "source_ids": [
+      "dec1-source-9e45f8192bad7237"
+    ],
+    "support": [
+      {
+        "source_id": "dec1-source-9e45f8192bad7237",
+        "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+        "locator": "Realtime transcription",
+        "passage": "target_streaming_delay_ms",
+        "summary": "The article describes realtime delays80–1200ms and a separate2400ms setting, recommending480ms; lower delays increase error.",
+        "published_at": "2026-12-01",
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:33:05.549Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-transcribe3-article.json",
+        "captureSha256": "b245dbf277eb0199ac9806d7759a32151c04cc80e68824c01f3e1b326174bc1e",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-transcribe3-article.json",
+        "archive_sha256": "b245dbf277eb0199ac9806d7759a32151c04cc80e68824c01f3e1b326174bc1e"
+      }
+    ],
+    "qualifiers": [
+      "This is transcription delay, not complete voice-agent response time.",
+      "Do not present as a continuous80–2400ms interval."
+    ],
+    "limitations": [
+      "This is transcription delay, not complete voice-agent response time.",
+      "Do not present as a continuous80–2400ms interval."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-mini-current",
+    "claim": "Current Mini model page listsPremier/PublicPreview,version3.0,32K context,50+languages andUSD0.0035/min.",
+    "source_ids": [
+      "dec5-voxtral3-mini"
+    ],
+    "support": [
+      {
+        "source_id": "dec5-voxtral3-mini",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0",
+        "locator": "Model overview, version, context, price",
+        "passage": "Public Preview",
+        "summary": "Current Mini model page listsPremier/PublicPreview,version3.0,32K context,50+languages andUSD0.0035/min.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:41:14.286Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-offline-mini-model-parser.json",
+        "captureSha256": "bed75ffdff3f92a5ddee7ba5472b2f3b5263deeeb8216c48161e294cbeb02dca",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-offline-mini-model-parser.json",
+        "archive_sha256": "bed75ffdff3f92a5ddee7ba5472b2f3b5263deeeb8216c48161e294cbeb02dca"
+      }
+    ],
+    "qualifiers": [
+      "Endpoint observed at retrieval; no account billing inspected."
+    ],
+    "limitations": [
+      "Endpoint observed at retrieval; no account billing inspected."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-small-current",
+    "claim": "Current Small model page listsPremier/PublicPreview,version3.0,32K context,50+languages andUSD0.004/min.",
+    "source_ids": [
+      "dec5-voxtral3-small"
+    ],
+    "support": [
+      {
+        "source_id": "dec5-voxtral3-small",
+        "url": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-0",
+        "locator": "Model overview, version, context, price",
+        "passage": "Public Preview",
+        "summary": "Current Small model page listsPremier/PublicPreview,version3.0,32K context,50+languages andUSD0.004/min.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:41:14.287Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-offline-small-model-parser.json",
+        "captureSha256": "0bd214af50cfe5b1dec83f11836be3f7aa6d725c5950f9cebf905b9e250a4fd5",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-offline-small-model-parser.json",
+        "archive_sha256": "0bd214af50cfe5b1dec83f11836be3f7aa6d725c5950f9cebf905b9e250a4fd5"
+      }
+    ],
+    "qualifiers": [
+      "Endpoint observed at retrieval; no account billing inspected."
+    ],
+    "limitations": [
+      "Endpoint observed at retrieval; no account billing inspected."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-realtime-current",
+    "claim": "Current realtime Mini page listsPremier/PublicPreview,version3.0,40+languages andUSD0.008/min.",
+    "source_ids": [
+      "voxtral3-realtime"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-realtime",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+        "locator": "Model overview, version, price",
+        "passage": "Public Preview",
+        "summary": "Current realtime Mini page listsPremier/PublicPreview,version3.0,40+languages andUSD0.008/min.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:35:52.008Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-realtime-model-parser.json",
+        "captureSha256": "f01b8c34bdad3a84a76cc9ea3fe7e0860629659488d764a783126105e340632f",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-realtime-model-parser.json",
+        "archive_sha256": "f01b8c34bdad3a84a76cc9ea3fe7e0860629659488d764a783126105e340632f"
+      }
+    ],
+    "qualifiers": [
+      "Component-specific language count is not TTS coverage."
+    ],
+    "limitations": [
+      "Component-specific language count is not TTS coverage."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-mini-price-conflict",
+    "claim": "The December article quotesMiniUSD0.003/min while current model documentation listsUSD0.0035/min.",
+    "source_ids": [
+      "dec1-source-9e45f8192bad7237",
+      "dec5-voxtral3-mini"
+    ],
+    "support": [
+      {
+        "source_id": "dec1-source-9e45f8192bad7237",
+        "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+        "locator": "Article Summary; Mini price table",
+        "passage": "",
+        "summary": "The December article quotesMiniUSD0.003/min while current model documentation listsUSD0.0035/min.",
+        "published_at": "2026-12-01",
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:33:05.549Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-transcribe3-article.json",
+        "captureSha256": "b245dbf277eb0199ac9806d7759a32151c04cc80e68824c01f3e1b326174bc1e",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-transcribe3-article.json",
+        "archive_sha256": "b245dbf277eb0199ac9806d7759a32151c04cc80e68824c01f3e1b326174bc1e"
+      },
+      {
+        "source_id": "dec5-voxtral3-mini",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0",
+        "locator": "Article Summary; Mini price table",
+        "passage": "",
+        "summary": "The December article quotesMiniUSD0.003/min while current model documentation listsUSD0.0035/min.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:41:14.286Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-offline-mini-model-parser.json",
+        "captureSha256": "bed75ffdff3f92a5ddee7ba5472b2f3b5263deeeb8216c48161e294cbeb02dca",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-offline-mini-model-parser.json",
+        "archive_sha256": "bed75ffdff3f92a5ddee7ba5472b2f3b5263deeeb8216c48161e294cbeb02dca"
+      }
+    ],
+    "qualifiers": [
+      "Do not average prices or silently select the cheapest.",
+      "Current documented rate used for budgeting; applicable billing remains account-specific."
+    ],
+    "limitations": [
+      "Do not average prices or silently select the cheapest.",
+      "Current documented rate used for budgeting; applicable billing remains account-specific."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-transcription-arithmetic",
+    "claim": "At documented rates100hours of transcription areUSD21Mini,USD24Small,USD48Realtime.",
+    "source_ids": [
+      "dec5-voxtral3-mini",
+      "dec5-voxtral3-small",
+      "voxtral3-realtime"
+    ],
+    "support": [
+      {
+        "source_id": "dec5-voxtral3-mini",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0",
+        "locator": "Input per-minute price",
+        "passage": "",
+        "summary": "At documented rates100hours of transcription areUSD21Mini,USD24Small,USD48Realtime.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:41:14.286Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-offline-mini-model-parser.json",
+        "captureSha256": "bed75ffdff3f92a5ddee7ba5472b2f3b5263deeeb8216c48161e294cbeb02dca",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-offline-mini-model-parser.json",
+        "archive_sha256": "bed75ffdff3f92a5ddee7ba5472b2f3b5263deeeb8216c48161e294cbeb02dca"
+      },
+      {
+        "source_id": "dec5-voxtral3-small",
+        "url": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-0",
+        "locator": "Input per-minute price",
+        "passage": "",
+        "summary": "At documented rates100hours of transcription areUSD21Mini,USD24Small,USD48Realtime.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:41:14.287Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-offline-small-model-parser.json",
+        "captureSha256": "0bd214af50cfe5b1dec83f11836be3f7aa6d725c5950f9cebf905b9e250a4fd5",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-offline-small-model-parser.json",
+        "archive_sha256": "0bd214af50cfe5b1dec83f11836be3f7aa6d725c5950f9cebf905b9e250a4fd5"
+      },
+      {
+        "source_id": "voxtral3-realtime",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+        "locator": "Input per-minute price",
+        "passage": "",
+        "summary": "At documented rates100hours of transcription areUSD21Mini,USD24Small,USD48Realtime.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:35:52.008Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-realtime-model-parser.json",
+        "captureSha256": "f01b8c34bdad3a84a76cc9ea3fe7e0860629659488d764a783126105e340632f",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-realtime-model-parser.json",
+        "archive_sha256": "f01b8c34bdad3a84a76cc9ea3fe7e0860629659488d764a783126105e340632f"
+      }
+    ],
+    "qualifiers": [
+      "Editorial arithmetic:6000minutes multiplied by each rate.",
+      "Excludes synthesis,reasoning,tools,infrastructure and applicable account charges."
+    ],
+    "limitations": [
+      "Editorial arithmetic:6000minutes multiplied by each rate.",
+      "Excludes synthesis,reasoning,tools,infrastructure and applicable account charges."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-turn-restrictions",
+    "claim": "Turn detection must be configured before audio, works only for realtime sessions and cannot be combined withdiarize.",
+    "source_ids": [
+      "dec5-voxtral3-turns"
+    ],
+    "support": [
+      {
+        "source_id": "dec5-voxtral3-turns",
+        "url": "https://docs.mistral.ai/studio/audio/speech-to-text/turn-detection",
+        "locator": "Restrictions aroundlines510–526",
+        "passage": "Diarization is not compatible with turn detection.",
+        "summary": "Turn detection must be configured before audio, works only for realtime sessions and cannot be combined withdiarize.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:36:28.326Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-turn-sections-parser.json",
+        "captureSha256": "4bc3856e597bb44e7f735ca525d26eac25fc23cfb8fd5d840637d57dd98ac45d",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-turn-sections-parser.json",
+        "archive_sha256": "4bc3856e597bb44e7f735ca525d26eac25fc23cfb8fd5d840637d57dd98ac45d"
+      }
+    ],
+    "qualifiers": [
+      "Documented behavior; not executed."
+    ],
+    "limitations": [
+      "Documented behavior; not executed."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-turn-events",
+    "claim": "turn.eager_end is tentative and turn.resume cancels it; turn.end closes the semantic turn but may precede final text deltas.",
+    "source_ids": [
+      "dec5-voxtral3-turns"
+    ],
+    "support": [
+      {
+        "source_id": "dec5-voxtral3-turns",
+        "url": "https://docs.mistral.ai/studio/audio/speech-to-text/turn-detection",
+        "locator": "How end-of-turn works; timing aroundlines661–701",
+        "passage": "",
+        "summary": "turn.eager_end is tentative and turn.resume cancels it; turn.end closes the semantic turn but may precede final text deltas.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:36:28.326Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-turn-sections-parser.json",
+        "captureSha256": "4bc3856e597bb44e7f735ca525d26eac25fc23cfb8fd5d840637d57dd98ac45d",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-turn-sections-parser.json",
+        "archive_sha256": "4bc3856e597bb44e7f735ca525d26eac25fc23cfb8fd5d840637d57dd98ac45d"
+      }
+    ],
+    "qualifiers": [
+      "Do not commit an action from eager end.",
+      "Application permission and confirmation checks remain separate."
+    ],
+    "limitations": [
+      "Do not commit an action from eager end.",
+      "Application permission and confirmation checks remain separate."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-turn-text-assembly",
+    "claim": "Text events lack timestamps; docs direct clients to append deltas afterturn.end until streaming delay has passed or nextturn.start.",
+    "source_ids": [
+      "dec5-voxtral3-turns"
+    ],
+    "support": [
+      {
+        "source_id": "dec5-voxtral3-turns",
+        "url": "https://docs.mistral.ai/studio/audio/speech-to-text/turn-detection",
+        "locator": "When a turn ends;lines690–701",
+        "passage": "",
+        "summary": "Text events lack timestamps; docs direct clients to append deltas afterturn.end until streaming delay has passed or nextturn.start.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:36:28.326Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-turn-sections-parser.json",
+        "captureSha256": "4bc3856e597bb44e7f735ca525d26eac25fc23cfb8fd5d840637d57dd98ac45d",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-turn-sections-parser.json",
+        "archive_sha256": "4bc3856e597bb44e7f735ca525d26eac25fc23cfb8fd5d840637d57dd98ac45d"
+      }
+    ],
+    "qualifiers": [
+      "Use assembled text before acting.",
+      "No invented event-to-text timestamp mapping."
+    ],
+    "limitations": [
+      "Use assembled text before acting.",
+      "No invented event-to-text timestamp mapping."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-turn-defaults",
+    "claim": "Default turn detection includes500ms minimum silence and3000ms timeout, separate from transcription streaming delay.",
+    "source_ids": [
+      "dec5-voxtral3-turns"
+    ],
+    "support": [
+      {
+        "source_id": "dec5-voxtral3-turns",
+        "url": "https://docs.mistral.ai/studio/audio/speech-to-text/turn-detection",
+        "locator": "Default configuration; example session.updated",
+        "passage": "",
+        "summary": "Default turn detection includes500ms minimum silence and3000ms timeout, separate from transcription streaming delay.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:36:28.326Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-turn-sections-parser.json",
+        "captureSha256": "4bc3856e597bb44e7f735ca525d26eac25fc23cfb8fd5d840637d57dd98ac45d",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-turn-sections-parser.json",
+        "archive_sha256": "4bc3856e597bb44e7f735ca525d26eac25fc23cfb8fd5d840637d57dd98ac45d"
+      }
+    ],
+    "qualifiers": [
+      "These values are configuration defaults, not user-experience guarantees."
+    ],
+    "limitations": [
+      "These values are configuration defaults, not user-experience guarantees."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-normalization",
+    "claim": "Public FLEURS normalizer applies processing to both reference and hypothesis, usingCER for six specified languages andWER elsewhere.",
+    "source_ids": [
+      "dec5-voxtral3-normalizer"
+    ],
+    "support": [
+      {
+        "source_id": "dec5-voxtral3-normalizer",
+        "url": "https://github.com/mistral/asr-multilingual-fleurs-normalizer",
+        "locator": "README Usage and What it does",
+        "passage": "Apply it to both the reference and the hypothesis.",
+        "summary": "Public FLEURS normalizer applies processing to both reference and hypothesis, usingCER for six specified languages andWER elsewhere.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:41:14.288Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-normalizer-parser.json",
+        "captureSha256": "7762a4acfc63064b0bf82014e15c76946eb4b8b0771af9f9bc3561da05b09333",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-normalizer-parser.json",
+        "archive_sha256": "7762a4acfc63064b0bf82014e15c76946eb4b8b0771af9f9bc3561da05b09333"
+      }
+    ],
+    "qualifiers": [
+      "General normalizer language settings differ from the article45-language comparison subset.",
+      "Inspect per-language scores and retain normalization settings."
+    ],
+    "limitations": [
+      "General normalizer language settings differ from the article45-language comparison subset.",
+      "Inspect per-language scores and retain normalization settings."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-normalizer-license",
+    "claim": "Inspected repository root containsREADME.md,fleurs_normalizer.py,requirements.txt but noLICENSE; public source does not establish a model license.",
+    "source_ids": [
+      "dec5-voxtral3-normalizer"
+    ],
+    "support": [
+      {
+        "source_id": "dec5-voxtral3-normalizer",
+        "url": "https://github.com/mistral/asr-multilingual-fleurs-normalizer",
+        "locator": "Root file tree",
+        "passage": "",
+        "summary": "Inspected repository root containsREADME.md,fleurs_normalizer.py,requirements.txt but noLICENSE; public source does not establish a model license.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:41:14.288Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-normalizer-parser.json",
+        "captureSha256": "7762a4acfc63064b0bf82014e15c76946eb4b8b0771af9f9bc3561da05b09333",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-normalizer-parser.json",
+        "archive_sha256": "7762a4acfc63064b0bf82014e15c76946eb4b8b0771af9f9bc3561da05b09333"
+      }
+    ],
+    "qualifiers": [
+      "Bounded observation of visible repository tree, not a legal conclusion.",
+      "Normalizer and model weights are different artifacts."
+    ],
+    "limitations": [
+      "Bounded observation of visible repository tree, not a legal conclusion.",
+      "Normalizer and model weights are different artifacts."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-weights-access",
+    "claim": "Three inspected transcription model pages exposefeatures but no downloadable weights; commercialterms governStudio and separate infrastructure arrangements.",
+    "source_ids": [
+      "dec5-voxtral3-mini",
+      "dec5-voxtral3-small",
+      "voxtral3-realtime",
+      "dec5-voxtral3-terms"
+    ],
+    "support": [
+      {
+        "source_id": "dec5-voxtral3-mini",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0",
+        "locator": "Features and weights; Terms scope andsection1",
+        "passage": "",
+        "summary": "Three inspected transcription model pages exposefeatures but no downloadable weights; commercialterms governStudio and separate infrastructure arrangements.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:41:14.286Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-offline-mini-model-parser.json",
+        "captureSha256": "bed75ffdff3f92a5ddee7ba5472b2f3b5263deeeb8216c48161e294cbeb02dca",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-offline-mini-model-parser.json",
+        "archive_sha256": "bed75ffdff3f92a5ddee7ba5472b2f3b5263deeeb8216c48161e294cbeb02dca"
+      },
+      {
+        "source_id": "dec5-voxtral3-small",
+        "url": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-0",
+        "locator": "Features and weights; Terms scope andsection1",
+        "passage": "",
+        "summary": "Three inspected transcription model pages exposefeatures but no downloadable weights; commercialterms governStudio and separate infrastructure arrangements.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:41:14.287Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-offline-small-model-parser.json",
+        "captureSha256": "0bd214af50cfe5b1dec83f11836be3f7aa6d725c5950f9cebf905b9e250a4fd5",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-offline-small-model-parser.json",
+        "archive_sha256": "0bd214af50cfe5b1dec83f11836be3f7aa6d725c5950f9cebf905b9e250a4fd5"
+      },
+      {
+        "source_id": "voxtral3-realtime",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+        "locator": "Features and weights; Terms scope andsection1",
+        "passage": "",
+        "summary": "Three inspected transcription model pages exposefeatures but no downloadable weights; commercialterms governStudio and separate infrastructure arrangements.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:35:52.008Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-realtime-model-parser.json",
+        "captureSha256": "f01b8c34bdad3a84a76cc9ea3fe7e0860629659488d764a783126105e340632f",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-realtime-model-parser.json",
+        "archive_sha256": "f01b8c34bdad3a84a76cc9ea3fe7e0860629659488d764a783126105e340632f"
+      },
+      {
+        "source_id": "dec5-voxtral3-terms",
+        "url": "https://legal.mistral.ai/terms/commercial-terms-of-service/",
+        "locator": "Features and weights; Terms scope andsection1",
+        "passage": "",
+        "summary": "Three inspected transcription model pages exposefeatures but no downloadable weights; commercialterms governStudio and separate infrastructure arrangements.",
+        "published_at": "2026-09-25",
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:41:54.046Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-commercial-terms-parser.json",
+        "captureSha256": "80276b9bf6101d5c44727091237e8dbb527f098b558ab126b48bbbad9495cc8e",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/voxtral-commercial-terms-parser.json",
+        "archive_sha256": "80276b9bf6101d5c44727091237e8dbb527f098b558ab126b48bbbad9495cc8e"
+      }
+    ],
+    "qualifiers": [
+      "No global claim that private deployment is unavailable.",
+      "No permissive model-weight release established."
+    ],
+    "limitations": [
+      "No global claim that private deployment is unavailable.",
+      "No permissive model-weight release established."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral",
+    "status": "candidate"
+  },
+  {
+    "claim_id": "dec5-voxtral3-metric-provenance",
+    "claim": "AssemblyAI distinguishesDER segmentation effects fromcpWER speaker-labelled transcript assessment and labels opening examples as constructed illustrations.",
+    "source_ids": [
+      "dec5-voxtral3-metrics"
+    ],
+    "support": [
+      {
+        "source_id": "dec5-voxtral3-metrics",
+        "url": "https://www.assemblyai.com/blog/der-vs-cpwer",
+        "locator": "Opening provenance note and metric examples",
+        "passage": "manually constructed for illustration",
+        "summary": "AssemblyAI distinguishesDER segmentation effects fromcpWER speaker-labelled transcript assessment and labels opening examples as constructed illustrations.",
+        "published_at": "2026-11-23",
+        "event_at": null,
+        "retrieved_at": "2026-12-05T05:42:31.027Z",
+        "capturePath": ".state/scan-20261205T052842Z-d2964f/research/official/lead-assemblyai.json",
+        "captureSha256": "48f68594ea19a651a6f37ac90cd6752ba4be0ba17c70c8d31b41428154109352",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/official/lead-assemblyai.json",
+        "archive_sha256": "48f68594ea19a651a6f37ac90cd6752ba4be0ba17c70c8d31b41428154109352"
+      }
+    ],
+    "qualifiers": [
+      "Later max_gap study uses production output.",
+      "Do not present constructed examples as independent model benchmarking.",
+      "Audio not auditioned."
+    ],
+    "limitations": [
+      "Later max_gap study uses production output.",
+      "Do not present constructed examples as independent model benchmarking.",
+      "Audio not auditioned."
+    ],
+    "contradicts": [],
+    "source_family": "AssemblyAI",
+    "status": "candidate"
+  }
+]

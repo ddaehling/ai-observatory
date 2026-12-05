@@ -1,0 +1,32 @@
+{
+  "reportId": "molmo3",
+  "reviewerId": "/root/dec5_astra_batch2_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:53:59.821022Z",
+  "reportHash": "7d1b47b5e5aa914a36dd3a8808c392234c4fa7530f2baf1272ee01e43836bb47",
+  "evidenceHash": "e702346c11c4164fa83385b4a25308937d3f865c250e8bf7e9f608ba5fbefc2e",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 7,
+    "novelty": 8,
+    "maturity": 5,
+    "openness": 6
+  },
+  "rationale": {
+    "usefulness": "Structured points, masks, depth, normals and original-image coordinates offer unusually direct outputs for editable educational and visual-review tools. The report explains decoding, invalid values, crop settings, coordinate conversion and human correction in useful detail. Native grounding is useful even though all proposed pilots remain unrun.",
+    "impact": "The combination of compact 4B/8B models and unified 2D/3D grounding can meaningfully expand spatial-understanding research and applications. Task-specific author results support substantial domain impact, while contamination-sensitive fine-tuning, oracle calibration and limited release verification preclude a broader field-changing conclusion.",
+    "novelty": "Extending an attention pointing head with native segmentation and multiple geometric output types, plus point-verified spatial data and masked 2D-to-3D supervision, demonstrates strong differentiation. The documented lineage to MolmoPoint and existing specialist methods keeps this below wholly unprecedented capability.",
+    "maturity": "The custom-code inference contract and tested dependency versions are concrete, but upstream integration is unfinished and the main README says Code coming soon. Training/data/vLLM completeness was not verified. The card reports mask precision, unusual-lens, long-video and input-mode limitations; these are material operating constraints.",
+    "openness": "Weights, accompanying custom inference code, structured output formats and detailed methods provide meaningful inspectability. The actual evidence is an Apache 2.0 label with research/education guidance and restricted third-party dataset qualifications, not a fully inspected downstream rights chain. Missing verified training artifacts and a separate vLLM README limit reproducibility."
+  },
+  "confidence": "high",
+  "concerns": [
+    "No blocking factual defect found. The report properly separates standard inference from fine-tuned RefCOCO variants, gives 84.8 versus 82.3 with decontamination, and identifies oracle thresholds as chosen on the evaluation set.",
+    "Release-completeness and license conclusions remain deliberately bounded: actual license text and third-party dataset terms were not audited, and a separate vLLM README was not inspected. Canonical and all five capture hashes verified.",
+    "Only selected technical-report passages support this review; same-model editorial agreement would not establish experimental replication."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "reportId": "amazon-ergo",
+  "reviewerId": "/root/dec5_astra_batch2_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:54:20Z",
+  "reportHash": "4ca866f7f72c9b5efb9c19c986ed1fda45a5df67fd9a5731a0fa92cb96cbf942",
+  "evidenceHash": "bd51e837c759d4ae99579a30c48f9c2b826eff9eff3cb3331b00e0e6510aaa90",
+  "rubricVersion": "1.0",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "verdict": "approve",
+  "confidence": "medium",
+  "scores": {
+    "usefulness": 6,
+    "impact": 6,
+    "novelty": 5,
+    "maturity": 5,
+    "openness": 5
+  },
+  "rationale": {
+    "usefulness": "Text-only coding and long agent-task support make Ergo useful for reviewed repository repairs and adult programming exercises. Documented hosted access lowers the initial deployment burden, but always-on reasoning, limited visual applicability and a 626 GB minimum listed checkpoint narrow its practical reach for creative builders.",
+    "impact": "Releasing a 1.1T/55B-active coding model in three precisions with hosted access expands deployment choice meaningfully. Vendor results and the acknowledged first-attempt gap support a domain-significant addition rather than evidence of a field-wide breakthrough.",
+    "novelty": "The combination of large downloadable coding weights, long context and high reported hosted speed differentiates the offering. The available evidence does not establish a novel architecture or universal coding lead; Kimi is higher on two cited public coding benchmarks and the strongest distinctive results are internal.",
+    "maturity": "The authored card specifies checkpoints, compatible serving routes, output limits, hosted pricing and operational limitations, making a pilot plausible. No serving recipe, bill, speed claim, benchmark or safety behavior was reproduced; Turbo is preview-only and the fuller safety report is forthcoming.",
+    "openness": "Weights may be used, modified and redistributed with documented outside-AWS portability, but the inspected custom license carries AUP conditions, training-data reconstruction restrictions and a separate agreement for qualifying MaaS businesses above aggregate affiliate revenue of US$20M. Complete code/data/training reproducibility is not established, so this is meaningful access with material constraints."
+  },
+  "concerns": [
+    "No blocking factual defect found. Canonical packet hashes and all evidence-linked archive hashes matched recomputation.",
+    "The actual license and FAQ support the report’s precise MaaS revenue scope, product-feature exceptions, age statement and separate Bedrock terms; these must remain attached to any shortened version.",
+    "Public benchmark names do not make Amazon-run cells independent, and vendor price/speed claims are not verified bills or observed throughput. The report preserves both distinctions.",
+    "Reviewer agreement is not experimental validation."
+  ]
+}

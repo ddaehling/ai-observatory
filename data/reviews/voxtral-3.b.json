@@ -1,31 +1,32 @@
 {
   "reportId": "voxtral-3",
-  "reviewerId": "/root/edition_20261020_astra_b",
+  "reviewerId": "/root/dec5_astra_final_b",
   "model": "gpt-6-astra",
   "effort": "high",
-  "reviewedAt": "2026-10-20T16:29:53Z",
-  "reportHash": "9156a06770243e13cfa9e92ba968ddce24b016730bf2cfa7c5821ab78708dac8",
-  "evidenceHash": "f26ee7d2bf6068d4843d98e8f0bf45a99a2d66e2a158be73b7bbe0e2fcc28a26",
+  "reviewedAt": "2026-12-05T06:04:25.090974Z",
+  "reportHash": "460f2ee082e3eaf48f00f4af095bf97ca52e3d670d2bbc826651ffac1e0a28ca",
+  "evidenceHash": "8dff8f38238b929f721da4c52644330dca9659b1b50a2c0972091a654ab8ac1e",
   "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
   "rubricVersion": "1.0",
   "verdict": "approve",
   "scores": {
-    "usefulness": 8,
+    "usefulness": 7,
     "impact": 6,
     "novelty": 5,
     "maturity": 5,
     "openness": 3
   },
   "rationale": {
-    "usefulness": "The documented SDK connects transcription, reasoning, tools and speech, with browser session credentials, interruption handling and version pinning. This supports several concrete teaching, website and media pilots. The report makes those proposals actionable without presenting them as executed demonstrations.",
-    "impact": "Coordinating speech components and application lifecycle can meaningfully reduce integration work for voice products. This is a substantial domain release, but vendor comparisons and preview documentation do not establish a field-wide performance advance.",
-    "novelty": "The coordinated stack and broad documented multilingual coverage are useful differentiation. Cascaded voice agents, transcription and TTS are established approaches; the supplied evidence does not justify an exceptional novelty rating.",
-    "maturity": "Detailed guides describe sessions, tool execution and latency tradeoffs, but both inspected model pages say Public Preview. Conflicting TTS pricing and language counts, enterprise-only launch telephony and lack of an executed pilot materially limit readiness confidence.",
-    "openness": "Documented APIs and a private-deployment option provide integration choices. Public weights, a permissive model license and a reproducible training release were not verified; private deployment is routed through sales rather than demonstrated self-service portability."
+    "usefulness": "The report connects component prices and model identifiers to practical transcription, captioning and read-only voice pilots. The decisive turn-detection capture explicitly supports appending late deltas after turn.end, eager-end cancellation and incompatibility with diarization. Professional preview eligibility and training-data provisions materially narrow who can use those workflows.",
+    "impact": "Broader multilingual transcription, context biasing and semantic endpointing constitute a meaningful advance in a substantial application domain. The December technical article makes evaluation more inspectable, but no field-wide change or independently replicated gains are established; the report is appropriately an update to October, not a new launch.",
+    "novelty": "The coordinated transcription/turn-handling features and disclosed evaluation details are meaningfully differentiated for voice builders. Cascaded ASR, reasoning and TTS, contextual hints and speaker-labelled metrics are established approaches, so the evidence supports moderate rather than exceptional novelty.",
+    "maturity": "Current model pages, pricing and event-state documentation support a bounded professional pilot. All three transcription endpoints are Public Preview, no execution or listening test was performed, and the Mini article price differs from the current model page. The older TTS and telephony observations are explicitly dated and unresolved.",
+    "openness": "The public normalizer exposes a useful part of scoring, including CER/WER language choices, but its captured repository root has no LICENSE. The inspected transcription pages offer no weights, and commercial preview terms constrain access and data handling. Public technical prose does not make the models permissively reusable."
   },
   "confidence": "high",
   "concerns": [
-    "Nonblocking: TTS price and language-coverage conflicts remain unresolved in the primary sources; the report explicitly preserves them.",
-    "Nonblocking: No independent audio, latency or classroom evaluation supports the vendor performance claims."
+    "Non-blocking: commercial terms section 4.3 explicitly allows preview training use and disapplies ordinary opt-out/ZDR preferences; endpoint/account/agreement applicability must be checked as the report states.",
+    "Non-blocking: October TTS price and language conflicts remain historical; the December article/model-page Mini price conflict also remains visible.",
+    "Non-blocking: vendor benchmark normalization and reference-derived context hints do not establish outcomes on instructor recordings or noisy live interactions."
   ]
 }

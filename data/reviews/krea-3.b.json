@@ -1,11 +1,11 @@
 {
   "reportId": "krea-3",
-  "reviewerId": "/root/edition_20261024_astra_b",
+  "reviewerId": "/root/dec5_astra_final_b",
   "model": "gpt-6-astra",
   "effort": "high",
-  "reviewedAt": "2026-10-24T18:12:40.947800Z",
+  "reviewedAt": "2026-12-05T06:04:25.091607Z",
   "reportHash": "e9f59fadd1cefbb3d25128a9f0ecfee6430218e116a30bae5892ec8bab19205a",
-  "evidenceHash": "954ff72830962a392e35d7fe94f49002adebb5fe6cae6ef471912b0e9c2fc32b",
+  "evidenceHash": "41cadd57b2076b0a514205702b1e5169e028efe0287af9e12bb66f2b11f0e926",
   "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
   "rubricVersion": "1.0",
   "verdict": "approve",
@@ -13,19 +13,20 @@
     "usefulness": 7,
     "impact": 5,
     "novelty": 5,
-    "maturity": 6,
-    "openness": 2
+    "maturity": 5,
+    "openness": 3
   },
   "rationale": {
-    "usefulness": "Preservation briefs, explicit reference roles and acceptance checks create useful controlled workflows for teaching illustrations, app assets and storyboards. Hosted access and a practical pilot design make it relevant, but no generated result or exact Krea 3 API schema was tested.",
-    "impact": "Reference-driven editing with native 2K output is a meaningful creative-domain improvement if preservation and speed hold. Selected examples, an illustrative comparison and unvalidated competitor pricing do not demonstrate broader field-level impact.",
-    "novelty": "Multi-reference preservation and rapid targeted edits are useful differentiators within an existing image-editing category. The evidence does not establish a fundamentally new method or independently superior output, and the six-versus-eight reference discrepancy limits precise differentiation.",
-    "maturity": "A hosted release, plan listing, prompting guidance and terms support a bounded asset-preparation trial. Conflicting reference limits, no generation test and an API overview showing Krea 2 constrain confidence in production integration and consistency.",
-    "openness": "The inspected route is a proprietary hosted model with plan-dependent commercial rights and submission conditions. There are no verified downloadable weights, self-hosting rights or reproducible model internals; access to the service is not model openness."
+    "usefulness": "Reference-led image editing at native 2K is relevant to lesson illustrations, app asset sets and storyboards. The report gives concrete preservation briefs and acceptance checks, keeps exact labels editable and treats outputs as still-image proposals. Its API boundary is accurate: the inspected overview example uses Krea 2 rather than a verified Krea 3 schema.",
+    "impact": "Targeted preservation and faster visual iteration can matter materially within creative production. Available support consists of selected vendor examples and service-specific timing claims, with no independent quality or workflow measurement. That supports a moderate domain-level contribution, not broad transformative significance.",
+    "novelty": "Multiple references, native 2K editing and a preservation-oriented workflow form a meaningful capability combination. General reference editing and character preservation are not established as new categories, and the report correctly declines to treat marketing rankings or animated fields as demonstrated differentiation.",
+    "maturity": "The launch and product pages describe hosted availability, variants and concrete workflows, while plan and rights material supports a bounded trial. The six-versus-eight reference discrepancy is unresolved; exact endpoint behavior, quotas, timing and preservation quality were not tested. Those gaps prevent a stronger readiness score.",
+    "openness": "The inspected routes are hosted, with plan-dependent rights and broad submission licenses; no downloadable checkpoint or permissive self-hosting permission was verified. Multiple provider routes and a public API overview offer some access flexibility but do not establish model inspectability or reproducible local use."
   },
   "confidence": "high",
   "concerns": [
-    "Six versus eight reference inputs is unresolved, and the comparison is explicitly pregenerated/illustrative. These limitations are appropriately prominent.",
-    "Commercial rights and submission visibility depend on plan/provider; no blanket Free-plan commercial entitlement is asserted."
+    "Non-blocking: the October 15 launch says six references and the October 24 product capture says eight; the report retains the discrepancy and recommends checking the selected route.",
+    "Non-blocking: the product comparison explicitly uses illustrative Krea playback and a draft competitor price; the report correctly avoids accepting its superiority claims.",
+    "Non-blocking: this remains an October 24 baseline assessment. Shared December pricing/terms claims enter the evidence hash through canonical source IDs, but do not establish a newly tested or refreshed Krea 3 endpoint."
   ]
 }

@@ -1,0 +1,155 @@
+{
+  "id": "flux-3-1-image",
+  "title": "FLUX 3.1 Image: choose the edit boundary before chasing speed",
+  "entity": "Black Forest Labs / FLUX 3.1 Image",
+  "category": "Models",
+  "tags": [
+    "image editing",
+    "masks",
+    "API",
+    "creative workflow",
+    "education"
+  ],
+  "summary": "FLUX 3.1 Image offers a documented hosted route to controlled image generation and editing. Masks, layout boxes and explicit output sizing make a useful pilot possible, while vendor speed claims, temporary pricing and service terms need careful separation.",
+  "changeType": "new",
+  "publishedAt": "2026-12-03",
+  "discoveredAt": "2026-12-05T05:41:14.195Z",
+  "updatedAt": "2026-12-05T05:50:22.975150Z",
+  "officialUrl": "https://bfl.ai/blog/flux-3-1",
+  "sections": [
+    {
+      "id": "release",
+      "title": "A new version with a practical control surface",
+      "html": "<p>Black Forest Labs announced <a href=\"https://bfl.ai/blog/flux-3-1\">FLUX 3.1 Image</a> on December 3, 2026, with access through Image Studio and the BFL API. The release combines image generation and editing with two operating modes. Its most useful proposition for a small creative team is a workflow in which the requested change, the protected parts of an image and the expected output dimensions can all be stated before generation.</p><p>This is a separate entity from FLUX 3 Image Klein, already covered by the observatory. Klein's downloadable weights, hardware requirements and conditional license do not establish the deployment options for this model. Nor does a new version make every advertised control an industry first. The evidence supports a specific product release and a documented integration route. It does not establish a universal quality lead.</p><p>We inspected the announcement and current official documentation, pricing and service terms on December 5. We did not generate images, time requests or compare accepted outputs. The workflows below are proposed experiments. Their purpose is to turn a broad creative promise into a decision with an inspectable result: did the requested detail change, did protected content survive, and was the total work worth its cost?</p>"
+    },
+    {
+      "id": "boundaries",
+      "title": "Choose what is allowed to change",
+      "html": "<p>The <a href=\"https://docs.bfl.ai/flux_3_1/flux31_image_edit\">editing guide</a> makes an important distinction between painted masks and bounding boxes. With a mask, black areas are composited from the original image, white areas may change, and gray areas blend the original and edited pixels. Boxes guide position and composition without that hard pixel lock. Those are different kinds of control, even if a promotional example makes both look precise.</p><p>Imagine an approved photograph of a desk lamp whose shade needs a new color. If the task is confined to the shade, a mask can express that boundary directly. But replacing the lamp with a wider object also changes the space occupied by its silhouette, reflections and shadow. A tight mask may cut off those changes. The guide recommends allowing room around replacements and warns that broad gray transitions can leave ghosted edges. A box or instruction edit can be a better fit when the surrounding light must adapt.</p><p>For a pilot, retain the original, the mask and the result as separate files. Request matched dimensions and compare the protected area at the same scale. A pixel-difference inspection can test the documented compositing behavior, while a human checks the boundary and physical plausibility. Neither check substitutes for the other: unchanged background pixels can coexist with an implausible new object. Exact logos and contractual product claims should remain separately editable assets.</p>"
+    },
+    {
+      "id": "layout",
+      "title": "Give layout instructions a coordinate system",
+      "html": "<p>The <a href=\"https://docs.bfl.ai/flux_3_1/flux31_image_bounding_boxes\">bounding-box documentation</a> accepts one to 32 entries with normalized coordinates ordered as vertical minimum, horizontal minimum, vertical maximum and horizontal maximum. For edits, source and target boxes describe keeping, moving, replacing or removing objects. The page also supplies a browser-based Box Studio for preparing request payloads. We inspected its documentation, without running a generated request.</p><p>This is useful when a composition must leave room for another element. A website illustration might place a product on the right while reserving the left for an HTML headline. Store the intended aspect ratio with the boxes: their coordinates scale with the output frame. A layout authored for a tall poster should not be assumed to survive a wide crop. Keep the actual website text outside the bitmap so it can reflow, translate and remain accessible.</p><p>A small acceptance set should include a crowded layout, an object near the edge and a replacement larger than its source. Check whether each object lands in the intended region and whether the rest of the scene remains usable. The guide explicitly says boxes are placement guidance, not pixel locks. Treat a successful example as one accepted composition, rather than proof that later edits will preserve every neighboring detail. If the task requires that stronger boundary, return to a mask.</p>"
+    },
+    {
+      "id": "inputs",
+      "title": "Fix the input roles and output geometry",
+      "html": "<p>The <a href=\"https://docs.bfl.ai/flux_3_1/flux31_image_overview\">model overview</a> documents up to ten reference images, each at most 20 MB. It permits exact dimensions within a 0.25–16.82 megapixel area, a minimum side of 177 pixels and an aspect ratio no wider than 8:1. The square-equivalent 4k setting and the 3840×2160 UHD frame preset are different. Record the actual delivered dimensions rather than using “4K” as a complete specification.</p><p>Give each reference a named job: one supplies the main scene, another the product, another a material or palette. That is an editorial recommendation for making mistakes easier to identify. If the product changes shape, the review can focus on identity; if the palette changes, it can focus on style. A folder of ten unexplained references makes those judgments harder. Start with the smallest set that expresses the brief, then add a reference only when it resolves a concrete ambiguity.</p><p>Optional web grounding defaults off. The force setting attempts a lookup but can continue when lookup fails. It therefore cannot certify the accuracy of an educational image. A teacher illustrating a named building or species should retain an authoritative source independently and compare identifiable features. A plausible picture is still an illustration, not documentary evidence. The same distinction matters for product artwork: a recognizable category is not necessarily the exact item being sold.</p>"
+    },
+    {
+      "id": "integration",
+      "title": "Make waiting and saving part of the application",
+      "html": "<p>The documented request goes to <code>POST /v1/flux-3.1-image</code>. Without a webhook, submission returns an identifier and polling URL; with a webhook, it returns processing and delivers the result there instead. A ready image has a signed retrieval URL that expires after one hour. These details belong in the application's design before a public generation button is offered.</p><p>A practical internal tool could store the original brief, references, selected mode and job identifier, then show separate waiting, review and export states. A successful submission is not the final image. Preserve the job record when the browser closes, and download an accepted result into the application's own permitted storage promptly. If the job is moderated or fails, explain the state and keep the original input available. Avoid leaving the user with a spinner that hides whether work is still running.</p><p>The API defaults to quality mode; fast is intended for volume and latency-sensitive work. Set that choice explicitly in a pilot so a later comparison uses the same configuration. Test the surrounding integration with a small acceptance set, including a rejected input and a delayed result. This report has not executed those tests. It establishes enough of the documented contract to plan them, while leaving quotas, actual response times and production retry behavior to verification in the chosen account.</p>"
+    },
+    {
+      "id": "cost",
+      "title": "Separate a launch price from the cost of approved work",
+      "html": "<p>The <a href=\"https://bfl.ai/pricing\">price page</a> observed on December 5 lists standard 1K rates of $0.015 per fast image and $0.030 per quality image. A promotion halves them to $0.0075 and $0.015 until December 17. At 4K, standard rates are $0.11 and $0.28, temporarily $0.055 and $0.14. These are US-dollar prices per image, with prompts and references included. Intermediate sizes are billed to the nearest listed tier.</p><p>Keep both the standard and promotional rates in a planning sheet. A workflow adopted during the promotion should remain useful afterward. Count rejected outputs and manual repair time alongside generation charges. For example, a product-image pilot can record the requested change, chosen mode, output size, number of attempts, reason for rejection and minutes of retouching. The useful denominator is an approved asset, not a request that merely returned an image.</p><p>BFL's three-second headline and quality comparisons remain vendor claims in this assessment. The announcement's chart descriptions distinguish generation from editing and fast from quality; its 4K descriptions include times up to 20.5 seconds. We did not inspect the original chart assets or independently verify rankings. Measure the actual wait through the chosen service, including queueing and retries, before designing an interaction that depends on a particular response time.</p>"
+    },
+    {
+      "id": "teaching",
+      "title": "Use controlled variants to teach an observable difference",
+      "html": "<p>For an educational pilot, begin with a teacher-owned illustration of a room and a learning objective such as recognizing how a surface changes under different lighting. Keep the arrangement of objects fixed and request a small sequence of variants. The inspectable output is a paired set containing the original, the requested change and the result. The teacher checks whether shadows and reflections support the explanation before students see it.</p><p>Students can then compare an instruction edit, a box-guided edit and a masked edit of the same region. Ask them to identify which changes were allowed, which were accidental and which boundaries made the scene less plausible. This teaches the relationship between a brief and an acceptance test without assuming the model understands the underlying science. Keep an answer key independent of the generated picture, and use editable text for exact labels, quantities and assessment questions.</p><p>A failed example can be useful when it is clearly labeled. If a lamp's color changes but its reflection does not, learners have a concrete inconsistency to discuss. Do not repair every defect invisibly and then present the output as evidence of model reliability. Record the defect and the correction. That makes the exercise reproducible and helps decide whether the tool belongs in lesson preparation, student experimentation or neither.</p>"
+    },
+    {
+      "id": "video",
+      "title": "Carry approved stills into a video workflow",
+      "html": "<p>For video planning, use a shot list and a small set of approved character or product references to create storyboard stills in the intended frame dimensions. Compare the sequence together: clothing, proportions and product markings may drift even when each image looks plausible alone. The deliverable is a reviewed storyboard or set of background plates. FLUX 3.1 Image's still-image controls do not establish temporal consistency or a video-generation capability.</p><p>Keep narration, captions and timing in the editor. A storyboard image should help answer a production question, such as whether a close-up communicates the point better than a wide shot. If another system animates the still, inspect that motion separately. Save the original references and accepted stills outside the generator so a later revision does not depend on reconstructing an earlier prompt from memory. Expand the workflow only after the first short sequence passes its continuity checks.</p>"
+    },
+    {
+      "id": "access",
+      "title": "Choose the service agreement as deliberately as the model",
+      "html": "<p>BFL's <a href=\"https://bfl.ai/commercial-weights\">commercial-weights page</a> describes licensed customization and evaluation through a private repository. It does not establish a freely downloadable FLUX 3.1 checkpoint, a public hardware minimum or the terms of a specific 3.1 contract. The model list there names FLUX 3 Image. Treat a self-hosting inquiry as a separate procurement and deployment decision.</p><p>The <a href=\"https://bfl.ai/legal/eu-api-service-terms\">EU API terms</a> restrict access to integrations within the developer's application and prohibit offering a general API endpoint for third parties to build on. They also expressly allow BFL to use inputs and outputs to train and improve models. The <a href=\"https://bfl.ai/legal/flux-api-service-terms\">non-EU version</a> has parallel provisions and directs EU users to the separate terms. Incorporated Developer Terms and project-specific agreements were not reviewed here.</p><p>A sensible starting point is therefore a reversible asset-preparation pilot using material the team is entitled to submit. Judge it on protected details, accepted-output cost and integration reliability. The documentation is concrete enough to make that experiment worthwhile; it does not remove the need to inspect outputs, establish the applicable agreement or keep editable source assets under the team's control.</p>"
+    }
+  ],
+  "useCases": [
+    "Teacher-reviewed controlled visual variants and mask-versus-box exercises",
+    "App and website asset preparation with explicit geometry and a review queue",
+    "Storyboard stills and background-plate planning with continuity checks"
+  ],
+  "limitations": [
+    "Documentary research only; no model generation, latency measurement or independent quality comparison.",
+    "Original benchmark chart assets and independent ranking source were not inspected.",
+    "No open FLUX 3.1 checkpoint, hardware minimum or specific commercial-weight agreement verified.",
+    "Pricing includes a temporary promotion ending December 17; accepted-output cost is unknown.",
+    "Full incorporated Developer Terms and provider-specific contracts were outside the eight-page evidence bound."
+  ],
+  "sources": [
+    {
+      "id": "dec5-flux31-announcement",
+      "title": "Introducing FLUX 3.1 Image",
+      "url": "https://bfl.ai/blog/flux-3-1",
+      "accessedAt": "2026-12-05T05:41:14.195Z",
+      "publishedAt": "2026-12-03",
+      "locator": "Title/date L10–20; Availability L431–435; Availability L431–435; Frontier quality; Modes; chart descriptions L28–44",
+      "supports": "FLUX 3.1 Image was announced December 3 and the announcement says it is available in Image Studio and the BFL API. BFL advertises approximately three-second generation and superior Elo placement, but its own chart descriptions vary by task/mode/resolution, including 4K times up to 20.5 seconds."
+    },
+    {
+      "id": "dec5-flux31-overview",
+      "title": "FLUX 3.1 Image documentation",
+      "url": "https://docs.bfl.ai/flux_3_1/flux31_image_overview",
+      "accessedAt": "2026-12-05T05:39:45.504Z",
+      "publishedAt": null,
+      "locator": "Quality and speed L257–265; Sizing L249–256; Limits and responses L303–310; Web grounding L276–284; Quickstart; Limits and responses L142–149 and L310–318",
+      "supports": "The release offers fast and quality modes. BFL attributes the latter to typography, detail and multi-reference consistency; the API defaults to quality. Docs allow ten references of up to 20 MB each; output area is 0.25–16.82 MP with minimum side 177 px and aspect ratio within 8:1. Exact dimensions override aspect_ratio/resolution. Web grounding defaults off; auto lets the model decide, while force attempts lookup and can continue if lookup fails. The documented POST /v1/flux-3.1-image endpoint returns a polling URL unless using a webhook; a webhook submission instead returns processing. Ready results expose a signed image URL that expires after one hour."
+    },
+    {
+      "id": "dec5-flux31-edit",
+      "title": "Edit and control with FLUX 3.1 Image",
+      "url": "https://docs.bfl.ai/flux_3_1/flux31_image_edit",
+      "accessedAt": "2026-12-05T05:40:15.246Z",
+      "publishedAt": null,
+      "locator": "Choosing an edit control; Painted masks L99–108",
+      "supports": "The edit guide distinguishes a mask's composited pixel lock from boxes' softer spatial guidance. Black pixels copy the original, white permits edits and gray alpha-blends; broad gray borders can ghost replacements."
+    },
+    {
+      "id": "dec5-flux31-boxes",
+      "title": "Bounding boxes with FLUX 3.1 Image",
+      "url": "https://docs.bfl.ai/flux_3_1/flux31_image_bounding_boxes",
+      "accessedAt": "2026-12-05T05:41:58.626Z",
+      "publishedAt": null,
+      "locator": "Bounding boxes; Edit box by box; Tips and helpers (Chrome repair)",
+      "supports": "Boxes use one to 32 entries with normalized y-first coordinates; image edits use source/target boxes to keep, move, replace or remove content. Sending src_bbox with from=target is documented as HTTP 422."
+    },
+    {
+      "id": "creative-flux3-pricing",
+      "title": "BFL pricing observed December 5",
+      "url": "https://bfl.ai/pricing",
+      "accessedAt": "2026-12-05T05:40:13.264Z",
+      "publishedAt": null,
+      "locator": "FLUX 3.1 price table L23–114; FAQ L480–488",
+      "supports": "On December 5 BFL lists standard 1K prices of $0.015 fast and $0.030 quality, temporarily reduced to $0.0075/$0.015 until December 17. At 4K the standard rates are $0.11/$0.28, reduced to $0.055/$0.14."
+    },
+    {
+      "id": "dec5-flux31-api-terms",
+      "title": "BFL API Service Terms (outside EU)",
+      "url": "https://bfl.ai/legal/flux-api-service-terms",
+      "accessedAt": "2026-12-05T05:40:33.906Z",
+      "publishedAt": "2026-08-04",
+      "locator": "Applicability L11; Licenses L19–24; Self-Hosting L45–47",
+      "supports": "The non-EU API terms contain parallel integration, data-use and no self-hosting grant provisions; the page explicitly redirects EU users to separate terms."
+    },
+    {
+      "id": "dec5-flux31-commercial",
+      "title": "BFL commercial weights and customization",
+      "url": "https://bfl.ai/commercial-weights",
+      "accessedAt": "2026-12-05T05:40:41.273Z",
+      "publishedAt": null,
+      "locator": "Access to all models; Weights and Tooling; Evaluation L100–182",
+      "supports": "BFL separately markets licensed commercial weights, custom training and private evaluation; that is not evidence of a freely downloadable FLUX 3.1 checkpoint or permissive open license."
+    },
+    {
+      "id": "dec5-flux31-api-terms-eu",
+      "title": "BFL EU API Service Terms",
+      "url": "https://bfl.ai/legal/eu-api-service-terms",
+      "accessedAt": "2026-12-05T05:41:23.390Z",
+      "publishedAt": "2026-08-26",
+      "locator": "Applicability L10–11; Licenses L17–22",
+      "supports": "The EU API terms limit access to the developer's application, disallow generic third-party API relay access, and grant BFL broad input/output rights that expressly include model training."
+    }
+  ],
+  "images": [],
+  "judgment": "A useful candidate for a controlled image-editing pilot: the documentation makes boundaries, geometry and asynchronous delivery inspectable. Vendor speed and quality claims remain untested, and hosted rights should not be inherited from the separate Klein model.",
+  "researchNote": "Official launch and current documentation inspected on December 5, 2026 through owned Chrome tabs and public parsers. Complete relevant text captures and hashes retained privately; one parser failure repaired in Chrome. Practical workflows are original proposals and were not executed. No account creation, upload, inference or purchase. Existing Klein report preserved."
+}

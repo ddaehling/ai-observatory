@@ -1,0 +1,127 @@
+{
+  "id": "molmo3",
+  "title": "Molmo3 turns spatial answers into inspectable points and masks",
+  "entity": "Molmo3",
+  "category": "Open source",
+  "tags": [
+    "visual grounding",
+    "spatial understanding",
+    "segmentation",
+    "open weights",
+    "video analysis",
+    "education"
+  ],
+  "summary": "Ai2’s December 3 release brings native grounding and 3D perception to 4B and 8B vision-language models. Editable outputs offer useful research workflows, while incomplete release evidence, data-use qualifications and contamination-sensitive evaluations limit broader claims.",
+  "changeType": "new",
+  "publishedAt": "2026-12-03",
+  "discoveredAt": "2026-12-05T05:34:14.333Z",
+  "updatedAt": "2026-12-05T05:48:21.866023+00:00",
+  "officialUrl": "https://allenai.org/blog/molmo3",
+  "sections": [
+    {
+      "id": "release",
+      "title": "Grounding that a person can inspect",
+      "html": "<p>Ai2 announced Molmo3 on December 3, 2026, with 4B and 8B variants for visual grounding and spatial understanding. This report was researched on December 5. The <a href=\"https://allenai.org/blog/molmo3\">release</a> combines image and video question answering with outputs that identify where an answer applies: points, segmentation masks, depth estimates, surface normals and 3D boxes. It also supports correspondence across camera views and instructions tied to image locations.</p>\n<p>That combination is useful for an educational geometry demo or an image-review application because the model's answer can be placed over the source image and challenged. A description such as “the handle on the left” becomes more inspectable when it includes a point or mask. The overlay still needs checking: a precise-looking graphic can locate the wrong object, and an estimated distance is not a measurement made by a calibrated instrument.</p>\n<p>Molmo3 is an understanding and grounding model. It is not a video generator or a directly executable robot policy. The inspected evidence supports experiments with perception and editable annotations; reliable physical control requires other systems and separate validation. All workflows below are proposals. No checkpoint, inference example, segmentation output or benchmark was run for this report.</p>"
+    },
+    {
+      "id": "representation",
+      "title": "Preserve the grounding output, not just the prose",
+      "html": "<p>The <a href=\"https://huggingface.co/allenai/Molmo3-8B#grounding-output\">authored model card</a> explains that dedicated pointing and segmentation heads produce outputs alongside generated tokens. The processor combines them with preprocessing metadata into a structured document. This matters for integration: decoding only the language tokens can discard the very locations and masks that distinguish the model.</p>\n<p>Coordinates refer to original image or video-frame pixels, with normalized companions. Segmentation uses COCO run-length encoded masks. Depth is expressed in metres; a negative depth indicates an unmeasurable value, while an invalid surface normal can be null. Preserve those distinctions in a renderer. An absent value must not become a zero-distance object or a fabricated direction just because a chart expects a number.</p>\n<p>The underlying method selects image locations through an attention-based pointing head rather than spelling coordinates as text. Native segmentation shares components with that head and refines mask boundaries. The announcement also describes learning from 2D examples with placeholder 3D values excluded from the loss. This explains how the training can mix broad object grounding with narrower geometric supervision; it does not mean every training image has a measured 3D scene.</p>\n<p>A sensible application boundary is therefore an adapter that validates the structured result, retains image dimensions and identifiers, decodes masks, and renders editable overlays. Test the adapter with missing values, multiple images and resized displays before evaluating model quality. Otherwise a coordinate-conversion bug can look like poor spatial reasoning, or a plausible overlay can conceal a parsing error.</p>"
+    },
+    {
+      "id": "availability",
+      "title": "Weights are available; the whole training stack is not verified",
+      "html": "<p>The inspected <a href=\"https://huggingface.co/collections/allenai/molmo3\">Hugging Face collection</a> lists the two model checkpoints. The model card documents inference through <code>trust_remote_code=True</code> and says model, processor and configuration code accompany the weights. It reports testing Transformers 5.5.3 with PyTorch 2.11, while upstream Transformers integration remains in progress. This is a concrete documented inference route, not a local execution result.</p>\n<p>Release completeness needs qualification. The announcement says training data, training code and a vLLM implementation are being released. The captured <a href=\"https://github.com/allenai/molmo3/blob/main/README.md\">main GitHub README</a> still says “Code coming soon.” The card describes new datasets it will release, and the inspected collection showed only weights. A separate vLLM README was not inspected. Training reproduction and plugin installation readiness therefore remain unverified; generic hosting-page launch snippets are not evidence that the custom grounding heads work in a stock server.</p>\n<p>The card labels the model Apache 2.0. It also states an intended research and educational use, references Ai2's Responsible Use Guidelines, and warns that third-party training datasets have academic and non-commercial research restrictions. These are distinct statements: a weight-license label does not settle every source-data or downstream-use question. This report does not claim blanket commercial clearance or reinterpret the prose as a newly verified Apache licence condition.</p>\n<p>For a reproducible pilot, record the exact checkpoint revision, processor code and dependencies used. Inspect the repository-supplied code before executing the custom-code loading path, and retain the original outputs as well as screenshots. If the intended deployment depends on retraining or the vLLM plugin, make obtaining and testing those artifacts a separate prerequisite.</p>"
+    },
+    {
+      "id": "resources",
+      "title": "Disk size and GPU memory answer different questions",
+      "html": "<p>The model card recommends at least 16 GB of GPU memory for Molmo3-4B and 24 GB for Molmo3-8B, with more for long videos or many images. Its approximately 20 GB and 35 GB figures describe FP32 checkpoint disk storage. In particular, a 35 GB download is not a measured runtime RAM or VRAM requirement.</p>\n<p>Ai2 reports 1.5–4.5-second image requests and 0.35–0.55-second first-token latency using its vLLM implementation on one H100 with 32 concurrent requests. Those conditions matter: they do not establish laptop performance, single-request latency or availability of the serving implementation in the inspected repository. No hardware minimum, throughput or monetary inference cost was measured here.</p>\n<p>Size a pilot around the actual input mix. Record image dimensions, crop count, frames, output length, concurrency, peak memory and complete-response time. The card's processor defaults to eight image crops, while many official evaluations use 24, so an undocumented default comparison may not reproduce the evaluation setup. Begin with a small fixed workload and compare 4B and 8B on accepted results per unit of compute. Open weights remove neither hosting work nor the cost of checking bad annotations.</p>"
+    },
+    {
+      "id": "evaluation",
+      "title": "Benchmarks need task, training and calibration labels",
+      "html": "<p>Ai2 reports Molmo3-4B at 83.6 on Depth-Eval versus Gemini 4 Argon's 62.0, measured as the share of depth estimates within a factor of 1.25 of the reference, averaged across 17 datasets. For indoor surface normals on NYUv2, it reports Molmo3-8B at 67.8% within 11.25 degrees versus 55.9%. These are author-reported, task-specific results; they do not establish general intelligence or reliable geometry on every camera image.</p>\n<p>The announcement also gives a useful counterexample to a universal superiority claim: on SACo/Gold segmentation, SAM 3 reaches 92.2 mIoU versus 84.0 for Molmo3-8B. Different query types, mask quality and refusal behaviour affect comparisons. Several evaluated benchmarks were created by the model authors, and this research did not independently reproduce them.</p>\n<p><a href=\"https://allenai.org/papers/molmo3\">Appendix D.8 of the technical report</a> exposes an especially important qualification. Fine-tuned Molmo3-4B scores 84.8 average cIoU across eight RefCOCO-family splits without decontamination, versus 82.3 after removing overlapping training images. The authors describe overlap among the datasets' custom COCO splits and cannot fully confirm some competitors' training conditions. These results belong to fine-tuned variants, not an ordinary prompt to the standard released checkpoints.</p>\n<p>The same appendix separately labels oracle-calibrated results: a presence threshold is chosen on the evaluation set. That improves some presence/absence scores while increasing refusals on positive examples. Treat those rows as calibration analysis, not an out-of-box operating point. For a local study, choose the threshold using a separate validation set, freeze it, and then score unseen examples. Include objects that are absent as well as present; always returning a mask can otherwise look deceptively useful.</p>"
+    },
+    {
+      "id": "education",
+      "title": "An image-geometry lab with a verifiable answer key",
+      "html": "<p>A classroom research exercise can start with a small rights-cleared set of tabletop photographs and a teacher-prepared reference. Photograph the same objects from several viewpoints, retaining camera details and known distances where possible. Let learners mark a point, ask for depth or surface orientation, and compare the resulting overlay with the reference. The deliverable is an annotated image, numerical prediction, reference value and a short explanation of the discrepancy.</p>\n<p>The application must preserve the identity of each selected point and the coordinate convention of every output. A teacher should review the reference and explain its own measurement uncertainty. For surface normals, compare directions in the same camera coordinate system; do not score a world-coordinate annotation against an unconverted camera-coordinate prediction. For depth, define the reference quantity before deciding whether a prediction is close enough.</p>\n<p>Use a fixed acceptance set containing a clear object, an occluded point, a blank region, a reflective surface and a changed viewpoint. Ask learners to predict which case will fail before looking at the result. Assess whether the model identifies the intended location, handles an unmeasurable case appropriately and stays within the teacher's stated error tolerance. Keep failed examples in the exercise instead of selecting only convincing overlays.</p>\n<p>The model card warns that indoor scenes often work better and unusual lenses can reduce 3D accuracy. That makes a controlled comparison educationally useful: change one factor, such as lens distortion or occlusion, and inspect what happens. The intended learning outcome is understanding the limits of inference from images. A wrong prediction can still make a good lesson when the source image, answer key and failure explanation remain visible.</p>"
+    },
+    {
+      "id": "application",
+      "title": "An app or website for editable visual evidence",
+      "html": "<p>For an application prototype, use a small research collection of object images with human masks and natural-language descriptions. A user asks to locate an object; a backend invokes Molmo3; the interface displays its point or mask alongside the source and lets the reviewer accept, edit or reject it. Export the original prediction and the correction separately. That produces an inspectable annotation workflow rather than silently treating every generated region as ground truth.</p>\n<p>A website version needs an image uploader or curated gallery, a bounded inference queue, a structured-output adapter and an overlay canvas. Keep the image's original dimensions available even when the page resizes it. Provide keyboard-accessible alternatives to drawing, a textual list of found regions, and explicit empty and failed states. Those interface features are implementation proposals, not capabilities supplied by the model itself.</p>\n<p>Build acceptance cases around ambiguous descriptions, duplicate objects, absent targets, small objects and thin boundaries. Compare predicted masks against reviewed masks using a fixed metric, but also record correction time and false-positive regions. A one-pixel error on a large object and a missed handle may have very different practical effects. Choose requirements for the actual annotation task before comparing average scores.</p>\n<p>Test user corrections as a separate interaction: when someone changes the target from cup to spoon, the new overlay must replace the correct result without being confused with the previous request. Store request IDs, source hashes and checkpoint revisions so stale responses are detectable. If the model or renderer fails, preserve the image and allow manual annotation. Commercial deployment remains a separate decision requiring review of the source-rights qualifications; a research prototype does not resolve them.</p>"
+    },
+    {
+      "id": "video",
+      "title": "Short-clip overlays, not a finished production effect",
+      "html": "<p>A creative trial can use a rights-cleared short clip showing an object moving behind another object. Ask for object locations or tracking, then export frame timestamps, predicted points and an editable overlay sequence. An editor can compare the predictions against hand-marked frames and use the accepted observations to prepare a storyboard or explain spatial continuity. This does not generate new footage or promise production-ready rotoscoping.</p>\n<p>Keep a record of the sampled frames and their original timestamps. Judge a fixed selection covering entry, motion, occlusion and reappearance, including a similar distractor. Acceptance should require the correct object identity, visible gaps when the object cannot be located, and a stated position tolerance. Count identity switches and missing intervals as well as average location error. A visually smooth track can be confidently attached to the wrong object.</p>\n<p>The card warns that video comprehension drops beyond a few minutes and masks are not extremely precise. Keep the first trial short and expose manual correction rather than stretching one successful clip into a long-video claim. Separate input modes also matter: the card does not support joint video-plus-image input or interleaved image/text input. A workflow needing both must redesign its requests and validate how results are joined.</p>\n<p>For instructional overlays, DoPoints can attach a point and motion direction to a step. Appendix G says these directions lack magnitude, path, rotation axis and force. They can support an illustrated explanation, but are not motor commands. Have an editor verify every arrow against the source scene and remove any step whose location or meaning is ambiguous before sharing the result.</p>"
+    }
+  ],
+  "useCases": [
+    "Build a teacher-reviewed image-geometry lab with marked points, reference measurements and explicit failure cases.",
+    "Prototype an image-annotation app that preserves raw model outputs and human corrections separately.",
+    "Create a research website with editable overlays, validated coordinate conversion and keyboard-accessible review.",
+    "Prepare short-clip tracking overlays and storyboard observations with frame-level human checks."
+  ],
+  "limitations": [
+    "No model execution, GPU memory/latency test, generated-output inspection, billing observation or independent benchmark replication was performed.",
+    "Weights and custom-code inference are documented; complete training/data/vLLM release readiness was not verified. Only the main GitHub README was inspected, not a separate vLLM plugin README.",
+    "Apache 2.0 model labeling coexists with card guidance on intended research/education use and restricted third-party training-data sources; blanket commercial clearance is not asserted.",
+    "RefCOCO results differ after decontamination and concern fine-tuned variants; oracle calibration uses evaluation-set thresholds.",
+    "Indoor scenes may work better than other imagery; unusual lenses, precise segmentation and videos beyond a few minutes remain limitations.",
+    "Molmo3 does not directly predict robot actions, generate video or support joint video/image and interleaved image/text input.",
+    "Only selected technical-report passages were inspected, not all 94 pages; numerical claims are limited to captured textual evidence."
+  ],
+  "sources": [
+    {
+      "id": "molmo3-announcement",
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "url": "https://allenai.org/blog/molmo3",
+      "accessedAt": "2026-12-05T05:34:14.333Z",
+      "publishedAt": "2026-12-03",
+      "locator": "Header; Bringing pointing and segmentation together; Building data for spatial understanding; Evaluating 3D and spatial skills; Building with Molmo 3",
+      "supports": "Release date, scope, architecture explanation, training announcement and attributed evaluation results"
+    },
+    {
+      "id": "molmo3-modelcard",
+      "title": "Molmo3-8B authored model card",
+      "url": "https://huggingface.co/allenai/Molmo3-8B",
+      "accessedAt": "2026-12-05T05:38:25.603Z",
+      "publishedAt": null,
+      "locator": "Using Molmo3; Grounding output/input; Notes; License and Use; Out-of-scope use; Speeds, sizes, times; Evaluation Details; Technical Specifications",
+      "supports": "Custom-code inference, structured outputs, model-use qualifications, memory/storage distinctions and stated performance limits"
+    },
+    {
+      "id": "molmo3-collection",
+      "title": "Ai2 Molmo3 checkpoint collection",
+      "url": "https://huggingface.co/collections/allenai/molmo3",
+      "accessedAt": "2026-12-05T05:36:09.031Z",
+      "publishedAt": null,
+      "locator": "Molmo3 collection items: allenai/Molmo3-4B and allenai/Molmo3-8B",
+      "supports": "Two checkpoints observed in the inspected collection; no new dataset item shown there"
+    },
+    {
+      "id": "molmo3-readme",
+      "title": "Molmo3 main repository README",
+      "url": "https://github.com/allenai/molmo3/blob/main/README.md",
+      "accessedAt": "2026-12-05T05:35:42.291Z",
+      "publishedAt": null,
+      "locator": "Repository introduction and final Code coming soon sentence",
+      "supports": "Main training/usage repository did not substantiate release completeness at inspection"
+    },
+    {
+      "id": "molmo3-paper",
+      "title": "Molmo3 technical report: selected evaluation and limitations passages",
+      "url": "https://allenai.org/papers/molmo3",
+      "accessedAt": "2026-12-05T05:43:27.487Z",
+      "publishedAt": null,
+      "locator": "Appendix D.8, Table 43, parsed L3813–3842 (PDF pp. 71–72); Table 44 and contamination L3884–3906 (p. 73); Appendix G L4798–4811 (p. 91)",
+      "supports": "Oracle-calibration definition, fine-tuned RefCOCO decontamination comparison and DoPoints representation limits"
+    }
+  ],
+  "images": [],
+  "judgment": "The practical question is whether the structured predictions reduce review effort while keeping errors visible. Local acceptance should include absent targets, coordinate checks, fixed thresholds and human corrections rather than relying on a headline benchmark.",
+  "researchNote": "New coverage of the December 3 release based on public primary evidence retrieved December 5. Announcement, authored model-card content, checkpoint collection and main README were inspected; selected technical-report passages were captured through a public parser after browser access failed. The complete 94-page paper, separate vLLM README and full third-party dataset rights were not audited. Proposed education, app, website and video workflows were not executed. Private captures and integrity hashes are retained separately; source locators delimit support."
+}

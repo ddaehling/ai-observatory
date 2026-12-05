@@ -1,0 +1,30 @@
+{
+  "reportId": "flux-3-1-image",
+  "reviewerId": "/root/dec5_astra_batch3_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:57:52.115700Z",
+  "reportHash": "3af0417c62682e663b122b46d23b5c96463315eb36830fa9762bcd13fe865c75",
+  "evidenceHash": "ecc0c4fd10293b5e0541553ebb52edfaa3928049ac06249551bb07965f5c8cb4",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 6,
+    "novelty": 5,
+    "maturity": 7,
+    "openness": 2
+  },
+  "rationale": {
+    "usefulness": "The inspected edit guide distinguishes composited black-mask preservation from box guidance, and the overview specifies geometry, ten references, async delivery and one-hour URLs. Those controls support concrete educational variants, website assets and storyboard pilots with measurable acceptance criteria.",
+    "impact": "A meaningful image-workflow release: explicit edit boundaries, multi-reference input and fast/quality modes can improve repeatable asset preparation. The evidence does not establish a new general capability or independently verified quality/latency lead, so significance remains domain-level.",
+    "novelty": "The particular combination of masks, source/target boxes, exact sizing and optional grounding is distinctive enough to test. These are documented product controls; neither architecture novelty nor an industry-first control is demonstrated.",
+    "maturity": "Official docs provide mode defaults, concrete request limits, status handling and pricing sufficient for integration planning. This is stronger readiness evidence than a demo alone, but no requests, failure recovery or image-quality tests were executed and promotional latency varies by task/resolution.",
+    "openness": "The inspected route is a hosted proprietary API. The commercial-weight page offers private evaluation without proving an openly downloadable 3.1 checkpoint; API terms constrain third-party relay and expressly allow training on inputs/outputs. Public documentation adds inspectability but little model portability."
+  },
+  "confidence": "high",
+  "concerns": [
+    "No blocking discrepancy found after inspecting the archived announcement, model/edit/box documentation, dated pricing and both regional API terms. Performance, specific commercial-weight access and incorporated Developer Terms remain explicitly bounded. The shared October Klein price claim applies to a different model/date and does not contradict the December 3.1 table."
+  ]
+}

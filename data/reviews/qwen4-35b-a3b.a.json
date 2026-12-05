@@ -1,0 +1,31 @@
+{
+  "reportId": "qwen4-35b-a3b",
+  "reviewerId": "/root/dec5_astra_batch2_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:53:59.819056Z",
+  "reportHash": "222be49b57a56e1c37c417fecdcb72fd702c2a4f158c774c03fbbfbb2db31db4",
+  "evidenceHash": "af815faf467d21453d4282b4669f3bf5eeb2f299f3ef2ffa3d6c33cef31c6cf9",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 7,
+    "novelty": 6,
+    "maturity": 6,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "The downloadable multimodal checkpoint, explicit reasoning controls and documented serving routes support concrete educational and creative application pilots. The report makes tokenizer serialization, sampled video evidence and completed-task evaluation actionable. The 114 GB artifact footprint and untested deployment make this less broadly accessible than the A3B name suggests.",
+    "impact": "A permissively licensed multimodal model with native million-token capacity and sparse computation can materially broaden self-hosted application development. The inspected architecture and artifacts support substantial potential significance, but the uninspected main benchmark chart and absence of independent trials do not establish exceptional field-wide performance impact.",
+    "novelty": "The inspected card demonstrates a distinctive combination of Gated DeltaNet, sparse attention, n-gram embeddings, a reference tokenizer and four effort settings. The README explicitly traces much of the architecture to Qwen3.8-Flash-Next; a new release is not proof that all underlying mechanisms are new or empirically superior.",
+    "maturity": "Model files, configuration, tokenizer/processor code and several serving recipes are documented, and the card gives detailed operating caveats. No recipe, quantization, maximum-context run or hosted feature was tested, so documented availability supports moderate readiness rather than demonstrated production reliability.",
+    "openness": "The actual model LICENSE capture contains Apache 2.0 and the Alibaba Cloud notice; weights and implementation files are visible, with several portable serving routes. Complete training data and full training reproduction are not established, while hosted-account terms and tools remain separate."
+  },
+  "confidence": "high",
+  "concerns": [
+    "No blocking factual defect found against the inspected primary captures. The main benchmark chart, external evaluation sources and all execution claims remain explicitly outside scope.",
+    "Canonical packet hashes and all four underlying capture hashes verified. Editorial approval does not validate model behavior experimentally."
+  ]
+}

@@ -1,0 +1,226 @@
+[
+  {
+    "claim_id": "dec5-specbench-release",
+    "claim": "Merve announced Specbench on December 3, 2026 as a drafter-type-aware parameter sweep CLI.",
+    "source_ids": [
+      "dec5-specbench-announcement"
+    ],
+    "support": [
+      {
+        "source_id": "dec5-specbench-announcement",
+        "url": "https://x.com/mervenoyann/status/2128469517894373484",
+        "locator": "Original announcement; date from timestamp 1796301652000",
+        "published_at": "2026-12-03T12:40:52+00:00",
+        "retrieved_at": "2026-12-05T05:32:50.479639+00:00",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/social/captures/social-source-47f9a0851d0684d5.json",
+        "archive_sha256": "9e720beca16bd1ba0fa076f85f3d4aeb4cae27bb709d9fb00bd5fc9146606368",
+        "passage": "sweeps over optimal draft tokens",
+        "summary": "Merve announced Specbench on December 3, 2026 as a drafter-type-aware parameter sweep CLI.",
+        "event_at": "2026-12-03T12:40:52+00:00"
+      }
+    ],
+    "qualifiers": [
+      "Announcement date is distinct from repository publication, which remains unknown."
+    ],
+    "contradicts": [],
+    "source_family": "Merve Noyan / Specbench",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "dec5-specbench-metrics",
+    "claim": "The README documents acceptance, prefill/decode throughput, latency, zero-draft speedup comparison and memory overhead.",
+    "source_ids": [
+      "dec1-source-40bf10e5be4d8a66"
+    ],
+    "support": [
+      {
+        "source_id": "dec1-source-40bf10e5be4d8a66",
+        "url": "https://github.com/merveenoyan/specbench",
+        "locator": "README: What It Measures",
+        "published_at": null,
+        "retrieved_at": "2026-12-05T05:35:34.311771+00:00",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/social/captures/specbench-repo.json",
+        "archive_sha256": "941812c2d28a62cf1bddf1521c5cb5d1448ff77090367d48ac107f36c128c99e",
+        "passage": "What It Measures",
+        "summary": "The README documents acceptance, prefill/decode throughput, latency, zero-draft speedup comparison and memory overhead.",
+        "event_at": null
+      }
+    ],
+    "qualifiers": [
+      "Documented behavior; no independent execution. Acceptance alone is not measured end-to-end benefit."
+    ],
+    "contradicts": [],
+    "source_family": "Merve Noyan / Specbench",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "dec5-specbench-verification",
+    "claim": "The README describes requested/effective draft lengths, loaded target and drafter quantization checks, active mode, fallback and warning fields.",
+    "source_ids": [
+      "dec1-source-40bf10e5be4d8a66"
+    ],
+    "support": [
+      {
+        "source_id": "dec1-source-40bf10e5be4d8a66",
+        "url": "https://github.com/merveenoyan/specbench",
+        "locator": "README: What It Measures; Dataset Output",
+        "published_at": null,
+        "retrieved_at": "2026-12-05T05:35:34.311771+00:00",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/social/captures/specbench-repo.json",
+        "archive_sha256": "941812c2d28a62cf1bddf1521c5cb5d1448ff77090367d48ac107f36c128c99e",
+        "passage": "effective_draft_n_max",
+        "summary": "The README describes requested/effective draft lengths, loaded target and drafter quantization checks, active mode, fallback and warning fields.",
+        "event_at": null
+      }
+    ],
+    "qualifiers": [
+      "No verification mechanism was tested. Metadata fields support inspection but do not prove an independently reproduced result."
+    ],
+    "contradicts": [],
+    "source_family": "Merve Noyan / Specbench",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "dec5-specbench-sweeps",
+    "claim": "Automatic sweeps include a zero baseline and decoder-specific values; standard MTP uses 0,1,2,4, block-16 DFlash uses 0,3,7,15, and ngram-cache uses 0,8. Explicit sweeps can override.",
+    "source_ids": [
+      "dec1-source-40bf10e5be4d8a66"
+    ],
+    "support": [
+      {
+        "source_id": "dec1-source-40bf10e5be4d8a66",
+        "url": "https://github.com/merveenoyan/specbench",
+        "locator": "README: Draft Token Sweeps; How llama.cpp block-size clamping is handled",
+        "published_at": null,
+        "retrieved_at": "2026-12-05T05:35:34.311771+00:00",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/social/captures/specbench-repo.json",
+        "archive_sha256": "941812c2d28a62cf1bddf1521c5cb5d1448ff77090367d48ac107f36c128c99e",
+        "passage": "Draft Token Sweeps",
+        "summary": "Automatic sweeps include a zero baseline and decoder-specific values; standard MTP uses 0,1,2,4, block-16 DFlash uses 0,3,7,15, and ngram-cache uses 0,8. Explicit sweeps can override.",
+        "event_at": null
+      }
+    ],
+    "qualifiers": [
+      "Heuristic candidate selection is not evidence that the global optimum is found. Requested and effective lengths can differ."
+    ],
+    "contradicts": [],
+    "source_family": "Merve Noyan / Specbench",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "dec5-specbench-author-results",
+    "claim": "Merve reports Qwen 4 MTP in eight-bit with two draft tokens and about 34% increase on DGX Spark, versus three and at best 22% on M5 Silicon.",
+    "source_ids": [
+      "dec5-specbench-author-measurement"
+    ],
+    "support": [
+      {
+        "source_id": "dec5-specbench-author-measurement",
+        "url": "https://x.com/mervenoyann/status/2128943742493053132",
+        "locator": "Saved public profile article 1",
+        "published_at": "2026-12-04T20:05:16+00:00",
+        "retrieved_at": "2026-12-05T05:32:50.479639+00:00",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/social/captures/social-source-47f9a0851d0684d5.json",
+        "archive_sha256": "9e720beca16bd1ba0fa076f85f3d4aeb4cae27bb709d9fb00bd5fc9146606368",
+        "passage": "2 draft tokens on my DGX Spark (~34% increase)",
+        "summary": "Merve reports Qwen 4 MTP in eight-bit with two draft tokens and about 34% increase on DGX Spark, versus three and at best 22% on M5 Silicon.",
+        "event_at": "2026-12-04T20:05:16+00:00"
+      }
+    ],
+    "qualifiers": [
+      "Author measurement only. Captured text does not fully specify target/drafter files and precision, server build, temperature, workload composition or variability. Attached chart was not inspected. Author hardware explanation is attributed, not independently verified."
+    ],
+    "contradicts": [],
+    "source_family": "Merve Noyan / Specbench",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "dec5-specbench-prerequisites",
+    "claim": "The README requires Python 3.11+ and llama.cpp, documents specbench-cli installation and supports built-in, Hugging Face and local JSON/JSONL suites.",
+    "source_ids": [
+      "dec1-source-40bf10e5be4d8a66"
+    ],
+    "support": [
+      {
+        "source_id": "dec1-source-40bf10e5be4d8a66",
+        "url": "https://github.com/merveenoyan/specbench",
+        "locator": "README: Installation; Prompt Suites; Bring your own dataset",
+        "published_at": null,
+        "retrieved_at": "2026-12-05T05:35:34.311771+00:00",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/social/captures/specbench-repo.json",
+        "archive_sha256": "941812c2d28a62cf1bddf1521c5cb5d1448ff77090367d48ac107f36c128c99e",
+        "passage": "Python 3.11+",
+        "summary": "The README requires Python 3.11+ and llama.cpp, documents specbench-cli installation and supports built-in, Hugging Face and local JSON/JSONL suites.",
+        "event_at": null
+      }
+    ],
+    "qualifiers": [
+      "Documented installation recipe does not prove a successful installation or arbitrary target/drafter compatibility. Default 20 samples is not representativeness evidence."
+    ],
+    "contradicts": [],
+    "source_family": "Merve Noyan / Specbench",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "dec5-specbench-local-output",
+    "claim": "The README describes local Parquet/JSON run checkpoints, per-run and per-sample schemas, local plotting and opt-in Hugging Face dataset uploads.",
+    "source_ids": [
+      "dec1-source-40bf10e5be4d8a66"
+    ],
+    "support": [
+      {
+        "source_id": "dec1-source-40bf10e5be4d8a66",
+        "url": "https://github.com/merveenoyan/specbench",
+        "locator": "README: Quick Start tips; Dataset Output; Plotting Results",
+        "published_at": null,
+        "retrieved_at": "2026-12-05T05:35:34.311771+00:00",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/social/captures/specbench-repo.json",
+        "archive_sha256": "941812c2d28a62cf1bddf1521c5cb5d1448ff77090367d48ac107f36c128c99e",
+        "passage": "Hub publishing is opt-in",
+        "summary": "The README describes local Parquet/JSON run checkpoints, per-run and per-sample schemas, local plotting and opt-in Hugging Face dataset uploads.",
+        "event_at": null
+      }
+    ],
+    "qualifiers": [
+      "Omit --hf-dataset for local results; documented --dry-run suppresses pushing from configured dataset. Gated downloads may still need authentication. No upload or cloud run was performed."
+    ],
+    "contradicts": [],
+    "source_family": "Merve Noyan / Specbench",
+    "status": "candidate",
+    "limitations": []
+  },
+  {
+    "claim_id": "dec5-specbench-license",
+    "claim": "The captured repository metadata declares Apache-2.0.",
+    "source_ids": [
+      "dec1-source-40bf10e5be4d8a66"
+    ],
+    "support": [
+      {
+        "source_id": "dec1-source-40bf10e5be4d8a66",
+        "url": "https://github.com/merveenoyan/specbench",
+        "locator": "Repository license label and LICENSE link",
+        "published_at": null,
+        "retrieved_at": "2026-12-05T05:35:34.311771+00:00",
+        "archive_path": ".state/scan-20261205T052842Z-d2964f/research/social/captures/specbench-repo.json",
+        "archive_sha256": "941812c2d28a62cf1bddf1521c5cb5d1448ff77090367d48ac107f36c128c99e",
+        "passage": "Apache-2.0 license",
+        "summary": "The captured repository metadata declares Apache-2.0.",
+        "event_at": null
+      }
+    ],
+    "qualifiers": [
+      "Full license text and dependency/model/dataset terms were not audited. Declaration must not be extended to unrelated artifacts."
+    ],
+    "contradicts": [],
+    "source_family": "Merve Noyan / Specbench",
+    "status": "candidate",
+    "limitations": []
+  }
+]

@@ -1,32 +1,32 @@
 {
   "reportId": "krea-3",
-  "reviewerId": "/root/edition_20261024_astra_a",
+  "reviewerId": "/root/dec5_astra_final_a",
   "model": "gpt-6-astra",
   "effort": "high",
-  "reviewedAt": "2026-10-24T18:12:23.862175Z",
+  "reviewedAt": "2026-12-05T06:04:09.283506+00:00",
   "reportHash": "e9f59fadd1cefbb3d25128a9f0ecfee6430218e116a30bae5892ec8bab19205a",
-  "evidenceHash": "954ff72830962a392e35d7fe94f49002adebb5fe6cae6ef471912b0e9c2fc32b",
+  "evidenceHash": "41cadd57b2076b0a514205702b1e5169e028efe0287af9e12bb66f2b11f0e926",
   "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
   "rubricVersion": "1.0",
   "verdict": "approve",
   "scores": {
     "usefulness": 7,
     "impact": 5,
-    "novelty": 4,
-    "maturity": 6,
+    "novelty": 5,
+    "maturity": 5,
     "openness": 2
   },
   "rationale": {
-    "usefulness": "Targeted editing and multiple references fit concrete illustration, app-asset and storyboard tasks. The preservation brief and explicit acceptance sheet make the workflow actionable even without asserting that preservation is reliable.",
-    "impact": "Faster targeted image iteration could meaningfully improve one creative domain. The supplied evidence is selected publisher examples and service-scoped timing, with no independent quality or production-efficiency demonstration supporting broader impact.",
-    "novelty": "Product and character preservation with reference-driven edits is useful but substantially overlaps established image-editing capabilities. Native resolution and claimed speed are incremental differentiation, and comparative superiority is not demonstrated.",
-    "maturity": "A documented hosted release, available plans and partner access support a trial. The six-versus-eight-reference discrepancy, unverified exact API schema and absence of actual generations or quality measurements prevent a higher readiness assessment.",
-    "openness": "Public product and plan documentation explain access, but no checkpoint or self-hosting rights are established. Hosted dependency, plan-dependent output permissions and submission terms materially limit portability and reproducibility."
+    "usefulness": "Reference-driven edits and explicit preservation briefs are useful for controlled teaching variants, interface artwork and storyboard stills. The report turns these into inspectable acceptance criteria and keeps exact labels, factual diagrams and final editing in suitable authoring tools. It offers strong practical guidance while clearly marking every pilot as unrun.",
+    "impact": "The documented hosted native-2K editing workflow could materially improve a defined creative-production task. Its significance is domain-specific: selected vendor examples and service-specific timings do not establish a general quality or efficiency breakthrough, nor a new capability across AI development.",
+    "novelty": "Product/character preservation with multiple role-assigned references is a meaningful editing capability. The primary evidence is promotional presentation rather than an independently demonstrated advantage, and the six-versus-eight reference discrepancy prevents treating the larger limit as universal.",
+    "maturity": "Hosted availability, launch guidance and a plan page provide a usable pilot path. Exact Krea 3 API schema and quotas were not verified, preservation was not tested, and illustrative playback is not a benchmark. These concrete limits keep readiness at moderate despite polished marketing examples.",
+    "openness": "The inspected routes are hosted and plan-dependent. No downloadable checkpoint, permissive model license or reproducible training/evaluation package is established. General API documentation and saved output assets offer limited portability, while broad submission terms and unresolved provider-specific conditions constrain inspectability and reuse."
   },
   "confidence": "medium",
   "concerns": [
-    "Reference limits differ between launch and product pages; actual access-route limits remain unresolved.",
-    "Product playback is illustrative and one competitor price is unvalidated; neither supports a measured ranking.",
-    "Commercial-use and submission conditions depend on plan and rights in source material."
+    "Nonblocking: October launch text says six references while the October product capture says eight. The report preserves the discrepancy and proposes staying within the narrower bound pending route-specific confirmation.",
+    "Nonblocking: the product capture explicitly calls Krea playback illustrative and one competitor price unvalidated; the report does not adopt its speed or cost rankings.",
+    "Nonblocking: this remains an October baseline, with October source dates and research note. Shared December pricing/terms claims enter the evidence hash through canonical URL overlap, but do not turn the report into a newly researched December launch."
   ]
 }

@@ -1,0 +1,111 @@
+{
+  "id": "amazon-ergo",
+  "title": "Amazon Ergo opens large coding-model weights, with substantial deployment and license boundaries",
+  "entity": "Amazon Ergo",
+  "category": "Models",
+  "tags": [
+    "coding agents",
+    "open weights",
+    "mixture of experts",
+    "deployment",
+    "licensing"
+  ],
+  "summary": "Amazon’s December 1 release provides a 1.1T-parameter coding model through Bedrock and downloadable checkpoints. Its practical value depends on accepted task outcomes, a large serving footprint, always-on reasoning and the custom license’s service restrictions.",
+  "changeType": "new",
+  "publishedAt": "2026-12-01",
+  "discoveredAt": "2026-12-05T05:42:23.507093+00:00",
+  "updatedAt": "2026-12-05T05:47:25.847654Z",
+  "officialUrl": "https://huggingface.co/Amazon-FMR/Ergo",
+  "sections": [
+    {
+      "id": "what-changed",
+      "title": "A large coding model becomes downloadable",
+      "html": "<p>Amazon Frontier Model Research released Ergo on December 1, 2026: a text-only mixture-of-experts model aimed at software engineering and extended agent tasks. The published configuration has 1.1 trillion total parameters, with 55 billion active per token, a context window of 1,048,576 tokens and maximum output of 131,072 tokens. Amazon offers downloadable weights in three precisions and describes hosted access through Bedrock. The meaningful choice for a builder is between a hosted evaluation and operating a substantial model deployment. <a href=\"https://huggingface.co/Amazon-FMR/Ergo\">The authored model card</a> establishes the release and specifications.</p><p>Ergo’s focus is work that can be inspected through code, tests and tool results. It always uses reasoning, so the same behavior that may help a difficult repository repair can consume extra output tokens for a small formatting request. The card also says first-attempt accuracy trails the strongest closed models. This makes it a candidate for a controlled coding-agent comparison, with a way to test and reject changes, rather than a reason to remove review.</p><p>The weights offer meaningful portability and customization, but the terms are the custom Amazon Ergo Open-Weights License. Neither an Apache-style permission assumption nor a small-machine hosting assumption follows from the release. Both the operating cost and the permitted service model deserve attention before choosing an integration.</p>"
+    },
+    {
+      "id": "model-behavior",
+      "title": "Capacity and task fit are separate questions",
+      "html": "<p>The mixture-of-experts architecture routes each token through only part of the network. The card lists 256 routed experts per layer, eight active for a token, plus a shared expert. This explains why the active parameter count is much smaller than the total checkpoint. It does not mean that storing or serving Ergo requires only the memory associated with a 55-billion-parameter dense model.</p><p>A million-token context is an input-capacity specification, not evidence that the model will reliably reconcile every dependency in a million-token repository. A useful evaluation should vary where the decisive information appears, include conflicting versions and require citations to source files. Otherwise, a model can appear to tolerate a long input while overlooking the one constraint that determines whether its patch is correct.</p><p>Ergo cannot inspect images, screenshots or diagrams in this release. A website task must provide source code, textual requirements, logs or other text evidence; visual checks need a person or a separate suitable system. Amazon also positions the model more narrowly than a general knowledge or scientific assistant. These boundaries help select a fair test: repository maintenance is closer to its intended use than diagnosing a visual design from a screenshot or answering arbitrary science questions. <a href=\"https://huggingface.co/Amazon-FMR/Ergo\">See Model details and Bias, Risks and Limitations.</a></p>"
+    },
+    {
+      "id": "deployment",
+      "title": "Download size is not a hardware requirement",
+      "html": "<p>The main MXFP4 checkpoint is listed as a 626 GB download. The MXFP8 alternative is 1.17 TB and BF16 is 2.22 TB. Those are storage figures, not measured GPU-memory requirements. Runtime buffers, context caches, precision support, parallelism and concurrency also affect a serving deployment. The inspected material does not establish a minimum GPU count or a configuration that delivers the maximum context at a given throughput. <a href=\"https://huggingface.co/Amazon-FMR/Ergo\">The precision table</a> is the source for the download sizes.</p><p>Amazon says SGLang and vLLM support Ergo from launch. Its own instructions direct Hugging Face Transformers inference and fine-tuning to the BF16 checkpoint. That model-specific instruction matters more than a generic model-hub widget offering a short loading example for the main repository. No server, checkpoint download or fine-tuning job was executed for this report, so these remain documented routes rather than verified installation recipes.</p><p>For an initial evaluation, a hosted route avoids first having to validate a large serving system. Teams considering their own infrastructure should ask for a reproducible configuration, then measure loading, peak memory, context length, concurrency and recovery after failure. The inspectable outcome is a deployment record tied to exact software and checkpoint versions. A download completing successfully is only the first step.</p>"
+    },
+    {
+      "id": "cost-and-speed",
+      "title": "The economic unit is a completed task",
+      "html": "<p>The model card quotes Bedrock prices of US$1 per million input tokens, US$0.03 per million cached input tokens and US$3 per million output tokens. It also advertises more than 400 output tokens per second on Bedrock. These are Amazon’s published claims as inspected on December 5, not measurements from this investigation or a verified customer bill. The card describes a 2,200-token-per-second Turbo mode as a limited preview whose pricing is still to be announced. <a href=\"https://huggingface.co/Amazon-FMR/Ergo\">See Highlights and Get started.</a></p><p>Output speed does not establish time to first useful answer, queue delay or throughput under a particular concurrent workload. A coding agent also spends time reading files, running tests and recovering from mistakes. Its cost includes unsuccessful attempts and unnecessary reasoning, not just the tokens in the final answer. Cached-input pricing should be used in a budget only where the actual request path qualifies for caching.</p><p>A practical comparison would hold repository, issue set, tool permissions and stopping budget constant. Record elapsed time, token usage, tool expenses, reviewer time and successful resolutions. Report cost per accepted task alongside the failure rate. A fast run that produces a plausible but broken patch is not a successful low-cost result. No such benchmark was run here.</p>"
+    },
+    {
+      "id": "evaluation",
+      "title": "The published results have a specific scope",
+      "html": "<p>Amazon reports 74.2% pass@1 on DeepSWE, 31.5 on FrontierSWE v2 and 46.2% pass@1 on Terminal-Bench 4.0. These metrics refer to different test suites and should not be combined into one accuracy percentage. The comparison table labels unmarked cells as Amazon’s own runs and uses a dagger for results from independently run public leaderboards. Public benchmark names alone do not make every cell an independent replication. <a href=\"https://huggingface.co/Amazon-FMR/Ergo\">The evaluation table and its footnote</a> state that provenance.</p><p>The same table places Kimi K3.1 Pro above Ergo on DeepSWE and Terminal-Bench 4.0, including 63.3 versus Ergo’s 46.2 on the latter. Ergo’s introduction therefore should not be read as a universal lead across coding tasks. Its internal FMR-Bench results include 65.4 pass@1 for AI software engineering and 20.5 for Ultra Long Horizon. Those internal task definitions and grading choices limit how confidently an outside team can transfer the numbers to its own issue tracker.</p><p>The useful evidence would be a matched evaluation on the team’s actual framework, repository scale and failure conditions. Include regressions, missing requirements and tasks where the correct outcome is to stop without changing code. Passing tests is necessary evidence, but tests that the agent itself weakens or replaces cannot be the only success criterion.</p>"
+    },
+    {
+      "id": "license",
+      "title": "The custom license has an important service boundary",
+      "html": "<p>The license grants free-of-charge rights to use, modify, distribute and build commercial products with the weights, subject to its conditions and Acceptable Use Policy. Copies must carry the license. The separate-agreement condition applies when a licensee or affiliate operates a Model-as-a-Service business and their combined gross revenue exceeds US$20 million in any consecutive twelve-month period. Before offering Ergo or a customized version through that business, a separate written agreement with Amazon is required. This is a summary of <a href=\"https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md\">the actual license</a>, not a conclusion about a particular company’s obligations.</p><p>Model-as-a-Service is defined around providing third parties model access for inference or fine-tuning through an API or hosted endpoint, where customers control inputs or training data and receive outputs. The clause expressly excludes internal use, research and commercial activity outside that business, including using Ergo to power features of a product that is not such a service. The threshold is combined licensee-and-affiliate gross revenue, not only revenue earned from Ergo.</p><p>The AWS FAQ confirms deployment outside AWS is allowed subject to applicable terms, while Bedrock use has its own AWS agreement and service terms. The license also prohibits attempts to reconstruct training data. Its AUP restricts intentional circumvention of safety alignment to enable disabled functionality and says Ergo is not intended for people under eighteen. Downloadable weights therefore do not imply unrestricted use. <a href=\"https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html\">The December 2 license FAQ</a> clarifies the hosting distinction.</p>"
+    },
+    {
+      "id": "agent-controls",
+      "title": "The harness must make failure observable",
+      "html": "<p>A model that writes tool requests still needs an application to decide what those tools may do. For an Ergo pilot, the editorial recommendation is an isolated repository branch, narrowly scoped file access, recorded tool calls and explicit limits on elapsed time, output tokens and retries. Require review before merging or publishing. These are proposed integration controls, not features proved to exist in every Ergo client.</p><p>Define termination before starting: stop when acceptance tests pass, when the budget is exhausted, when the task needs unavailable information or when repeated attempts make no progress. Preserve the final diff, test output and unresolved failures. A tool error should remain visible to the model and reviewer; silently retrying an external action can duplicate effects even if the model eventually produces a confident completion message.</p><p>Amazon reports pre-release testing of harmful content, agent behavior and privacy, and says a fuller frontier safety report is forthcoming. Those statements do not independently establish resistance to malicious instructions in repository files or tool results. The model card itself warns that command-capable agents can delete files or expose credentials and assigns self-hosted deployment safeguards to the operator. <a href=\"https://huggingface.co/Amazon-FMR/Ergo\">Safety and Privacy</a> supplies those qualifications.</p>"
+    },
+    {
+      "id": "education-apps",
+      "title": "Adult training and application maintenance",
+      "html": "<p>For adult programming training or teacher preparation, start with a small exercise repository, instructor-written requirements and a private answer key. Ask Ergo to produce a lab scaffold, tests and explanatory notes. The inspectable output is an editable repository plus a teacher-reviewed explanation of the expected behavior. Acceptance requires a clean build and tests that catch deliberately introduced defects. The likely failure is an attractive exercise whose tests validate the implementation’s mistake. This proposal is for adult instructors and learners, consistent with the AUP’s age limitation.</p><p>For an application team, select several past bugs with known resolutions and give the model the original issue, relevant logs and the same bounded tools used by the current assistant. Preserve hidden regression checks outside the agent’s editable workspace. The output should be a patch and evidence of its effect, not a narrated assurance that the bug is fixed. Success means the original failure disappears without new regressions and a reviewer accepts the scope. A likely failure is changing a nearby component that satisfies a visible test while breaking an undocumented dependency.</p><p>Both examples test the actual benefit of extended reasoning. If simple tasks accrue long token traces without better accepted results, reserve Ergo for more difficult work rather than routing every request through it.</p>"
+    },
+    {
+      "id": "websites-video",
+      "title": "Text-based website and video production support",
+      "html": "<p>A website workflow could supply textual accessibility findings, component source and build logs, then request a scoped repair. The deliverable is a reviewed change plus before-and-after checks, with a human inspecting the rendered page because Ergo cannot see it. Acceptance includes the original issue, responsive behavior and keyboard operation. The likely failure is a code-correct change that worsens visual layout or removes useful content.</p><p>For video production, provide a licensed transcript, timestamp data and an existing subtitle-processing script. Ask for code that validates timing, flags overlaps and exports an editable caption file. Check a short known fixture, non-ASCII text and edge timestamps, then preview the resulting captions in the editor. This uses the model’s text and coding capabilities; it does not ask Ergo to interpret frames, generate footage or synthesize audio. An erroneous timestamp conversion is a concrete failure to catch before processing a whole project.</p><p>Ergo is worth evaluating where substantial coding tasks justify its reasoning and infrastructure costs. The release improves access to a large specialized model, while custom terms, serving requirements and workflow reliability still shape adoption. A convincing pilot ends with reproducible accepted changes and measured resource use; the published capacity and speed claims alone cannot supply that evidence.</p>"
+    }
+  ],
+  "useCases": [
+    "Adult programming training and teacher preparation with reviewed lab repositories and independent answer keys.",
+    "Application maintenance evaluated on past bugs, hidden regression checks and human-reviewed patches.",
+    "Website repairs from textual findings and source code, followed by separate rendered-page inspection.",
+    "Subtitle-validation and caption-export programs built from transcripts, timestamp data and checked fixtures."
+  ],
+  "limitations": [
+    "Official model card, license and AWS FAQ inspected; no checkpoint download, server execution, fine-tuning, benchmark replication or billing verification.",
+    "626 GB MXFP4 is a download size, not a GPU-memory requirement; minimum hardware and maximum-context serving configuration were not established.",
+    "Text-only and always-reasoning; no screenshot, image, audio or video understanding, and simple tasks can incur extra output tokens.",
+    "Reported Bedrock speed and benchmark performance are source-attributed claims with task and evaluation limits; Turbo remains a limited preview with pricing pending.",
+    "Custom Amazon Ergo license and AUP apply, including the conditional MaaS agreement requirement and the statement that use is not intended for under-eighteens."
+  ],
+  "sources": [
+    {
+      "id": "ergo-modelcard",
+      "title": "Amazon Ergo — authored model card",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "accessedAt": "2026-12-05T05:34:00.984Z",
+      "publishedAt": "2026-12-01",
+      "locator": "Highlights; Get started; Evaluations; Model details; Safety and Privacy; Bias, Risks and Limitations",
+      "supports": "Release, architecture, downloadable precisions, documented hosting, vendor prices and evaluation results, and model limitations."
+    },
+    {
+      "id": "ergo-license",
+      "title": "Amazon Ergo Open-Weights License and Acceptable Use Policy",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md",
+      "accessedAt": "2026-12-05T05:38:25.603Z",
+      "publishedAt": "2026-12-01",
+      "locator": "License grant and conditions; section 3; Exhibit A, dated December 1, 2026",
+      "supports": "Custom rights and restrictions, precise MaaS revenue condition and exceptions, training-data prohibition, safety-behavior and age limitations."
+    },
+    {
+      "id": "ergo-license-faq",
+      "title": "AWS — Amazon Ergo License FAQs",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html",
+      "accessedAt": "2026-12-05T05:36:09.031Z",
+      "publishedAt": null,
+      "locator": "Last Updated December 2, 2026; separate agreement; outside AWS; safety behavior",
+      "supports": "AWS explanation of commercial use, separate-agreement scope, outside-AWS deployment and separate Bedrock terms."
+    }
+  ],
+  "images": [],
+  "judgment": "A credible candidate for a controlled evaluation on long coding tasks, particularly where downloadable weights matter. Start with accepted task quality and total workflow cost; verify the serving recipe and applicable terms before committing to infrastructure or a model-hosting business.",
+  "researchNote": "Primary Amazon model documentation, the full published license/AUP and the AWS license FAQ were inspected on December 5, 2026. December 1 is the model-card release date; the FAQ reports a December 2 update but does not establish an original publication date. Performance, price and safety statements remain Amazon claims unless explicitly described otherwise. No implementation or hosted API was tested. Workflow examples are editorial proposals, and license discussion summarizes source terms without assessing a particular business."
+}

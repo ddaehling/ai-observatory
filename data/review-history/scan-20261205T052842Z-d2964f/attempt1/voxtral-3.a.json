@@ -1,0 +1,32 @@
+{
+  "reportId": "voxtral-3",
+  "reviewerId": "/root/dec5_astra_batch3_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:57:52.118403Z",
+  "reportHash": "63d9ec9f5ba9f4c4a2a46491b8e2941bed83b9e4d5768eb4b1f0e16cdc6ae6d7",
+  "evidenceHash": "d27cc24e11d07a42029f03a41d787d36fda61a1cf534438bf272fcb77b586d0e",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "revise",
+  "scores": {
+    "usefulness": 8,
+    "impact": 7,
+    "novelty": 6,
+    "maturity": 6,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "The updated report converts transcription evaluation and turn-event ordering into concrete classroom, captioning and read-only interface tests. Its treatment of late text after turn.end, tentative eager ends, glossary distractors and component pricing is directly useful; the preview data/access conditions still need to reach those workflows.",
+    "impact": "Multilingual transcription, context bias and semantic endpointing constitute a significant domain advance with broad voice-interface applicability. The technical article supplies methods and scoped comparisons, but its vendor results and untested application transfer do not justify field-wide exceptional significance.",
+    "novelty": "A public multilingual scoring normalizer, documented semantic turn handling and detailed context-bias methodology offer meaningful differentiation. They extend an existing cascaded speech stack, and the report correctly avoids claiming novel invention of those constituent techniques.",
+    "maturity": "Current model identifiers, prices and precise event restrictions make a controlled pilot practical. All three endpoints remain Public Preview, no execution or audition is provided, and synthesis conflicts remain historical/unresolved. Concrete documentation supports moderate readiness, not dependable production performance.",
+    "openness": "The public normalizer increases inspectability but its visible tree lacks a LICENSE, while no inspected model page supplies downloadable weights. Hosted access and contract-specific private deployment are materially constrained; commercial terms section 4.3 additionally imposes preview-specific access and data-use conditions."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Blocking: the captured commercial terms at lines 88–89 (section 4.3, Labs or Preview Models) restrict those models to commercial customers/professional use and state that Customer Data/Outputs may be used for training even when ordinary opt-out or zero-data-retention preferences were selected. The report labels all three endpoints Public Preview but discusses the terms only as infrastructure/licensing arrangements. Add this specific caveat, state applicability to the chosen endpoint/account must be established, and bound the classroom/learner-audio pilot accordingly. A teacher-owned recording alone does not establish that preview conditions are suitable for student interaction.",
+    "Provenance correction recommended: the voxtral3-realtime source now supports December current-model facts but still has only October 20 accessedAt. Its new supporting capture was retrieved December 5. Represent that refresh accurately while preserving the original release date and historical claims.",
+    "The October TTS $13/$16 and nine-versus-35-language conflicts were verified against original primary captures and are accurately retained as historical. The current $0.003/$0.0035 Mini discrepancy, discrete 2400 ms delay option, reference-derived context hints and constructed AssemblyAI examples are also represented faithfully."
+  ]
+}

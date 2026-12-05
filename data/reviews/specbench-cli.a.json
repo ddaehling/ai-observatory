@@ -1,0 +1,31 @@
+{
+  "reportId": "specbench-cli",
+  "reviewerId": "/root/dec5_astra_final_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T06:04:09.280118+00:00",
+  "reportHash": "aa42a5d288c85d8d7277b826b8ce949d92d25c962436e6b7d30a53804ba5fb58",
+  "evidenceHash": "12c0430fba0479cc5cb964f2baa5a2c667d783af0cff9010e4cc227ab2409aae",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 4,
+    "novelty": 4,
+    "maturity": 5,
+    "openness": 7
+  },
+  "rationale": {
+    "usefulness": "The captured README documents a zero-draft baseline, decoder-specific sweeps, requested/effective lengths, quantization checks and sample-level JSON/Parquet. Those are actionable for local educational and creative coding servers. The report supplies separate correctness and staging checks rather than mistaking token acceptance for useful output. Value is narrower for builders who do not run compatible llama.cpp models.",
+    "impact": "This is useful measurement tooling around existing speculative decoding methods. The evidence supports easier local configuration comparison, not a new decoding method, broadly replicated serving gain or field-wide change. The author's DGX Spark and M5 observations are setup-specific and lack a complete reproduction packet.",
+    "novelty": "Decoder-aware default sweeps and effective-configuration inspection form a practical combination, including DFlash clamping and fixed ngram-cache length. The captured documentation does not demonstrate that the benchmarking methods or optimization approach are fundamentally new.",
+    "maturity": "Installation prerequisites, local output schema, failure fields and a test command are documented, providing a credible starting workflow. No installation, runtime check, cross-hardware replication or compatibility audit was performed, and the author result lacks complete settings and variability. That supports usable-with-limits rather than dependable production tooling.",
+    "openness": "A public repository with an Apache-2.0 declaration, local inspectable run artifacts and optional Hub publication materially supports inspection and portability. The full license, versioned dependencies and model/dataset rights were not audited; the report appropriately avoids extending the repository label to all inputs."
+  },
+  "confidence": "medium",
+  "concerns": [
+    "Nonblocking: the 34% and 22% observations come from the author's post text; the attached chart and complete run conditions were not assessed. The report accurately labels this limitation.",
+    "Nonblocking: documented quantization verification, GPU-memory reporting and cloud jobs remain unexecuted; they should not be read as this observatory's measured results."
+  ]
+}

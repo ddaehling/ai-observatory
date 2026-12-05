@@ -1,0 +1,33 @@
+{
+  "reportId": "specbench-cli",
+  "reviewerId": "/root/dec5_astra_batch2_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:54:20Z",
+  "reportHash": "ef9c38a7bd5e1546e096e6a00956efc5546577c27e228c918feab1f970af1e43",
+  "evidenceHash": "12c0430fba0479cc5cb964f2baa5a2c667d783af0cff9010e4cc227ab2409aae",
+  "rubricVersion": "1.0",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "verdict": "approve",
+  "confidence": "medium",
+  "scores": {
+    "usefulness": 6,
+    "impact": 5,
+    "novelty": 5,
+    "maturity": 5,
+    "openness": 7
+  },
+  "rationale": {
+    "usefulness": "Decoder-aware sweeps, a zero-draft baseline, per-sample timings, effective-setting metadata and local JSON/Parquet output offer a practical method for builders already operating llama.cpp. Correctness grading and real application concurrency require separate work, so its value is substantial within a defined operational task.",
+    "impact": "The documented tool addresses a meaningful local-inference problem: preventing acceptance-rate or requested-configuration claims from replacing measured workload benefit. Its influence is bounded to compatible serving setups, with no evidence of broad adoption or independently verified gains; this supports domain-level significance at the rubric midpoint.",
+    "novelty": "Automatic decoder-specific search ranges and recording of clamped lengths, quantization verification and fallback states distinguish the measurement workflow. The tool packages existing speculative-decoding and benchmarking techniques rather than demonstrating a new inference algorithm or globally optimal search.",
+    "maturity": "The repository documents installation, suite preview, concrete sweeps, schema fields, local plotting and optional cloud execution, while original-author posts supply limited operational observations. Package installation, verification internals, repeated-run stability and arbitrary target/drafter compatibility were not tested.",
+    "openness": "A public code repository with an Apache-2.0 declaration, local result formats, custom suites and a selectable llama-server supports inspection, portability and reproducible experimentation. Full license text and dependency/model/dataset terms were not audited, and the reported hardware gains lack a complete reproducibility packet."
+  },
+  "concerns": [
+    "No blocking factual defect found. All canonical packet hashes and evidence-linked archive hashes matched recomputation; post timestamp metadata supports the stated announcement and measurement dates.",
+    "The 34% and 22% observations do not specify a complete reproducible workload or metric in captured text, and the chart was uninspected. The report properly avoids treating them as guaranteed throughput or latency gains.",
+    "Repository licensing is a declaration, not a complete license audit. Performance verification and correctness evaluation remain unexecuted and separate.",
+    "Approval assesses the documentary report only; reviewer agreement does not independently validate experimental results."
+  ]
+}

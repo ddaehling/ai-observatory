@@ -1,0 +1,28 @@
+{
+  "reportId": "gemini4-live",
+  "reviewerId": "/root/dec5_astra_batch1_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:51:05.955198Z",
+  "reportHash": "77c19541a2aef96d570dcf866298502723e08c98548b795254b1c187a54dc7c0",
+  "evidenceHash": "b5803f432f85a9ccddb058d3f22aaea236c5c74992e76949f7a5ab32c5d2a281",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 7,
+    "novelty": 6,
+    "maturity": 6,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "The model and capabilities captures substantiate actionable thinking-level, NON_BLOCKING tool, interaction_status and multipart-event requirements. Modality-specific prices and clear educational, retrieval and translation acceptance tests make this especially useful for builders, though no working integration was demonstrated.",
+    "impact": "A unified fast/reasoning voice endpoint with translation and proactive video is a significant development for real-time applications. Vendor latency and task scores, bounded benchmark coverage, and unavailable account-level verification do not establish exceptional field-wide impact.",
+    "novelty": "The documented unification of earlier conversational and extended-thinking endpoints plus expanded voice and video capabilities provides meaningful differentiation. It is an evolution of existing real-time audio products, with comparative quality claims still vendor-reported.",
+    "maturity": "Stable model documentation, concrete transport and lifecycle requirements, pricing and vendor production-checkpoint evaluations support usable API maturity. Launch preview language, preview proactive video, Tier 3 voice restrictions and acknowledged timeouts keep this below established dependable deployment.",
+    "openness": "Public model, capability and evaluation documentation makes the interface and important limitations inspectable. The model remains a proprietary hosted service under provider terms, with no verified downloadable checkpoint or independently reproduced runtime results."
+  },
+  "confidence": "high",
+  "concerns": []
+}

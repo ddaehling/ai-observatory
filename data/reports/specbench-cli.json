@@ -1,0 +1,108 @@
+{
+  "id": "specbench-cli",
+  "title": "Specbench turns speculative decoding settings into a local measurement task",
+  "entity": "Specbench CLI",
+  "category": "Open source",
+  "tags": [
+    "speculative decoding",
+    "llama.cpp",
+    "benchmarking",
+    "local inference",
+    "GGUF",
+    "performance"
+  ],
+  "summary": "Specbench sweeps draft lengths against a zero-token baseline and records throughput, latency, memory and runtime metadata. Its practical value is a repeatable local comparison; the author’s DGX Spark and M5 gains remain setup-specific observations.",
+  "changeType": "new",
+  "publishedAt": "2026-12-03",
+  "discoveredAt": "2026-12-05T05:32:50.479639+00:00",
+  "updatedAt": "2026-12-05T05:56:51.817457+00:00",
+  "officialUrl": "https://github.com/merveenoyan/specbench",
+  "sections": [
+    {
+      "id": "purpose",
+      "title": "A local serving experiment with a useful baseline",
+      "html": "<p>Specbench turns a local inference question into a command-line experiment: which speculative decoding configuration helps this machine serve this workload? Merve Noyan’s December 3 announcement introduces draft-length sweeps chosen for the decoder type. The repository documents comparisons against zero draft tokens and inspectable local result files. It targets people running compatible models through llama.cpp. <a href=\"https://x.com/mervenoyann/status/2128469517894373484\">Original announcement</a>; <a href=\"https://github.com/merveenoyan/specbench\">repository documentation</a>.</p><p>This report covers documentation and author observations. We did not install Specbench, execute models or reproduce benchmarks. The pilots below are proposals. Specbench is not established here as a model-quality grader or an optimizer for every serving engine.</p>"
+    },
+    {
+      "id": "measurements",
+      "title": "Read acceptance, throughput, latency and memory together",
+      "html": "<p>The README describes pooled and per-sample token acceptance, prompt-processing and generation throughput, latency, peak GPU memory and drafter memory overhead. Speedup is compared with <code>draft_n_max=0</code>. High acceptance alone cannot establish that producing and checking draft tokens saved time. A decoding gain also needs a completed-request latency check, especially when long input preparation dominates a task. <a href=\"https://github.com/merveenoyan/specbench#what-it-measures\">Documented measurements</a>.</p><p>Inspect requested and effective draft lengths, active speculative mode, fallback indicators, verification warnings, and target/drafter quantization metadata. The README describes checking loaded quantizations through server properties, GGUF metadata and startup logs rather than filenames alone. These mechanisms were not independently tested. Review failed samples, finish reasons and output-token counts alongside averages: early stops or shorter answers can make an unsuitable configuration look fast.</p><p>A configuration can improve generation throughput yet leave the user waiting nearly as long, or consume memory needed elsewhere. Choose according to the completed task and available headroom. The zero-draft run supplies the comparison; acceptance statistics help explain it.</p>"
+    },
+    {
+      "id": "sweeps",
+      "title": "The search space depends on the speculative decoder",
+      "html": "<p>Automatic sweeps include zero and decoder-specific candidates. Standard one-head or in-file MTP uses 0, 1, 2 and 4; DFlash with block size 16 uses 0, 3, 7 and 15; simple-draft, EAGLE-3 and DSpark use 0, 3, 5 and 7. Ngram-cache instead uses zero and its fixed eight-token draft. <a href=\"https://github.com/merveenoyan/specbench#draft-token-sweeps\">Sweep rules</a>.</p><p>These are starting points, not proof of an optimum. The author’s M5 observation identifies three tokens, absent from the standard MTP sweep, illustrating why an explicit follow-up sweep can help. Retain zero in that comparison. DFlash and chained MTP can clamp requested lengths; inspect effective values before treating two requested settings as distinct experiments.</p>"
+    },
+    {
+      "id": "observations",
+      "title": "Keep the author’s hardware results specific",
+      "html": "<p>In a December 4 post, Merve reports Qwen 4 MTP in an eight-bit setup performing best at two draft tokens on DGX Spark, with approximately 34% increase, versus three tokens and at best 22% on M5 Silicon. The post discusses coding, knowledge work and multimodal workloads. These remain author-reported observations. <a href=\"https://x.com/mervenoyann/status/2128943742493053132\">Measurement post</a>.</p><p>The captured text lacks complete target/drafter files and precision details, server build, temperatures, workload composition and repeated-run variability. Its attached chart was not inspected. We cannot translate these percentages into guaranteed throughput or latency gains. The author’s compute/bandwidth explanation is attributed, not independently established. Carry over the measurement question, not either winning setting.</p>"
+    },
+    {
+      "id": "protocol",
+      "title": "Make the first run small and inspectable",
+      "html": "<p>Documented prerequisites are Python 3.11+ and a llama.cpp server executable; <code>specbench-cli</code> provides the command. Select compatible target and drafter files, preview prompts with <code>inspect-suite</code>, and verify the loaded configuration before interpreting timings. Record hardware, server version, both quantizations, context length, maximum output length, temperature and workload. Hold these steady across baseline and candidate settings, then repeat finalists under comparable machine load. <a href=\"https://github.com/merveenoyan/specbench#installation\">Setup instructions</a>.</p><p>Built-in suites cover coding, image questions and long-context work; local JSON/JSONL supports representative prompts. The default 20 samples is convenient, not evidence of production coverage. Results are documented as local JSON and Parquet checkpoints with summary and sample rows; local plotting is supported. Hugging Face publishing is opt-in: omit <code>--hf-dataset</code>, or use documented <code>--dry-run</code> to suppress configured uploads. Gated downloads may still require authentication, so local result storage does not establish an offline setup. <a href=\"https://github.com/merveenoyan/specbench#dataset-output\">Output schema</a>.</p><p>Preserve failed and anomalous runs. A summary chart should be traceable to sample rows and the exact configuration, rather than combining unlike temperatures, output budgets or quantizations into a single hardware ranking.</p>"
+    },
+    {
+      "id": "education",
+      "title": "A classroom exercise with an answer key",
+      "html": "<p>For education, turn teacher-authored coding and debugging questions into a local suite, then compare the baseline and applicable sweep. Deliver charts, run files and an explanation of the selected setting. Check answers separately against a teacher-reviewed rubric; the captured schema establishes no correctness grader. Accept a setting only if repeated latency improves, failures do not increase and answer quality and memory remain acceptable. If variability exceeds the apparent gain, call the result inconclusive.</p><p>Students should identify which requested lengths were clamped and explain why the highest acceptance rate did or did not correspond to their chosen setting. That makes the exercise about interpreting evidence.</p>"
+    },
+    {
+      "id": "applications",
+      "title": "Test app and website integration separately",
+      "html": "<p>An app pilot could summarize synthetic bug reports into fixed fields. Benchmark representative prompts, integrate the finalist in staging, then validate schema and factual retention. A website pilot could answer short and long documentation questions, including known unanswerable cases; inspect answers, expected source links, timeout handling and visible failure states.</p><p>For the app, retain each source bug report beside its reviewed summary. For the website, pair each response with its expected citation or refusal. These inspectable artifacts expose omissions that timing files alone cannot assess.</p><p>For both, set latency and memory budgets first. Require repeated improvement, valid outputs and no regression on the fixed answer set. Then test expected simultaneous requests through the actual interface. A local sweep does not establish concurrent application performance: resource competition can erase its benefit. Retain the baseline if staging fails these checks. These integrations require work beyond Specbench.</p>"
+    },
+    {
+      "id": "creative-and-limits",
+      "title": "Use it for video-workflow code",
+      "html": "<p>A video team could benchmark a local assistant writing subtitle-conversion or edit-list utilities. Supply rights-cleared captions and expected transformations; inspect generated scripts, fixture results and timings. Accept faster requests only when fixtures cover timecode boundaries, empty captions and malformed input successfully. Review commands before applying them to media. This measures language-model serving, not rendering or video generation; no finished video was produced here.</p><p>Reject a speed improvement caused by incomplete code, missing validation or incorrect timestamps; passing the media fixtures is a separate requirement.</p><p>The repository declares Apache-2.0, which does not establish terms for every model, drafter or dataset. Full license text and versioned dependencies were not audited. The documented Hugging Face Jobs option was also untested; hardware availability and charges were not verified. Practical value remains conditional on reliable execution and repeated workload-specific benefit.</p>"
+    }
+  ],
+  "useCases": [
+    "Compare draft lengths for a classroom coding server using teacher-reviewed questions and a separate answer rubric.",
+    "Choose a staging candidate for a structured app feature, then validate schema, answer quality and simultaneous requests.",
+    "Benchmark a documentation website’s representative prompts before testing source links, timeouts and concurrency in the real interface.",
+    "Measure a local coding assistant that creates subtitle or edit-list utilities; validate generated code separately from language-model timings."
+  ],
+  "limitations": [
+    "Documentation and original-author social posts were inspected; no package installation, server execution, benchmark replication or integration test was performed.",
+    "Author-reported 34% and 22% increases lack a complete reproducibility packet in the captured post text; its attached chart was not inspected.",
+    "The documented workflow depends on llama.cpp and compatible target/drafter files. No claim is made for every serving engine or arbitrary model pair.",
+    "The captured schema does not establish built-in answer-quality grading or predict concurrent application performance.",
+    "Repository metadata declares Apache-2.0; the full license file, versioned dependencies, model terms and dataset terms were not audited.",
+    "No cloud hardware access or pricing was verified; every proposed pilot remains unrun."
+  ],
+  "sources": [
+    {
+      "id": "dec1-source-40bf10e5be4d8a66",
+      "title": "Specbench repository and README",
+      "url": "https://github.com/merveenoyan/specbench",
+      "accessedAt": "2026-12-05T05:35:34.311771+00:00",
+      "publishedAt": null,
+      "locator": "README: What It Measures; Installation; Quick Start; Prompt Suites; Draft Token Sweeps; Dataset Output; repository license label",
+      "supports": "Documented CLI workflow, prerequisites, sweeps, metrics, local output, opt-in publication and Apache-2.0 declaration"
+    },
+    {
+      "id": "dec5-specbench-announcement",
+      "title": "Merve Noyan announces Specbench",
+      "url": "https://x.com/mervenoyann/status/2128469517894373484",
+      "accessedAt": "2026-12-05T05:32:50.479639+00:00",
+      "publishedAt": "2026-12-03T12:40:52+00:00",
+      "locator": "Saved profile article 0: original post and public timestamp metadata",
+      "supports": "December 3 announcement and decoder-aware draft-length sweeps"
+    },
+    {
+      "id": "dec5-specbench-author-measurement",
+      "title": "Merve Noyan reports Qwen 4 MTP results on DGX Spark and M5",
+      "url": "https://x.com/mervenoyann/status/2128943742493053132",
+      "accessedAt": "2026-12-05T05:32:50.479639+00:00",
+      "publishedAt": "2026-12-04T20:05:16+00:00",
+      "locator": "Saved profile article 1: post text and public timestamp metadata; attached image not inspected",
+      "supports": "Author-reported draft lengths and percentage increases, hardware context and limits of the captured reproducibility detail"
+    }
+  ],
+  "images": [],
+  "judgment": "The strongest reason to try Specbench is the local baseline and inspectable run metadata, not a transferred speedup claim. Adopt a draft setting only when the actual workload shows a repeatable latency benefit within its memory and correctness constraints.",
+  "researchNote": "New coverage of the December 3 author announcement, researched December 5. Based on saved public repository documentation and the author’s original announcement and measurement posts. Post dates are grounded in the saved public HTML timestamp metadata; the measurement post displayed a relative time in the visible text. The repository publication date is unknown. All pilots and acceptance rules are editorial proposals. No hands-on result is implied. Private capture paths and hashes remain in the evidence and notes files."
+}

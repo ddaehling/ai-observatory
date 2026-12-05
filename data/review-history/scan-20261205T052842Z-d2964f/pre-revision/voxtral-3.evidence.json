@@ -1,0 +1,399 @@
+[
+  {
+    "claim_id": "voxtral3-release-date",
+    "claim": "Voxtral 3 was announced on October 20, 2026.",
+    "source_ids": [
+      "seed-mistral-ai",
+      "voxtral3-realtime"
+    ],
+    "support": [
+      {
+        "source_id": "seed-mistral-ai",
+        "url": "https://mistral.ai/news/",
+        "locator": "Voxtral 3 news card",
+        "passage": "October 20, 2026",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      },
+      {
+        "source_id": "voxtral3-realtime",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+        "locator": "Model header",
+        "passage": "October 20, 2026",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": []
+  },
+  {
+    "claim_id": "voxtral3-pipeline",
+    "claim": "The voice-agent SDK coordinates capture, transcription, a reasoning model, tools, speech and playback; it builds on LiveKit with Python and TypeScript bindings.",
+    "source_ids": [
+      "voxtral3-agents"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-agents",
+        "url": "https://docs.mistral.ai/studio/audio/voice-agents/overview",
+        "locator": "Introduction; How a session unfolds",
+        "passage": "The SDK builds on LiveKit",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Documentation of capability, not a runtime test"
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": []
+  },
+  {
+    "claim_id": "voxtral3-access",
+    "claim": "The launch offers hosted API access and directs full private-stack deployment inquiries to Mistral; no public weight/license release was verified.",
+    "source_ids": [
+      "voxtral3-release"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-release",
+        "url": "https://mistral.ai/news/voxtral-3/",
+        "locator": "Get started; private-cloud/on-premises paragraph",
+        "passage": "talk to our team",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "No inference of open weights from self-deployment language"
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": [
+      "Private deployment contract and hardware requirements were not inspected."
+    ]
+  },
+  {
+    "claim_id": "voxtral3-preview",
+    "claim": "Realtime transcription and the inspected TTS model are Public Preview.",
+    "source_ids": [
+      "voxtral3-realtime",
+      "voxtral3-tts"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-realtime",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+        "locator": "Model header",
+        "passage": "Public Preview",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      },
+      {
+        "source_id": "voxtral3-tts",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-tts-3-0",
+        "locator": "Model header",
+        "passage": "Public Preview",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": []
+  },
+  {
+    "claim_id": "voxtral3-realtime-features",
+    "claim": "Realtime transcription documents 80–2,400 ms configurable latency, end-of-turn detection, context biasing and diarization in a WebSocket session.",
+    "source_ids": [
+      "voxtral3-realtime"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-realtime",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+        "locator": "Model overview",
+        "passage": "configurable latency (80 ms to 2,400 ms)",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Component setting, not a guaranteed end-to-end voice-agent delay"
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": []
+  },
+  {
+    "claim_id": "voxtral3-languages-conflict",
+    "claim": "The language matrix lists 50 languages for both file models, 45 languages/dialects for realtime, and 35 languages/50+ dialects for TTS; the TTS model page instead says 9 languages.",
+    "source_ids": [
+      "voxtral3-languages",
+      "voxtral3-tts"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-languages",
+        "url": "https://docs.mistral.ai/studio/audio/specs-and-limits/languages",
+        "locator": "Supported languages by model; voxtral-mini-tts-3-0 row",
+        "passage": "35 languages, 50+ dialects",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      },
+      {
+        "source_id": "voxtral3-tts",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-tts-3-0",
+        "locator": "Model overview",
+        "passage": "Supports 9 languages",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Coverage differs by model and mode"
+    ],
+    "contradicts": [
+      "The linked TTS model page and model-specific language matrix disagree."
+    ],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": [
+      "Launch-day discrepancy unresolved; do not promise a particular locale from the aggregate list."
+    ]
+  },
+  {
+    "claim_id": "voxtral3-price-conflict",
+    "claim": "The announcement lists TTS at $13 per million characters, while its linked TTS model page displays $16; the report preserves both.",
+    "source_ids": [
+      "voxtral3-release",
+      "voxtral3-tts"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-release",
+        "url": "https://mistral.ai/news/voxtral-3/",
+        "locator": "Get started; pricing table; Voxtral Speech 3",
+        "passage": "$13/1M chars",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      },
+      {
+        "source_id": "voxtral3-tts",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-tts-3-0",
+        "locator": "Price",
+        "passage": "$16",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Published prices at retrieval; account terms were not checked"
+    ],
+    "contradicts": [
+      "$13 announcement versus $16 model page"
+    ],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": [
+      "Applicable billing rate unresolved."
+    ]
+  },
+  {
+    "claim_id": "voxtral3-transcription-prices",
+    "claim": "Published transcription rates are $0.0035/min Mini batch, $0.0040/min Small, and $0.008/min realtime Mini.",
+    "source_ids": [
+      "voxtral3-release",
+      "voxtral3-realtime"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-release",
+        "url": "https://mistral.ai/news/voxtral-3/",
+        "locator": "Get started; pricing table",
+        "passage": "Voxtral Mini Transcribe 3 (batch)",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      },
+      {
+        "source_id": "voxtral3-realtime",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+        "locator": "Price",
+        "passage": "$0.008",
+        "published_at": "2026-10-20",
+        "event_at": "2026-10-20",
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Report's 100-hour arithmetic is 6,000 minutes times each rate.",
+      "Excludes reasoning, speech output, tools, infrastructure and other charges."
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": [
+      "No bill was observed."
+    ]
+  },
+  {
+    "claim_id": "voxtral3-tts-controls",
+    "claim": "Offline TTS guide documents emotion/pace tags, pronunciation, streaming, and formats; natural-language style instructions are unavailable at launch.",
+    "source_ids": [
+      "voxtral3-tts-guide"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-tts-guide",
+        "url": "https://docs.mistral.ai/studio/audio/text-to-speech/overview",
+        "locator": "Features by mode; Style instructions row",
+        "passage": "No (not available at launch)",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Offline feature table; do not transfer every control to realtime automatically"
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": []
+  },
+  {
+    "claim_id": "voxtral3-channel-limit",
+    "claim": "Browser sessions are created by a server; launch telephony is enterprise-only, and phone lines cannot run client-side tools.",
+    "source_ids": [
+      "voxtral3-agents"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-agents",
+        "url": "https://docs.mistral.ai/studio/audio/voice-agents/overview",
+        "locator": "Choose your path; Telephony row",
+        "passage": "Available to enterprise customers at launch",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Phone-line restriction is explicitly stated under How it works"
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": [
+      "No browser session or phone call was run."
+    ]
+  },
+  {
+    "claim_id": "voxtral3-versioning",
+    "claim": "Agents are versioned configuration; sessions are individual conversations, and production sessions can pin a version.",
+    "source_ids": [
+      "voxtral3-agents"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-agents",
+        "url": "https://docs.mistral.ai/studio/audio/voice-agents/overview",
+        "locator": "When to save an agent",
+        "passage": "you can pin one",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": []
+  },
+  {
+    "claim_id": "voxtral3-latency-accounting",
+    "claim": "End-to-end voice response includes multiple stages, and fillers do not shorten time to the useful answer.",
+    "source_ids": [
+      "voxtral3-latency"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-latency",
+        "url": "https://docs.mistral.ai/studio/audio/concepts/latency",
+        "locator": "Voice agents; Measure fillers separately",
+        "passage": "The filler makes the wait easier to bear but doesn't shorten it.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Vendor launch sub-second claim is not reproduced or generalized",
+      "Proposed pilot should measure first sound and useful answer separately"
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": []
+  },
+  {
+    "claim_id": "voxtral3-use-cases",
+    "claim": "Educational, website, hands-free creative and video examples are editorial proposals grounded in documented components.",
+    "source_ids": [
+      "voxtral3-agents",
+      "voxtral3-tts-guide"
+    ],
+    "support": [
+      {
+        "source_id": "voxtral3-agents",
+        "url": "https://docs.mistral.ai/studio/audio/voice-agents/overview",
+        "locator": "Introduction",
+        "passage": "which tools it can call",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      },
+      {
+        "source_id": "voxtral3-tts-guide",
+        "url": "https://docs.mistral.ai/studio/audio/text-to-speech/overview",
+        "locator": "Choose your mode",
+        "passage": "The complete text, such as a script, an article, or a message to read out",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-20T16:18:00Z"
+      }
+    ],
+    "qualifiers": [
+      "Inference and application design, not observed deployments or measured outcomes"
+    ],
+    "contradicts": [],
+    "source_family": "Mistral AI",
+    "status": "included",
+    "limitations": [
+      "No classroom study, listening test or implementation performed."
+    ]
+  }
+]

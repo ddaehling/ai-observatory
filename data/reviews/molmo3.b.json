@@ -1,0 +1,33 @@
+{
+  "reportId": "molmo3",
+  "reviewerId": "/root/dec5_astra_batch2_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:54:20Z",
+  "reportHash": "7d1b47b5e5aa914a36dd3a8808c392234c4fa7530f2baf1272ee01e43836bb47",
+  "evidenceHash": "e702346c11c4164fa83385b4a25308937d3f865c250e8bf7e9f608ba5fbefc2e",
+  "rubricVersion": "1.0",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "verdict": "approve",
+  "confidence": "medium",
+  "scores": {
+    "usefulness": 7,
+    "impact": 7,
+    "novelty": 7,
+    "maturity": 5,
+    "openness": 6
+  },
+  "rationale": {
+    "usefulness": "Original-pixel grounding, COCO RLE masks, depth and normals provide concrete outputs that educational and annotation interfaces can inspect and edit. The documented processor schema and invalid-value conventions make the proposals actionable, though imprecise boundaries, short-video limits and absent local trials constrain application confidence.",
+    "impact": "Combining multiple geometric and grounding tasks in 4B/8B models plausibly advances accessible spatial research. Specific author-reported depth and normal results and structured outputs support substantial domain impact; author-built benchmarks, contamination-sensitive fine-tuning and unverified release completeness limit a field-wide conclusion.",
+    "novelty": "Native attention-based grounding and segmentation combined with depth, normals, multiview correspondence, 3D boxes and grounded instructions demonstrate meaningful differentiation from prose-only visual interfaces. The architecture builds on MolmoPoint and pretrained components, and DoPoints lacks full action parameters, so novelty falls short of a wholly new perception/control paradigm.",
+    "maturity": "Weights and a detailed custom-code inference path, tested dependency versions and output semantics are documented. Main README code remains coming soon, a separate serving-plugin README was uninspected, full training release readiness is uncertain, and no inference result or deployment was independently exercised.",
+    "openness": "Public checkpoints, bundled inference code, detailed model documentation and selected technical-report methods provide meaningful inspectability. Apache 2.0 is a model-card statement rather than an inspected license file here, third-party data restrictions are explicitly flagged, and complete training data/code reproduction remains unverified."
+  },
+  "concerns": [
+    "No blocking factual defect found. Canonical report/evidence/rubric hashes and cited archive hashes matched recomputation.",
+    "The report correctly distinguishes card license labeling from verified license terms and data-use qualifications, and does not infer a complete training release from the announcement.",
+    "RefCOCO 84.8 versus 82.3 concerns fine-tuned variants with different decontamination; oracle-calibrated rows select thresholds on the evaluation set. These are essential limitations, accurately preserved.",
+    "Only selected paper passages and documentary inference examples were reviewed; neither this approval nor reviewer agreement establishes experimental replication."
+  ]
+}

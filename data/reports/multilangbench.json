@@ -1,0 +1,176 @@
+{
+  "id": "multilangbench",
+  "title": "MultiLangBench turns multilingual coding into inspectable database-state tests",
+  "entity": "OpenAI / MultiLangBench",
+  "category": "Research",
+  "tags": [
+    "coding evaluation",
+    "SQLite",
+    "low-resource languages",
+    "COBOL",
+    "open benchmark"
+  ],
+  "summary": "MultiLangBench publishes a SQLite 3.40.1 implementation test with a 272-case default subset, strict language rules and Apache 2.0 project licensing. Its public files make the grading contract inspectable; the vendor model results and separate hidden COBOL migration evaluation remain unreplicated.",
+  "changeType": "baseline",
+  "publishedAt": "2026-10-19",
+  "discoveredAt": "2026-10-20T16:05:58Z",
+  "updatedAt": "2026-12-05T05:40:11.961403Z",
+  "officialUrl": "https://openai.com/index/low-resource-programming-languages/",
+  "sections": [
+    {
+      "id": "what-it-measures",
+      "title": "A database engine as a multilingual coding test",
+      "html": "<p>MultiLangBench gives coding models an unusually concrete assignment: implement SQLite 3.40.1 in a specified programming language, then demonstrate the behavior through database files. OpenAI introduced it on October 19, 2026 alongside a separate COBOL migration evaluation. This baseline report revisits that announcement after inspecting the public protocol, license, helper scripts and one test example on December 5. The practical contribution is a language-neutral interface for checking generated software, with an inspectable test corpus that builders can study and adapt.</p><p>The task combines parsing SQL, maintaining persistent state, respecting file-format expectations and preserving earlier functionality while adding features. That makes it broader than producing a short correct function. It still measures one particular engineering problem: implementing enough SQLite behavior to pass selected checks. Success does not establish that a model can safely modernize an organization's complete legacy system, discover undocumented business rules or produce a deployable database engine. <a href=\"https://openai.com/index/low-resource-programming-languages/\">OpenAI’s announcement</a> describes an extended coding session; this report did not run one.</p>"
+    },
+    {
+      "id": "file-state-protocol",
+      "title": "How the file-state protocol works",
+      "html": "<p>Each converted test has three SQL components. The reference engine uses <code>initial_database</code> to create an input database. The candidate executable receives the database path as a command-line argument and <code>user_query</code> through standard input, then modifies that file. A separate grader reads the resulting database using real SQLite 3.40.1 and executes <code>validation_query</code>. Passing requires the validation result to match the golden expected output string exactly. A mismatch, crash or 60-second timeout counts as failure. These are documented requirements, not behavior verified in this investigation. <a href=\"https://github.com/openai/MultiLangBench/blob/main/README.md\">Protocol and grading README</a>.</p><p>The distinction between the two environments matters. SQLite is the reference oracle on the grading side, but the model's development environment must have no internet access and no installed SQLite implementation, including embedded copies in other software. The model instead receives the version's documentation. Otherwise, a generated wrapper around an existing engine could appear to solve a problem that asks for a new implementation. The README also rejects a solution written in a different language or a mixture of languages, assigning a zero pass rate when the language requirement fails.</p><p>Matching validation output is a behavioral observation about the modified database. It is not a requirement that every byte in the produced database equal a reference database file. Nor does a passing test demonstrate complete SQL support: the validation query observes specified properties, so untested behavior remains outside that result. This distinction helps explain both the appeal of a common file interface and the need for additional checks before adopting generated software.</p>"
+    },
+    {
+      "id": "corpus-and-scoring",
+      "title": "What belongs in a comparable result",
+      "html": "<p>The README says about 24,000 of SQLite's approximately 51,000 TCL tests could be converted into this format. Its default evaluation uses the 272 tests whose hash names begin with <code>00</code>, <code>01</code> or <code>02</code>, because running the larger corpus is expensive. It permits the full set for greater precision on high-scoring samples, provided that choice is disclosed. These counts come from the repository documentation; this report did not enumerate and execute the corpus. <a href=\"https://github.com/openai/MultiLangBench/blob/main/README.md\">Corpus and sampling rules</a>.</p><p>The reported score is a pair: API cost and test pass rate. A useful comparison therefore preserves the test selection, requested language, reasoning setting and accounting boundary alongside the percentage. A result from all converted tests should not silently share a table column with the default subset. A high score achieved after a much longer coding session also answers a different budget question. For a local study, record model identifiers, prompts, permitted tools, retries and stopping conditions so another team can interpret the result.</p><p>The public protocol does not make the converted corpus identical to SQLite's entire original suite. Conversion exclusions and a small default subset limit the claim to the covered behaviors. Even a perfect subset result would warrant checking additional cases before calling an implementation compatible.</p>"
+    },
+    {
+      "id": "reported-results",
+      "title": "Read the model results within their reported conditions",
+      "html": "<p>OpenAI reports that, at maximum reasoning effort, GPT-6 Astra averaged an 87.4% test pass rate across 20 languages, compared with 26.8% for GPT-5.6 Sol. It reports improvements in every language and Astra results above 83% in 19 of the 20; COBOL remained the hardest at 72.1%. Those are the publisher's evaluation figures, not independent measurements or new December results. <a href=\"https://openai.com/index/low-resource-programming-languages/\">October 19 results</a>.</p><p>The same announcement reports GPT-6 Luna at 40.3% average pass rate at maximum reasoning effort, with estimated average API cost of $0.77 per sample versus $3.48 for GPT-5.6 Sol, approximately 78% lower. “Per sample” is the article's unit; these figures are not a current API price list, a production-project estimate or an invoice. This inspection did not establish the full session-level cost accounting or reproduce the comparison. The accuracy and estimated cost should remain paired when communicating the claimed tradeoff.</p><p>An average across twenty languages also compresses substantial variation. The COBOL result matters for a COBOL user even when most other languages score higher. For a replication, keep each language's result visible and distinguish pass rate within an implementation from variation across repeated model sessions. A single generated implementation can pass many tests while depending on a brittle approach. The acquired announcement does not provide an independently assessed uncertainty estimate for this report, so these percentages should not be turned into confidence bounds or guarantees for a new task.</p><p>The separate COBOL migration evaluation asks for behavior-preserving translation into other languages and uses hidden tests with byte-for-byte parity on observable outputs. Its results cannot be substituted for MultiLangBench scores. The inspected public repository supplies the database-engine benchmark; it does not supply that hidden migration test set. In particular, MultiLangBench's public artifacts do not make the separate migration result independently reproducible.</p>"
+    },
+    {
+      "id": "inspectable-artifacts",
+      "title": "What the repository makes inspectable",
+      "html": "<p>The inspected <code>LICENSE</code> contains the actual Apache License, Version 2.0 text and a 2026 OpenAI copyright notice. This is stronger evidence of the repository's stated licensing than a badge alone. It establishes a license for the released benchmark project; it does not release the evaluated models' weights or establish their separate access terms. The files inspected here were served from <code>main</code>, so a future replication should pin and record a repository revision rather than assume that branch will remain unchanged. <a href=\"https://github.com/openai/MultiLangBench/blob/main/LICENSE\">License file</a>.</p><p>The inspected scripts directory lists <code>generate_goldens.py</code>, <code>validate_hashes.py</code> and <code>remove_sqlite.sh</code>. The first two were read. The golden generator asserts SQLite 3.40.1 through APSW, builds input and output databases, applies the user query, then serializes validation rows as compact JSON. Binary values receive a hexadecimal representation. Existing expected-output mismatches are reported; missing expected-output files are written. The code's existence is not evidence that it ran successfully here. <a href=\"https://github.com/openai/MultiLangBench/blob/main/scripts/generate_goldens.py\">Golden-generation code</a>.</p><p>The hash validator recomputes each test directory's SHA-256 name from the three SQL strings. That checks the naming relationship to test inputs, not model correctness or full provenance of the upstream suite. These helpers and the README make the test mechanics inspectable. They do not, on the evidence inspected, constitute a complete published agent harness reproducing OpenAI's model sessions, orchestration, budgets and result aggregation. <a href=\"https://github.com/openai/MultiLangBench/blob/main/scripts/validate_hashes.py\">Hash-validation code</a>; <a href=\"https://github.com/openai/MultiLangBench/tree/main/scripts\">script inventory</a>.</p>"
+    },
+    {
+      "id": "worked-example",
+      "title": "One small example makes the contract visible",
+      "html": "<p>In test <code>000040b0…</code>, the acquired user query creates table <code>t1</code> with a text column and table <code>t2</code> with an integer column, inserts <code>abc</code> into <code>t1</code>, and disables automatic indexing. The validation query selects the text value, counts rows in <code>t2</code>, and counts schema entries for an index named <code>t2x</code>. The acquired golden file contains <code>[[\"abc\",0,0]]</code>. These files show a transparent expected result without needing to infer a model's internal reasoning. <a href=\"https://github.com/openai/MultiLangBench/blob/main/tests/000040b00e3e1db3580988afd77a2291060910f09eeb47b4ef975aa0512bab2f/user_query.sql\">Input query</a>; <a href=\"https://github.com/openai/MultiLangBench/blob/main/tests/000040b00e3e1db3580988afd77a2291060910f09eeb47b4ef975aa0512bab2f/validation_query.sql\">validation query</a>; <a href=\"https://github.com/openai/MultiLangBench/blob/main/tests/000040b00e3e1db3580988afd77a2291060910f09eeb47b4ef975aa0512bab2f/expected_output.txt\">golden output</a>.</p><p>The directory listing reports a zero-byte <code>initial_database.sql</code>. <a href=\"https://github.com/openai/MultiLangBench/tree/main/tests/000040b00e3e1db3580988afd77a2291060910f09eeb47b4ef975aa0512bab2f\">Example directory listing</a>. This example illustrates the distinction between state verification and displaying a plausible answer. Merely printing the golden JSON from the candidate would miss the contract: the grader obtains that JSON by querying the candidate's output database. In a lesson, tracing this boundary helps learners distinguish an answer-shaped response from the persistent state change that the evaluation actually observes.</p>"
+    },
+    {
+      "id": "safe-local-study",
+      "title": "A bounded local study needs its own harness",
+      "html": "<p>A sensible adaptation would start with disposable, isolated environments and non-sensitive fixtures. Prepare the development environment without SQLite, disable network access, and keep the reference grader separate. The repository mentions a removal script, but this report does not recommend running it against a user's normal host. Constructing a dedicated environment is the clearer boundary for satisfying the protocol without altering unrelated applications.</p><p>Before involving a model, verify that the grader can reconstruct known reference outcomes, preserve exact serialization, and classify deliberate failures and timeouts correctly. Then add the executable interface, target-language check, artifact collection and cost accounting. Record the 272-test selection explicitly or label any broader run. Preserve failed cases and inspect regressions as features are added. These are proposed implementation steps, not an installed or tested integration. A successful pilot would produce a reproducible manifest and per-test outcomes; unexplained oracle mismatches would stop interpretation of model scores.</p>"
+    },
+    {
+      "id": "practical-projects",
+      "title": "Four projects grounded in the test contract",
+      "html": "<p><strong>Education:</strong> give learners the acquired example SQL and golden output, then ask them to explain each value and propose a mutation that changes one count. The output is an annotated trace and teacher-reviewed answer key. A teacher would integrate a separate reference runner and check the mutation before using it. Acceptance means the explanation agrees with the inspected query and verified reference result. A likely failure is treating a plausible explanation as proof that the underlying file was modified correctly.</p><p><strong>Application regression harness:</strong> use a small, selected corpus to evaluate an experimental SQL interpreter or coding-agent feature. Input is a versioned test manifest and candidate executable; the action is isolated execution followed by separate reference validation. Output is a per-test record containing status, elapsed time, validation output and session cost metadata. Acceptance requires known-good cases, intentional failures and timeout cases to be classified correctly. Integration includes container orchestration and logging. Passing this acceptance set would validate the harness's basic behavior; production database use would require a separate acceptance process.</p><p><strong>Website comparison library:</strong> turn those records into a searchable explorer by language, test, model and run. Show source links, subset size, reasoning effort and cost unit beside every score, with an explicit unavailable state for missing data. Input is the exported run schema; output is an accessible table and test-detail page. Acceptance requires a displayed total to reconcile with its underlying records. The main failure is comparing incompatible budgets or subsets. This is an editorial product proposal, not a feature supplied by the repository.</p><p><strong>Video explainer:</strong> storyboard a 90-second, 1080p demonstration of the example's input file, candidate step and separate validation result. Use original diagrams, readable code captions and source attribution; review any reused asset's terms. The inspectable output would be a storyboard, narration script and caption list before rendering. Acceptance requires every shown value to trace to a source file or clearly labeled proposed execution. A misleading animation could imply that the model itself is allowed to call SQLite.</p>"
+    },
+    {
+      "id": "decision-and-limits",
+      "title": "Use it to inspect a claim, then test your own boundary",
+      "html": "<p>MultiLangBench is useful as a concrete study of sustained coding across languages and as a source of observable software tests. The strongest immediate opportunity is to build a small, auditable evaluator and learn where generated implementations fail. The inspected public materials support that proposal, while leaving substantial integration work to the builder.</p><p>This report performed source and code inspection only: no software installation, benchmark execution, model session, cost measurement or independent replication. Coverage was limited to the announcement, README, license, script inventory, two helper scripts and one test's listing and acquired files. Broader claims about reliability, migration safety, performance under production workloads or complete SQLite compatibility need separate evidence. A useful next result would pair a pinned implementation and explicit budget with inspectable failures that help a builder judge a specific application.</p>"
+    }
+  ],
+  "useCases": [
+    "Teacher-reviewed SQL state and oracle exercise",
+    "Isolated regression harness for experimental coding systems",
+    "Searchable comparison website with protocol and budget provenance",
+    "Source-attributed video explaining candidate execution and separate grading"
+  ],
+  "limitations": [
+    "All model performance and estimated per-sample cost figures are OpenAI-reported; no independent replication or current-price verification.",
+    "Only the documented default 272-case subset is the standard evaluation; the approximately 24,000 converted tests are a subset of approximately 51,000 upstream tests.",
+    "Public helpers and protocol are not a complete inspected reproduction of the published agent sessions and cost accounting.",
+    "The separate COBOL migration evaluation uses hidden tests and is not supplied by the inspected MultiLangBench repository.",
+    "Apache License Version 2.0 was read for the benchmark project; benchmark openness does not establish access to evaluated model weights.",
+    "No installation, model execution, benchmark run, grader validation or video production was performed.",
+    "Files were inspected from main without a pinned whole-repository revision; inspection does not establish complete repository or corpus coverage."
+  ],
+  "sources": [
+    {
+      "id": "source-1dbe22633003a2af",
+      "title": "Advancing coding in low-resource programming languages",
+      "url": "https://openai.com/index/low-resource-programming-languages/",
+      "accessedAt": "2026-12-05T05:31:24.400930+00:00",
+      "publishedAt": "2026-10-19",
+      "locator": "October 19, 2026; Building SQLite from scratch; Migrating a COBOL codebase",
+      "supports": "Publication date, vendor results, benchmark distinction"
+    },
+    {
+      "id": "multilangbench-readme",
+      "title": "MultiLangBench protocol and README",
+      "url": "https://github.com/openai/MultiLangBench/blob/main/README.md",
+      "accessedAt": "2026-12-05T05:32:17.534Z",
+      "publishedAt": null,
+      "locator": "Introduction; Environment Setup; Grading; Validating your test setup",
+      "supports": "SQLite version, corpus, subset, executable contract, isolation, grading and score pair"
+    },
+    {
+      "id": "multilangbench-license",
+      "title": "MultiLangBench Apache 2.0 license",
+      "url": "https://github.com/openai/MultiLangBench/blob/main/LICENSE",
+      "accessedAt": "2026-12-05T05:32:17.534Z",
+      "publishedAt": null,
+      "locator": "Actual complete LICENSE text; version heading and copyright notice",
+      "supports": "Repository license, distinct from model weights"
+    },
+    {
+      "id": "multilangbench-scripts",
+      "title": "MultiLangBench scripts inventory",
+      "url": "https://github.com/openai/MultiLangBench/tree/main/scripts",
+      "accessedAt": "2026-12-05T05:32:17.534Z",
+      "publishedAt": null,
+      "locator": "scripts directory listing",
+      "supports": "Three listed helper files; bounded published-artifact scope"
+    },
+    {
+      "id": "multilangbench-example-directory",
+      "title": "MultiLangBench example test directory",
+      "url": "https://github.com/openai/MultiLangBench/tree/main/tests/000040b00e3e1db3580988afd77a2291060910f09eeb47b4ef975aa0512bab2f",
+      "accessedAt": "2026-12-05T05:32:43.233Z",
+      "publishedAt": null,
+      "locator": "File list for test 000040b00e3e1db3580988afd77a2291060910f09eeb47b4ef975aa0512bab2f",
+      "supports": "Test file inventory and zero-byte initial_database.sql listing"
+    },
+    {
+      "id": "multilangbench-goldens",
+      "title": "MultiLangBench golden generation script",
+      "url": "https://github.com/openai/MultiLangBench/blob/main/scripts/generate_goldens.py",
+      "accessedAt": "2026-12-05T05:32:43.233Z",
+      "publishedAt": null,
+      "locator": "SQLite version assertion; database construction; validation; expected output handling",
+      "supports": "Reference mechanics and limited helper-script scope"
+    },
+    {
+      "id": "multilangbench-hashes",
+      "title": "MultiLangBench hash validation script",
+      "url": "https://github.com/openai/MultiLangBench/blob/main/scripts/validate_hashes.py",
+      "accessedAt": "2026-12-05T05:32:43.234Z",
+      "publishedAt": null,
+      "locator": "SHA-256 construction from the three SQL strings",
+      "supports": "Meaning of test directory hash names"
+    },
+    {
+      "id": "multilangbench-example-golden",
+      "title": "MultiLangBench example golden output",
+      "url": "https://github.com/openai/MultiLangBench/blob/main/tests/000040b00e3e1db3580988afd77a2291060910f09eeb47b4ef975aa0512bab2f/expected_output.txt",
+      "accessedAt": "2026-12-05T05:32:55.907Z",
+      "publishedAt": null,
+      "locator": "Complete 13-byte expected_output.txt",
+      "supports": "Example expected result, not an executed result"
+    },
+    {
+      "id": "multilangbench-example-query",
+      "title": "MultiLangBench example user query",
+      "url": "https://github.com/openai/MultiLangBench/blob/main/tests/000040b00e3e1db3580988afd77a2291060910f09eeb47b4ef975aa0512bab2f/user_query.sql",
+      "accessedAt": "2026-12-05T05:32:55.941Z",
+      "publishedAt": null,
+      "locator": "Complete user_query.sql",
+      "supports": "Example table creation, inserted value and automatic-index setting"
+    },
+    {
+      "id": "multilangbench-example-validation",
+      "title": "MultiLangBench example validation query",
+      "url": "https://github.com/openai/MultiLangBench/blob/main/tests/000040b00e3e1db3580988afd77a2291060910f09eeb47b4ef975aa0512bab2f/validation_query.sql",
+      "accessedAt": "2026-12-05T05:32:55.966Z",
+      "publishedAt": null,
+      "locator": "Complete validation_query.sql",
+      "supports": "Example validation projection and counts"
+    }
+  ],
+  "images": [],
+  "judgment": "Useful for studying and adapting a concrete evaluation contract; reproduce a bounded, isolated harness before interpreting local model scores, and use separate acceptance tests for any real application.",
+  "researchNote": "Baseline report about the October 19, 2026 announcement, preserving the original October 20 discovery date. December 5 inspection covered the public announcement, README, actual Apache 2.0 license, script inventory, two helper scripts, one test directory and three example files. The directory lists initial_database.sql as zero bytes. No software was installed and no model, test, script or production workflow was executed. Vendor claims, inspected code behavior and proposed educational, application, website and video projects are distinguished. Coverage is limited to the inspected files; it does not establish complete repository validation or independent reproduction of the published evaluation."
+}

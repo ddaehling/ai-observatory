@@ -1,0 +1,32 @@
+{
+  "reportId": "krea-bots",
+  "reviewerId": "/root/dec5_astra_final_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T06:04:25.091321Z",
+  "reportHash": "f7bec77b14945ccb713be03b4582cc0928f7532ded92cd0b3b10821812e698a7",
+  "evidenceHash": "2607058ab996fc5c57a693e22ee583d9fb3e44a4bea3dde026dd567c4bf12d4c",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "Persistent creative roles, project notes and tool orchestration can support repeatable asset preparation. The report makes the unusually consequential operational details actionable: bot state crosses chats, reasoning is separately billed, usage limits begin disabled, and accepted HTTP sends can later reveal billing holds. The supervised lesson, asset-review and video pilots include inspectable outputs and failure criteria.",
+    "impact": "Combining reusable craft memory, multi-bot projects, schedules and creative tools is a substantive workflow development for media teams and app builders. Its significance is domain-specific; no measured production throughput, reliable autonomous completion or wider AI-development effect is established.",
+    "novelty": "The launch clearly distinguishes a persistent bot role from a single-job Agent session, and documents three memory scopes, owner-approved learning and collaboration. This is a meaningful product-level combination, while memory, orchestration and scheduled agents themselves are not demonstrated as new technical inventions.",
+    "maturity": "The official API documents access, cursor aggregation, idempotency, question cards, stop behavior and billing holds in concrete detail. Plans and limits are also explicit. However, the product is newly announced and no shared-state, recovery, generation or export behavior was exercised, limiting confidence in operational reliability.",
+    "openness": "An HTTP API and documented state transitions make integration feasible, but bot execution and memory remain in a paid hosted workspace. Keys inherit a person’s access, state can cross chats, and no portable self-hosted runtime or independently reproducible agent implementation is established. Provider/data and general-term boundaries remain material."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Non-blocking: private chat visibility does not isolate a shared bot’s lessons, files or disk; the enterprise capture supports the report’s explicit warning and clone discussion.",
+    "Non-blocking: pricing-tail FAQ lines 1078, 1085, 1126 and 1145 support the stated tier-specific rates, seats and commercial-license answer; these are list rates, not measured per-deliverable costs.",
+    "Non-blocking: HTTP bot creation is unsupported while MCP creation is attributed only to the launch; no runtime validation or legal reconciliation of newer product docs with general Terms was performed."
+  ]
+}

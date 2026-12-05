@@ -1,0 +1,32 @@
+{
+  "reportId": "krea-bots",
+  "reviewerId": "/root/dec5_astra_final_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T06:04:09.282737+00:00",
+  "reportHash": "f7bec77b14945ccb713be03b4582cc0928f7532ded92cd0b3b10821812e698a7",
+  "evidenceHash": "2607058ab996fc5c57a693e22ee583d9fb3e44a4bea3dde026dd567c4bf12d4c",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 2
+  },
+  "rationale": {
+    "usefulness": "The report makes persistent creative roles actionable through bounded lesson packs, artwork review queues and video preparation. Its most useful details are directly documented: bot memory/files/disk span chats, limits start disabled, reasoning spend is separate, and cursor polling must accumulate replies. The recovery and review recommendations address real failure modes without claiming executed workflows.",
+    "impact": "Persistent roles with project/workspace memory, coordinated creative tools, routines and an application interface are a meaningful creative-workflow development. The evidence is product documentation and selected launch examples, so broad autonomous productivity gains and reliable end-to-end campaign delivery remain unestablished.",
+    "novelty": "The combination of craft lessons, project notes, house style and bot-to-bot creative work offers meaningful product differentiation from a single session. These are an orchestration and memory design rather than a demonstrated new foundation-model capability, and the evidence contains no independent comparative study.",
+    "maturity": "The HTTP API documents idempotent retries, cursor reads, input requests, stop/retry routes and billing holds; the limits guide documents concurrency and unattended-work controls. This operational specificity supports a pilot. The release is recent, access can remain account-dependent, and no integration, memory-isolation or completion-quality test was executed.",
+    "openness": "Public API and admin documentation improve integration visibility, but the service and persistent runtime are hosted and no open implementation or portable bot-state format was established. API access requires entitlement, connected providers process data, and general submission licenses remain material constraints. Exporting finished assets is not equivalent to reproducing the agent."
+  },
+  "confidence": "medium",
+  "concerns": [
+    "Nonblocking: private chat visibility does not isolate a shared bot's lessons, files or disk. The enterprise capture supports the report's warning, including memory/skills copying on clone and admin access.",
+    "Nonblocking: current pricing and commercial-license claims are supported by the corrected December pricing-tail capture, including FAQ lines 1078, 1085, 1126 and 1145. These are dated list rates, not measured job costs.",
+    "Nonblocking: Krea's no-training statement and old broad submission terms are not independently reconciled; the report correctly avoids a general confidentiality guarantee. Autonomous output quality and actual spend remain untested."
+  ]
+}

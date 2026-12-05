@@ -1,0 +1,124 @@
+{
+  "id": "qwen4-35b-a3b",
+  "title": "Qwen4-35B-A3B adds multimodal reasoning controls and a new tokenizer",
+  "entity": "Alibaba / Qwen4-35B-A3B",
+  "category": "Models",
+  "tags": [
+    "Qwen",
+    "open weights",
+    "multimodal",
+    "mixture of experts",
+    "local inference",
+    "reasoning controls"
+  ],
+  "summary": "Qwen4-35B-A3B combines text, image and video inputs with four reasoning settings and a million-token context. Its Apache 2.0 artifacts are inspectable, but 3B active parameters do not describe the 57B-parameter checkpoint’s memory needs, and tokenizer compatibility is a material integration requirement.",
+  "changeType": "new",
+  "publishedAt": "2026-12-04",
+  "discoveredAt": "2026-12-05T05:42:23.507093+00:00",
+  "updatedAt": "2026-12-05T05:48:44.951022Z",
+  "officialUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "sections": [
+    {
+      "id": "release-and-scope",
+      "title": "A multimodal model with more deployment choices",
+      "html": "<p>Qwen4-35B-A3B is a released, downloadable multimodal model for text, images and video, with adjustable reasoning effort and a native context length of 1,048,576 tokens. The official repository's News entry dates availability to December 4, 2026. Its practical appeal is the combination of inspectable model artifacts, a serving ecosystem and controls that let builders trade response effort against task requirements. The most consequential adoption questions concern the actual memory footprint, tokenizer compatibility and reliability over multiple steps. <a href=\"https://github.com/QwenLM/Qwen4/blob/main/README.md\">Official release entry</a>; <a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B\">model card</a>.</p><p>The checkpoint is a causal language model with a vision encoder, supplied in Hugging Face Transformers format after pre-training and post-training. Qwen positions the family for sustained agent tasks and creative coding, including frontend development. Those are publisher capability claims. This report examines the released specification and integration contract; it does not establish that Qwen4 outperforms another model or can complete a production workflow without supervision.</p>"
+    },
+    {
+      "id": "architecture",
+      "title": "What the sparse architecture changes",
+      "html": "<p>The card lists a 35-billion-parameter main model with 3 billion activated, plus 20 billion n-gram embedding parameters and 2 billion MTP parameters. Adding those components gives 57 billion, matching the hub's displayed model size. The architecture has 40 layers and 256 routed experts, with eight routed experts and one shared expert activated. The A3B label therefore describes activated parameters within a much larger stored system. <a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B#model-overview\">Model overview</a>.</p><p>The layer layout combines Gated DeltaNet with Qwen Sparse Attention and mixture-of-experts blocks. The repository's architectural background explains the intent: compress historical information with the linear-attention component and select important context through a lightweight sparse-attention indexer. It also describes a four-branch gated residual path and n-gram lookup tables that expand capacity using local context. These mechanisms explain the design direction; their speed and quality benefits remain publisher claims until measured under a particular workload. <a href=\"https://github.com/QwenLM/Qwen4/blob/main/README.md#introduction\">Architecture background</a>.</p><p>The same README discusses the earlier Qwen3.8-Flash-Next model. Its parameter totals and training-cost comparisons should not be transferred to this checkpoint. The relevant Qwen4 specification is the 35B main model plus the separately listed components. Likewise, a million-token capacity says how much context the model can accept under supported conditions; it does not prove reliable recall at every position or a usable interactive latency with a full window.</p>"
+    },
+    {
+      "id": "weights-and-license",
+      "title": "Download size, runtime memory and licensing are separate",
+      "html": "<p>The inspected model repository displays a total download size of 114 GB, while the model card identifies BF16 tensors. That is a substantial storage footprint. It is not a measured RAM or VRAM requirement, and 3B active does not mean the model occupies the memory of a dense 3B checkpoint. Runtime needs also depend on weight precision and placement, context state, vision processing, intermediate buffers and concurrent requests. This inspection supplies no tested minimum hardware configuration. <a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/main\">Public file inventory</a>.</p><p>The repository's architecture background describes n-gram tables that can be offloaded to host memory with asynchronous prefetching. Offloading changes where capacity and bandwidth are needed; it does not make the stored parameters disappear. Quantized formats may reduce the footprint, but the inspected links do not establish their quality, speed or memory use on a particular machine. Choose a concrete format and runtime before planning a local application.</p><p>The actual license file was inspected and contains Apache License, Version 2.0, with a 2026 Alibaba Cloud copyright notice. The released model artifacts thus have an explicit, inspectable license. That observation does not establish a complete public training-data release or the terms of a hosted inference account. It is also separate from licensing the photographs, documents or video used in an application. <a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE\">Model repository license</a>.</p>"
+    },
+    {
+      "id": "tokenizer-contract",
+      "title": "The tokenizer is part of the application contract",
+      "html": "<p>Qwen supplies a reference tokenizer/processor with its original BPE vocabulary and methods for formatting messages into token sequences and parsing generated sequences back into messages. According to the card, this implementation requires <code>tiktoken</code> and <code>trust_remote_code=True</code> when creating the tokenizer. This is a material integration dependency: a deployment should pin and inspect the tokenizer and processor code together with the model and serving engine. <a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B#qwen4-tokenizer\">Tokenizer guidance</a>.</p><p>A compatibility Jinja template is also provided, but the card warns that identical formatted text can yield different token IDs. The reference implementation distinguishes control tokens from ordinary text at the ID level. A prompt that looks right in a log can therefore differ from the expected model input. Treat a generic chat-template substitution as a change requiring evaluation, especially for multimodal messages, tool interactions and multi-turn conversations.</p><p>A small integration check would save representative text, image and tool messages, inspect the produced token sequences and verify that parsed responses preserve message boundaries. Include literal strings resembling control tokens, an empty reply and a continued conversation. The inspectable output should be a versioned set of input/output fixtures. Acceptance means those fixtures follow the chosen reference implementation and serving recipe; a visibly plausible answer alone would not reveal a serialization mismatch.</p>"
+    },
+    {
+      "id": "reasoning-controls",
+      "title": "Measure reasoning effort across the whole task",
+      "html": "<p>The documented <code>reasoning_effort</code> options are <code>xhigh</code>, <code>high</code>, <code>low</code> and <code>off</code>. High is the default, with <code>preserve_thinking</code> enabled. The card presents xhigh for complex tasks, low for minimal thinking and off for disabling thinking; <code>enable_thinking=False</code> is an equivalent switch for off. A non-off setting can still produce a direct answer when the model judges a task simple. <a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B#thinking-control\">Thinking controls</a>.</p><p>Qwen explicitly cautions that lower effort can increase failures and retries in multi-turn agent tasks. A shorter first response can therefore lead to more total elapsed time and token consumption. Compare effort settings using completed-task accuracy, retries and total resource use, rather than only time to the first response. For example, a website edit is complete when the revised page passes the agreed checks, not when the model first returns a patch.</p><p>The API example separates streamed reasoning fields from final answer content and preserves assistant state for subsequent turns. An application should implement the documented conversation format consistently and test how its chosen server handles these controls. The card also gives different sampling settings for thinking and non-thinking modes and notes that parameter support varies by framework. Effort comparisons should record those settings, output limits and whether state was preserved, so an apparent quality difference is not a hidden configuration difference.</p>"
+    },
+    {
+      "id": "deployment-routes",
+      "title": "A supported route still needs a measured deployment",
+      "html": "<p>For serving, the card recommends current compatible versions of SGLang, vLLM or TokenSpeed and links framework-specific recipes. The repository describes OpenAI-compatible endpoints for those engines. It also points to local formats and runtimes including llama.cpp and MLX for text and vision. These are documented integration routes; this investigation did not execute their recipes or establish that a generic hub-generated installation snippet meets every requirement. <a href=\"https://github.com/QwenLM/Qwen4/blob/main/README.md#deployment\">Serving routes</a>; <a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B#serving-qwen4-35b-a3b\">Model-specific deployment guidance</a>.</p><p>For managed access, the model card identifies Qwen Cloud's <code>qwen4-35b-a3b</code> service and distinguishes additional production features such as built-in tools. Downloading the checkpoint does not automatically reproduce those service features. Hosted account availability, regional access, service terms and current pricing were not verified here. A builder should select either a documented local endpoint or a verified hosted service, then validate the exact model identifier, multimodal request format, usage accounting and tool behavior before connecting an application.</p>"
+    },
+    {
+      "id": "video-and-evidence",
+      "title": "Long video requires explicit processing choices",
+      "html": "<p>The default video preprocessing configuration is intentionally conservative. For hour-scale video, the card recommends increasing <code>longest_edge</code> to 469,762,048, described as approximately 224,000 video tokens, to enable higher-rate sampling. This is a model-specific processor setting, not a claim that a video frame should have that pixel width. The card describes per-request frame-sampling customization as vLLM-only under its stated startup configuration; defaults are <code>fps=2</code> and <code>do_sample_frames=True</code>. <a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B#best-practices\">Video processing guidance</a>.</p><p>Sampling and token budgets are part of the evidence available to the model. A brief action between sampled frames may be absent from that evidence, while a larger budget may raise latency and memory use. Begin with short clips and labeled temporal questions, then measure longer inputs. The documented long-context capacity alone does not establish accurate hour-long video understanding.</p><p>Benchmark provenance also deserves separation. The card attributes several named results to Artificial Analysis, APEX-Agents v1.1 to Mercor, and Work360 to an internal benchmark. The main numerical benchmark chart was outside the inspected evidence, so this report makes no numerical leadership claim. Those attributions establish where the publisher says figures came from; the external evaluations were not independently examined or reproduced here. <a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B#benchmark-results\">Benchmark attribution notes</a>.</p>"
+    },
+    {
+      "id": "practical-workflows",
+      "title": "Four projects with outputs a person can inspect",
+      "html": "<p><strong>Education:</strong> build a teacher-facing explanation assistant around a small set of licensed diagrams and textbook excerpts. Input is a source image, accompanying text and a question; the model drafts an explanation with source references. Output is a reviewable answer beside the original material. Integration requires image preprocessing, a stable prompt and a teacher-approved answer set. Compare high and off on the same questions. Acceptance requires correct interpretation and traceable statements; likely failures include misreading small labels or confidently inventing details absent from the source.</p><p><strong>Applications:</strong> prototype a structured intake assistant that turns a screenshot and a user's description into a draft support ticket. Require fields for observed issue, reproduction steps and uncertainties. A server-side schema validator should reject malformed outputs, and a user should confirm the ticket before submission. The inspectable output is the draft plus links to the supplied evidence. Acceptance means required fields validate and the description does not invent actions or error messages. Integration includes a multimodal endpoint, upload handling and a fallback form when generation fails.</p><p><strong>Websites:</strong> connect the model to a staging-only page-editing workflow. Input is an existing page, a screenshot and a bounded change request; action is a proposed code edit through approved tools. Output is a diff, rendered preview and check results. Acceptance includes the requested behavior, keyboard access and preservation of unaffected content. Record retries and completed-task time across effort settings. The likely failure is a visually convincing preview with broken interactions. An endpoint supplies model responses; a separate harness must manage files, run checks and keep publication under human control.</p><p><strong>Video:</strong> use a short licensed lecture or screen recording to draft a chapter list and answer temporal questions. Output should include proposed timestamps, relevant sampled frames and uncertain answers for an editor to review. Acceptance requires each timestamped claim to match the original clip, with ambiguous moments marked for inspection. Integration needs frame sampling, timestamp mapping and an export format for the editing workflow. Rapid actions or omitted frames can cause false event ordering. This is a video-understanding proposal; the released model is not a video renderer.</p>"
+    },
+    {
+      "id": "evaluation-and-judgment",
+      "title": "A useful pilot tests the entire integration",
+      "html": "<p>Start a pilot with representative examples from the intended workflow, including cases with missing information, illegible images and tasks requiring multiple steps. Pin the checkpoint, tokenizer, runtime and quantization; record context size, visual sampling, reasoning effort and output limits. Compare final correctness, completion time, retries and measured memory under the same conditions. For a hosted trial, retain the provider's actual usage and charges; for local inference, report measured resources without inventing an API-equivalent price.</p><p>Classify failures at the boundary where they occur. An unreadable label in a downsampled screenshot is a different problem from a correctly visible label that the model misinterprets. A malformed ticket is different from a valid ticket containing an invented fact. Keep the original input, processed evidence, response and validator result for each case. This makes the evaluation useful for engineering: raising reasoning effort may help one category while changing image resolution or repairing the application schema may be necessary for another.</p><p>Qwen4's release offers a substantial platform for multimodal applications, especially where builders want control over deployment and reasoning settings. The strongest evidence here is the published artifact and integration specification. No weights were downloaded, software installed, model run, benchmark reproduced or hardware limit measured in this investigation. The proposed workflows remain experiments. A successful adoption decision would rest on verified outputs from a pinned deployment, with failures visible enough to explain whether the model, preprocessing or application logic needs improvement.</p>"
+    }
+  ],
+  "useCases": [
+    "Teacher-reviewed explanations grounded in licensed images and excerpts",
+    "Structured support-ticket drafts from screenshots and user descriptions",
+    "Staging website edits evaluated by diffs, previews and functional checks",
+    "Editor-reviewed video chapters and temporal question answering"
+  ],
+  "limitations": [
+    "The main numerical benchmark chart and cited external evaluations were not inspected; no numerical superiority claim or independent replication is supported.",
+    "3B activated parameters describe sparse computation, while the listed components total 57B; displayed 114 GB download size does not establish runtime RAM, VRAM or minimum hardware.",
+    "Native 1,048,576-token context does not establish reliable retrieval throughout the window or acceptable full-context latency.",
+    "Local formats and framework routes were documented but not run; quantized quality, memory use and hardware-specific speed remain unverified.",
+    "Reference tokenizer/processor needs tiktoken and trust_remote_code; compatibility-template text can produce different token IDs.",
+    "Lower reasoning effort can increase retries and total task time; parameter support varies by serving framework.",
+    "Hosted Qwen Cloud pricing, regions, account terms and built-in tool behavior were not verified.",
+    "No weights download, software installation, model execution, benchmark, app, website or video workflow was performed."
+  ],
+  "sources": [
+    {
+      "id": "qwen4-modelcard",
+      "title": "Qwen4-35B-A3B official model card",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "accessedAt": "2026-12-05T05:34:00.984Z",
+      "publishedAt": null,
+      "locator": "Model Overview; Qwen4 Tokenizer; Thinking Control; Serving; Best Practices; Benchmark Results",
+      "supports": "Architecture, parameter accounting, context, controls, deployment routes, video settings and evaluation attribution"
+    },
+    {
+      "id": "qwen4-readme",
+      "title": "Qwen4 official repository README",
+      "url": "https://github.com/QwenLM/Qwen4/blob/main/README.md",
+      "accessedAt": "2026-12-05T05:35:42.442Z",
+      "publishedAt": null,
+      "locator": "News entry dated 2026-12-04; Introduction; Local Use; Deployment; License Agreement",
+      "supports": "Dated release, architectural background and documented local/serving routes"
+    },
+    {
+      "id": "qwen4-files",
+      "title": "Qwen4-35B-A3B public file inventory",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/main",
+      "accessedAt": "2026-12-05T05:36:09.031Z",
+      "publishedAt": null,
+      "locator": "Repository total; safetensors shards; tokenizer/processor filenames; visible main revision",
+      "supports": "114 GB displayed repository size and visible artifact inventory"
+    },
+    {
+      "id": "qwen4-license",
+      "title": "Qwen4-35B-A3B Apache 2.0 license",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE",
+      "accessedAt": "2026-12-05T05:38:25.603Z",
+      "publishedAt": null,
+      "locator": "Complete rendered LICENSE; version heading; Copyright 2026 Alibaba Cloud",
+      "supports": "Actual model-repository license text"
+    }
+  ],
+  "images": [],
+  "judgment": "Worth a bounded multimodal application pilot with pinned model, tokenizer and runtime versions; judge completed tasks and actual resource use before selecting hardware or treating reasoning controls as a cost-saving guarantee.",
+  "researchNote": "December 5, 2026 inspection covered the official Qwen4-35B-A3B model card, model file listing, actual Apache 2.0 license and Qwen4 repository README. The December 4 release date comes from the README News entry, not relative hub timestamps. Benchmark-chart values and external evaluation sources were outside the inspected evidence. Architecture, compatibility and deployment statements remain publisher documentation; none was validated by execution. Proposed educational, application, website and video projects are original editorial scenarios with explicit integration and acceptance boundaries. Inspection does not establish complete repository history, training-data provenance or a tested production configuration."
+}

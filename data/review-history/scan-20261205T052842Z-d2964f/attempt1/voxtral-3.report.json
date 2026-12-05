@@ -1,0 +1,227 @@
+{
+  "id": "voxtral-3",
+  "title": "Voxtral 3: clearer transcription evidence, stricter turn handling",
+  "entity": "Mistral AI / Voxtral 3",
+  "category": "Models",
+  "tags": [
+    "voice agents",
+    "speech",
+    "education",
+    "video workflows",
+    "multilingual",
+    "developer tools"
+  ],
+  "summary": "The December technical update explains transcription evaluation and context biasing. Current model prices and turn-detection rules sharpen deployment choices, while older TTS specification conflicts remain unresolved.",
+  "changeType": "update",
+  "publishedAt": "2026-10-20",
+  "discoveredAt": "2026-10-20T16:18:00Z",
+  "updatedAt": "2026-12-05T05:50:30.958057+00:00",
+  "officialUrl": "https://mistral.ai/news/voxtral-3/",
+  "sections": [
+    {
+      "id": "release",
+      "title": "A technical update to the October voice stack",
+      "html": "<p>Mistral’s <a href=\"https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/\">December 1 technical article</a> adds evidence to Voxtral 3, introduced on October 20. This is an update to that release, not a second launch. The useful change is greater visibility into transcription evaluation and the behavior an application must handle around a speaker’s pause. Current model pages also make the transcription prices and preview status explicit.</p>\n<p>The original proposition remains a coordinated speech stack: transcription, a separate reasoning model, tools and speech synthesis. A spoken website can retrieve a document; a learning application can ask a question and respond; a production assistant can prepare a transcript. Their success depends on recognizing the intended words, waiting for the speaker and checking the application’s actual result.</p>\n<p>The December evidence supports a more specific pilot. Compare recognition and speaker attribution on representative recordings, then test interruption handling before adding actions. No API session, microphone interaction, model benchmark or listening test was performed for this report. Proposed workflows below are application recommendations, distinct from vendor measurements.</p>"
+    },
+    {
+      "id": "architecture",
+      "title": "Separate speech components and separate lifecycle events",
+      "html": "<p>The <a href=\"https://docs.mistral.ai/studio/audio/voice-agents/overview\">voice-agent guide inspected in October</a> described a LiveKit-based SDK with Python and TypeScript bindings. The application captures and plays audio while the service coordinates transcription, reasoning and speech. Saved, versioned agent configuration is distinct from an individual conversation session. Pinning a configuration gives a team something stable to evaluate before changing a class or customer workflow.</p>\n<p>That October guide also distinguished server-side tools from custom client functions. A phone caller does not run the application’s client functions, and enterprise SIP access was routed through an account team. These are retained historical conditions; this update did not recheck current telephony availability or the complete voice-agent SDK.</p>\n<p>The current <a href=\"https://docs.mistral.ai/studio/audio/speech-to-text/turn-detection\">turn-detection reference</a> adds an important integration boundary: detecting a turn and emitting all its text are separate events. The application must track both. A callback announcing that speech has ended does not necessarily mean the final recognized words have arrived.</p>\n<p>The turn detector scores whether speech remains semantically active and compares that score with configurable thresholds. Defaults include a 500-millisecond minimum silence and a 3,000-millisecond timeout. These are endpointing controls, separate from transcription streaming delay. Changing both simultaneously would make a pilot harder to interpret: a faster reply could reflect a more aggressive cutoff rather than faster recognition. Change one parameter group at a time and inspect the resulting event sequence.</p>"
+    },
+    {
+      "id": "capabilities",
+      "title": "Match the model and metric to the task",
+      "html": "<p>The December article describes 53 supported offline transcription languages. Its cross-provider FLEURS comparison uses the intersection of 45 languages, not every supported language. The current <a href=\"https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0\">Mini</a> and <a href=\"https://docs.mistral.ai/models/voxtral-small-transcribe-3-0\">Small</a> model pages say more than 50 languages and list a 32K context. The <a href=\"https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0\">realtime page</a> instead says more than 40. These component-specific statements do not establish equivalent TTS coverage.</p>\n<p>All three transcription pages are labelled Premier and Public Preview. Their model identifiers are <code>voxtral-mini-transcribe-3-0</code>, <code>voxtral-small-transcribe-3-0</code> and <code>voxtral-mini-transcribe-realtime-3-0</code>. Record the selected identifier in a pilot rather than assuming a moving latest alias will preserve its behavior.</p>\n<p>The public <a href=\"https://github.com/mistral/asr-multilingual-fleurs-normalizer\">FLEURS normalizer</a> makes part of the scoring process inspectable. It normalizes references and hypotheses, with language-specific processing, before error calculation. Its README specifies character error for Chinese, Japanese, Korean, Thai, Burmese and Khmer, and word error elsewhere. Normalization choices and the evaluated language subset matter when comparing scores; a single aggregate does not predict every accent or recording condition.</p>\n<p>A macro-average gives each evaluated language equal weight. It can therefore differ from an application average dominated by one language or a few frequent speakers. Keep results by locale and recording condition alongside any overall score. An apparently strong average should not conceal errors in the terminology or audience the application actually serves.</p>"
+    },
+    {
+      "id": "discrepancies",
+      "title": "Keep current prices separate from unresolved specifications",
+      "html": "<p>The December article quotes Mini file transcription at $0.003 per minute. Its current model page lists $0.0035. The current Small and realtime pages list $0.004 and $0.008 respectively. Use the current model pages as the documented budgeting reference while retaining the article discrepancy; account-specific billing was not inspected.</p>\n<p>Two October TTS conflicts remain historical, unresolved observations. The launch announcement listed $13 per million characters while the <a href=\"https://docs.mistral.ai/models/voxtral-mini-tts-3-0\">TTS model page</a> showed $16. That page listed nine languages while the dedicated language matrix listed 35 plus more than 50 dialects. TTS was also labelled Public Preview. Those sources were not refreshed in this update, so neither the prices nor their reconciliation are asserted as current.</p>\n<p>No downloadable weights appear in the three inspected transcription model pages. Public normalizer code is a separate artifact: its visible repository tree has no LICENSE file. The <a href=\"https://legal.mistral.ai/terms/commercial-terms-of-service/\">commercial terms</a> govern Studio access and distinguish hosted, partner and customer infrastructure. Neither a public repository nor a private-deployment discussion establishes a permissive Voxtral model license.</p>"
+    },
+    {
+      "id": "education",
+      "title": "A glossary helps only when the test resembles the classroom",
+      "html": "<p>A practical classroom pilot could transcribe a short teacher-owned lesson, then support oral questions over a reviewed document collection. Show recognized text so the learner can correct a name or technical term. Keep recognition errors separate from mistakes in the explanation: a better glossary cannot repair unsupported teaching content.</p>\n<p>The December context-bias experiment provides a reason to test terminology assistance, with a clear qualification. Mistral reports keyphrase recall increasing from 81.4% to 94.6% on Earnings22. Its hints were extracted from reference transcripts, and it varied distracting phrases; it also notes noisy ground truth. Real teachers supply lesson glossaries without already knowing the exact spoken transcript. The reported uplift therefore does not predict classroom recall.</p>\n<p>Use a glossary prepared before recording. Include familiar names, unseen technical terms, similar-sounding distractors and phrases absent from the glossary. Review missed terms and invented substitutions, then assess whether students can explain the concept after the exchange. A fluent conversation is insufficient evidence of learning. Long thinking pauses and unfinished answers should be explicit test cases, with a text route available when voice is unsuitable.</p>\n<p>For a teacher, the practical result is an editable transcript and an error list. Count both missed glossary terms and incorrect insertions of those terms. Compare the same audio with and without the prepared hints, then review the differences blind to the setting. This tests whether the glossary helps the intended lesson instead of rewarding recognition of a known answer.</p>"
+    },
+    {
+      "id": "websites",
+      "title": "Wait for the complete instruction before acting",
+      "html": "<p>The current turn-detection reference distinguishes tentative <code>turn.eager_end</code>, cancellation through <code>turn.resume</code>, and definitive <code>turn.end</code>. Eager end can start work that is safe to discard, such as preparing a possible answer. If speech resumes, discard or revise that work. It should not trigger a booking, deletion or other committed operation.</p>\n<p>Even <code>turn.end</code> needs careful handling: transcription runs behind the detected speech, so trailing text deltas may arrive afterward. Text events have no timestamp for assigning them directly to a turn. The documented approach keeps appending after the end event and closes the text when the streaming delay has elapsed or the next <code>turn.start</code> arrives. Act on that assembled instruction, with application permissions and confirmation still enforced.</p>\n<p>For a course website, begin with a read-only document lookup and display the question, source and lookup result. Test “open the chemistry course—actually, biology” and a delayed “do not submit it.” A spoken acknowledgment must not become a completed-action indicator unless the backend confirms success.</p>\n<p>Enable turn detection before sending audio; it cannot change after streaming starts. The reference says it is realtime-only and cannot be combined with <code>diarize</code>. A system needing conversational endpointing and speaker-labelled recordings must account for that incompatibility explicitly.</p>"
+    },
+    {
+      "id": "video",
+      "title": "Evaluate who said each word, then review the captions",
+      "html": "<p>For interviews and recorded lessons, the practical question is often whether the correct words are assigned to the correct speaker. <a href=\"https://www.assemblyai.com/blog/der-vs-cpwer\">AssemblyAI’s metric analysis</a>, linked by Mistral, explains why diarization error rate can respond strongly to segmentation and pauses. Concatenated minimum-permutation word error rate, or cpWER, evaluates the speaker-labelled transcript more directly.</p>\n<p>That distinction is useful when comparing captioning systems, but it does not make timing irrelevant. Keep a separate check for subtitle timing, overlapping speech and speaker changes. AssemblyAI explicitly identifies its opening examples as constructed illustrations; its later segment-gap study uses production output. Those examples should not be presented as a neutral model leaderboard.</p>\n<p>A production pilot can retain the original recording, corrected transcript, speaker mapping and caption file as separate artifacts. Sample numbers, names and interruptions manually. The October TTS guide described pronunciation controls, presets and separate offline/realtime modes, but current synthesis specifications were not rechecked. Any narration stage still needs an audio audition; no generated narration was assessed here.</p>\n<p>Do not let improved paragraph formatting masquerade as better recognition. Keep the underlying words and speaker assignments available when changing segment boundaries for readability. A caption editor may prefer shorter segments than a meeting-summary tool, so the final acceptance set should evaluate the exported artifact as well as the transcript metric.</p>"
+    },
+    {
+      "id": "cost-latency",
+      "title": "Budget the whole interaction",
+      "html": "<p>At the current documented transcription rates, 100 hours cost $21 with Mini, $24 with Small or $48 with realtime Mini. These are arithmetic examples for transcription alone. Reasoning, generated speech, tools, infrastructure and applicable account charges remain outside that calculation. The unresolved historical TTS rates cannot settle a current end-to-end budget.</p>\n<p>The December article describes realtime streaming delay as 80–1,200 milliseconds, plus a separate 2,400-millisecond setting, with 480 milliseconds recommended as a default. Lower delay trades accuracy for speed. It is not a continuous 80–2,400 range, and it is not the time until a useful spoken answer reaches the user.</p>\n<p>Measure the complete path from the end of the user’s instruction through recognition, turn handling, reasoning, tool execution, speech and playback. Record typical and slow cases. A fast filler sound and a fast correct answer are different outcomes. Compare the same microphone, language, region and network conditions before deciding that a shorter delay improves the product.</p>"
+    },
+    {
+      "id": "pilot-checks",
+      "title": "Test corrections, pauses and failed actions",
+      "html": "<p>Prepare a small task-specific acceptance set before changing configuration. For an oral tutor, include an incomplete answer, hesitation, background noise and a request to repeat. For a document guide, include an ambiguous title, an unsupported question and a failed retrieval. For a creative assistant, include a name corrected midway through the instruction and a cancellation near the end.</p>\n<p>Record three separate outcomes: recognition, answer quality and action completion. A correct transcript followed by the wrong page is a retrieval or reasoning failure. A correct request followed by a failed service remains a failed action. A complete answer interrupted by the user must not prevent the application from hearing the correction.</p>\n<p>For prerecorded work, compare overall errors with errors on the names and speaker turns that matter to the project. Preserve the normalization configuration and language-specific scoring. For live work, inspect eager-end cancellations and late text delivery. Repeat the same cases after a model, glossary or threshold change so improvements can be attributed rather than guessed.</p>\n<p>Keep a compact run record: model identifier, language setting, supplied glossary, streaming delay, turn thresholds and the observed event order. Save expected and actual tool results separately from the assistant’s spoken description. That record helps diagnose whether a regression came from recognition, premature endpointing or an application failure, and makes a repeat test useful when a preview endpoint changes.</p>"
+    },
+    {
+      "id": "assessment",
+      "title": "A more testable transcription stack",
+      "html": "<p>The December evidence makes Voxtral 3 more useful to evaluate. There are current component prices, a public scoring normalizer and explicit rules for handling turns. They support focused transcription, captioning and read-only voice-interface trials. The most valuable next step is a representative test that connects recognized words to the application’s actual outcome.</p>\n<p>Adoption still depends on the selected component. The transcription endpoints remain public previews; no permissive model-weight release was verified; and older synthesis, language and telephony claims have not all been refreshed. Vendor benchmarks do not establish performance on a classroom, noisy phone call or production interview.</p>\n<p>A team can use the new documentation to build an auditable pilot without assuming the broader voice stack is fully settled. Expand only when the pilot recognizes its audience, preserves corrections, waits for complete instructions and reports failed operations accurately.</p>"
+    }
+  ],
+  "useCases": [
+    "Teacher-reviewed transcription and oral practice with a prewritten glossary",
+    "A spoken document guide that waits for complete instructions",
+    "Speaker-labelled transcripts and reviewed captions for educational video",
+    "Reversible creative-app lookup with cancellation-aware turn handling"
+  ],
+  "limitations": [
+    "No API execution, speech audition, classroom trial or independent benchmark reproduction was performed.",
+    "Current Mini, Small and realtime transcription model pages are Premier/Public Preview.",
+    "The December article and current Mini model page disagree on price: $0.003 versus $0.0035 per minute.",
+    "October TTS price/language discrepancies and telephony conditions remain historical observations; current specifications were not rechecked.",
+    "Turn detection is realtime-only, incompatible with diarization, and turn.end can precede trailing text.",
+    "No downloadable Voxtral3weights or permissive model license was established; normalizer repository root showed no LICENSE.",
+    "Vendor comparisons use specific datasets, normalization and language subsets; context-bias hints came from reference transcripts."
+  ],
+  "sources": [
+    {
+      "id": "voxtral3-release",
+      "title": "Voxtral 3",
+      "url": "https://mistral.ai/news/voxtral-3/",
+      "publishedAt": "2026-10-20",
+      "locator": "Highlights; transcription; voice agent; Get started",
+      "supports": "Release, architecture, vendor feature/performance claims, listed prices and deployment options",
+      "accessedAt": "2026-10-20T16:18:00Z"
+    },
+    {
+      "id": "voxtral3-realtime",
+      "title": "Voxtral Mini Transcribe Realtime 3",
+      "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+      "publishedAt": "2026-10-20",
+      "locator": "Model overview, Public Preview, price; Model overview, version, price, Features and weights",
+      "supports": "Preview status, configurable delay, WebSocket capabilities and realtime price; Current realtime identifier, public preview,40+languages andUSD0.008/min",
+      "accessedAt": "2026-10-20T16:18:00Z"
+    },
+    {
+      "id": "voxtral3-tts",
+      "title": "Voxtral TTS 3",
+      "url": "https://docs.mistral.ai/models/voxtral-mini-tts-3-0",
+      "publishedAt": "2026-10-20",
+      "locator": "Model overview, Public Preview, price",
+      "supports": "Preview status and conflicting nine-language/$16 specifications",
+      "accessedAt": "2026-10-20T16:18:00Z"
+    },
+    {
+      "id": "voxtral3-agents",
+      "title": "Voice agents",
+      "url": "https://docs.mistral.ai/studio/audio/voice-agents/overview",
+      "publishedAt": null,
+      "locator": "How it works; Agents and sessions; Choose your path; Tools",
+      "supports": "SDK, runtime separation, versioning, session lifecycle, browser keys and enterprise telephony",
+      "accessedAt": "2026-10-20T16:18:00Z"
+    },
+    {
+      "id": "voxtral3-tts-guide",
+      "title": "Text to Speech",
+      "url": "https://docs.mistral.ai/studio/audio/text-to-speech/overview",
+      "publishedAt": null,
+      "locator": "Choose your mode; Choose your model; Features by mode",
+      "supports": "Mode distinctions, supported controls, output formats, style instructions unavailable at launch",
+      "accessedAt": "2026-10-20T16:18:00Z"
+    },
+    {
+      "id": "voxtral3-languages",
+      "title": "Languages",
+      "url": "https://docs.mistral.ai/studio/audio/specs-and-limits/languages",
+      "publishedAt": null,
+      "locator": "Supported languages by model",
+      "supports": "Separate language coverage by model and conflict with TTS model page",
+      "accessedAt": "2026-10-20T16:18:00Z"
+    },
+    {
+      "id": "voxtral3-latency",
+      "title": "Latency",
+      "url": "https://docs.mistral.ai/studio/audio/concepts/latency",
+      "publishedAt": null,
+      "locator": "Model latency and end-to-end latency; Voice agents; Measure from your application",
+      "supports": "Latency definitions, sequential stage costs, fillers, measurement and quality tradeoffs",
+      "accessedAt": "2026-10-20T16:18:00Z"
+    },
+    {
+      "id": "seed-mistral-ai",
+      "title": "Mistral AI news",
+      "url": "https://mistral.ai/news/",
+      "publishedAt": null,
+      "locator": "Voxtral 3 listing dated October 20, 2026",
+      "supports": "Publication date and publisher discovery",
+      "accessedAt": "2026-10-20T16:18:00Z"
+    },
+    {
+      "id": "dec1-source-9e45f8192bad7237",
+      "title": "Voxtral Transcribe 3: Under the hood",
+      "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+      "publishedAt": "2026-12-01",
+      "locator": "Architecture; multilingual transcription; context biasing; realtime transcription",
+      "supports": "December technical update, evaluation subset, glossary experiment and streaming delay",
+      "accessedAt": "2026-12-05T05:33:05.549Z"
+    },
+    {
+      "id": "dec5-voxtral3-mini",
+      "title": "Voxtral Mini Transcribe 3",
+      "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0",
+      "publishedAt": null,
+      "locator": "Model overview, version, context, price, Features and weights",
+      "supports": "Current Mini identifier, public preview,32K context, language summary andUSD0.0035/min",
+      "accessedAt": "2026-12-05T05:41:14.286Z"
+    },
+    {
+      "id": "dec5-voxtral3-small",
+      "title": "Voxtral Small Transcribe 3",
+      "url": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-0",
+      "publishedAt": null,
+      "locator": "Model overview, version, context, price, Features and weights",
+      "supports": "Current Small identifier, public preview,32K context, language summary andUSD0.004/min",
+      "accessedAt": "2026-12-05T05:41:14.287Z"
+    },
+    {
+      "id": "dec5-voxtral3-turns",
+      "title": "Turn detection",
+      "url": "https://docs.mistral.ai/studio/audio/speech-to-text/turn-detection",
+      "publishedAt": null,
+      "locator": "Restrictions; How end-of-turn works; When a turn ends; Configuration",
+      "supports": "Event ordering, trailing text, defaults and incompatibility with diarization",
+      "accessedAt": "2026-12-05T05:36:28.326Z"
+    },
+    {
+      "id": "dec5-voxtral3-normalizer",
+      "title": "FLEURS normalizer repository",
+      "url": "https://github.com/mistral/asr-multilingual-fleurs-normalizer",
+      "publishedAt": null,
+      "locator": "Root file tree; README Usage and What it does",
+      "supports": "Normalization process, WER/CER language distinctions and no visible LICENSE",
+      "accessedAt": "2026-12-05T05:41:14.288Z"
+    },
+    {
+      "id": "dec5-voxtral3-terms",
+      "title": "Mistral Commercial Terms of Service",
+      "url": "https://legal.mistral.ai/terms/commercial-terms-of-service/",
+      "publishedAt": "2026-09-25",
+      "locator": "Effective date; scope;1.Accessing the Mistral AI Products",
+      "supports": "Studio terms and distinct hosted/partner/customer infrastructure arrangements",
+      "accessedAt": "2026-12-05T05:41:54.046Z"
+    },
+    {
+      "id": "dec5-voxtral3-metrics",
+      "title": "DER versus cpWER",
+      "url": "https://www.assemblyai.com/blog/der-vs-cpwer",
+      "publishedAt": "2026-11-23",
+      "locator": "Opening provenance note; examples; max_gap; metric explanation",
+      "supports": "Speaker-labelled transcript metric distinction and constructed-example qualification",
+      "accessedAt": "2026-12-05T05:42:31.027Z"
+    }
+  ],
+  "images": [],
+  "judgment": "A useful transcription and voice-interface pilot when speaker labels, late text and tool outcomes are checked explicitly. Current preview endpoints and unresolved synthesis specifications warrant component-specific acceptance tests.",
+  "researchNote": "Material update researched December5,2026 from the December1 technical article and current official transcription model/turn-detection docs. Original October20 publication and discovery dates, ten section anchors and historical sources are retained. Current sources receive new scoped IDs. Public Chrome content and bounded parser sections were archived with hashes; a local browser-surface blockage prompted parser use, not a global outage. No private accounts, model execution or audio audition. Historical TTS/telephony sources were not reacquired, and their prior discrepancies remain dated. Proposed pilots are editorial analysis."
+}

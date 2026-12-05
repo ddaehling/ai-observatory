@@ -1,0 +1,31 @@
+{
+  "reportId": "amazon-ergo",
+  "reviewerId": "/root/dec5_astra_batch2_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:53:59.819973Z",
+  "reportHash": "4ca866f7f72c9b5efb9c19c986ed1fda45a5df67fd9a5731a0fa92cb96cbf942",
+  "evidenceHash": "bd51e837c759d4ae99579a30c48f9c2b826eff9eff3cb3331b00e0e6510aaa90",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 7,
+    "novelty": 5,
+    "maturity": 6,
+    "openness": 5
+  },
+  "rationale": {
+    "usefulness": "The report gives builders an actionable choice between hosted evaluation and large self-hosted deployment, with accepted patches, hidden regression checks and adult education examples aligned to the text-only, always-reasoning model. The very large checkpoint and narrow task focus limit immediate accessibility.",
+    "impact": "Downloadable 1.1T-parameter coding weights plus documented Bedrock and external serving access represent a substantial contribution to the specialized coding-model ecosystem. Public and internal vendor results support significance but not universal superiority; the card itself reports first-attempt weakness and competitors winning relevant public tasks.",
+    "novelty": "Large-scale coding specialization, multiple precision releases and a documented long-context service form a meaningful package. The inspected evidence does not establish a novel architecture, new decoding method or uniquely achieved capability beyond existing coding-agent approaches.",
+    "maturity": "The released checkpoints, model-specific framework guidance and hosted route support usable availability. Vendor benchmark and safety descriptions are not operational validation, Turbo is limited preview, and no maximum-context serving configuration or actual billing was checked.",
+    "openness": "Weights may be modified and deployed outside AWS, but actual license condition 3 imposes a separate agreement for qualifying MaaS businesses above aggregate affiliate revenue of US$20M. The AUP, training-data reconstruction restriction and under-eighteen intended-use boundary materially limit openness; neither training-data release nor fully reproducible training is established."
+  },
+  "confidence": "high",
+  "concerns": [
+    "No blocking factual defect found: the report accurately preserves the MaaS conjunction, aggregate affiliate revenue basis and non-MaaS exceptions from the actual license and FAQ.",
+    "Prices, output speed, benchmark cells and safety behavior remain Amazon claims; the text correctly distinguishes internal results and independently run leaderboard cells. Canonical and all three capture hashes verified."
+  ]
+}

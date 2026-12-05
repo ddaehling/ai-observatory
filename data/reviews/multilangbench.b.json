@@ -1,0 +1,28 @@
+{
+  "reportId": "multilangbench",
+  "reviewerId": "/root/dec5_astra_batch1_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:51:05.953902Z",
+  "reportHash": "b90ee327aeefda7f8ddc7a05eab53d346ab8acb70dd73b43e3a5acca986195e8",
+  "evidenceHash": "42b155efd028dfb99f41606b21e06a2f67bd3507135ee1a8a84a7f69609a1c2e",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "The inspected README, golden generator and concrete SQL/golden example provide an actionable evaluation contract for educational and coding-tool builders. Proposed harness, comparison website and explainer projects specify observable acceptance conditions, while substantial orchestration work remains with the builder.",
+    "impact": "A public multilingual, sustained database-engine task is a meaningful contribution to coding evaluation. Its domain-specific oracle and 272-case default subset, plus unreplicated vendor model results, do not establish exceptional field-wide significance or production migration reliability.",
+    "novelty": "The persistent database-state interface across 20 languages is a distinctive and inspectable evaluation design. It adapts existing SQLite tests, and the separate hidden migration evaluation is correctly excluded from the public benchmark contribution.",
+    "maturity": "The actual README and two helpers support a usable protocol, exact-output checking and hash validation. No grader execution, model run, complete orchestration harness or independent reproduction was established; a main-branch snapshot is not a pinned release.",
+    "openness": "The actual Apache 2.0 LICENSE, public SQL fixtures, expected outputs and readable helper code give strong inspectability and adaptation potential. Missing inspected session orchestration and hidden migration tests prevent full reproduction, and benchmark openness does not release evaluated model weights."
+  },
+  "confidence": "high",
+  "concerns": []
+}

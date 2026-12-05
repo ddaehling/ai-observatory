@@ -1,0 +1,31 @@
+{
+  "reportId": "krea-bots",
+  "reviewerId": "/root/dec5_astra_batch3_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:58:26.155928Z",
+  "reportHash": "f7bec77b14945ccb713be03b4582cc0928f7532ded92cd0b3b10821812e698a7",
+  "evidenceHash": "88529c4dcdf6d84eceec87ad6d46a9f8de8e57ca5cf23eb41f46683451549cab",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "Persistent roles, scoped lessons, creative-tool access and routines address repeated lesson, asset and video preparation. The API documentation adds especially actionable cursor recovery, idempotent sends, billing holds and explicit stop behavior; the proposed workflows remain unexecuted.",
+    "impact": "Persistent multi-agent creative work is a substantive workflow development beyond one-off asset generation. Its significance is bounded by the absence of measured autonomous completion, accepted-output cost or dependable team deployment.",
+    "novelty": "Krea’s launch expressly distinguishes a durable bot role from a single-job Agent session, with craft/project/workspace memory and collaboration. This is a meaningful product-level combination, without evidence of a fundamentally new agent method or uniquely superior autonomy.",
+    "maturity": "The enterprise, limits and HTTP API guides document numerous real operational boundaries, including shared state, optional caps, manual recovery and asynchronous holds. No bots, exports or connected-app actions were tested, and persistent cross-chat context and unmeasured completion quality keep readiness moderate.",
+    "openness": "A public HTTP contract offers useful integration access but requires an eligible hosted plan and an existing bot. No portable bot runtime, open weights or full reproducible implementation was established; memory and service access remain platform-dependent and general submission licenses are broad."
+  },
+  "confidence": "medium",
+  "concerns": [
+    "No hands-on completion or spending evidence; shared memory/files/disk must not be confused with chat transcript isolation. These limits are plainly disclosed.",
+    "Minor archival locator issue: dec5-krea-bots-plans points to krea-bots-pricing.json, which stops at L1073. Its quoted plan rates and seat count are supported by L1078–1127 in krea-bots-pricing-tail.json, already included elsewhere in this frozen evidence envelope."
+  ]
+}

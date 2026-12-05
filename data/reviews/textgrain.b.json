@@ -1,0 +1,28 @@
+{
+  "reportId": "textgrain",
+  "reviewerId": "/root/dec5_astra_batch1_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:51:05.954645Z",
+  "reportHash": "094a25ae749f93336f70b11cefcb9ca9af86a7dcd0f472f6e25a3ae2b960f2cc",
+  "evidenceHash": "07b736e8fb47d11468d051f4fa9e78a0e47ef77a8ea587d2044bf8f9617af7d7",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 7,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "The dated rollout and current help capture support concrete generation settings, separate detector approval, and task-specific evaluation guidance. The report makes useful educational and publishing applications possible without presenting a detector as an authorship or truth oracle; restricted access limits direct experimentation.",
+    "impact": "The December 2 deployment to eligible EU outputs and cloud opt-ins makes text provenance relevant to a broad publishing ecosystem. Important editing, language and calibration limits, and absent independent replication, constrain the significance of the claimed reliability.",
+    "novelty": "The paper documents a distinctive block optimal-transport construction with an explicit average entropy-loss budget and retained sampling randomness. It develops an existing watermarking family; the inspected evidence does not establish a universally robust new provenance capability.",
+    "maturity": "Production rollout and detailed guidance indicate practical deployment, but detection remains separately approved and vendor evaluations vary substantially with content and edits. The paper explicitly requires calibration for a fixed deployed key and admits numerical budget deviations; no native implementation was run.",
+    "openness": "The technical paper exposes core generation and detection assumptions, but open sourcing is only planned in the inspected sources. No available licensed implementation or reproducible independent detector was verified, and access depends on provider approval."
+  },
+  "confidence": "high",
+  "concerns": []
+}

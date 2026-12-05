@@ -1,0 +1,31 @@
+{
+  "reportId": "gemini4-live",
+  "reviewerId": "/root/dec5_astra_batch1_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:51:06.723293Z",
+  "reportHash": "77c19541a2aef96d570dcf866298502723e08c98548b795254b1c187a54dc7c0",
+  "evidenceHash": "b5803f432f85a9ccddb058d3f22aaea236c5c74992e76949f7a5ab32c5d2a281",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 7,
+    "novelty": 6,
+    "maturity": 6,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "The model/capabilities captures support a particularly actionable integration distinction: higher thinking requires NON_BLOCKING tools and interaction_status tracking. The report connects it to inspectable oral-quiz, retrieval and translation pilots, with dated modality pricing and explicit failure tests.",
+    "impact": "A unified conversational endpoint with optional background reasoning, translation and proactive video is a significant voice-application development step. Vendor latency and benchmark results suggest potential rather than independently established general task reliability.",
+    "novelty": "Combining fast and deeper-thinking modes in one endpoint, adding voice choices and proactive video differentiates this release operationally. It builds on documented Gemini 3.8 Live modes and existing translation capabilities, so exceptional new-category novelty is not demonstrated.",
+    "maturity": "Detailed model, transport, event and audio documentation supports a concrete pilot. Developer-preview language coexists with the stable endpoint label; hallucinations/timeouts, tier restrictions and absent hands-on audio or integration tests constrain readiness claims.",
+    "openness": "Public model-card, methodology and API documentation make interfaces and evaluation bounds inspectable. Hosted proprietary access, no verified downloadable checkpoint and provider-specific lifecycle/voice features materially limit local reproduction and portability."
+  },
+  "confidence": "high",
+  "concerns": [
+    "No blocking defect found in the report’s own Live/Live Translate claims. Shared pricing evidence also includes older Hydrogen/Decision claims; those rates are not substituted for the Live tables at L734–808.",
+    "Preserve the preview-versus-stable wording, 12 evaluated translation pairs versus 70+ supported languages, and the absence of a verified native translation transcript configuration. No model execution or audio audition supports stronger claims."
+  ]
+}

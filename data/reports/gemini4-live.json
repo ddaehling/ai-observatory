@@ -1,0 +1,162 @@
+{
+  "id": "gemini4-live",
+  "title": "Gemini 4 Live makes reasoning a voice-application lifecycle choice",
+  "entity": "Gemini 4 Live and Gemini 4 Live Translate",
+  "category": "Models",
+  "tags": [
+    "Gemini",
+    "realtime audio",
+    "voice agents",
+    "translation",
+    "tool calling",
+    "API pricing"
+  ],
+  "summary": "Google’s December 2 release unifies fast conversation and background reasoning, but higher thinking changes tool and completion handling. Separate translation, tiered voice access and bounded vendor evaluations call for task-level pilots.",
+  "changeType": "new",
+  "publishedAt": "2026-12-02",
+  "discoveredAt": "2026-12-05T05:33:25.711Z",
+  "updatedAt": "2026-12-05T05:41:29.062534+00:00",
+  "officialUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+  "sections": [
+    {
+      "id": "release",
+      "title": "One voice endpoint, two interaction modes",
+      "html": "<p>Google announced Gemini 4 Live and Gemini 4 Live Translate on December 2, 2026; this report was first researched on December 5. The practical change for builders is a voice model that combines quick conversational turns with optional background reasoning. Choosing a thinking level also changes how an application handles tools and completion. A fast spoken acknowledgement is therefore a different event from finishing the user's task.</p>\n<p>Availability needs source-specific wording. The <a href=\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/\">launch announcement</a> describes Gemini 4 Live developer access in Antigravity, AI Studio and the Live API as preview. The <a href=\"https://aistudio.google.com/docs/models/gemini-4-live#gemini-4-live\">model reference</a> labels <code>gemini-4-live</code> a stable version. These descriptions coexist in the inspected material; the endpoint label should not erase the launch's qualification. No authenticated entitlement, regional rollout or account quota was checked.</p>\n<p>For an educational or creative application, the useful question is whether conversation remains understandable while work continues. A tutor might answer a simple question promptly but need more time to compare a learner's explanation with a rubric. A library assistant might speak while searching several documents. Both need an honest visible distinction between listening, working and finished.</p>"
+    },
+    {
+      "id": "lifecycle",
+      "title": "Reasoning changes the completion contract",
+      "html": "<p>The <a href=\"https://aistudio.google.com/docs/models/gemini-4-live#migrating\">migration guide</a> says omitted thinking or <code>MINIMAL</code> preserves the ordinary <code>turnComplete</code> lifecycle and permits blocking or nonblocking function calls. With <code>LOW</code>, <code>MEDIUM</code> or <code>HIGH</code>, functions must be <code>NON_BLOCKING</code>; blocking calls and function-response scheduling are unsupported. <code>thinkingBudget</code> and <code>XHIGH</code> are unsupported too.</p>\n<p>The <a href=\"https://aistudio.google.com/docs/live-api/capabilities#model-comparison\">capabilities table</a> requires higher-thinking clients to track <code>server_content.interaction_status</code>, distinguishing <code>IN_PROGRESS</code> from <code>IDLE</code>, rather than relying solely on <code>turnComplete</code>. A server event can contain multiple content parts. Integration code should process every relevant part, avoiding a handler that consumes audio and silently drops a transcript or another simultaneous payload.</p>\n<p>That contract suggests a concrete engineering test. Record a timeline containing user speech, audible acknowledgement, tool request, tool result and final answer. Make one lookup deliberately slow. The interface should keep the request marked active until the appropriate completion state, show a recoverable failure if the lookup fails, and avoid presenting an acknowledgement as a verified result. Separately test a user correction while work is pending: the old request must not unexpectedly appear as the answer to the new one.</p>\n<p>Do not assume higher thinking is always preferable. Compare identical tasks and tool responses across settings. Count correct completed tasks, clarification requests and abandoned sessions alongside initial audio delay. A longer wait could be justified by fewer mistakes; equally, background progress speech could mask a slow or incorrect result. Those are hypotheses for measurement, not findings from this research.</p>"
+    },
+    {
+      "id": "specifications",
+      "title": "Modalities, limits and a billable workload",
+      "html": "<p>The model reference specifies 131,072 input tokens and 65,536 output tokens, with text, image, audio and video input and text/audio output. It supports function calling and Google Search grounding, but lists file search and structured outputs as unsupported. A website knowledge feature therefore needs its own retrieval integration rather than assuming a built-in document index. These are documented capacities, not a measured usable session length.</p>\n<p>The <a href=\"https://aistudio.google.com/docs/pricing#gemini-4-live\">pricing page</a> lists the following paid rates, inspected December 5, in USD per million tokens:</p>\n<table><thead><tr><th>Endpoint and direction</th><th>Modality</th><th>USD / 1M tokens</th></tr></thead><tbody><tr><td>Live input</td><td>Text</td><td>0.75</td></tr><tr><td>Live input</td><td>Audio</td><td>3.00</td></tr><tr><td>Live input</td><td>Image/video</td><td>1.00</td></tr><tr><td>Live output</td><td>Text, including thinking</td><td>4.50</td></tr><tr><td>Live output</td><td>Audio</td><td>12.00</td></tr><tr><td>Live Translate input</td><td>Audio</td><td>3.50</td></tr><tr><td>Live Translate output</td><td>Audio</td><td>21.00</td></tr></tbody></table>\n<p>The Live table marks free-tier usage as used to improve Google's products and paid-tier usage as not used for that purpose. This is the table's distinction, not a comprehensive privacy or retention assessment. Search has separate query charges and allowances. The translation rates above are the captured Standard tier; uncaptured footnotes are not used to derive a per-minute bill.</p>\n<p>For a pilot, retain usage by modality, thinking setting, attempt and completed task. Include unsuccessful attempts, tool costs and application hosting in the workload budget. Lower time to first audio does not establish lower inference cost. A useful comparison is dollars per accepted exercise or resolved question, with the underlying token totals available for inspection.</p>"
+    },
+    {
+      "id": "evaluation",
+      "title": "What the published evaluations establish",
+      "html": "<p>Google reports initial audio latency of 0.39 seconds and a Tau Voice v2 score of 79.6% at high thinking, compared with 65.1% for Gemini 3.8 Live. These are vendor-reported results in the <a href=\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/\">announcement</a>, not measurements from an application built here. They do not establish that arbitrary multi-step tasks finish correctly or that a user's network reproduces the advertised delay.</p>\n<p>The <a href=\"https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf\">Live evaluation methodology</a> describes production checkpoints, default sampling and single-attempt generation. For ProactiveVideoQA, Google used the WEB and EGO subsets, representing 82.7% of dataset turns, and synthesized speech from text prompts. Other subsets were excluded for compliance restrictions. Competitor results came from their published reports; OmniInteract competitor scores likewise came from its original paper. This is a bounded comparison, not a fresh uniform rerun of every system.</p>\n<p>The <a href=\"https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf\">translation methodology</a> covers 1,500 speech segments and 12 language pairs drawn from FLORAS, ACL 60/60 and MCIF. It uses automatic translation and voice-quality metrics, and distinguishes initial start offset from ongoing word-level lag. The advertised support for more than 70 languages is broader than that evaluation set. Neither the supported-language count nor average automatic metrics guarantee quality for a particular accent, subject or pair.</p>\n<p>Keep these distinctions in a local acceptance set. Measure startup and sustained delay separately; label the exact direction of translation; preserve difficult cases even when averages improve. For a tool-using assistant, assess the final state against an answer key. For a voice output, listen for omitted qualifications and misleading emphasis as well as transcription accuracy. No model execution, native-audio audition or benchmark replication was performed for this report.</p>"
+    },
+    {
+      "id": "education",
+      "title": "A teacher-reviewed oral quiz",
+      "html": "<p>A bounded educational pilot can begin with a teacher-authored lesson, a short answer key and ten oral questions. Give the assistant the reviewed material and a rubric specifying which concepts must appear. Ask it to pose one question at a time, request clarification when an answer is ambiguous, and explain its assessment using the supplied lesson. This is a proposed workflow, not an available classroom integration verified here.</p>\n<p>The <a href=\"https://aistudio.google.com/docs/live-api/capabilities#audio-transcription\">capabilities guide</a> documents input and output transcription options. Use those transcripts alongside the audio and teacher review to create an inspectable result: question, learner response, rubric criteria, feedback and any disagreement. A transcript is an aid to review, not proof that the model heard a hesitant answer correctly. Do not equate smooth spoken feedback with a valid grade.</p>\n<p>Start with a fixed comparison between MINIMAL and HIGH using the same questions and lesson. Include a self-correction, a trailing negation, a long pause, a deliberately wrong answer and a request to repeat. For this pilot, require every accepted answer to meet the teacher's rubric and every failed criterion to point to a relevant passage. Record time until useful feedback, not merely the first sound. A teacher should resolve ambiguous assessments before they affect a learner.</p>\n<p>The likely failure is plausible feedback based on a misheard or incomplete answer. Another is feedback continuing after the learner interrupts to correct themselves. The fallback should show the transcript for correction, permit typed input and restart the affected question without silently changing the record. These checks turn conversational quality into something a teacher can inspect and contest.</p>"
+    },
+    {
+      "id": "website",
+      "title": "Voice over a read-only knowledge library",
+      "html": "<p>For a website, start with a small library of approved pages, stable document identifiers and a read-only search function. A spoken question triggers retrieval; the application returns short passages with their URLs; the assistant answers with an on-screen source list. The inspectable output should pair the spoken answer with its supporting excerpts and show when the library contains no answer. Retrieval and citation validation are application work.</p>\n<p>The <a href=\"https://aistudio.google.com/docs/live-api#implementation-approach\">Live API overview</a> describes a stateful WebSocket connection, with either a backend relay or a direct frontend connection. It recommends ephemeral tokens for production client-to-server use. A prototype also needs microphone permission, audio playback, response-event processing and failure states. The audio guide specifies raw 16-bit little-endian PCM and 24 kHz output; matching transport and playback formats is part of integration.</p>\n<p>Use a test set containing a supported question, a misleading premise, conflicting document versions, an unavailable source and an interruption during a slow search. Acceptance means each factual answer has a matching approved passage, missing evidence is visible, and the previous lookup cannot overwrite a corrected question. Log tool arguments and results so a reviewer can trace where an unsupported answer entered the flow.</p>\n<p>Keep the first pilot read-only. If later adding actions, make the proposed change visible and require an explicit confirmation tied to its exact arguments. Spoken acknowledgement, tool completion and user consent should be separate application records. Test cancellation, duplicated responses and ambiguous confirmation before enabling writes. These are design requirements proposed here; the announcement's description of approvals in Antigravity does not automatically implement them in a custom website.</p>"
+    },
+    {
+      "id": "translation",
+      "title": "Audition a translation pipeline separately",
+      "html": "<p><code>gemini-4-live-translate</code> is a separate endpoint. Its <a href=\"https://aistudio.google.com/docs/live-api/live-translate#live-agent-vs-live-translation\">guide</a> describes continuous audio-only input, translation rather than assistant turns, and no tools. Translation instructions and voice settings do not turn it into the multimodal agent. The model card lists audio and text output, while this captured guide establishes an audio translation flow; this report does not promise a particular transcript-output configuration.</p>\n<p>A useful creative trial starts with rights-cleared recordings of a short interview or lesson and an accurate source transcript. Select one supported translation direction, stream the audio, save the translated result, and have a bilingual reviewer produce or verify an aligned target transcript. Deliver the two audio tracks, aligned text and an error log. The transcript can be prepared independently; it is not assumed to be a verified native endpoint feature.</p>\n<p>For acceptance, compare meaning clause by clause, checking names, numbers, negations and qualifications. Mark startup delay separately from lag later in the clip. Listen for chopped words, changes in the apparent speaker and echoes that re-enter the input. Repeat a difficult passage with different pause lengths to see whether apparently fluent speech conceals missing content. Any critical mistranslation should fail the audition even if the voice sounds convincing.</p>\n<p>This would establish suitability for a limited listening scenario. It would not establish finished dubbing, lip synchronization, an edited soundtrack or permission to replicate a person's voice. Keep a human-reviewed subtitle or transcript alternative available when translation cannot be trusted. No audio from this workflow was generated or listened to during this research.</p>"
+    },
+    {
+      "id": "limits",
+      "title": "Video, voices and the limits of inspection",
+      "html": "<p>The announcement calls Proactive Video a preview feature, enabled through a toggle; the model guide documents <code>proactive_video</code>. It also advertises more than 2,000 preset voices. Custom voice replication for Live is restricted to Tier 3 projects and requires verbal consent verification. That is not general access to cloning anyone's voice.</p>\n<p>A proposed video pilot should use a controlled tabletop scene and a predetermined event list: an object arriving, moving and leaving, plus visually similar distractors. Compare timestamped observations with that list. Count missed events, false announcements and interruptions of the user's speech. Stop short of relying on such a pilot for navigation or other consequential visual interpretation. A compelling demonstration alone cannot reveal how often the system speaks at the wrong moment.</p>\n<p>The <a href=\"https://deepmind.google/models/model-cards/gemini-4-audio/\">model card</a> says Gemini 4 Audio is primarily based on Gemini 3 Pro with extensions from Gemini 4 Hydrogen, and gives a January 2025 knowledge cutoff. It acknowledges hallucinations, slowness and timeouts. Its frontier-safety discussion references Gemini 3.7 Flash and Hydrogen, a different dependency description that should not be silently harmonized. The inspected distribution is a proprietary hosted service under provider terms; no downloadable checkpoint release was verified. Local reproducibility, portability and runtime reliability therefore remain separate questions from API availability.</p>"
+    }
+  ],
+  "useCases": [
+    "Compare MINIMAL and HIGH on teacher-reviewed oral quizzes with transcripts, interruption tests and rubric-level acceptance.",
+    "Add voice to a read-only website knowledge library with source-linked answers, explicit completion states and ephemeral frontend tokens.",
+    "Audition live translation on rights-cleared recordings with independent aligned transcripts and bilingual review.",
+    "Evaluate proactive video on controlled scenes, counting missed events, false announcements and unwanted interruptions."
+  ],
+  "limitations": [
+    "No native-audio audition, model execution, tool integration, authenticated access test, measured billing or independent benchmark replication was performed.",
+    "Developer preview language in the announcement coexists with a stable endpoint label in the model reference; account entitlement and regional availability were not verified.",
+    "Proactive Video is preview; custom Live voice replication is restricted to Tier 3 projects with verbal consent verification.",
+    "Translation has audio-only input and no tools; 70+ supported languages must not be confused with the 12 language pairs in the vendor evaluation.",
+    "Documentation was inspected in bounded parser captures. Uncaptured capability sections, translation configuration details, translation price footnotes and PDF chart images are not used to substantiate claims.",
+    "The model card acknowledges hallucinations and timeouts and gives a January 2025 cutoff; no downloadable checkpoint release was verified."
+  ],
+  "sources": [
+    {
+      "id": "dec5-gemini4-live-announcement",
+      "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "accessedAt": "2026-12-05T05:33:25.711Z",
+      "publishedAt": "2026-12-02",
+      "locator": "Header; Faster, higher-quality conversations; voice libraries; proactive video; Start using our latest Gemini Audio models",
+      "supports": "Release date, reported latency and Tau Voice v2 results, voice access restrictions and preview qualifications"
+    },
+    {
+      "id": "dec5-gemini4-audio-model-card",
+      "title": "Gemini 4 Audio (Live, Live Translate) model card",
+      "url": "https://deepmind.google/models/model-cards/gemini-4-audio/",
+      "accessedAt": "2026-12-05T05:33:44.710Z",
+      "publishedAt": "2026-12-02",
+      "locator": "Model dependencies; Inputs/Outputs; Distribution; Known Limitations; Frontier Safety Assessment",
+      "supports": "Model lineage, cutoff, limitations, hosted distribution and differently described safety-evaluation dependencies"
+    },
+    {
+      "id": "dec5-gemini4-live-model-docs",
+      "title": "Gemini 4 Live model reference",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-live",
+      "accessedAt": "2026-12-05T05:35:51.494Z",
+      "publishedAt": null,
+      "locator": "L6–22; L44–66; L97–154; L193–210; L258–288",
+      "supports": "Endpoint, limits, modalities, capability exclusions, stable version label and thinking/tool lifecycle"
+    },
+    {
+      "id": "dec5-gemini4-live-capabilities",
+      "title": "Live API capabilities guide",
+      "url": "https://aistudio.google.com/docs/live-api/capabilities",
+      "accessedAt": "2026-12-05T05:35:51.684Z",
+      "publishedAt": null,
+      "locator": "Captured L0–665 of 1533; model comparison L37–49; audio formats L212–219; transcription L357–484",
+      "supports": "Interaction status and multipart events; audio format and input/output transcription options"
+    },
+    {
+      "id": "dec5-gemini-live-overview",
+      "title": "Gemini Live API overview",
+      "url": "https://aistudio.google.com/docs/live-api",
+      "accessedAt": "2026-12-05T05:34:43.138Z",
+      "publishedAt": null,
+      "locator": "Overview parsed section L65–107",
+      "supports": "Stateful WebSocket transport, integration approaches and ephemeral frontend token recommendation"
+    },
+    {
+      "id": "dec5-gemini4-live-methodology",
+      "title": "Gemini 4 Live model evaluation",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf",
+      "accessedAt": "2026-12-05T05:34:43.138Z",
+      "publishedAt": null,
+      "locator": "PDF page 2 (zero-based P1), parsed L8–26",
+      "supports": "Production-checkpoint/default-sampling/pass@1 methodology, partial ProactiveVideoQA coverage and competitor provenance"
+    },
+    {
+      "id": "dec5-gemini4-live-translate-methodology",
+      "title": "Gemini 4 Live Translate model evaluation",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+      "accessedAt": "2026-12-05T05:34:43.138Z",
+      "publishedAt": null,
+      "locator": "PDF pages 2–3 (zero-based P1–P2), parsed L8–42",
+      "supports": "1,500 segments, 12 language pairs, datasets, automatic metrics and two latency definitions"
+    },
+    {
+      "id": "nov14-gemini-decision-pricing",
+      "title": "Gemini API pricing: Gemini 4 Live and Live Translate",
+      "url": "https://aistudio.google.com/docs/pricing",
+      "accessedAt": "2026-12-05T05:35:06.129Z",
+      "publishedAt": null,
+      "locator": "Pricing returned L712–810; Live rates L734–768; translation Standard rates L791–808",
+      "supports": "USD per-million-token modality rates, thinking inclusion, free/paid Live data-use distinction and separate Search pricing"
+    },
+    {
+      "id": "dec5-gemini4-live-translate-guide",
+      "title": "Live translation with Gemini Live API",
+      "url": "https://aistudio.google.com/docs/live-api/live-translate",
+      "accessedAt": "2026-12-05T05:35:06.129Z",
+      "publishedAt": null,
+      "locator": "Translation guide returned L0–32, particularly L6–23",
+      "supports": "Separate translation endpoint, 70+ language support, continuous audio-only input and no tools"
+    }
+  ],
+  "images": [],
+  "judgment": "The practical evaluation is whether a voice application completes the right task, preserves corrections and exposes evidence at an acceptable total cost. Published latency and benchmark figures do not answer that application-specific question.",
+  "researchNote": "New coverage of the December 2 announcement, first researched December 5. Based on saved public primary-source captures, including rendered announcement/model-card text and bounded documentation/PDF parser output. No hands-on model or audio test was performed. Proposed workflows and acceptance checks are editorial designs. The model card lists text output for translation, while the captured translation guide establishes audio translation only; no native transcript-output configuration is inferred. Uninspected PDF charts supply no numerical claims. Captured sections and dates are identified in the sources; private capture provenance is retained separately."
+}

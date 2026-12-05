@@ -1,0 +1,236 @@
+[
+  {
+    "claim_id": "krea3-20261024-launch",
+    "claim": "Krea3 was announced October15 as a hosted reference-driven image editor with native2K output and claimed preservation of products/characters.",
+    "source_ids": [
+      "creative-source-ff5661d915660e26"
+    ],
+    "support": [
+      {
+        "source_id": "creative-source-ff5661d915660e26",
+        "url": "https://www.krea.ai/blog/introducing-krea-3",
+        "locator": "Heading, opening paragraphs; Your product stays your product; same character; API",
+        "passage": "The October15 article announces native2K editing, product/character preservation, website availability and partner/API access.",
+        "passage_type": "editorial_paraphrase",
+        "published_at": "2026-10-15",
+        "event_at": null,
+        "retrieved_at": "2026-10-24T17:53:41.043Z",
+        "archive_path": ".state/scan-20261024T174829Z-815900/creative/krea3-launch.json",
+        "archive_sha256": "02d2c797cd5f7bd0861d6291156750fcb55165ce8b4406e1e9b7981ba6a76809"
+      }
+    ],
+    "qualifiers": [
+      "Vendor description, not tested preservation accuracy."
+    ],
+    "contradicts": [],
+    "source_family": "Krea",
+    "status": "supported",
+    "limitations": [
+      "Documentary inspection only; no runtime or independent performance verification."
+    ]
+  },
+  {
+    "claim_id": "krea3-20261024-reference-conflict",
+    "claim": "The launch article says six reference images; current product page says eight. Scope of difference is unresolved.",
+    "source_ids": [
+      "creative-source-ff5661d915660e26",
+      "creative-krea3"
+    ],
+    "support": [
+      {
+        "source_id": "creative-source-ff5661d915660e26",
+        "url": "https://www.krea.ai/blog/introducing-krea-3",
+        "locator": "Opening",
+        "passage": "Launch text permits up to six reference images per edit.",
+        "passage_type": "editorial_paraphrase",
+        "published_at": "2026-10-15",
+        "event_at": null,
+        "retrieved_at": "2026-10-24T17:53:41.043Z",
+        "archive_path": ".state/scan-20261024T174829Z-815900/creative/krea3-launch.json",
+        "archive_sha256": "02d2c797cd5f7bd0861d6291156750fcb55165ce8b4406e1e9b7981ba6a76809"
+      },
+      {
+        "source_id": "creative-krea3",
+        "url": "https://www.krea.ai/krea-3",
+        "locator": "Up to eight references / One image",
+        "passage": "Product text advertises up to eight references.",
+        "passage_type": "editorial_paraphrase",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-24T17:54:01.043Z",
+        "archive_path": ".state/scan-20261024T174829Z-815900/creative/krea3-product.json",
+        "archive_sha256": "459f3391a412daebd366bdf65931e161e081a32d55741c1aa140b6464330b6cd"
+      }
+    ],
+    "qualifiers": [
+      "Could reflect revision, variant or access route; no resolution established."
+    ],
+    "contradicts": [],
+    "source_family": "Krea",
+    "status": "supported",
+    "limitations": [
+      "Documentary inspection only; no runtime or independent performance verification."
+    ]
+  },
+  {
+    "claim_id": "krea3-20261024-performance-boundaries",
+    "claim": "Krea reports under8s editing; launch comparisons have service/time scope, while product playback is illustrative and competitor pricing partly unvalidated.",
+    "source_ids": [
+      "creative-source-ff5661d915660e26",
+      "creative-krea3"
+    ],
+    "support": [
+      {
+        "source_id": "creative-source-ff5661d915660e26",
+        "url": "https://www.krea.ai/blog/introducing-krea-3",
+        "locator": "How Krea3 compares; Fast enough to keep going",
+        "passage": "Other-model medians use Krea edit jobs from September 24–October1 with queue included.",
+        "passage_type": "editorial_paraphrase",
+        "published_at": "2026-10-15",
+        "event_at": null,
+        "retrieved_at": "2026-10-24T17:53:41.043Z",
+        "archive_path": ".state/scan-20261024T174829Z-815900/creative/krea3-launch.json",
+        "archive_sha256": "02d2c797cd5f7bd0861d6291156750fcb55165ce8b4406e1e9b7981ba6a76809"
+      },
+      {
+        "source_id": "creative-krea3",
+        "url": "https://www.krea.ai/krea-3",
+        "locator": "Same edits / Less waiting, explanatory footnote",
+        "passage": "Pregenerated outputs; Krea uses illustrative8s playback; one competitor price is a draft awaiting validation.",
+        "passage_type": "editorial_paraphrase",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-24T17:54:01.043Z",
+        "archive_path": ".state/scan-20261024T174829Z-815900/creative/krea3-product.json",
+        "archive_sha256": "459f3391a412daebd366bdf65931e161e081a32d55741c1aa140b6464330b6cd"
+      }
+    ],
+    "qualifiers": [
+      "Animated zero fields are not measurements. No ranking or speed/cost superiority independently accepted."
+    ],
+    "contradicts": [],
+    "source_family": "Krea",
+    "status": "supported",
+    "limitations": [
+      "Documentary inspection only; no runtime or independent performance verification."
+    ]
+  },
+  {
+    "claim_id": "krea3-20261024-prompt-workflow",
+    "claim": "Krea recommends naming protected features, describing scene/light/camera, assigning roles to references and using only for narrow edits.",
+    "source_ids": [
+      "creative-source-ff5661d915660e26"
+    ],
+    "support": [
+      {
+        "source_id": "creative-source-ff5661d915660e26",
+        "url": "https://www.krea.ai/blog/introducing-krea-3",
+        "locator": "Structure your prompts for better results",
+        "passage": "Prompt guidance begins with what stays, then the change; it assigns each input a role.",
+        "passage_type": "editorial_paraphrase",
+        "published_at": "2026-10-15",
+        "event_at": null,
+        "retrieved_at": "2026-10-24T17:53:41.043Z",
+        "archive_path": ".state/scan-20261024T174829Z-815900/creative/krea3-launch.json",
+        "archive_sha256": "02d2c797cd5f7bd0861d6291156750fcb55165ce8b4406e1e9b7981ba6a76809"
+      }
+    ],
+    "qualifiers": [],
+    "contradicts": [],
+    "source_family": "Krea",
+    "status": "supported",
+    "limitations": [
+      "Documentary inspection only; no runtime or independent performance verification."
+    ]
+  },
+  {
+    "claim_id": "krea3-20261024-access",
+    "claim": "Plan page lists Krea3 access, Ultra for Max or above, and commercial licenses for named paid tiers.",
+    "source_ids": [
+      "creative-source-f086ed15b6432281"
+    ],
+    "support": [
+      {
+        "source_id": "creative-source-f086ed15b6432281",
+        "url": "https://www.krea.ai/pricing",
+        "locator": "Plan cards; expanded Do plans include a commercial license?",
+        "passage": "Ultra requires Max or above. Commercial-license answer names Basic, Pro, Max, Business and Enterprise, not Free.",
+        "passage_type": "editorial_paraphrase",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-24T17:56:23.096Z",
+        "archive_path": ".state/scan-20261024T174829Z-815900/creative/krea3-pricing-license-expanded.json",
+        "archive_sha256": "af8a6e87c59fdf9970bbc45f11b5a4429f949e0c19564323e1b62fbd1630b7da"
+      }
+    ],
+    "qualifiers": [
+      "No exact edit allotment or subscription price inferred from compute units."
+    ],
+    "contradicts": [],
+    "source_family": "Krea",
+    "status": "supported",
+    "limitations": [
+      "Documentary inspection only; no runtime or independent performance verification."
+    ]
+  },
+  {
+    "claim_id": "krea3-20261024-terms",
+    "claim": "Krea terms make content rights plan-dependent and discuss submission rights, tier-dependent visibility and broad service licenses.",
+    "source_ids": [
+      "creative-source-2d317096a6f5611d"
+    ],
+    "support": [
+      {
+        "source_id": "creative-source-2d317096a6f5611d",
+        "url": "https://www.krea.ai/terms",
+        "locator": "Your Rights in the Services; User Submissions; Licenses for User Submissions",
+        "passage": "Use rights can depend on plans; users must hold submission rights; visibility depends on tier/settings and licenses to Krea are broad.",
+        "passage_type": "editorial_paraphrase",
+        "published_at": "2024-05-20",
+        "event_at": null,
+        "retrieved_at": "2026-10-24T17:54:04.746Z",
+        "archive_path": ".state/scan-20261024T174829Z-815900/creative/krea3-terms.json",
+        "archive_sha256": "1ad5ad9c29ceb707297696ce0c61478936c900a01234c4e7d53be05be8cccf4e"
+      }
+    ],
+    "qualifiers": [
+      "Page states last updated May20,2024; this is a textual description, not legal clearance of an output."
+    ],
+    "contradicts": [],
+    "source_family": "Krea",
+    "status": "supported",
+    "limitations": [
+      "Documentary inspection only; no runtime or independent performance verification."
+    ]
+  },
+  {
+    "claim_id": "krea3-20261024-api-boundary",
+    "claim": "The inspected API overview describes hosted access but its sample uses Krea2 rather than an exact Krea3 endpoint.",
+    "source_ids": [
+      "creative-source-544f919815477f5d"
+    ],
+    "support": [
+      {
+        "source_id": "creative-source-544f919815477f5d",
+        "url": "https://www.krea.ai/features/api",
+        "locator": "AI Image & Video Generation API; generate.js",
+        "passage": "Overview describes REST/SDK access and job results; visible code calls image/krea/krea-2/medium.",
+        "passage_type": "editorial_paraphrase",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-10-24T17:54:52.244Z",
+        "archive_path": ".state/scan-20261024T174829Z-815900/creative/krea3-api.json",
+        "archive_sha256": "9c02be9b7321258dd522b2b71bfcef87849dc6f5e4cf4e458d4a8f3be3a07882"
+      }
+    ],
+    "qualifiers": [
+      "Exact Krea3 schema, quotas and operational behavior not verified."
+    ],
+    "contradicts": [],
+    "source_family": "Krea",
+    "status": "supported",
+    "limitations": [
+      "Documentary inspection only; no runtime or independent performance verification."
+    ]
+  }
+]

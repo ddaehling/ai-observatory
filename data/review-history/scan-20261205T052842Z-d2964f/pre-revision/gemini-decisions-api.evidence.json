@@ -1,0 +1,336 @@
+[
+  {
+    "claim_id": "hydrogen-nov14-pricing",
+    "claim": "Standard paid Hydrogen rates USD 1.50/million input, 7.50/million output including thinking, 0.075/million implicit cached input; Search/Maps grounding separate and free/paid data-use differ.",
+    "source_ids": [
+      "nov14-gemini-decision-pricing"
+    ],
+    "support": [
+      {
+        "source_id": "nov14-gemini-decision-pricing",
+        "url": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+        "locator": "Gemini 4 Hydrogen Standard pricing table lines 536–610",
+        "passage": "Output price (including thinking tokens)",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-14T06:06:53.186Z",
+        "archive_path": ".state/scan-20261114T055536Z-34366e/research/official/hydrogen-pricing.json",
+        "archive_sha256": "4af820850ecd7b064db44d4604baa101ad17913bf8ed6157b7f940ef1e48f8bc"
+      }
+    ],
+    "qualifiers": [
+      "Primary publisher documentation; no execution verification.",
+      "Pricing snapshot November 14; tools/hosting/retries excluded from illustrative 0.30 USD arithmetic.",
+      "No authenticated billing or observed cache hits."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "No native model, SDK, demo or independent benchmark execution."
+    ]
+  },
+  {
+    "claim_id": "nov14-gemini-decisions-release",
+    "claim": "Google introduced Gemini Decisions API on November 11, 2026, using gemini-decision-1 on Gemini Developer API/AI Studio. The launch describes native text, image, audio, video and PDF input and forthcoming Google Cloud support.",
+    "source_ids": [
+      "nov14-gemini-decisions-launch"
+    ],
+    "support": [
+      {
+        "source_id": "nov14-gemini-decisions-launch",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
+        "locator": "L214–255 and L322–326",
+        "passage": "available through the Gemini API in Google AI Studio",
+        "summary": "Google introduced Gemini Decisions API on November 11, 2026, using gemini-decision-1 on Gemini Developer API/AI Studio. The launch describes native text, image, audio, video and PDF input and forthcoming Google Cloud support.",
+        "published_at": "2026-11-11",
+        "event_at": "2026-11-11",
+        "retrieved_at": "2026-11-14T06:00:22.794Z",
+        "capturePath": ".state/scan-20261114T055536Z-34366e/research/research_social/first-1.json",
+        "captureSha256": "ab72afd32f7c0ac1e1c13e8457007b7b1ec734e4b6913516e63014e54b710e63",
+        "archive_path": ".state/scan-20261114T055536Z-34366e/research/research_social/first-1.json",
+        "archive_sha256": "ab72afd32f7c0ac1e1c13e8457007b7b1ec734e4b6913516e63014e54b710e63"
+      }
+    ],
+    "qualifiers": [
+      "Official launch; access and rollout claims are vendor statements."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Account, geographic access and ecosystem integrations not tested."
+    ]
+  },
+  {
+    "claim_id": "nov14-gemini-decisions-shape",
+    "claim": "Gemini Decision 1 uses one-pass scoring with no generated output tokens; it supports yes/no, choice and rubric questions, up to 1,000 questions, 2–255 choice options or rubric levels, within 262,144 tokens.",
+    "source_ids": [
+      "nov14-gemini-decision-model",
+      "nov14-gemini-decisions-guide"
+    ],
+    "support": [
+      {
+        "source_id": "nov14-gemini-decision-model",
+        "url": "https://aistudio.google.com/docs/models/gemini-decision-1",
+        "locator": "L6–20; Token limits",
+        "passage": "returns calibrated outcome probabilities with zero output tokens",
+        "summary": "Gemini Decision 1 uses one-pass scoring with no generated output tokens; it supports yes/no, choice and rubric questions, up to 1,000 questions, 2–255 choice options or rubric levels, within 262,144 tokens.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-14T06:02:00.146Z",
+        "capturePath": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-model.json",
+        "captureSha256": "cdd49155bcd938f733f3e9d351274964c01706f25e809183d841bebcce25592e",
+        "archive_path": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-model.json",
+        "archive_sha256": "cdd49155bcd938f733f3e9d351274964c01706f25e809183d841bebcce25592e"
+      },
+      {
+        "source_id": "nov14-gemini-decisions-guide",
+        "url": "https://aistudio.google.com/docs/decisions-api",
+        "locator": "Limits L1207–1233",
+        "passage": "262,144 tokens across shared input and all questions",
+        "summary": "Gemini Decision 1 uses one-pass scoring with no generated output tokens; it supports yes/no, choice and rubric questions, up to 1,000 questions, 2–255 choice options or rubric levels, within 262,144 tokens.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-14T06:03:04.989Z",
+        "capturePath": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-docs-end.json",
+        "captureSha256": "f1b26f34a9f0e58993aefa636d10c793771f2f9eb232e22f2f2f35ed1836aebd",
+        "captures": [
+          {
+            "capturePath": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-docs.json",
+            "captureSha256": "9655f3eb14f33150f4a03a7b40c66f2a249f205764e4ef68a917163649427417"
+          },
+          {
+            "capturePath": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-docs-tail.json",
+            "captureSha256": "1caec0d480dea34cfa909de4226f2f333179bc8ae974ff698a04079d4cb1dbf0"
+          },
+          {
+            "capturePath": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-docs-end.json",
+            "captureSha256": "f1b26f34a9f0e58993aefa636d10c793771f2f9eb232e22f2f2f35ed1836aebd"
+          }
+        ],
+        "archive_path": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-docs-end.json",
+        "archive_sha256": "f1b26f34a9f0e58993aefa636d10c793771f2f9eb232e22f2f2f35ed1836aebd"
+      }
+    ],
+    "qualifiers": [
+      "The overall context includes shared input and all question content.",
+      "Documented interface limits are not benchmark guarantees."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "No live boundary testing."
+    ]
+  },
+  {
+    "claim_id": "nov14-gemini-decisions-semantics",
+    "claim": "Questions are independent and cannot see other answers or question keys. Rubric output is probability-weighted level index. Media can use Files API, inline data or HTTPS; YouTube and gs:// are unsupported, instructions are text-only, and unsupported conversation/tool-call blocks require text serialization.",
+    "source_ids": [
+      "nov14-gemini-decisions-guide"
+    ],
+    "support": [
+      {
+        "source_id": "nov14-gemini-decisions-guide",
+        "url": "https://aistudio.google.com/docs/decisions-api",
+        "locator": "Question types; Multiple questions; Input; Best practices; Request and Limitations",
+        "passage": "The model never sees question keys",
+        "summary": "Questions are independent and cannot see other answers or question keys. Rubric output is probability-weighted level index. Media can use Files API, inline data or HTTPS; YouTube and gs:// are unsupported, instructions are text-only, and unsupported conversation/tool-call blocks require text serialization.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-14T06:03:04.989Z",
+        "capturePath": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-docs-end.json",
+        "captureSha256": "f1b26f34a9f0e58993aefa636d10c793771f2f9eb232e22f2f2f35ed1836aebd",
+        "captures": [
+          {
+            "capturePath": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-docs.json",
+            "captureSha256": "9655f3eb14f33150f4a03a7b40c66f2a249f205764e4ef68a917163649427417"
+          },
+          {
+            "capturePath": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-docs-tail.json",
+            "captureSha256": "1caec0d480dea34cfa909de4226f2f333179bc8ae974ff698a04079d4cb1dbf0"
+          },
+          {
+            "capturePath": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-docs-end.json",
+            "captureSha256": "f1b26f34a9f0e58993aefa636d10c793771f2f9eb232e22f2f2f35ed1836aebd"
+          }
+        ],
+        "archive_path": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-docs-end.json",
+        "archive_sha256": "f1b26f34a9f0e58993aefa636d10c793771f2f9eb232e22f2f2f35ed1836aebd"
+      }
+    ],
+    "qualifiers": [
+      "Documentation inspected in three overlapping captures: gemini-docs.json, gemini-docs-tail.json, gemini-docs-end.json.",
+      "Confidence is model-estimated, not task-specific empirical accuracy."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "Proposed application behaviors are editorial analysis, not tested integrations."
+    ]
+  },
+  {
+    "claim_id": "nov14-gemini-decisions-billing",
+    "claim": "Published standard price is USD $0.10 per million input tokens for supported modalities. Shared input is billed once within a request, questions add their own tokens; no output billing, no context caching and no Batch API. Free and paid tiers differ in product-improvement data use.",
+    "source_ids": [
+      "nov14-gemini-decision-pricing"
+    ],
+    "support": [
+      {
+        "source_id": "nov14-gemini-decision-pricing",
+        "url": "https://aistudio.google.com/docs/pricing#gemini-decision",
+        "locator": "Gemini Decision 1 table L4182–4242",
+        "passage": "Each request bills shared input tokens once, regardless of question count.",
+        "summary": "Published standard price is USD $0.10 per million input tokens for supported modalities. Shared input is billed once within a request, questions add their own tokens; no output billing, no context caching and no Batch API. Free and paid tiers differ in product-improvement data use.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-14T06:04:56.788Z",
+        "capturePath": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-pricing-specific.json",
+        "captureSha256": "7ac82efa71e1ffcd0fe30d46e57305d2718598ad49b186f87feba130536b0db2",
+        "archive_path": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-pricing-specific.json",
+        "archive_sha256": "7ac82efa71e1ffcd0fe30d46e57305d2718598ad49b186f87feba130536b0db2"
+      }
+    ],
+    "qualifiers": [
+      "Pricing observed November 14, 2026; dynamic publication date unknown.",
+      "The $0.001/10,000-token example is arithmetic and excludes other costs."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "No invoice or actual media token usage measured; applicable terms not comprehensively reviewed."
+    ]
+  },
+  {
+    "claim_id": "nov14-gemini-decisions-quotas",
+    "claim": "The documented free tier lists 200 RPM, 50,000 input TPM and 10,000 RPD. Limits apply per project and requests are constrained by each applicable limit.",
+    "source_ids": [
+      "nov14-gemini-decision-ratelimits"
+    ],
+    "support": [
+      {
+        "source_id": "nov14-gemini-decision-ratelimits",
+        "url": "https://aistudio.google.com/docs/rate-limits#gemini-decision",
+        "locator": "How rate limits work L11–25; Gemini Decision 1 rate limits L123–163",
+        "passage": "Rate limits are applied per project, not per API key.",
+        "summary": "The documented free tier lists 200 RPM, 50,000 input TPM and 10,000 RPD. Limits apply per project and requests are constrained by each applicable limit.",
+        "published_at": null,
+        "event_at": null,
+        "retrieved_at": "2026-11-14T06:04:56.840Z",
+        "capturePath": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-limits.json",
+        "captureSha256": "8346dc40b75db893ed3e20d42708925ef613a0711feeff3bb1069d091f6e6109",
+        "archive_path": ".state/scan-20261114T055536Z-34366e/research/research_social/gemini-limits.json",
+        "archive_sha256": "8346dc40b75db893ed3e20d42708925ef613a0711feeff3bb1069d091f6e6109"
+      }
+    ],
+    "qualifiers": [
+      "Dynamic documented quota table; account limits not queried.",
+      "Five requests/minute for 10,000-token requests is illustrative arithmetic."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "No account-specific or regional availability verification."
+    ]
+  },
+  {
+    "claim_id": "nov14-gemini-decisions-latency",
+    "claim": "Google reports 150–250ms end-to-end and 50–100ms compute latency, with detailed scope of contexts up to 16K and approximately flat behavior from 1–100 questions.",
+    "source_ids": [
+      "nov14-gemini-decisions-launch"
+    ],
+    "support": [
+      {
+        "source_id": "nov14-gemini-decisions-launch",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
+        "locator": "Strong performance and calibration L255–262",
+        "passage": "across multimodal inputs and contexts up to 16K tokens",
+        "summary": "Google reports 150–250ms end-to-end and 50–100ms compute latency, with detailed scope of contexts up to 16K and approximately flat behavior from 1–100 questions.",
+        "published_at": "2026-11-11",
+        "event_at": "2026-11-11",
+        "retrieved_at": "2026-11-14T06:00:22.794Z",
+        "capturePath": ".state/scan-20261114T055536Z-34366e/research/research_social/first-1.json",
+        "captureSha256": "ab72afd32f7c0ac1e1c13e8457007b7b1ec734e4b6913516e63014e54b710e63",
+        "archive_path": ".state/scan-20261114T055536Z-34366e/research/research_social/first-1.json",
+        "archive_sha256": "ab72afd32f7c0ac1e1c13e8457007b7b1ec734e4b6913516e63014e54b710e63"
+      }
+    ],
+    "qualifiers": [
+      "Vendor measurements; not independently reproduced."
+    ],
+    "contradicts": [],
+    "source_family": "Google",
+    "status": "candidate",
+    "limitations": [
+      "No guarantee inferred for 262,144 tokens, 1,000 questions or full media upload pipeline."
+    ]
+  },
+  {
+    "claim_id": "nov14-gemini-decisions-so-method",
+    "claim": "SO-Arena separately assesses task performance, stability under option-set changes, and recognizing missing valid options; it motivates local tests but does not establish a Gemini result in this report.",
+    "source_ids": [
+      "nov14-so-arena-primary"
+    ],
+    "support": [
+      {
+        "source_id": "nov14-so-arena-primary",
+        "url": "https://arxiv.org/abs/2611.15777",
+        "locator": "Abstract L16 onward",
+        "passage": "decision stability under controlled option-set changes",
+        "summary": "SO-Arena separately assesses task performance, stability under option-set changes, and recognizing missing valid options; it motivates local tests but does not establish a Gemini result in this report.",
+        "published_at": "2026-11-11",
+        "event_at": null,
+        "retrieved_at": "2026-11-14T06:04:58.228Z",
+        "capturePath": ".state/scan-20261114T055536Z-34366e/research/research_social/so-primary.json",
+        "captureSha256": "2b0e50162ac755e9e290a6f044f4fde644b98530867f8743ad15da42a99e5456",
+        "archive_path": ".state/scan-20261114T055536Z-34366e/research/research_social/so-primary.json",
+        "archive_sha256": "2b0e50162ac755e9e290a6f044f4fde644b98530867f8743ad15da42a99e5456"
+      }
+    ],
+    "qualifiers": [
+      "Preprint submitted November 11, 2026; originating authors’ claims."
+    ],
+    "contradicts": [],
+    "source_family": "Independent research",
+    "status": "candidate",
+    "limitations": [
+      "Full benchmark reproduction and later Gemini result were not verified."
+    ]
+  },
+  {
+    "claim_id": "nov14-gemini-decisions-video-example",
+    "claim": "Simon Willison reported a video-file test with four yes/no questions and returned probabilities.",
+    "source_ids": [
+      "source-485ec329c8b74027"
+    ],
+    "support": [
+      {
+        "source_id": "source-485ec329c8b74027",
+        "url": "https://simonwillison.net/2026/Nov/11/gemini-decisions-api/",
+        "locator": "Video experiment L10–35",
+        "passage": "I tested it against video",
+        "summary": "Simon Willison reported a video-file test with four yes/no questions and returned probabilities.",
+        "published_at": "2026-11-11",
+        "event_at": null,
+        "retrieved_at": "2026-11-14T06:00:21.010Z",
+        "capturePath": ".state/scan-20261114T055536Z-34366e/research/research_social/first-0.json",
+        "captureSha256": "3c53c87eaf8df189bbb88897ef1b86e6f15d3ef66cf580321313bd40eef7aa18",
+        "archive_path": ".state/scan-20261114T055536Z-34366e/research/research_social/first-0.json",
+        "archive_sha256": "3c53c87eaf8df189bbb88897ef1b86e6f15d3ef66cf580321313bd40eef7aa18"
+      }
+    ],
+    "qualifiers": [
+      "Independent single-author example, not a benchmark."
+    ],
+    "contradicts": [],
+    "source_family": "Simon Willison",
+    "status": "candidate",
+    "limitations": [
+      "Not reproduced; no general accuracy, speed or comparative claim."
+    ]
+  }
+]

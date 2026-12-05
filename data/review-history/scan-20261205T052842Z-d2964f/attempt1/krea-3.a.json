@@ -1,0 +1,30 @@
+{
+  "reportId": "krea-3",
+  "reviewerId": "/root/dec5_astra_batch3_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:57:52.119064Z",
+  "reportHash": "e9f59fadd1cefbb3d25128a9f0ecfee6430218e116a30bae5892ec8bab19205a",
+  "evidenceHash": "2e968804790d1ce30367577ff73c8e6872823bc08271d374c0ace8cd0322f18b",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 5,
+    "novelty": 5,
+    "maturity": 5,
+    "openness": 2
+  },
+  "rationale": {
+    "usefulness": "The documented reference-driven 2K editor can support defined asset-variation tasks, and the preservation brief plus accepted-output test is actionable for teachers and creative builders. Exact integration limits and observed preservation reliability remain unknown.",
+    "impact": "A meaningful improvement opportunity within image editing, especially repeated product/character variations. The available evidence is selected vendor demonstrations and scoped service timings; it does not demonstrate a broad change to AI development.",
+    "novelty": "Multi-reference editing with emphasis on preserving product and character details provides moderate product differentiation. The report correctly declines to treat illustrative playback, marketing rankings or unresolved six-versus-eight reference limits as demonstrated technical novelty.",
+    "maturity": "A released hosted product and partner routes are documented, but the inspected API sample targets Krea 2, the reference limit is inconsistent across pages, and no generated output or runtime test was performed. It is suitable for a bounded pilot with material integration uncertainties.",
+    "openness": "No downloadable Krea 3 checkpoint or self-hosting permission was established. Hosted API access offers some integration flexibility, while plan-dependent commercial rights and broad submission licenses limit portability and reproducibility."
+  },
+  "confidence": "high",
+  "concerns": [
+    "No blocking change arises from the expanded canonical pricing/terms envelope. The October launch and product captures support the six/eight-reference discrepancy, the illustrative timing qualification and the Krea 2 API-example boundary. December Bots pricing does not redefine Krea 3 endpoint access, and the older report remains explicitly dated October 24."
+  ]
+}

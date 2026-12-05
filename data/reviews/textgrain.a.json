@@ -1,0 +1,31 @@
+{
+  "reportId": "textgrain",
+  "reviewerId": "/root/dec5_astra_batch1_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-05T05:51:06.722744Z",
+  "reportHash": "094a25ae749f93336f70b11cefcb9ca9af86a7dcd0f472f6e25a3ae2b960f2cc",
+  "evidenceHash": "07b736e8fb47d11468d051f4fa9e78a0e47ef77a8ea587d2044bf8f9617af7d7",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 6,
+    "impact": 7,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "The current help capture supports generation opt-in, separate detector approval and medium-specific provenance boundaries. The report turns these into practical configuration, classroom statistics and editorial-notice tasks; restricted detector access limits what most builders can independently verify.",
+    "impact": "Deployment to eligible EU ChatGPT/Codex text and cloud opt-ins gives the method substantial potential relevance to generated-text provenance. Editing fragility, variable language/domain detection and restricted access prevent treating it as a general authorship solution.",
+    "novelty": "The paper documents an entropy-calibrated block optimal-transport construction preserving average marginals and within-block relative probabilities. This is meaningful technical differentiation, while the paper itself situates it among established keyed watermark and coupling approaches.",
+    "maturity": "A documented rollout and detailed operational guidance show usability, but detection still needs fixed-key empirical calibration and weakens materially under editing. Evidence consists of author/vendor evaluations without an inspected released implementation or independent deployment tests.",
+    "openness": "The paper makes the core mechanism and assumptions inspectable. Code and licensing are only planned in the inspected sources, matching keys/configuration are required, and detector access is separately approved rather than generally reproducible."
+  },
+  "confidence": "high",
+  "concerns": [
+    "No blocking defect found. Keep the 80/95 percent length experiment separate from the 92/66/17 percent editing experiment and the multilingual prompt experiment, as the report currently does.",
+    "The paper’s guarantees are averaged and conditional; neither the target 1 percent false-positive rate nor the planned open-source release should be promoted to a universal deployed guarantee or a present release."
+  ]
+}

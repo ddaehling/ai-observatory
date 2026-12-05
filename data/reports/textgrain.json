@@ -1,0 +1,111 @@
+{
+  "id": "textgrain",
+  "title": "textGrain reaches eligible EU outputs: what the watermark can actually establish",
+  "entity": "OpenAI textGrain",
+  "category": "Research",
+  "tags": [
+    "text provenance",
+    "watermarking",
+    "education",
+    "API",
+    "evaluation"
+  ],
+  "summary": "The December 2 rollout adds statistical text watermarks to eligible EU ChatGPT and Codex outputs and cloud opt-ins. Detection remains separately approved, with important limits around editing, language, calibration and authorship.",
+  "changeType": "baseline",
+  "publishedAt": "2026-10-05",
+  "discoveredAt": "2026-10-20T16:05:58Z",
+  "updatedAt": "2026-12-05T05:39:33.241027Z",
+  "officialUrl": "https://openai.com/index/eu-text-provenance/",
+  "sections": [
+    {
+      "id": "what-changed",
+      "title": "The December rollout changes availability",
+      "html": "<p>OpenAI’s December 2, 2026 update says eligible ChatGPT and Codex text outputs in the European Union now carry its textGrain watermark. Customers accessing eligible OpenAI models through Azure, Bedrock and Vertex AI can also opt in. This moves the EU rollout beyond the future-tense plan in the original October 5 announcement. This is the Observatory’s first report on the system, so it remains a baseline entry with that original publication date; the December change is the reason to examine it now. <a href=\"https://openai.com/index/eu-text-provenance/\">The dated announcement update</a> is the source for that distinction.</p><p>The practical change is a machine-detectable signal in some generated wording. It is not a universal label on every response, and it does not give every user a detector. OpenAI API customers worldwide can enable watermarking for supported models, while the API remains opt-in. Cloud availability is likewise model-specific. Product, region and model eligibility therefore belong in any description of a deployment.</p><p>OpenAI describes this work as part of its response to European transparency requirements. That is the company’s stated rationale, not an independent legal conclusion in this report. For builders, the immediate questions are technical: which output path is covered, what survives editing, who can test the result, and what the result actually permits someone to infer.</p>"
+    },
+    {
+      "id": "mechanism",
+      "title": "The watermark lives in token choices",
+      "html": "<p>textGrain changes how the model samples words and word pieces, or tokens. It does not insert invisible characters, unusual spaces or extra watermark tokens. A detector searches for a statistical relationship between the resulting wording and secret keyed values. Copying unchanged text therefore does not remove a separate hidden attachment; the relevant pattern is already in the text. Short or tightly constrained output may contain too little usable variation for detection. <a href=\"https://help.openai.com/en/articles/8912793-provenance-signals-in-content-processed-by-openai-tools\">OpenAI’s help article</a> explicitly distinguishes this mechanism from hidden characters.</p><p>The technical report explains a tradeoff between detectability and the variety of answers still available under a fixed key. A watermark that determines every next choice could make repeated answers excessively predictable. textGrain instead groups the vocabulary into keyed blocks and uses optimal transport to allocate probability across those blocks and several alternative sampling columns. Within a chosen block, tokens keep their original relative probabilities. The generation process still makes a fresh random choice.</p><p>An entropy budget controls how much sampling randomness the construction removes on average. Entropy here measures uncertainty among possible token choices; it is not a score for writing quality or factual correctness. The paper connects that average reduction to the dependence between tokens and keyed randomness. This gives watermark strength a mathematical interpretation, although it does not tell an application which strength is acceptable for its own tasks. <a href=\"https://cdn.openai.com/pdf/e9508624-d767-41b6-a26d-e34ca798ada6/textgrain-entropy-calibrated-watermarking-for-language-model-text.pdf\">The technical report, sections 2–3</a>, describes the block construction and its assumptions.</p>"
+    },
+    {
+      "id": "calibration",
+      "title": "What the mathematical guarantees require",
+      "html": "<p>The distinction between an average and an individual deployment matters. The paper’s marginal-preservation statement averages over the keyed randomness. It does not say that the distribution under every fixed key is identical to unwatermarked generation. Similarly, the entropy budget is an average constraint rather than an identical allowance for every sampling column. Extending a next-token statement to a whole generated sequence also needs additional conditional-uniformity assumptions.</p><p>The numerical implementation introduces another boundary. Its solver adjusts the coupling and regularization, restores the prescribed probability marginals and reports achieved entropy loss. Finite iterations or numerical tolerances can leave that loss above or below the requested target. A configuration value alone consequently does not prove that the intended budget was achieved. This is an explicit limitation of the method description, not evidence that the production implementation has failed.</p><p>Detection needs the matching tokenizer, key and watermark configuration. It reconstructs a score from observed token contexts without needing the generating model or the original entropy budget. The ideal false-positive calculation assumes independence from the key and across distinct contexts; repeated contexts are only scored once. The authors say a deployed fixed key and finite-precision arithmetic still need empirical calibration. Those qualifications make a target error rate an evaluation condition, not a universal guarantee. This report inspected the core method and figures, but did not independently audit the proofs or run an implementation. <a href=\"https://cdn.openai.com/pdf/e9508624-d767-41b6-a26d-e34ca798ada6/textgrain-entropy-calibrated-watermarking-for-language-model-text.pdf\">See sections 3.1–3.2, pages 5–6.</a></p>"
+    },
+    {
+      "id": "performance",
+      "title": "Read detection numbers with their test conditions",
+      "html": "<p>OpenAI reports roughly 80% detection for 200-token passages and 95% for 400-token passages in content such as psychology, at a target false-positive rate of 1%. The associated evaluation uses generated answers to ELI5 questions and shows substantially weaker detection for mathematics. These are vendor measurements for particular passages and settings. A longer essay, a code response and a factual sentence do not inherit one common reliability number. <a href=\"https://openai.com/index/eu-text-provenance/#how-our-watermarking-works-and-performs\">The announcement’s evaluation section</a> supplies the context.</p><p>Its separate editing experiment illustrates fragility. For 400-token English passages, replacing 10% of words with synonyms reduced detection from about 92% to 66%; replacing 25% reduced it to 17%. The starting 92% belongs to that experiment, so it should not be merged with the 95% length result as if both were one controlled sequence. Real editing can also change meaning, style and context, none of which a detection percentage measures.</p><p>The current help page adds a multilingual experiment: 500 synthetic English prompts were translated into the other 23 official EU languages. At a 1% false-positive rate, it reports Spanish at 69.0% and Romanian at 42.2% before increasing watermark strength for languages below 60%. This evaluates that prompt construction and configuration, not every kind of writing in those languages. OpenAI also reports no meaningful quality difference on its Astra benchmarks and prior product measures. Those claims were not independently replicated here, and they do not establish equal detection reliability or unchanged creative variety for a particular workflow. <a href=\"https://help.openai.com/en/articles/8912793-provenance-signals-in-content-processed-by-openai-tools\">See the language and quality questions in the help article.</a></p>"
+    },
+    {
+      "id": "access",
+      "title": "Generation and detection have separate access rules",
+      "html": "<p>For direct API use, OpenAI documents an organization default under Data controls and a project override under Text provenance. Customers enable watermarking and select supported models, then save the setting. The current model list appears in those settings. A deployment checklist should therefore record the actual selected model and scope rather than copy a supposedly permanent list from this article. Cloud customers must check the provider-specific eligible models and setup. <a href=\"https://help.openai.com/en/articles/8912793-provenance-signals-in-content-processed-by-openai-tools\">The customer guidance</a> is the operational reference.</p><p>Text detector access requires separate approval. Current eligible applicants include research, academic and similar institutions studying provenance, detector reliability or how people understand results. Checks are currently free, but enabling generation does not confer detector access. An application therefore cannot assume it can offer a public text-checking feature simply because its own API output is watermarked.</p><p>The publicly accessible verification website and Content Provenance API concern supported images, audio and PDFs. They are not a general public text detector. OpenAI says it plans to release textGrain as open-source technology; the inspected sources establish that intention, not an available licensed implementation. This investigation installed no code, changed no account settings and submitted no content to a detector.</p>"
+    },
+    {
+      "id": "education",
+      "title": "A useful lesson is about uncertainty",
+      "html": "<p>An educational use is a teacher-reviewed statistics exercise, rather than a verdict on a learner’s work. Start with the published evaluation conditions and a clearly labeled hypothetical population. Ask learners to distinguish a false-positive rate from the probability that a flagged passage is watermarked. For example, among 1,000 genuinely unwatermarked passages, a hypothetical detector operating at 1% would flag about ten on average. That arithmetic is a classroom illustration, not a forecast of the production service.</p><p>The inspectable output should be a confusion-matrix worksheet, an answer key and a short explanation of how prevalence changes the meaning of a positive result. Acceptance means learners can explain both kinds of error and identify why a negative result cannot prove human authorship. The likely failure is treating a laboratory target as an assured classroom rate, or turning the exercise into automated discipline.</p><p>A research institution with approved access could extend the lesson using consented, labeled passages and documented edits. It would need to preserve original text, language, length, model settings and detector configuration. Without that approval, published results and synthetic arithmetic remain sufficient. Neither route should claim to measure a student’s creativity, effort or contribution; the signal does not answer those questions.</p>"
+    },
+    {
+      "id": "app-evaluation",
+      "title": "An app pilot needs two acceptance tests",
+      "html": "<p>For a writing app, begin with a small, labeled set of representative prompts: explanatory prose, constrained factual answers and short responses in the languages actually served. Enable watermarking for a supported model in an isolated project, retain the configuration, and compare outputs against the app’s existing factual and editorial checks. The first inspectable result is an output-quality comparison, including required format, correctness and useful variation across repeated generations.</p><p>The second test concerns provenance and is possible only with approved detector access. Preserve originals, apply the edits the product really performs, and record detections and misses separately by language, length and transformation. Include unwatermarked controls to examine false positives. A sensible acceptance condition is that the app’s published explanation matches the supported scope and observed limitations; an average detection rate alone is insufficient.</p><p>If detector access is unavailable, the pilot can still verify configuration and output quality, but it cannot claim measured detection robustness. If the editor substantially rewrites responses or the task mostly returns code and short answers, the likely failure is weak or inconsistent detection. Keep those outputs useful on their own and avoid promising a provenance result that the integration cannot inspect.</p>"
+    },
+    {
+      "id": "publishing-workflows",
+      "title": "Website notices and video explanations",
+      "html": "<p>A website publishing assisted articles can start with its own generation records and editor notes. Its action is to display a plain-language provenance statement, link the relevant sources and preserve original files where appropriate. The inspectable output is an article whose notice distinguishes recorded AI assistance from a detector result. An unknown or unavailable check needs an explicit state; it must not silently become “human-written.” Acceptance is that a reader can identify what evidence exists and what remains unknown. The likely failure is presenting a watermark as a certification of the article’s truth.</p><p>A short educational video could turn the paper’s token-block diagram into an original animation: several possible next words, a keyed probability adjustment, a sampled word, then accumulated detector evidence. The deliverables would be a reviewed script, storyboard and captions with source links. Human review should check that the animation preserves randomness and does not imply a secret character is inserted. No video was rendered for this report.</p><p>The script’s text watermark and any generated voice track’s audio watermark are different signals. Reading watermarked wording aloud does not establish that the audio contains textGrain; OpenAI describes supported generated audio as using SynthID. Likewise, a PDF’s C2PA metadata is not the text detector. A successful explanation keeps these media boundaries visible instead of offering one generic “AI verified” badge.</p>"
+    },
+    {
+      "id": "judgment",
+      "title": "A provenance signal with a narrow interpretation",
+      "html": "<p>A positive text result can support the conclusion that an OpenAI system processed some wording. It does not identify a user, quantify human involvement, establish ownership or responsibility, or verify truth. A missing signal may reflect unsupported generation, short passages, constrained language, editing or translation. It cannot certify human authorship.</p><p>The December rollout makes these distinctions relevant to ordinary publishing and educational workflows, even while detector access remains restricted. The useful next step is a bounded configuration and communication review, followed by approved evaluation where available. Broader adoption would become easier to assess with released code and licensing, independent calibration results, and reproducible evidence for the actual languages and transformations a product uses. Until then, the method is technically inspectable through its paper, while practical reliability remains dependent on the deployment and its evaluation.</p>"
+    }
+  ],
+  "useCases": [
+    "Teacher-reviewed confusion-matrix lesson using published conditions and explicitly hypothetical arithmetic.",
+    "Supported-model API pilot with separate quality checks and approved detector evaluation where available.",
+    "Article provenance notices that distinguish recorded assistance, detector results and unknown states.",
+    "Reviewed video explainer separating statistical text watermarking, audio SynthID and PDF metadata."
+  ],
+  "limitations": [
+    "Official announcement, help article and author technical paper; no independent performance replication, native implementation run or detector access.",
+    "The 1% false-positive rate is an evaluation target or conditional mathematical result, not a guarantee for every deployed key, language or application.",
+    "Detection can weaken with short or constrained output, editing and translation; missing detection does not prove human authorship.",
+    "Detector approval is separate from watermark opt-in; current free checks are restricted to qualifying institutional uses.",
+    "Open-source release is planned in the inspected sources; no released code, license or reproducible implementation was verified."
+  ],
+  "sources": [
+    {
+      "id": "source-d2b5b29b4c815525",
+      "title": "OpenAI — Our approach to EU text provenance rules",
+      "url": "https://openai.com/index/eu-text-provenance/",
+      "accessedAt": "2026-12-05T05:31:26.291127+00:00",
+      "publishedAt": "2026-10-05",
+      "locator": "December 2 update; watermarking performance; limits; access and open-source plans",
+      "supports": "Dated EU and cloud rollout, API opt-in, vendor detection evaluations and interpretation limits."
+    },
+    {
+      "id": "dec5-textgrain-help",
+      "title": "OpenAI — Provenance signals in content processed by OpenAI tools",
+      "url": "https://help.openai.com/en/articles/8912793-provenance-signals-in-content-processed-by-openai-tools",
+      "accessedAt": "2026-12-05T05:33:57.062572+00:00",
+      "publishedAt": null,
+      "locator": "TextGrain mechanism; verification access; language evaluation; guidance for API and cloud customers",
+      "supports": "Current access boundaries, settings, dynamic model eligibility, multilingual evaluation and separate media provenance tools."
+    },
+    {
+      "id": "dec5-textgrain-paper",
+      "title": "textGrain: Entropy-Calibrated Watermarking for Language Model Text",
+      "url": "https://cdn.openai.com/pdf/e9508624-d767-41b6-a26d-e34ca798ada6/textgrain-entropy-calibrated-watermarking-for-language-model-text.pdf",
+      "accessedAt": "2026-12-05T05:33:57.063321+00:00",
+      "publishedAt": "2026-10-05",
+      "locator": "Pages 1–6, sections 2–3 and Figures 1–2",
+      "supports": "Block optimal transport mechanism, averaged entropy and distribution claims, solver limitations and detector assumptions."
+    }
+  ],
+  "images": [],
+  "judgment": "Useful as a bounded provenance signal and as material for teaching statistical uncertainty. Builders can inspect generation settings now, but should promise detector-backed results only where access and representative evaluation support them.",
+  "researchNote": "This baseline preserves the October 5, 2026 source publication and October 20 discovery while covering the explicit December 2 rollout update. Public source captures were acquired December 5; the coordinator inspected the current help article in Chrome, read technical-paper pages 1–6 and visually checked Figures 1–2. The current help page displayed only a relative update date, so its publication date remains unknown. Proof appendices were not independently audited. Practical workflows are editorial proposals, not executed tests; OpenAI’s compliance rationale is attributed rather than independently assessed."
+}

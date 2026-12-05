@@ -1,0 +1,271 @@
+[
+  {
+    "id": "creative-flux3-claim-announcement",
+    "claim": "Released October 15, 2026 with base/distilled weights, image editing and multi-reference input.",
+    "source_ids": [
+      "creative-flux3-announcement"
+    ],
+    "supporting_passages": [
+      {
+        "source_id": "creative-flux3-announcement",
+        "passage": "Today we are releasing FLUX 3 Image Klein",
+        "locator": "Opening and date header"
+      }
+    ],
+    "event_date": "2026-10-15",
+    "publication_date": "2026-10-15",
+    "retrieved_at": "2026-10-20T16:19:06.712234Z",
+    "qualifiers": [
+      "Publication date verified on official announcement; event date is announcement date.",
+      "Performance rankings in same source are internal/vendor measurements."
+    ],
+    "limitations": [
+      "Primary-source documentary evidence; not independent testing."
+    ],
+    "decision": "included",
+    "sha256": "27013b3edc3f5632df4348ec96d60083a12a7d130c151cbbd783880d550c90f9",
+    "claim_id": "creative-flux3-claim-announcement"
+  },
+  {
+    "id": "creative-flux3-claim-product",
+    "claim": "Product page documents one model for generation, editing and multi-reference, plus bounding-box layout control.",
+    "source_ids": [
+      "creative-flux3-product"
+    ],
+    "supporting_passages": [
+      {
+        "source_id": "creative-flux3-product",
+        "passage": "Generation, editing and multi-reference in a single set of weights.",
+        "locator": "One model, every task"
+      }
+    ],
+    "event_date": null,
+    "publication_date": null,
+    "retrieved_at": "2026-10-20T16:19:06.712234Z",
+    "qualifiers": [
+      "Product demonstrations, not independently tested results."
+    ],
+    "limitations": [
+      "Primary-source documentary evidence; not independent testing."
+    ],
+    "decision": "included",
+    "sha256": "668e616a6f0c13f3059b095fb2ebcf6adb4432a826bd8b364503b1f041e1eda6",
+    "claim_id": "creative-flux3-claim-product"
+  },
+  {
+    "id": "creative-flux3-claim-card",
+    "claim": "The model card distinguishes compositional boxes from pixel masks and warns that edits can change content elsewhere.",
+    "source_ids": [
+      "creative-flux3-card"
+    ],
+    "supporting_passages": [
+      {
+        "source_id": "creative-flux3-card",
+        "passage": "Boxes set placement and scale, not a hard mask",
+        "locator": "Limitations"
+      }
+    ],
+    "event_date": null,
+    "publication_date": null,
+    "retrieved_at": "2026-10-20T16:19:06.712234Z",
+    "qualifiers": [
+      "Pixel restoration described for API cannot be assumed for local checkpoint.",
+      "Hardware figures are B200 reference-code measurements at1024x1024 without prompt upsampler."
+    ],
+    "limitations": [
+      "Primary-source documentary evidence; not independent testing."
+    ],
+    "decision": "included",
+    "sha256": "bbc9344e2904c56887e6511c16eb31125045104dd7cfc8b83c7265d8d14c82cc",
+    "claim_id": "creative-flux3-claim-card"
+  },
+  {
+    "id": "creative-flux3-claim-base-card",
+    "claim": "Base checkpoint is intended for training and research; image-transformer parameter count excludes the separate encoder.",
+    "source_ids": [
+      "creative-flux3-base-card"
+    ],
+    "supporting_passages": [
+      {
+        "source_id": "creative-flux3-base-card",
+        "passage": "The 5.6B parameter label refers to the image transformer",
+        "locator": "Opening and Checkpoint table"
+      }
+    ],
+    "event_date": null,
+    "publication_date": null,
+    "retrieved_at": "2026-10-20T16:19:06.712234Z",
+    "qualifiers": [
+      "Published model package contains components beyond the transformer.",
+      "No weights were downloaded or gated terms accepted."
+    ],
+    "limitations": [
+      "Primary-source documentary evidence; not independent testing."
+    ],
+    "decision": "included",
+    "sha256": "6b1ca765a7307491620664d1cfb93bdd5f2a380a1f566233c98f6e21d3cdfe3e",
+    "claim_id": "creative-flux3-claim-base-card"
+  },
+  {
+    "id": "creative-flux3-claim-license",
+    "claim": "Commercial output generation is conditionally permitted for qualifying users; the revenue threshold includes affiliates.",
+    "source_ids": [
+      "creative-flux3-license"
+    ],
+    "supporting_passages": [
+      {
+        "source_id": "creative-flux3-license",
+        "passage": "your affiliates’ gross annualized revenue is less than US$5,000,000.",
+        "locator": "§1.e, §2.a–e and §4.b"
+      }
+    ],
+    "event_date": null,
+    "publication_date": null,
+    "retrieved_at": "2026-10-20T16:19:06.712234Z",
+    "qualifiers": [
+      "Not blanket commercial fine-tuning/distribution permission.",
+      "License excludes similar-model improvement and imposes review/filtering requirements."
+    ],
+    "limitations": [
+      "Primary-source documentary evidence; not independent testing."
+    ],
+    "decision": "included",
+    "sha256": "614e9bdcfb3cff40f02a7677bd353eefd9e6070d0a9dfd41be2c9972a75c7137",
+    "claim_id": "creative-flux3-claim-license"
+  },
+  {
+    "id": "creative-flux3-claim-repo",
+    "claim": "Reference code is Apache2.0; the 8GB INT8 route is ComfyUI rather than this reference implementation.",
+    "source_ids": [
+      "creative-flux3-repo"
+    ],
+    "supporting_passages": [
+      {
+        "source_id": "creative-flux3-repo",
+        "passage": "This code has no int8 path.",
+        "locator": "Memory; Which model should I use; repository license badge"
+      }
+    ],
+    "event_date": null,
+    "publication_date": null,
+    "retrieved_at": "2026-10-20T16:19:06.712234Z",
+    "qualifiers": [
+      "Reference BF16 distilled run reports31GB without upsampler.",
+      "No local execution performed."
+    ],
+    "limitations": [
+      "Primary-source documentary evidence; not independent testing."
+    ],
+    "decision": "included",
+    "sha256": "77f647bc3a8136a3aba6ce49b9bcb85e9cda9242cd3974be06f83f0d342507a3",
+    "claim_id": "creative-flux3-claim-repo"
+  },
+  {
+    "id": "creative-flux3-claim-overview",
+    "claim": "Prompt upsampling is a separate stage in documented Diffusers usage; LoRA can transfer from Base to Distilled.",
+    "source_ids": [
+      "creative-flux3-overview"
+    ],
+    "supporting_passages": [
+      {
+        "source_id": "creative-flux3-overview",
+        "passage": "it’s a separate model that the pipeline does not call.",
+        "locator": "Prompt upsampling; Run a LoRA on Klein Distilled"
+      }
+    ],
+    "event_date": null,
+    "publication_date": null,
+    "retrieved_at": "2026-10-20T16:19:06.712234Z",
+    "qualifiers": [
+      "Documented workflow, not measured here.",
+      "Published LoRA example is not a universal data or training-time guarantee."
+    ],
+    "limitations": [
+      "Primary-source documentary evidence; not independent testing."
+    ],
+    "decision": "included",
+    "sha256": "8ab69b1086fa192f42c3c872b2c5ffd0c3500d6e6d4a3a73d86499aee6703619",
+    "claim_id": "creative-flux3-claim-overview"
+  },
+  {
+    "id": "creative-flux3-claim-comfy-docs",
+    "claim": "ComfyUI guide provides versions, local templates and component downloads; local use differs from hosted service.",
+    "source_ids": [
+      "creative-flux3-comfy-docs"
+    ],
+    "supporting_passages": [
+      {
+        "source_id": "creative-flux3-comfy-docs",
+        "passage": "FLUX 3 Klein templates need ComfyUI 0.41.0 or later",
+        "locator": "About FLUX.3 [klein]; Model Downloads"
+      }
+    ],
+    "event_date": null,
+    "publication_date": null,
+    "retrieved_at": "2026-10-20T16:19:06.712234Z",
+    "qualifiers": [
+      "Guide also describes0.41.1 backport.",
+      "Prompt upsampler optional toggle does not negate BFL advice to provide full captions."
+    ],
+    "limitations": [
+      "Primary-source documentary evidence; not independent testing."
+    ],
+    "decision": "included",
+    "sha256": "befaebff58ca6f15c66f32287acb41de785dd13ee686245fc17a9b622514f12b",
+    "claim_id": "creative-flux3-claim-comfy-docs"
+  },
+  {
+    "id": "creative-flux3-claim-api",
+    "claim": "Hosted API needs x-key and returns an asynchronous job/polling URL, with input references and explicit output controls.",
+    "source_ids": [
+      "creative-flux3-api"
+    ],
+    "supporting_passages": [
+      {
+        "source_id": "creative-flux3-api",
+        "passage": "Generate or edit images with FLUX 3 Klein and retrieve the asynchronous result.",
+        "locator": "API introduction; Authorizations; Body; Response"
+      }
+    ],
+    "event_date": null,
+    "publication_date": null,
+    "retrieved_at": "2026-10-20T16:19:06.712234Z",
+    "qualifiers": [
+      "No API request was submitted.",
+      "Public documentation defaults may evolve."
+    ],
+    "limitations": [
+      "Primary-source documentary evidence; not independent testing."
+    ],
+    "decision": "included",
+    "sha256": "bad688cfb33c4eda1c9767ca8959895c4b286a3223978921c1c742b0c7fac745",
+    "claim_id": "creative-flux3-claim-api"
+  },
+  {
+    "id": "creative-flux3-claim-pricing",
+    "claim": "Current pricing lists $0.009/1K, $0.014/2K and $0.036/4K image, with references included and failed-generation billing exclusions.",
+    "source_ids": [
+      "creative-flux3-pricing"
+    ],
+    "supporting_passages": [
+      {
+        "source_id": "creative-flux3-pricing",
+        "passage": "Reference images, whether provided by the user or retrieved by the model, and prompts are included at no extra charge.",
+        "locator": "FLUX 3 Image pricing table and footnotes"
+      }
+    ],
+    "event_date": null,
+    "publication_date": null,
+    "retrieved_at": "2026-10-20T16:19:06.712234Z",
+    "qualifiers": [
+      "Observed October20,2026; may change.",
+      "100×$0.009=$0.90 is arithmetic, not total production cost."
+    ],
+    "limitations": [
+      "Primary-source documentary evidence; not independent testing."
+    ],
+    "decision": "included",
+    "sha256": "86bd2eb2a7845b63ed8d2f3da9517052282db0d22018ccb0034d80f012c54e37",
+    "claim_id": "creative-flux3-claim-pricing"
+  }
+]
