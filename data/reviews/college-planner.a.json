@@ -1,0 +1,30 @@
+{
+  "reportId": "college-planner",
+  "reviewerId": "/root/dec7_astra_final_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-07T19:47:07.768040Z",
+  "reportHash": "edda39bc2e3591a354266907da49d6b5f859f7e4a684dbec183ea83e9424d763",
+  "evidenceHash": "622c302d5caa79e5720c96dc722f2adf83f78b2e9a360a1e1041fbbf65681962",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 4,
+    "novelty": 4,
+    "maturity": 6,
+    "openness": 2
+  },
+  "rationale": {
+    "usefulness": "The documented persistent school checklist, deadline views, aid tasks and read-only sharing offer actionable value for a defined educational task. The report turns these into source-checking and correction exercises while retaining student and adviser responsibility; account and geographic restrictions limit broader applicability.",
+    "impact": "This is a useful domain-specific organization feature, but the evidence establishes neither a new general AI capability nor measured educational or admissions gains. Its significance to AI development is therefore below a meaningful technical advance even though its intended users may benefit.",
+    "novelty": "Combining conversational research with a persistent college plan is a differentiated application workflow. The evidence does not establish a new planning method or a comparison showing exceptional capability beyond familiar checklist and deadline management.",
+    "maturity": "Current official documentation describes availability and detailed create, edit, share, schedule and deletion behavior. That supports usable readiness with material limits; no runtime test, deadline-delivery reliability study or outcome evaluation supports a higher reliability rating.",
+    "openness": "Public documentation makes controls and boundaries inspectable, but this remains a closed personal-workspace service with U.S. eligibility limits. No source code, reproducible implementation, documented College Planner API or export interface is established."
+  },
+  "concerns": [
+    "Non-blocking evidence limit: availability and controls are supported by saved official documentation, not product execution. Reliability, learning outcomes and admissions outcomes remain untested, as the report explicitly states."
+  ],
+  "confidence": "high"
+}

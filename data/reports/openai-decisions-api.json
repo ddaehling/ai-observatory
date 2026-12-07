@@ -10,10 +10,10 @@
     "education"
   ],
   "summary": "A generally available GPT-6 Luna endpoint returns probabilities, choices, and scores, with caching and native voice integration. Its value depends on a narrow question, measured errors, and software-owned actions.",
-  "changeType": "new",
+  "changeType": "update",
   "publishedAt": "2026-10-22",
   "discoveredAt": "2026-10-24T17:51:17Z",
-  "updatedAt": "2026-10-24T18:04:08.094096Z",
+  "updatedAt": "2026-12-07T19:17:42.116Z",
   "officialUrl": "https://openai.com/index/decisions-api/",
   "sections": [
     {
@@ -44,7 +44,7 @@
     {
       "id": "voice",
       "title": "Voice integration changes timing, not responsibility",
-      "html": "<p>The <a href=\"https://developers.openai.com/api/docs/guides/decisions-voice\">voice integration guide</a> offers two patterns. Live can delegate a recognized request to Decisions, or transcript triggers can request decisions while the user or assistant speaks. Native delegation removes an application round trip before the Decisions call. A working GPT-Live connection and api.decisions.write permission are prerequisites; the documented example uses gpt-live-1. It does not establish that the separately announced GPT-Live-1.1 update is available through the API.</p>\n<p>For an educational character, transcript triggers could select an expression, intensity, and gesture from a limited palette. The application animates the character. It should not interpret a selected expression as a diagnosis of the learner's emotion. Keep a neutral option, permit reduced motion, and check whether the animation distracts from the explanation. These are proposed interface choices; no character or conversation was run for this report.</p>\n<p>The event-handling details matter. The guide says pending transcript deltas can be combined and results can arrive out of order. Match source_event_id to the relevant transcript update and apply the newest relevant result for each direction. Mouth movement comes from audio, not a sentiment choice. When a delegated request changes application state, report the confirmed state back rather than announcing an action that only the model selected. These requirements make voice integration an engineering task rather than a switch that automatically creates a reliable character.</p>"
+      "html": "<p>The <a href=\"https://developers.openai.com/api/docs/guides/decisions-voice\">voice integration guide</a> offers two patterns. Live can delegate a recognized request to Decisions, or transcript triggers can request decisions while the user or assistant speaks. Native delegation removes an application round trip before the Decisions call. A working GPT-Live connection and api.decisions.write permission are prerequisites; the example inspected on October 24 used gpt-live-1 and did not then establish API availability for the separately announced GPT-Live-1.1 update.</p>\n<p><strong>December 7 update:</strong> The <a href=\"https://developers.openai.com/api/docs/changelog\">November 19 API changelog entry</a> now explicitly names <code>gpt-live-1.1</code> for <code>v1/live/sessions</code> and says it can be used in an existing Live session configuration. The same entry documents standby for GPT-Live-1 and GPT-Live-1.1 WebRTC sessions, pausing inference during inactivity and resuming when someone speaks. This resolves the earlier API model-ID and availability question. It does not reverify the separate Decisions voice integration, account eligibility, voice inventory, prices or runtime behavior.</p>\n<p>For an educational character, transcript triggers could select an expression, intensity, and gesture from a limited palette. The application animates the character. It should not interpret a selected expression as a diagnosis of the learner's emotion. Keep a neutral option, permit reduced motion, and check whether the animation distracts from the explanation. These are proposed interface choices; no character or conversation was run for this report.</p>\n<p>The event-handling details matter. The guide says pending transcript deltas can be combined and results can arrive out of order. Match source_event_id to the relevant transcript update and apply the newest relevant result for each direction. Mouth movement comes from audio, not a sentiment choice. When a delegated request changes application state, report the confirmed state back rather than announcing an action that only the model selected. These requirements make voice integration an engineering task rather than a switch that automatically creates a reliable character.</p>"
     },
     {
       "id": "video",
@@ -79,7 +79,7 @@
     {
       "id": "source-891b7e0bbf66f86d",
       "title": "Build more responsive apps with the Decisions API",
-      "url": "https://openai.com/index/decisions-api/",
+      "url": "https://openai.com/index/decisions-api",
       "accessedAt": "2026-10-24T17:53:15.609Z",
       "publishedAt": "2026-10-22",
       "locator": "Launch and Build and evaluate your first decision",
@@ -102,9 +102,18 @@
       "publishedAt": null,
       "locator": "Configure delegation; Run actions and report results; React to transcripts",
       "supports": "Voice prerequisites, delegation, transcript events and out-of-order results."
+    },
+    {
+      "id": "nov18-openai-api-changelog",
+      "title": "OpenAI API changelog — November 19 GPT-Live-1.1 entry",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "accessedAt": "2026-12-07T19:11:03.611446+00:00",
+      "publishedAt": null,
+      "locator": "November, 2026 > Nov 19 > Feature > gpt-live-1.1 / v1/live/sessions",
+      "supports": "Documented API model ID, session use and standby support as of December 7."
     }
   ],
   "images": [],
   "judgment": "Worth a bounded pilot for frequent decisions whose categories, errors, and correction costs can be measured.",
-  "researchNote": "Public official pages inspected in Chrome on October 24, 2026. No private account content, API execution, product testing, or independent benchmark reproduction. Proposed workflows are editorial analysis. Exact source and evidence references are attached in the worker bundle; publication requires the two independent Astra reviews."
+  "researchNote": "Public official pages inspected in Chrome on October 24, 2026. No private account content, API execution, product testing, or independent benchmark reproduction. Proposed workflows are editorial analysis. December 7, 2026: a public API changelog capture supplies the November 19 GPT-Live-1.1 availability correction in the existing voice section. Earlier source records and the scope of the October 24 documentation review are preserved. No Live session or Decisions integration was executed."
 }

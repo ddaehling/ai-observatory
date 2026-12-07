@@ -1,0 +1,32 @@
+{
+  "reportId": "cohere-transcribe2-nano",
+  "reviewerId": "/root/dec7_astra_batch4_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-07T19:41:10.322682Z",
+  "reportHash": "7e89b9769c8ee7c61cccba15e61123e172ae5c27868859c798b16d6be99ddfe1",
+  "evidenceHash": "eb32784010709cf4823a08f27a6c9bd5ff6b2eada53c34806918e5d252f8a18d",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 6,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "Word timing, forced alignment and clean/verbatim controls have clear educational and editing uses. The report turns these into concrete acceptance checks and preserves critical distinctions such as subtitle assembly versus raw model output. Main-branch setup and absent runtime tests limit immediate plug-and-play confidence.",
+    "impact": "Two model sizes with a shared multilingual transcription and timing interface are a meaningful domain advance. The supplied vendor results support serious evaluation, but neither a broad change in AI capability nor independent superiority is established.",
+    "novelty": "The combined new timing, detection and transcript controls meaningfully differentiate this release from its predecessor. They are established task categories rather than a demonstrated new research paradigm; benchmark leadership remains publisher reporting.",
+    "maturity": "Detailed model cards, documented hosted and self-hosted paths, benchmark conditions and explicit unsupported features show usable release preparation. Transformers main-branch dependence, API-name inconsistency, serving-specific timing resolution and no local execution keep readiness moderate.",
+    "openness": "Public weights and detailed cards with publisher-stated Apache 2.0 terms support substantial inspectability and self-hosting. The report correctly limits the licensing observation and does not imply access to all training data, complete production terms or independently reproduced results."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Non-blocking: performance, silence behavior and alignment quality remain vendor-reported; this approval does not validate inference or production suitability.",
+    "Non-blocking: separate versioned license files and exact endpoint/account terms were not inspected, and the report clearly says so.",
+    "The packet has 1,956 body words, within the 1,800–2,200 band associated with my impact score of 6. The final paired mean must still determine the publication length gate."
+  ]
+}

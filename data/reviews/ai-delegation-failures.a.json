@@ -1,0 +1,31 @@
+{
+  "reportId": "ai-delegation-failures",
+  "reviewerId": "/root/dec7_astra_batch3_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-07T19:39:36.638164Z",
+  "reportHash": "26c0e3b1f8686e04986f02c71c0f2c16d6246c6e071f9f3bf58343061d2b33cf",
+  "evidenceHash": "27e881e90f7e541953e7498ab9951804991549b9177b1c5af743c0130f4af1e5",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 5,
+    "maturity": 5,
+    "openness": 5
+  },
+  "rationale": {
+    "usefulness": "The report turns two clearly bounded research questions into actionable staged-requirement and artifact-fidelity checks, with independent invariants, retained failures and repair effort. The classroom and document workflows are concrete but explicitly untested.",
+    "impact": "Long-horizon information loss and evolving specifications are meaningful reliability problems for agents across several domains. The interview and methodological clarification establish a consequential evaluation direction, while the limited harness and absent full-paper review constrain broader conclusions.",
+    "novelty": "The juxtaposition of controlled staged conversations and semantic preservation over transformations is a meaningful evaluation angle. The recommended versioning, verification and restart practices themselves are familiar rather than a new system capability.",
+    "maturity": "Published research descriptions and a methodological clarification make the evaluation ideas usable as local test designs. Full methods, code and datasets were not inspected, and the proposed pilots have no documented outcomes or production reliability.",
+    "openness": "Public transcripts, publication abstracts and methodological explanation provide inspectable sources. The packet does not establish reviewed experiment code, data licensing or full reproducibility, so openness is moderate."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Nonblocking: full papers and experiment repositories remain uninspected; the report appropriately limits itself to attributed research descriptions and proposed evaluations.",
+    "Length check: 1,864 body words fits the 1,800–2,200 band associated with my impact score of 6; the independent final mean must still determine the publication band."
+  ]
+}

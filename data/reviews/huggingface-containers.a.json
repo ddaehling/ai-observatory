@@ -1,0 +1,31 @@
+{
+  "reportId": "huggingface-containers",
+  "reviewerId": "/root/dec7_astra_batch4_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-07T19:41:03.823623Z",
+  "reportHash": "75ede432ba0bfffcb2bd7ab3e38db9e6bb0da0d48154565aee129599bc3ccc5e",
+  "evidenceHash": "41a2541128f1a44cb3f45ff7753a1161fe24c3a6c9974c98eb22ab8e6f742e7c",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 5,
+    "novelty": 5,
+    "maturity": 6,
+    "openness": 6
+  },
+  "rationale": {
+    "usefulness": "The documentation supplies practical registry and CI entrypoints, and the report highlights consequential digest, storage and retention behavior that a builder could otherwise miss. Proposed lesson/application release records and acceptance checks are concrete and clearly unexecuted.",
+    "impact": "Co-locating OCI distribution with Hub assets and applying changed-chunk transfers is a meaningful infrastructure improvement for AI release workflows. The packet supplies no measured savings or reliability evidence that would justify broader significance.",
+    "novelty": "The uncompressed Xet path and its digest-preservation tradeoff offer distinctive integration. OCI registries, role-based access and trusted publishing are established techniques, so this is a moderate rather than exceptional novelty claim.",
+    "maturity": "The official documentation covers client interoperability, authentication, OIDC, deletion, garbage collection, size limits and pricing in useful detail. This is still a new service without a transfer, signature, deployment or retention test in the evidence.",
+    "openness": "OCI compatibility and a preserve-digests mode support migration and inspectable release identity. The managed registry remains tied to Hub accounts, policies and quotas; public visibility is correctly distinguished from licenses for stored assets, and no open implementation claim is established."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Nonblocking: no performance, cross-client interoperability or production reliability was independently demonstrated; the conditional 2 GB/100 MB example remains appropriately labeled.",
+    "Nonblocking: documented December 7 price and allowance terms are snapshot observations, not account-specific quotes. The report keeps untagged-image collection distinct from digest pinning."
+  ]
+}

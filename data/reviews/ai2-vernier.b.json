@@ -1,0 +1,31 @@
+{
+  "reportId": "ai2-vernier",
+  "reviewerId": "/root/dec7_astra_batch1_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-07T19:31:10.095Z",
+  "reportHash": "e111b14db35746e43bf627fbc8f25269434ad527e99c2113d7ffb7a107d5bbe8",
+  "evidenceHash": "499e317da6a65991d17fa68b8f11338f8a656b827ae85825ef4900ea295ddb3f",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 6
+  },
+  "rationale": {
+    "usefulness": "The available demo, code, checkpoints and documented regional outputs support specific weather-literacy and retrospective mapping projects. The report makes units, forecast initialization, ensemble member identity, static-data coverage and acceptance checks actionable. Heavy data requirements and domain restrictions limit broader accessibility.",
+    "impact": "This is a meaningful scientific-ML advance in a defined domain, with publisher-reported error reductions, a local-structure evaluation and released artifacts. Its regional input dependence, limited variables, sparse truth and absent independent replication do not establish broad significance across AI development beyond that domain.",
+    "novelty": "The combination of terrain-conditioned physics prior, satellite-derived land embeddings, sparse station correction, spectral wind regularization and Searchlight inference is differentiated and evaluated in several relevant ways. The report appropriately separates map resolution from accuracy, and the evidence does not establish an exceptional general-purpose capability.",
+    "maturity": "The author documentation records real hardware cases, environments and output schemas, supporting usable research software. Research-only positioning, missing static chunks, extreme-event/calibration limits and the unperformed comparison with original paper code remain material reliability gaps.",
+    "openness": "Code, checkpoints, data, model card, evaluation details and exact dependencies provide substantial inspectability. Public data omit some networks and comparison data, while the actual license imposes field-of-use and downstream restrictions. These prevent a top openness score despite meaningful artifact access."
+  },
+  "confidence": "high",
+  "concerns": [
+    "No blocking defect found. Publisher benchmark and hardware figures remain unreplicated; the report labels them and preserves the WeatherNext dew-point exception.",
+    "Maintain the explicit distinction between licensed artifact access and unrestricted permissive reuse, as well as nominal HRRR coverage versus available static-data chunks. The 1962-word body fits the 1800–2200 band associated with my impact score; final mean still requires coordinator reconciliation."
+  ]
+}

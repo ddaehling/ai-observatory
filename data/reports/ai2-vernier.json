@@ -1,0 +1,154 @@
+{
+  "id": "ai2-vernier",
+  "title": "Vernier makes local weather downscaling inspectable at 100 metres",
+  "entity": "Ai2 Vernier",
+  "category": "Models",
+  "tags": [
+    "weather",
+    "geospatial",
+    "scientific machine learning",
+    "forecast downscaling",
+    "education"
+  ],
+  "summary": "Ai2 announces a research package that turns HRRR forecasts into 100 m wind, temperature and dew-point fields. The useful advance is station-supervised local structure and coherent ensembles; practical use still requires substantial data, validation and compliance with a restrictive artifact license.",
+  "changeType": "new",
+  "publishedAt": "2026-12-07",
+  "discoveredAt": "2026-12-07T19:08:33.092Z",
+  "updatedAt": "2026-12-07T19:15:03.085Z",
+  "officialUrl": "https://allenai.org/blog/weather-downscaling",
+  "sections": [
+    {
+      "id": "release",
+      "title": "A research release for local weather",
+      "html": "<p>Ai2 announced Vernier on December 7, 2026, following a November 29 preprint. The release brings together downloadable checkpoints, training and evaluation code, a public dataset and a demonstration of weather downscaling. Its purpose is specific: take NOAA's 3 km High-Resolution Rapid Refresh forecast and estimate wind, temperature and dew point on a 100 m grid. That is a thirtyfold reduction in grid spacing, not a thirtyfold improvement in forecast accuracy. The supported forecast horizon is 1–48 hours within the HRRR domain: the continental United States and adjacent portions of Canada and Mexico. <a href=\"https://allenai.org/blog/weather-downscaling\">Announcement</a>; <a href=\"https://arxiv.org/abs/2611.39922\">dated preprint</a>.</p><p>The interesting contribution is learning useful local structure from sparse station observations while limiting implausible detail between stations. For educators and builders, this supplies an inspectable example of scientific machine learning: satellite-derived land representations, a physical starting point, supervised correction and uncertainty estimates contribute different pieces. It is not a text model or a general weather API. Ai2 explicitly describes it as a research model, and the public demonstration uses precomputed events rather than live forecasts. The practical starting points are a lesson using those examples or a bounded retrospective experiment with the released software. <a href=\"https://huggingface.co/allenai/vernier\">Model card</a>.</p>"
+    },
+    {
+      "id": "method",
+      "title": "How terrain, embeddings and uncertainty fit together",
+      "html": "<p>Vernier starts with a physics-based estimate of how local terrain changes the coarse forecast. Its transformer then learns a correction using weather observations. The inputs include HRRR weather fields, 100 m terrain and OlmoEarth land-surface embeddings derived from satellite observations. Training uses 14.4 km square tiles. The outputs represent temperature and dew point at 2 m height and wind at 10 m; these heights matter when comparing predictions with sensors or explaining what a map represents. The deterministic model has 129 million parameters. The probabilistic version has 142 million and generates an ensemble of possible fields. <a href=\"https://huggingface.co/allenai/vernier\">Architecture and model details</a>.</p><p>This is more constrained than sharpening an image. The paper's physical prior supplies terrain-related structure where observations are absent; station measurements teach the network corrections. A spectral loss limits excessive fine-scale wind variation, addressing the risk that visible land-cover boundaries become spurious weather patterns. That safeguard does not apply to temperature and dew point. The released checkpoints offer two settings of the spectral threshold, 2.5 and 3.5; the demonstration uses 3.5, which permits more wind detail. Choosing the visually sharper variant is therefore also a modeling choice. <a href=\"https://arxiv.org/html/2611.39922v1\">Paper, sections 3 and 4</a>; <a href=\"https://github.com/allenai/Vernier\">checkpoint table</a>.</p><p>Searchlight extends inference beyond the training tile through neighborhood attention, coordinating each member across a larger region without stitching independently predicted tiles. An ensemble supplies a range of model outcomes, but its spread requires evaluation. The paper reports slightly narrower ensembles under Searchlight and leaves calibration of extreme-event probabilities as further work. A colorful uncertainty layer should not be read as a validated warning probability.</p>"
+    },
+    {
+      "id": "evidence",
+      "title": "What the reported evaluations establish",
+      "html": "<p>The announcement's headline error reductions are Ai2's results on stations withheld from training during January–September 2026: 59% for wind speed, 26% for temperature and 38% for dew point, relative to HRRR. These are reductions in mean absolute error, not the percentage of forecasts that are correct. A separate operational comparison trains on all eligible historical stations and holds out the 2026 period. The word “operational” identifies an experimental split and checkpoint family; it does not certify operational readiness. <a href=\"https://arxiv.org/html/2611.39922v1\">Paper, tables 2 and 3</a>.</p><p>On that second comparison, the model card reports wind-speed MAE of 1.91 m/s for HRRR, 1.32 for WeatherNext 3 and 0.67 for the Vernier-Prob ensemble mean. Temperature errors are 1.67°C, 1.26°C and 1.18°C respectively. Dew point reverses the WeatherNext comparison: WeatherNext 3 records 1.46°C against Vernier's 1.52°C. These are publisher-authored results with specified samples and forecast leads, not independent testing or a universal ranking of weather systems. Station-specific calibration is also a strong wind baseline in the paper, showing that some gains arise from correcting systematic local errors. <a href=\"https://huggingface.co/allenai/vernier\">Evaluation results</a>.</p><p>A particularly useful experiment separates finer grids from better point forecasts. Averaging Vernier-Det's output back to 3 km preserves 96% of its reduction in wind-speed MAE against HRRR, while its correlation of nearby station differences drops from 0.47 to 0.14. Thus an attractive 100 m map and a low average error answer different questions. The study also removes persistent station-pair offsets to test changes with the weather. Those correlations are lower, although Vernier retains an advantage. For a replication, inspect point errors, local contrasts and ensemble calibration separately; passing one is insufficient evidence for the others. <a href=\"https://arxiv.org/html/2611.39922v1\">Paper, sections 4.3.3–4.3.4</a>.</p>"
+    },
+    {
+      "id": "access",
+      "title": "What running it actually requires",
+      "html": "<p>The repository documents six checkpoints: one deterministic and two probabilistic models at each spectral threshold. A full 64-member probabilistic ensemble combines 32 members from each of the two relevant checkpoints. The release dataset is about 525 GB; the model card lists about 6.6 GB for all checkpoints and 394 GB for terrain and land-surface layers. Even inference therefore has substantial data preparation and storage requirements. Some station networks were removed from the public data because redistribution was not permitted, and the Pacific Northwest comparison data are not included. <a href=\"https://github.com/allenai/Vernier\">Repository</a>; <a href=\"https://huggingface.co/allenai/vernier\">model card</a>.</p><p>Linux with NVIDIA GPUs is the tested platform. The documented environment uses Python 3.12 and fixed dependencies through <code>uv sync</code>; HRRR downloads require the optional <code>hrrr</code> dependency. Training at the paper's batch sizes uses GPUs with 80 GB memory. That is a training configuration, not an inference minimum. Ai2's Searchlight documentation reports a 40 km Topanga case on one H100 taking 50 seconds for Vernier-Det and 57 seconds for 64 ensemble members, with 3.4 GB and 5.7 GB of GPU memory. Those are author measurements for that case, not independently reproduced latency promises or proof that any small GPU works. <a href=\"https://github.com/allenai/Vernier/blob/main/docs/running.md\">Training environment</a>; <a href=\"https://github.com/allenai/Vernier/blob/main/docs/searchlight.md\">inference measurements</a>.</p><p>For a first run, verify the downloaded checkpoint hashes with the provided weights check, choose a small GeoJSON region, and record initialization and valid times in UTC. Confirm static-data coverage before reserving a large job: the released terrain and embedding stores cover sample locations, not every possible region inside HRRR. Required terrain can extend beyond the chosen polygon. Searchlight checks for missing chunks and stops when coverage is insufficient. Its documentation also states that its output has not been compared with the code used for the paper; scoring regional forecasts against station observations remains separate integration work.</p><p>Forecast scheduling also needs a small contract of its own. The documented archive supplies 48-hour HRRR runs at 00, 06, 12 and 18 UTC; other initialization hours reach 18 hours. Searchlight rejects unavailable requests. Preserve initialization, lead and valid time separately in any interface so an old run cannot appear to be a fresh forecast. Its output stores temperatures in kelvin, winds in m/s and coordinates in the HRRR Lambert projection. Checkpoint hashes, seed, embedding year and physics settings are recorded as attributes, while a metrics file records forecast timing. Those fields make a result auditable, but the application must expose the important ones and handle failed downloads or missing coverage. <a href=\"https://github.com/allenai/Vernier/blob/main/docs/searchlight.md\">Searchlight archive and output documentation</a>.</p>"
+    },
+    {
+      "id": "workflows",
+      "title": "Three useful projects with checkable outputs",
+      "html": "<p><strong>A weather-literacy lesson.</strong> Use one historical event in the public demo as input, asking learners to compare HRRR, Vernier and available station observations. The output should be an annotated worksheet identifying one terrain-related hypothesis, one measured agreement and one unresolved area between stations. The teacher should prepare an answer key that distinguishes observations from predictions and separates wind from temperature. Success means learners can explain why a finer grid does not itself prove accuracy and why ensemble spread differs from error. Failure would be presenting a smooth forecast as a measured surface. This requires no local inference, but the instructor must inspect the selected event and prepare accessible static alternatives. <a href=\"https://vernier.apps.allenai.org/\">Demo and event list</a>.</p><p><strong>A retrospective research app or website.</strong> Feed a supported historical HRRR initialization, a small polygon and released checkpoints into Searchlight, then convert the resulting <code>fields.zarr</code> into map layers plus a machine-readable run manifest. The documented store contains members, means and standard deviations for temperature, dew point and wind components, alongside times, projection and checkpoint hashes. A web layer is additional development, not a supplied hosted integration. Test coordinate alignment, polygon masking, UTC labels, kelvin-to-Celsius conversion and wind units against selected stored cells. Show missing-data and failed-run states explicitly. Acceptance should include comparison with station observations from a declared temporal holdout and a simple HRRR baseline; a successful file export alone only establishes that the pipeline ran. <a href=\"https://github.com/allenai/Vernier/blob/main/docs/searchlight.md\">Inputs and output schema</a>.</p><p><strong>A short explanatory weather animation.</strong> For a proposed 30-second, 1080p educational video, export maps from several forecast leads, keep color scales fixed and accompany the ensemble mean with a labeled spread view. Searchlight can write PNG maps, but editing, titles, narration and final rendering require separate tools. Use <code>noise_key=init</code> when following a member across time: it preserves that member's random draw within an initialization. With <code>frame</code>, the same member number at successive hours represents unrelated draws. Review every frame for consistent geography, units and timestamps, and label the sequence as a retrospective model forecast. The acceptance check is an honest account of model variation, not dramatic motion; add attribution and carry relevant license conditions into distributed derivatives. No video was rendered for this report.</p>"
+    },
+    {
+      "id": "limits",
+      "title": "Where attractive detail can mislead",
+      "html": "<p>Stations occupy only a tiny fraction of the output grid and are unevenly distributed. Their siting also differs: sheltered amateur stations and open airport sensors do not measure equivalent exposures. The paper finds the largest gains at sheltered citizen stations and smaller gains at airports. That makes a pooled average inadequate for choosing a particular location or use. Strong winds remain underestimated; extreme heat and cold retain conditional biases. Better aggregate tail scores do not establish reliable probabilities of crossing a local danger threshold. <a href=\"https://arxiv.org/html/2611.39922v1\">Discussion and limitations</a>.</p><p>The model inherits HRRR errors, covers a particular region and variable set, and is not documented for arbitrary forecast inputs. It does not produce precipitation forecasts. The model card rules out safety-critical and operational decisions without independent validation. A credible pilot should therefore stay retrospective, publish failures alongside appealing maps, and evaluate different terrain, station networks and weather regimes. Neither the precomputed demonstration nor the author benchmarks replace that work. There is also no verified hosted inference price here: the usable cost estimate must include local compute, storage and data handling, measured for the chosen workload.</p><p>A small evaluation should include ordinary weather and deliberately selected extremes, report errors by station network, and keep the temporal holdout separate from any tuning. For ensemble use, compare observed errors with the predicted spread rather than selecting whichever member resembles the observations afterward. Record the chosen spectral threshold and member count. These are proposed acceptance checks for a pilot, not claims that the released model has passed a new application-specific assessment.</p>"
+    },
+    {
+      "id": "license",
+      "title": "Inspectability comes with use restrictions",
+      "html": "<p>The code, weights and training data use the OlmoEarth Artifact License. It permits use, modification, redistribution and derivatives subject to conditions, but it is not an unrestricted permissive license. Section 2 prohibits military and defense-related applications, including weapons development, military operations, intelligence gathering, human surveillance and policing. It also prohibits extractive activities involving removal of raw materials, with examples including oil and gas extraction, mining and deforestation. These restrictions apply to artifacts and derivatives. <a href=\"https://github.com/allenai/Vernier/blob/main/LICENSE\">Actual license, sections 1–2</a>.</p><p>Distribution requires attribution to Ai2. Recipients of artifacts must receive the license or a link, and distributed derivatives must retain the section 2 use restrictions unless Ai2 gives written approval otherwise. The license also excludes other rights in dataset contents; access to the release is not blanket clearance for every incorporated resource. Educational demonstrations and research prototypes are plausible uses, but a production integration needs its intended activity and distribution reviewed against these actual terms. Vernier's strongest immediate value is a transparent research and teaching package whose limits can be investigated, with regional forecast experiments as a demanding next step. <a href=\"https://github.com/allenai/Vernier/blob/main/LICENSE\">License, sections 3 and 5</a>.</p>"
+    }
+  ],
+  "useCases": [
+    "Teach forecast resolution, uncertainty and observation limits using a historical demo event and a reviewed worksheet.",
+    "Build a retrospective regional forecast explorer with verified coordinates, units, timestamps and station comparisons.",
+    "Produce an attributed educational animation from exported maps while preserving ensemble-member identity across forecast leads."
+  ],
+  "limitations": [
+    "Research release, not an operational forecast product; no independent inference or meteorological replication was performed for this report.",
+    "HRRR-domain wind, temperature and dew point only; strong-wind underestimation, station sparsity, exposure differences and temperature extremes limit generalization.",
+    "The release needs substantial static data and local computation; nominal HRRR coverage does not guarantee terrain and embedding chunks for every region.",
+    "Searchlight author measurements apply to a specific Topanga case, and its documented output has not been compared with the original paper code.",
+    "The OlmoEarth Artifact License restricts military, defense, surveillance, policing and extractive applications and imposes downstream distribution conditions."
+  ],
+  "sources": [
+    {
+      "id": "dec7-vernier-blog",
+      "title": "Ai2 announces Vernier",
+      "url": "https://allenai.org/blog/weather-downscaling",
+      "accessedAt": "2026-12-07T19:10:07.760Z",
+      "publishedAt": "2026-12-07",
+      "locator": "Announcement and linked release artifacts",
+      "supports": "December 7 announcement; research-release positioning and public artifact links."
+    },
+    {
+      "id": "dec7-vernier-model",
+      "title": "Vernier model card and checkpoints",
+      "url": "https://huggingface.co/allenai/vernier",
+      "accessedAt": "2026-12-07T19:10:16.299Z",
+      "publishedAt": null,
+      "locator": "Model Details; Uses; Evaluation; Technical Specifications",
+      "supports": "Variables, forecast domain and lead times; parameter counts; checkpoints; storage; test results; intended use and limitations."
+    },
+    {
+      "id": "dec7-vernier-repo",
+      "title": "Vernier repository and README",
+      "url": "https://github.com/allenai/Vernier",
+      "accessedAt": "2026-12-07T19:10:28.318Z",
+      "publishedAt": null,
+      "locator": "Install; Data; Model weights; Forecast a region; License",
+      "supports": "Tested platform, environment, checkpoint variants, data and weights verification, release license."
+    },
+    {
+      "id": "dec7-vernier-paper",
+      "title": "Vernier preprint abstract and submission history",
+      "url": "https://arxiv.org/abs/2611.39922",
+      "accessedAt": "2026-12-07T19:10:56.521Z",
+      "publishedAt": "2026-11-29",
+      "locator": "Abstract and submission history v1",
+      "supports": "November 29, 2026 preprint submission; abstract scope and reported performance."
+    },
+    {
+      "id": "dec7-vernier-html",
+      "title": "Vernier paper, version 1",
+      "url": "https://arxiv.org/html/2611.39922v1",
+      "accessedAt": "2026-12-07T19:11:07.717Z",
+      "publishedAt": "2026-11-29",
+      "locator": "Main text, sections 3–5 and tables 2–4",
+      "supports": "Research method; evaluation splits and measurements; nearby-station structure; exposure, extremes and calibration limits."
+    },
+    {
+      "id": "dec7-vernier-demo",
+      "title": "Vernier historical event demonstration",
+      "url": "https://vernier.apps.allenai.org/",
+      "accessedAt": "2026-12-07T19:10:57.208Z",
+      "publishedAt": null,
+      "locator": "Welcome panel and event list",
+      "supports": "Historical event examples and interface description; no independent output or live forecast validation."
+    },
+    {
+      "id": "dec7-vernier-license",
+      "title": "OlmoEarth Artifact License for Vernier",
+      "url": "https://github.com/allenai/Vernier/blob/main/LICENSE",
+      "accessedAt": "2026-12-07T19:10:46Z",
+      "publishedAt": null,
+      "locator": "Sections 1–3 and 5",
+      "supports": "Actual permissions, prohibited purposes, attribution and downstream restrictions, excluded dataset-content rights."
+    },
+    {
+      "id": "dec7-vernier-searchlight",
+      "title": "Searchlight regional inference documentation",
+      "url": "https://github.com/allenai/Vernier/blob/main/docs/searchlight.md",
+      "accessedAt": "2026-12-07T19:10:47Z",
+      "publishedAt": null,
+      "locator": "What has been tested; inputs; output; member noise; large domains",
+      "supports": "Documented inference inputs, outputs, hardware measurements, coverage limitations, forecast archive horizons, temporal member identity and reproduction caveat."
+    },
+    {
+      "id": "dec7-vernier-running",
+      "title": "Running Vernier on your own GPUs",
+      "url": "https://github.com/allenai/Vernier/blob/main/docs/running.md",
+      "accessedAt": "2026-12-07T19:10:48Z",
+      "publishedAt": null,
+      "locator": "What has been tested; Environment; Batch size and precision",
+      "supports": "Author-tested training environment and 80 GB GPU configurations, distinct from inference."
+    }
+  ],
+  "images": [],
+  "judgment": "A substantive scientific-ML release for teaching and retrospective geospatial experiments, with unusually useful code and evaluation detail. Its fine maps and publisher benchmarks do not yet justify operational trust; storage, regional validation and use restrictions determine feasibility.",
+  "researchNote": "Original report prepared from archived public-source captures of the December 7 announcement, repository, model card, November 29 preprint, demo entry screen, and connector-retrieved license and implementation documentation. No training, inference, output-map audit or independent meteorological validation was performed. Performance figures are attributed to Ai2 and its paper authors. Proposed educational, web and video workflows are editorial designs, not completed integrations."
+}

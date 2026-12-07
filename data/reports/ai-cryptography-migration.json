@@ -1,0 +1,142 @@
+{
+  "id": "ai-cryptography-migration",
+  "title": "AI cryptography disclosures bring migration plans forward",
+  "entity": "OpenAI / Anthropic / post-quantum transition",
+  "category": "Industry",
+  "tags": [
+    "cryptography",
+    "post-quantum migration",
+    "AI research",
+    "evidence literacy",
+    "developer planning"
+  ],
+  "summary": "The December 5 joint disclosure adds claims of mathematical weaknesses and accelerated internal migration targets. Public evidence supports concrete dependency planning while leaving methods, affected algorithms and practical attack conditions undisclosed.",
+  "changeType": "new",
+  "publishedAt": "2026-12-05",
+  "discoveredAt": "2026-12-07T19:04:39Z",
+  "updatedAt": "2026-12-07T19:18:14.802Z",
+  "officialUrl": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+  "sections": [
+    {
+      "id": "what-changed",
+      "title": "AI findings bring migration planning forward",
+      "html": "<p>OpenAI and Anthropic say their researchers separately found mathematical weaknesses in some existing internet cryptography while testing unreleased models. Their December 5, 2026 joint statement adds a consequential claim to the broader migration appeal published three days earlier. It also says the findings do not affect NIST’s post-quantum standards and do not constitute an immediate public threat. The practical development is an accelerated defensive transition, supported by a public statement whose underlying technical discoveries remain undisclosed. <a href=\"https://openai.com/index/joint-statement-recent-advances-cryptography/\">The labs’ announcement</a> is the source for those claims.</p><p>The companies say they have brought their own systems’ migration forward from several years away to the first half of 2027, with critical systems moving earlier. That is a concrete change in their stated operating plans. It is not a deadline assigned to every application developer, a verified completion date, or evidence that every current encrypted connection is already vulnerable. No affected algorithms, attack methods, resource requirements or reproducible demonstrations appear in the inspected statement.</p><p>For educational and creative builders, the immediate opportunity is to make dependencies and decisions inspectable. A team can identify who controls its cryptography, ask vendors for version-specific transition information, and attach evidence to a migration backlog. An educator can teach the difference between an institutional announcement and a technical proof. Neither activity requires access to the unreleased models or speculation about their findings. This report proposes bounded workflows for that work; it does not report a cryptographic experiment, software installation or migration test.</p>"
+    },
+    {
+      "id": "publication-timeline",
+      "title": "Three days of announcements and distinct evidential roles",
+      "html": "<p>On December 2, Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle jointly endorsed moving to algorithms in NIST’s Post-Quantum Cryptography standards and accelerating adoption. The short <a href=\"https://openai.com/index/joint-statement-post-quantum-cryptography/\">industry statement</a> establishes broad support and an intention to help implementation. It does not specify a common product release, a universal configuration change, an implementation recipe or a shared completion date. Its brevity limits how much a builder can infer about any individual service.</p><p>Also on December 2, a statement from the Office of the National Cyber Director, NSA and CISA acknowledged company disclosures affecting some cryptography in use. Its assessment, made in consultation with those companies, was that recent advances did not present an immediate and widespread threat. It called for faster modernization. This is a relevant <a href=\"https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities\">government assessment</a>, but the page does not disclose the mathematical results or allow outside reproduction. Its institutional role differs from a technical paper or an independent experiment.</p><p>The December 5 joint statement names the two labs, describes discoveries during unreleased-model testing, states exclusions and announces their accelerated internal schedules. OpenAI and <a href=\"https://www.anthropic.com/news/joint-statement-cryptography\">Anthropic</a> each host a copy. Those copies are useful for tracing attribution, but they are the same joint communication, not two independent confirmations of the research. The announcement dates above are separate from this report’s December 7 retrieval dates. The exact dates of discovery are intentionally withheld; neither the first public statement nor the capture timestamp establishes when the underlying work happened.</p>"
+    },
+    {
+      "id": "what-is-unknown",
+      "title": "What the public evidence can and cannot establish",
+      "html": "<p>The labs characterize the weaknesses as mathematical and pre-existing. They explicitly separate them from Anthropic’s recent lattice-cryptography papers and say NIST’s post-quantum standards are unaffected. Those boundaries belong beside the headline. A reader should not join a visible lattice-paper title to this disclosure and assume it contains the hidden result. Nor does the phrase post-quantum establish that this announcement reports a new quantum computer. The stated trigger is work with unreleased AI models. These distinctions follow the <a href=\"https://openai.com/index/joint-statement-recent-advances-cryptography/\">joint statement</a>, not a reconstruction of its methods.</p><p>The public record leaves major technical questions open: which algorithms and parameter choices are affected, under what conditions a weakness matters, what resources a practical application would require, and what independent specialists could reproduce. The statement says methods and exact discovery timelines are not being published. Without them, a report cannot derive an attack cost, forecast a date when exploitation becomes practical, or rank named products by exposure. A fluent explanation generated by another model would not fill those gaps.</p><p>The government’s wording and the labs’ wording should also remain distinct. The government assesses no immediate and widespread threat; the labs say no immediate threat to the public. Neither formulation is a permanent guarantee about every deployment. Conversely, the call to accelerate does not establish that all cryptography has failed. A useful decision record preserves the exact scope of each assertion and leaves unsupported fields unknown.</p><p>This evidence supports taking migration preparation seriously while withholding a judgment about the unpublished technical achievement. Confidence in what a statement says is different from confidence in the undisclosed result. The important missing evidence is identifiable: a responsibly released technical account, clear affected scope and independently inspectable validation. Those could materially change the assessment; another copy of the same statement would not.</p>"
+    },
+    {
+      "id": "guidance-scope",
+      "title": "Keep general preparation separate from NSS requirements",
+      "html": "<p>The <a href=\"https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/\">NSA press release</a> addresses National Security Systems owners, operators and vendors. It calls on NSS owners and operators to prioritize Commercial National Security Algorithm Suite 2.0, identify quantum-vulnerable dependencies and establish modernization plans. It also discusses acquisition requirements, appropriately validated products and reporting under applicable requirements. Those statements have a specific audience. This report does not extend CNSA 2.0 requirements to every school website, independent studio or commercial application.</p><p>The release provides practical subjects that broader teams can adapt as planning questions: public-key dependencies, digital signatures, firmware validation, hardware roots of trust, transition plans, vendor readiness and cryptographic agility. It highlights firmware and hardware roots because their algorithms can be difficult or impossible to update after acquisition. For an ordinary builder, the editorial adaptation is to ask whether a dependency can be updated, who can perform that update, and whether replacement would be necessary. It is not a declaration that the builder is subject to NSS rules.</p><p>Cryptographic agility is an operational planning concern here. The release includes sufficient processing power, memory and capacity for future algorithm updates. A product team should therefore request concrete compatibility information instead of treating a roadmap label as an implementation result. The relevant evidence might identify a product version, supported configuration, update path and known restrictions. This report has not inspected those facts for any particular provider.</p><p>The linked detailed NSA advisory was not inspected in this dossier. All attributed NSA guidance here comes from the press release itself. No legal interpretation, compliance certification or universally applicable transition deadline is supplied. Teams with formal obligations need the requirements that actually govern their systems; this report’s proposed inventories are a way to organize questions and evidence.</p>"
+    },
+    {
+      "id": "inventory-record",
+      "title": "An inventory should expose ownership and unknowns",
+      "html": "<p>A useful first artifact is a dependency register for one bounded product. As an editorial proposal, start with the routes through which users connect, software is updated, files are exchanged and services trust one another. Record only what the team can establish from its own approved documentation, configuration records and vendor material. A component name alone is insufficient: the same service may appear in several routes with different owners or update mechanisms.</p><p>Each row could contain the component and purpose, deployment or product version, documented cryptographic dependency, evidence link and date, responsible owner, update authority, vendor readiness status, and next question. Add an explicit unknown value for fields that have not been established. A service’s marketing page might support a roadmap claim while leaving the deployed version unresolved. Keep those as separate facts. The output should distinguish evidence already inspected from a question sent to an owner; an unanswered question is not a completed check.</p><p>For example, a hypothetical learning application might rely on a hosting provider for connections, a package supplier for signed updates and a separate service for file delivery. The register should give each responsibility its own row. Knowing the host’s plan would not answer the update-signature question. This is an illustration of dependency mapping, not a finding about any real application or a claim that the listed routes use a particular algorithm.</p><p>A small acceptance check is to select five representative rows and ask another maintainer to locate their evidence, identify who can change the dependency and explain the next action. Reject rows whose only support is a generated assertion. Do not copy secret keys, credentials or sensitive configuration into the register or a public explainer. The useful deliverable is traceable ownership and uncertainty, not a public map of operational secrets.</p>"
+    },
+    {
+      "id": "transition-planning",
+      "title": "Convert the register into decisions that can be reviewed",
+      "html": "<p>An inventory becomes useful when it changes the next decision. For each unresolved dependency, propose a bounded action: obtain a vendor statement, confirm the deployed version, determine whether an update is supported, or establish whether replacement is necessary. Attach an owner and a review date. The <a href=\"https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/\">NSA release’s sequence of inventory, risk assessment and implementation</a> supports this ordering; the following mechanics are editorial suggestions for general builders.</p><p>Prioritization should reflect the actual product and available evidence. A component that cannot be updated may need an early acquisition decision; a vendor-managed service may first need a precise readiness question. Do not manufacture a numeric vulnerability score from the joint statement. It gives no affected-algorithm list from which to calculate that score. Separate a planning priority, based on replacement difficulty or an unanswered dependency, from a demonstrated security finding.</p><p>A candidate change needs its own acceptance plan. Record which documented configuration will change, the product paths that depend on it, the compatibility evidence needed and who can approve the result. A team may later test representative clients and operational constraints in an authorized environment. Until that work occurs, label readiness as documented, proposed or unresolved. An announced target, a supported feature and a tested deployment are different milestones.</p><p>Preserve the previous decision and its date when evidence changes. If a vendor revises a roadmap, the register should show which rows need reassessment instead of silently turning an old promise into a current fact. The first-half-2027 dates in the labs’ announcement can inform a discussion of urgency, but copying them into another organization’s plan would not establish feasibility. The concrete first milestone is an accountable, evidence-linked plan whose unknowns can be answered.</p>"
+    },
+    {
+      "id": "education-workflow",
+      "title": "Education: a lesson in evidence and uncertainty",
+      "html": "<p>For a proposed classroom exercise, use the five public statements as attributable inputs and prepare a short set of claims for learners to classify. Examples include the companies’ internal migration target, the exclusion of NIST’s post-quantum standards, and a deliberately unsupported assertion naming an affected algorithm. The action is to attach a source, publication date, passage locator and confidence boundary to each claim. This teaches source reasoning without presenting an unreleased attack recipe.</p><p>The inspectable output is an annotated timeline and a claim table with categories such as stated by the labs, government assessment, editorial inference and unknown. Integration work consists of preparing accessible excerpts, stable links and a teacher-reviewed answer key. A teacher should check that the two company pages are identified as copies of one joint statement. Students should be able to explain why an announcement date is not a discovery date and why an internal target is not a universal mandate.</p><p>An acceptance set could contain eight claims, including at least two unsupported ones. A successful response supports every accepted claim and leaves missing technical facts unresolved. Failure occurs if learners treat repeated publication as independent replication, infer that the lattice papers contain the undisclosed discovery, or assert that all encryption is broken. These are proposed assessment criteria; no learner study or educational outcome was measured. An AI assistant could help organize the table, but its labels and citations still require teacher review.</p>"
+    },
+    {
+      "id": "app-workflow",
+      "title": "Apps: build a reviewable dependency register",
+      "html": "<p>For an application team, the proposed inputs are a bounded service list, current version records, approved architecture notes and public vendor documentation. A small internal form or spreadsheet can capture the register described above. An AI assistant may suggest candidate dependencies or summarize supplied documents, but a maintainer must approve each factual row. The assistant should return unknown when evidence does not establish a deployed algorithm or update path.</p><p>The output is a versioned register plus a backlog of specific owner questions. Implementation needs a schema, a source-link field, review status, timestamps and a way to export records without losing provenance. A useful status sequence is unreviewed, evidence checked, question pending and decision recorded. None of those states should be called secure or compliant. A public announcement can populate a source record; it cannot automatically mark the application’s migration complete.</p><p>Test the workflow with five synthetic components: one with clear version documentation, one with an outdated source, one with conflicting vendor language, one with an unknown owner and one with no supplied evidence. Acceptance requires preserving the conflict, flagging the stale source and refusing to fill the missing facts. Failure includes silently merging different product versions, inventing a migration date or converting a vendor aspiration into observed support. These are suggested checks for a future implementation. No register application, integration, latency measurement or operating-cost comparison was run for this report.</p>"
+    },
+    {
+      "id": "website-workflow",
+      "title": "Websites: publish a bounded readiness explainer",
+      "html": "<p>A proposed website could make the public transition story easier to inspect without exposing internal infrastructure. Inputs would be approved public announcements and a separately reviewed summary of the organization’s own planning status. The site could offer a timeline, a source-linked question list and a glossary that distinguishes an announcement, a documented capability and a tested configuration. Internal dependency details should remain in the team’s controlled register.</p><p>The inspectable output is a small reference page whose claims each retain a source date, retrieval date and editorial status. Integration work includes a structured content file, semantic headings, accessible links and a review process for changes. Preserve an explicit unavailable or unknown state when a source cannot be checked. A broken link should leave the last reviewed date visible; a new retrieval should not masquerade as a new announcement or upgrade a statement’s evidential strength.</p><p>Acceptance can use a fixed reader task: find the labs’ target date, identify whose target it is, locate the NIST exclusion and explain the NSS scope of the NSA guidance. Check keyboard navigation and a narrow screen during a future build. Failure occurs if the page displays a universal countdown, a security certification or an unsupported product ranking. The recommended page is a communication aid, not a cryptography scanner. No website was built or browser-tested for this report, and the sources do not establish an out-of-the-box integration.</p>"
+    },
+    {
+      "id": "video-workflow",
+      "title": "Video: explain the announcement without staging a break",
+      "html": "<p>A proposed 90-second explainer could use the statements, a teacher- or specialist-reviewed script and original diagrams as inputs. Structure it around three dated moments: the December 2 industry appeal, the government’s scoped assessment and the December 5 disclosure. Show the companies’ target as their own migration plan. Reserve an explicit on-screen card for the unknown affected algorithms and methods. An animation of a dependency register can demonstrate constructive preparation without depicting an actual cryptographic attack.</p><p>The output would be a 1080p video, checked captions, a transcript and a source list. A production team would still need to create the graphics, confirm rights for any borrowed assets, record or license narration and review the edit. Keep original graphics labeled as explanatory illustrations; do not make a simulated unlocking sequence look like documentary evidence. The script’s factual statements should map to the captured sources, while workflow suggestions should be identified as the producer’s proposals.</p><p>Acceptance requires a reviewer to find every consequential claim in the source list and verify that the caveats remain readable at normal playback speed. Failure includes cutting the NIST exclusion for pace, presenting the two company pages as separate technical proof, or suggesting that an available consumer model can reproduce undisclosed findings. This report supplies a production concept, not a rendered or auditioned deliverable. Duration and resolution are proposed specifications, and no continuity, caption timing or audience-comprehension result has been measured.</p>"
+    },
+    {
+      "id": "next-evidence",
+      "title": "What should change the assessment next",
+      "html": "<p>The next meaningful evidence would answer a specific open question. A technical disclosure could clarify affected scope or reproducibility. A provider’s versioned documentation could turn a roadmap into a supported configuration. A team’s own recorded compatibility checks could move a proposed deployment toward demonstrated readiness. Each would justify updating different parts of the record. A repeated endorsement or a new retrieval timestamp would not, by itself, justify changing the technical conclusion.</p><p>The December announcements therefore merit attention as an industry development with concrete planning implications. They do not yet offer builders an inspectable cryptographic research method or a verified migration shortcut. The useful work available now is to improve the quality of questions, evidence and ownership around a transition. Keep that work bounded and reviewable, preserve uncertainty where it remains, and judge later claims by the new evidence they actually provide.</p>"
+    }
+  ],
+  "useCases": [
+    "Education: classify sourced statements, inferences and unknowns with a teacher-reviewed answer key.",
+    "Apps: build a versioned dependency register with evidence, owners and explicit unresolved fields.",
+    "Websites: publish an accessible, source-linked readiness explainer with bounded status labels.",
+    "Video: produce a 90-second explanatory script and source map without simulating an observed break."
+  ],
+  "limitations": [
+    "All technical discovery claims are attributed public statements; no unpublished methods, affected algorithms or practical attack conditions were verified.",
+    "OpenAI and Anthropic host the same joint statement; their pages are not independent technical replication.",
+    "NIST PQC exclusion and current-threat assessments are attributed claims, not permanent guarantees for every deployment.",
+    "The first-half-2027 schedule belongs to the two labs; it is not a universal deadline.",
+    "CNSA 2.0 requirements are presented within the NSA release’s National Security Systems scope; no general compliance conclusion is offered.",
+    "The linked detailed NSA advisory, Anthropic lattice papers and linked expert commentary were not inspected for this report.",
+    "No migration, model, cryptographic experiment, software integration, runtime, performance, cost or educational outcome was tested.",
+    "The four workflows are editorial proposals requiring owner, teacher or specialist review and future implementation checks."
+  ],
+  "sources": [
+    {
+      "id": "source-4f74d0be62886077",
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "accessedAt": "2026-12-07T19:07:00.100Z",
+      "publishedAt": "2026-12-05",
+      "locator": "Article date and five main paragraphs before Cybersecurity tags",
+      "supports": "Attributed discovery, exclusions, undisclosed methods and internal migration schedule; no experimental proof."
+    },
+    {
+      "id": "source-5bd1befd09e03063",
+      "title": "Joint statement on transition to post-quantum cryptography",
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+      "accessedAt": "2026-12-07T19:12:41.538Z",
+      "publishedAt": "2026-12-02",
+      "locator": "Article date, joint-author subtitle and single statement paragraph",
+      "supports": "Named industry participants and endorsement of accelerated NIST PQC adoption."
+    },
+    {
+      "id": "dec7-anthropic-cryptography",
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "accessedAt": "2026-12-07T19:12:42.035Z",
+      "publishedAt": "2026-12-05",
+      "locator": "Published date and five main article paragraphs",
+      "supports": "Second hosted copy of the same joint statement; source attribution and schedule, not independent technical confirmation."
+    },
+    {
+      "id": "dec7-nsa-pqc-nss",
+      "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "accessedAt": "2026-12-07T19:07:11.927Z",
+      "publishedAt": "2026-12-02",
+      "locator": "Press release date; opening scope; What should organizations do now?; Next Steps",
+      "supports": "NSS-specific CNSA 2.0 scope and explicit inventory, acquisition, firmware, agility and vendor-readiness guidance."
+    },
+    {
+      "id": "dec7-cisa-cryptography",
+      "title": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities",
+      "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+      "accessedAt": "2026-12-07T19:12:43.068Z",
+      "publishedAt": "2026-12-02",
+      "locator": "Released date; Government-Industry Collaboration on Emerging Technologies and Cybersecurity",
+      "supports": "Government assessment in consultation with companies; acknowledgment of disclosures and bounded current-threat statement."
+    }
+  ],
+  "images": [],
+  "judgment": "A material industry disclosure that justifies clearer dependency inventories and accountable migration planning. Its technical significance remains bounded by withheld methods and absent public replication; the immediately useful outputs are evidence-linked plans and explanations.",
+  "researchNote": "Drafted from five frozen public Chrome main-text captures retrieved December 7, 2026. All five captured-file SHA256 values were checked against the dossier and matched. Publication dates are December 2 and December 5; exact discovery dates remain undisclosed. The two company-hosted December 5 pages are one joint statement. The December 2 industry statement, government joint statement and NSA press release have distinct roles and are not independent technical experiments. No additional source acquisition or runtime work was performed by this drafting pass. Capture consistency checks and later editorial reviews are not experimental verification. Original workflow proposals are explicitly labeled."
+}

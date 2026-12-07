@@ -1,0 +1,31 @@
+{
+  "reportId": "ai-cryptography-migration",
+  "reviewerId": "/root/dec7_astra_batch1_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-07T19:31:11Z",
+  "reportHash": "71c248f166a21b40693a48f0f339f82616a481d1446f6422c8701697f4f67b30",
+  "evidenceHash": "66044830196dc60e09dad4c41c7b668f31544b98f2050de579046c8321cbf0fe",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 6,
+    "impact": 8,
+    "novelty": 5,
+    "maturity": 3,
+    "openness": 2
+  },
+  "rationale": {
+    "usefulness": "The dated statements support practical dependency inventories, owner questions and classroom source analysis. The report specifies reviewable outputs and acceptance checks, but these are editorial proposals and no implementation or migration was tested; value is planning rather than an immediately deployable cryptographic tool.",
+    "impact": "Potential significance is high because two frontier labs report cryptographic discoveries and materially accelerate their own infrastructure transition, while a nine-company statement and a government assessment corroborate the broader modernization response. This score reflects the documented industry response and its potential effect on AI development and deployment, not proof of the undisclosed mathematics or a claim of immediate widespread exploitation.",
+    "novelty": "The explicit disclosure of separately found mathematical weaknesses and the accelerated lab schedules are distinctive developments. The underlying methods, affected algorithms and reproducible experiments are withheld, so exceptional technical novelty is not demonstrated; inventories and migration planning themselves are established practices.",
+    "maturity": "Public statements and scoped guidance are available, but the research models, methods and practical attack parameters are not inspectable and migration completion is only a target. No deployed configuration or compatibility result supports a higher readiness score.",
+    "openness": "Public statements make the institutional position inspectable, but there is no released model, technical method, affected-algorithm specification or reproducible demonstration for the core discovery. The report accurately distinguishes duplicate joint statements from independent validation."
+  },
+  "confidence": "medium",
+  "concerns": [
+    "Non-blocking evidence boundary: the undisclosed discoveries cannot be independently assessed from this packet. Preserve the current attribution, NIST exclusion and distinct government threat wording in future updates.",
+    "No factual or presentation blocker found after reading the complete report, claim envelope and five referenced captures. The 2703-word body is within the band corresponding to my independent impact score; final mean-impact reconciliation remains the coordinator’s responsibility."
+  ]
+}

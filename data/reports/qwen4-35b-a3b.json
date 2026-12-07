@@ -1,6 +1,6 @@
 {
   "id": "qwen4-35b-a3b",
-  "title": "Qwen4-35B-A3B adds multimodal reasoning controls and a new tokenizer",
+  "title": "Qwen4 adds faster MTP drafts, with model and migration compatibility to check",
   "entity": "Alibaba / Qwen4-35B-A3B",
   "category": "Models",
   "tags": [
@@ -11,11 +11,11 @@
     "local inference",
     "reasoning controls"
   ],
-  "summary": "Qwen4-35B-A3B combines text, image and video inputs with four reasoning settings and a million-token context. Its Apache 2.0 artifacts are inspectable, but 3B active parameters do not describe the 57B-parameter checkpoint’s memory needs, and tokenizer compatibility is a material integration requirement.",
-  "changeType": "new",
+  "summary": "Qwen4-35B-A3B combines multimodal input, four reasoning settings and a million-token context. Its December 7 MTP update improves draft acceptance in Unsloth’s documented B200 test; hardware-specific speed, tokenizer compatibility and a reported migration-client issue still need checking.",
+  "changeType": "update",
   "publishedAt": "2026-12-04",
   "discoveredAt": "2026-12-05T05:42:23.507093+00:00",
-  "updatedAt": "2026-12-05T05:48:44.951022Z",
+  "updatedAt": "2026-12-07T19:21:53.741Z",
   "officialUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
   "sections": [
     {
@@ -46,7 +46,7 @@
     {
       "id": "deployment-routes",
       "title": "A supported route still needs a measured deployment",
-      "html": "<p>For serving, the card recommends current compatible versions of SGLang, vLLM or TokenSpeed and links framework-specific recipes. The repository describes OpenAI-compatible endpoints for those engines. It also points to local formats and runtimes including llama.cpp and MLX for text and vision. These are documented integration routes; this investigation did not execute their recipes or establish that a generic hub-generated installation snippet meets every requirement. <a href=\"https://github.com/QwenLM/Qwen4/blob/main/README.md#deployment\">Serving routes</a>; <a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B#serving-qwen4-35b-a3b\">Model-specific deployment guidance</a>.</p><p>For managed access, the model card identifies Qwen Cloud's <code>qwen4-35b-a3b</code> service and distinguishes additional production features such as built-in tools. Downloading the checkpoint does not automatically reproduce those service features. Hosted account availability, regional access, service terms and current pricing were not verified here. A builder should select either a documented local endpoint or a verified hosted service, then validate the exact model identifier, multimodal request format, usage accounting and tool behavior before connecting an application.</p>"
+      "html": "<p>For serving, the card recommends current compatible versions of SGLang, vLLM or TokenSpeed and links framework-specific recipes. The repository describes OpenAI-compatible endpoints for those engines. It also points to local formats and runtimes including llama.cpp and MLX for text and vision. These are documented integration routes; this investigation did not execute their recipes or establish that a generic hub-generated installation snippet meets every requirement. <a href=\"https://github.com/QwenLM/Qwen4/blob/main/README.md#deployment\">Serving routes</a>; <a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B#serving-qwen4-35b-a3b\">Model-specific deployment guidance</a>.</p><p>For managed access, the model card identifies Qwen Cloud's <code>qwen4-35b-a3b</code> service and distinguishes additional production features such as built-in tools. Downloading the checkpoint does not automatically reproduce those service features. Hosted account availability, regional access, service terms and current pricing were not verified here. A builder should select either a documented local endpoint or a verified hosted service, then validate the exact model identifier, multimodal request format, usage accounting and tool behavior before connecting an application.</p><p><strong>December 7 update:</strong> Qwen replaced the Multi-Token Prediction (MTP) weights. Its current card says the main weights remain unchanged and output quality should be unaffected. This is a draft-generation change, not a new base-model release or a reproduced quality guarantee. The official commit is <code>e45bb95</code>, labeled “Update MTP weights (1207).” <a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B/commit/e45bb9529f2e6c3f4c2c91984926a3e1619f296d\">Official commit</a>.</p><p>Unsloth measured the updated head in llama.cpp on one NVIDIA B200, using its <code>UD-Q4_K_XL</code> main quantization, 13 chat/code/math prompts including 8K context, greedy decoding, 384 generated tokens and three draft tokens. Built-in MTP rose from 192.1 to 220.8 tokens/s; a separate Q8 head rose from 196.0 to 237.9. Those are roughly 15% and 21% gains over the previous heads, calculated from the published rows. They are workload-specific publisher measurements, not guaranteed laptop or application speedups. Without MTP, the reported baseline was 146.6 tokens/s. <a href=\"https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/MTP/README.md\">Benchmark and configuration</a>.</p><p>Unsloth says the gains come from draft positions two and three and recommends <code>--spec-draft-n-max</code> of at least two. Its GGUFs already contain MTP; a separate head is optional. Its graft utility downloads replacement MTP bytes and checks the old file and proposed complete result against SHA-256 hashes before modifying the existing file. However, the inspected code uses a requests-style HTTP call, and a discussion reports incompatibility with newer <code>huggingface_hub</code> clients. The suggested fix was not tested. Pin compatible artifacts and runtime, preserve the original file, and verify migration before measuring an actual workload. <a href=\"https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/MTP/graft_mtp.py\">Graft code</a>; <a href=\"https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/discussions/66\">Maintainer discussion and compatibility report</a>.</p>"
     },
     {
       "id": "video-and-evidence",
@@ -78,17 +78,18 @@
     "Reference tokenizer/processor needs tiktoken and trust_remote_code; compatibility-template text can produce different token IDs.",
     "Lower reasoning effort can increase retries and total task time; parameter support varies by serving framework.",
     "Hosted Qwen Cloud pricing, regions, account terms and built-in tool behavior were not verified.",
-    "No weights download, software installation, model execution, benchmark, app, website or video workflow was performed."
+    "No weights download, software installation, model execution, benchmark, app, website or video workflow was performed.",
+    "December 7 MTP throughput figures are Unsloth measurements on one B200 with specified quantization and prompts; the graft script and proposed newer-client compatibility fix were inspected but not executed."
   ],
   "sources": [
     {
       "id": "qwen4-modelcard",
       "title": "Qwen4-35B-A3B official model card",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "accessedAt": "2026-12-05T05:34:00.984Z",
+      "accessedAt": "2026-12-07T19:15:59.814Z",
       "publishedAt": null,
-      "locator": "Model Overview; Qwen4 Tokenizer; Thinking Control; Serving; Best Practices; Benchmark Results",
-      "supports": "Architecture, parameter accounting, context, controls, deployment routes, video settings and evaluation attribution"
+      "locator": "Model Overview; Qwen4 Tokenizer; Thinking Control; Serving; Best Practices; Benchmark Results; opening MTP update statement",
+      "supports": "Architecture, parameter accounting, context, controls, deployment routes, video settings and evaluation attribution; statement that MTP changed and main weights remain unchanged"
     },
     {
       "id": "qwen4-readme",
@@ -116,9 +117,45 @@
       "publishedAt": null,
       "locator": "Complete rendered LICENSE; version heading; Copyright 2026 Alibaba Cloud",
       "supports": "Actual model-repository license text"
+    },
+    {
+      "id": "qwen4-mtp-commit",
+      "title": "Qwen4 official MTP weight update commit",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/commit/e45bb9529f2e6c3f4c2c91984926a3e1619f296d",
+      "accessedAt": "2026-12-07T19:16:19.863Z",
+      "publishedAt": null,
+      "locator": "Update MTP weights (1207); changed-file inventory",
+      "supports": "Official December 7 MTP weight change"
+    },
+    {
+      "id": "unsloth-qwen4-mtp-docs",
+      "title": "Unsloth Qwen4 MTP draft-head documentation",
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/MTP/README.md",
+      "accessedAt": "2026-12-07T19:16:20.296Z",
+      "publishedAt": "2026-12-07",
+      "locator": "Benchmarks: updated MTP (Dec 7) vs previous; Use with llama.cpp; Update the MTP layer",
+      "supports": "Hardware/workload-qualified benchmark, optional head and graft guidance"
+    },
+    {
+      "id": "unsloth-qwen4-mtp-code",
+      "title": "Unsloth Qwen4 MTP graft source",
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/MTP/graft_mtp.py",
+      "accessedAt": "2026-12-07T19:16:30.990Z",
+      "publishedAt": null,
+      "locator": "Complete graft_mtp.py; fetch function and old/new hash checks",
+      "supports": "Byte-range migration checks and current HTTP client API usage"
+    },
+    {
+      "id": "unsloth-qwen4-mtp-discussion",
+      "title": "Unsloth official Qwen4 MTP update discussion",
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/discussions/66",
+      "accessedAt": "2026-12-07T19:16:10.315Z",
+      "publishedAt": null,
+      "locator": "Pinned discussion #66; Daniel Han opening post; shkshk compatibility report",
+      "supports": "Maintainer update attribution and reported client incompatibility"
     }
   ],
   "images": [],
   "judgment": "Worth a bounded multimodal application pilot with pinned model, tokenizer and runtime versions; judge completed tasks and actual resource use before selecting hardware or treating reasoning controls as a cost-saving guarantee.",
-  "researchNote": "December 5, 2026 inspection covered the official Qwen4-35B-A3B model card, model file listing, actual Apache 2.0 license and Qwen4 repository README. The December 4 release date comes from the README News entry, not relative hub timestamps. Benchmark-chart values and external evaluation sources were outside the inspected evidence. Architecture, compatibility and deployment statements remain publisher documentation; none was validated by execution. Proposed educational, application, website and video projects are original editorial scenarios with explicit integration and acceptance boundaries. Inspection does not establish complete repository history, training-data provenance or a tested production configuration."
+  "researchNote": "December 5, 2026 inspection covered the official Qwen4-35B-A3B model card, model file listing, actual Apache 2.0 license and Qwen4 repository README. The December 4 release date comes from the README News entry, not relative hub timestamps. Benchmark-chart values and external evaluation sources were outside the inspected evidence. Architecture, compatibility and deployment statements remain publisher documentation; none was validated by execution. Proposed educational, application, website and video projects are original editorial scenarios with explicit integration and acceptance boundaries. Inspection does not establish complete repository history, training-data provenance or a tested production configuration. December 7 update: the current official card and MTP commit, Unsloth MTP README, graft source code and pinned maintainer discussion were inspected. The benchmark figures are publisher measurements under the stated B200 setup; percentage changes are arithmetic on those rows. The discussion’s client-compatibility issue is a reported limitation, not a reproduced failure. No model or migration script was executed. Original publication/discovery dates and all section anchors are preserved."
 }

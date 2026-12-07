@@ -1,0 +1,31 @@
+{
+  "reportId": "ai2-vernier",
+  "reviewerId": "/root/dec7_astra_batch1_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-07T19:31:11Z",
+  "reportHash": "e111b14db35746e43bf627fbc8f25269434ad527e99c2113d7ffb7a107d5bbe8",
+  "evidenceHash": "499e317da6a65991d17fa68b8f11338f8a656b827ae85825ef4900ea295ddb3f",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 7,
+    "maturity": 5,
+    "openness": 6
+  },
+  "rationale": {
+    "usefulness": "Released checkpoints, code, documentation and historical examples offer actionable teaching and regional research workflows. The report gives concrete handling requirements for coordinates, units, timestamps and ensemble identity. Large static datasets, incomplete regional coverage and local compute reduce accessibility for ordinary creative builders.",
+    "impact": "The station-supervised physics-prior approach and publisher-reported improvements are meaningful for scientific machine learning and weather downscaling. The evidence supports a substantial domain contribution rather than a field-wide AI change: coverage, variables and forecast inputs remain bounded, and independent application validation is absent.",
+    "novelty": "The combination of sparse station supervision, terrain and land embeddings, physical priors, wind spectral regularization and coherent regional ensemble inference is demonstrably differentiated in the documented release. Coarsening and station-pair analyses provide useful evidence beyond visual sharpness, although superiority is still publisher-reported.",
+    "maturity": "The package documents pinned dependencies, checkpoint checks, output schemas and specific author test cases, supporting usable research status. It explicitly excludes operational reliance without validation, leaves extreme-event calibration unresolved, and says Searchlight was not compared with the original paper code; these prevent a production-readiness rating.",
+    "openness": "Code, weights, substantial data and detailed implementation documentation are downloadable and inspectable. The actual OlmoEarth license imposes prohibited-use and downstream conditions, some station networks and comparison data cannot be redistributed, and complete reproduction is consequently constrained. The report makes those limits prominent."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Non-blocking: all reported weather skill and timing results remain author measurements, with different evaluation splits and a specifically bounded H100 example. The report preserves these distinctions and the WeatherNext dew-point exception.",
+    "No publication blocker found. Canonical hashes and referenced capture hashes match; the 1962-word body fits my impact band. Operational trust, extreme-event probabilities and licensing suitability are intentionally left unresolved rather than implied by approval."
+  ]
+}

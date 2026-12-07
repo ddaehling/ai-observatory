@@ -1,0 +1,32 @@
+{
+  "reportId": "openai-math-artifact-release",
+  "reviewerId": "/root/dec7_astra_batch4_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-07T19:41:03.824007Z",
+  "reportHash": "31cef69c5ba9b1cd382acb5aa34a34ddd3855364048db6b31687451bf4e9ecf5",
+  "evidenceHash": "eb64d310a687bbd2f1ac6eb4da63eb0b65803c9ab44b0c9fb776950b5fcd2629",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 6,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 4,
+    "openness": 6
+  },
+  "rationale": {
+    "usefulness": "The artifact map, explicit file roles and dependency/revision examples support a useful advanced lesson or research triage interface. Builders receive concrete proposed records and failure states, although the mathematics and tooling impose substantial expertise requirements.",
+    "impact": "A large public AI-generated mathematical collection with target/solution configurations and documented corrections could materially inform AI-assisted research practice. The significance supported here is inspectability and potential evaluation value; the report does not establish the extraordinary mathematical claims or general generating-model capability.",
+    "novelty": "The released collection and concrete December addition provide a differentiated artifact-level research case, with source, target and revision evidence together. The packet cannot establish mathematical originality or a newly validated reasoning method, limiting the score.",
+    "maturity": "The sampled files contain a distinct solution body and checking instructions, but the catalogue is unchecked, no compilation or Comparator/axiom audit occurred, deeper imports were not inspected, and known withdrawals demonstrate unresolved correctness risk. This is research material rather than a dependable verified result.",
+    "openness": "Public manuscript descriptions, formalization source, configurations and revision history allow substantial inspection, and sampled files declare Apache terms. The producing model is internal and unreleased, a complete license audit is absent, and the main-branch captures are not an atomic pinned repository revision."
+  },
+  "confidence": "medium",
+  "concerns": [
+    "Nonblocking for this carefully bounded report: no theorem correctness, successful compilation, permitted-axiom compliance or independent-checker result has been established. The challenge sorry is correctly distinguished from the separate solution body.",
+    "Nonblocking: summary corpus counts are unreconciled and the report explicitly withholds current totals and success rates; main-branch artifact provenance remains mutable rather than an atomic repository snapshot.",
+    "Nonblocking: this approval is an editorial assessment of the document and its source attribution, not mathematical certification or independent experimental validation."
+  ]
+}

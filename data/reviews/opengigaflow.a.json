@@ -1,0 +1,32 @@
+{
+  "reportId": "opengigaflow",
+  "reviewerId": "/root/dec7_astra_batch4_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-07T19:41:03.824285Z",
+  "reportHash": "4fc829e720a8c5b1d38617d5d9476c7df077d5b68e85ae6a4f8d3227b768fee2",
+  "evidenceHash": "43c596cadb440ca5156fd4ccd904ea265323729b61cdbd21d9ba601e2d8092bc",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "Documented checkpoints, a reduced CPU/evaluation route and HTML failure replays form a useful planning laboratory for researchers and advanced teaching. Concrete proposed acceptance tasks preserve traffic regimes, seeds and failures instead of treating a score as sufficient evidence.",
+    "impact": "An inspectable self-play simulator/training/policy stack with reported cross-benchmark planning performance is a meaningful contribution within autonomous-driving research. Simplified post-perceptual operation, in-distribution self-play and unreplicated results prevent extrapolation to real-world autonomy.",
+    "novelty": "The accessible combination of high-throughput simulation, shared self-play policies and released checkpoints differentiates this project in its research domain. It builds on an existing GIGAFLOW recipe and simulator lineage rather than establishing an entirely new learning paradigm.",
+    "maturity": "The README documents setup, resource requirements, evaluation modes, tests and important failure behaviors such as ignored overrides and automatic resume. No local execution occurred, embedded demonstrations were not successfully inspected, and transfer to non-reactive traffic remains a stated weakness.",
+    "openness": "Public simulator and trainer code, three documented checkpoints and Apache licensing identified by the project enable substantial inspection and extension. External datasets/maps, dependency terms and the large full-training compute requirement materially constrain complete reproduction."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Nonblocking: all benchmark numbers and throughput are author-reported; cross-hardware throughput rows are not controlled speedups, and simulated kilometres between collision/off-road events are not road-safety evidence.",
+    "Nonblocking: Apache identification is drawn from project metadata/announcement rather than a complete component-license audit; external benchmark assets are not all shipped.",
+    "Nonblocking: reported visual playback failures and the absence of native execution remain explicit, so proposed replay/web/video workflows are not mistaken for validated integrations."
+  ]
+}

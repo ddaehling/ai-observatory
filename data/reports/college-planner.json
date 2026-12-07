@@ -1,0 +1,111 @@
+{
+  "id": "college-planner",
+  "title": "College Planner reaches U.S. personal ChatGPT accounts, with a checklist that still needs checking",
+  "entity": "ChatGPT College Planner",
+  "category": "Tools",
+  "tags": [
+    "education",
+    "college applications",
+    "planning",
+    "ChatGPT"
+  ],
+  "summary": "The December 1 rollout makes College Planner available on U.S. Free, Go, Plus and Pro accounts. Its persistent school checklists, timelines and sharing can organize preparation, while source verification, workspace restrictions and explicit limits keep students responsible for their applications.",
+  "changeType": "baseline",
+  "publishedAt": "2026-10-07",
+  "discoveredAt": "2026-10-20T16:05:58Z",
+  "updatedAt": "2026-12-07T19:17:42.116Z",
+  "officialUrl": "https://help.openai.com/en/articles/20001603-using-college-planner-in-chatgpt",
+  "sections": [
+    {
+      "id": "availability",
+      "title": "A dated rollout with a specific audience",
+      "html": "<p>OpenAI’s <a href=\"https://openai.com/index/teens-learn-and-plan/\">December 1 update</a> establishes College Planner’s U.S. rollout; October 7 remains the announcement’s publication date. The <a href=\"https://help.openai.com/en/articles/20001603-using-college-planner-in-chatgpt\">help article</a>, inspected December 7, lists personal Free, Go, Plus and Pro accounts, on the web and current iOS and Android apps. Plans cannot be created or managed in Business, Enterprise or Edu workspaces.</p>\n<p>The intended audience is students in grades 10–12 considering a four-year U.S. college. Earlier discussion of other countries and institution types describes future ambitions, not established availability.</p>"
+    },
+    {
+      "id": "workflow",
+      "title": "A persistent plan needs explicit additions",
+      "html": "<p>Ask ChatGPT for help organizing college applications, select Create my plan when offered, and complete or skip intake questions. Submitting answers saves them; it does not automatically add schools or checklists. Ask explicitly to add a school, or request research without saving. The intake covers schools under consideration, interests and intended college start. Researching a school without adding it can support exploration before making a tracking commitment.</p>\n<p>Return through College Plan in the sidebar. Review My schools to check what was added. Intake answers can be revised through chat with review and confirmation, or through Sources and College Plan Intake on the web. These are documented controls, not tested operations.</p>"
+    },
+    {
+      "id": "verification",
+      "title": "Make the school and application round unambiguous",
+      "html": "<p>Specify campus, application year and round before relying on a checklist. ChatGPT researches requirements and saves source links, but OpenAI directs users to verify dates and requirements against official school guidance.</p>\n<p>For a proposed classroom exercise, use a fictional applicant and one school. Build a comparison table containing each requirement, official page, checked date and discrepancy. A counselor can review the evidence with the learner. Preserve ambiguous requirements as open questions for the institution.</p>"
+    },
+    {
+      "id": "tasks",
+      "title": "Task state and application state remain separate",
+      "html": "<p>What’s coming up shows unfinished dated tasks, including overdue items. View timeline also includes completed and undated tasks. Inspect both before assuming the plan covers every requirement.</p>\n<p>Tasks can be added in chat or manually. Titles, descriptions and dates are editable; source links are not. Completing or deleting a task shared across schools affects every linked school. Students still submit applications and financial-aid forms themselves. In a proposed pilot, record completion only after checking an institution-provided receipt where available; a checkbox alone does not confirm submission.</p>"
+    },
+    {
+      "id": "aid",
+      "title": "Financial-aid research has its own verification burden",
+      "html": "<p>College Planner can organize financial-aid requirements, scholarships and fee waivers, including deadlines independent of a school. Begin in chat or through the aid card when present, then ask to add relevant tasks.</p>\n<p>Check eligibility, amounts and deadlines with the provider. A generated list is not established as exhaustive, and meeting requirements does not guarantee an award. An educational exercise can compare two public scholarship pages and distinguish a possible opportunity from verified eligibility.</p>"
+    },
+    {
+      "id": "schedule",
+      "title": "Scheduled summaries do not finish the work",
+      "html": "<p>Where Schedule weekly updates appears, check the day, time and time zone; saved schedules can be changed through Sources. Updates summarize approaching deadlines and unfinished work. They do not alter the plan or complete tasks.</p>\n<p>Scheduling depends on task and usage limits, without a universal numerical allowance in the inspected article. Keep another dependable deadline tracker. Delivery reliability and behavior at account limits were not tested.</p>"
+    },
+    {
+      "id": "sharing",
+      "title": "A shared view is narrower than the working plan",
+      "html": "<p>Share, when present, creates a read-only link. Anyone holding it can sign in to see schools, progress and tasks; a first name may appear. Chats, Sources and school detail pages remain inaccessible. Provide official pages separately when an adviser needs to verify a requirement. Recipients cannot edit the plan. Completed and undated tasks are included, which may expose more preparation history than a list of upcoming deadlines.</p>\n<p>Inspect the shared view before distributing it. Deleting its link does not remove saved copies or the original plan. Personal-workspace availability does not establish an institution’s consent or records-management requirements.</p>"
+    },
+    {
+      "id": "recovery",
+      "title": "Removal and deletion have different consequences",
+      "html": "<p>Removing a school deletes its school-specific tasks and deadlines while retaining tasks shared elsewhere. Removal is irreversible: adding the school again creates a fresh entry. Deleting the entire plan removes its profile, schools, tasks, chats and files; separately saved Library files may remain.</p>\n<p>For a proposed tutorial video, show fictional examples of school removal, link revocation and plan deletion. Explain what survives each action, using an accessible transcript and avoiding destructive demonstrations on students’ working plans.</p>"
+    },
+    {
+      "id": "boundaries",
+      "title": "Planning support does not choose a college",
+      "html": "<p>College Planner is not intended to choose colleges, predict individual admission chances, label schools reach, target or safety, forecast future acceptance rates or guarantee aid. Published historical rates do not establish personal probabilities.</p>\n<p>Essay support covers brainstorming, outlining, feedback and proofreading the student’s own writing, rather than producing or rewriting an application-ready essay. Students remain responsible for their work and each institution’s rules. No learning improvement, admission outcome or affordability benefit was evaluated here.</p>"
+    },
+    {
+      "id": "corrections",
+      "title": "A correction should leave a checkable trail",
+      "html": "<p>Changing an application round should prompt a fresh comparison with official requirements. Editing the intake does not establish that every dependent field updates automatically. Check affected dates and shared tasks.</p>\n<p>If a date is wrong, correct the editable fields and retain the supporting official page separately. The task editor does not permit source-link edits; the assessment did not test repair of a saved citation. Record the original discrepancy, verified correction and resulting plan state so a reviewer can check completion. A change log in the proposed companion app should distinguish a correction requested from a correction verified, with unresolved source mismatches still visible.</p>"
+    },
+    {
+      "id": "pilot",
+      "title": "Try a small, checkable preparation exercise",
+      "html": "<p>Start with a fictional applicant, one or two schools and a short educator-selected requirements list. Check missing requirements, incorrect dates, correction effort and whether learners can explain their sources before expanding use. No student information or live application was used in this assessment.</p>\n<p>For a school website, publish official admissions and aid links alongside an accessible text checklist usable without ChatGPT. For a companion planning app, prototype a manually maintained requirements table with source and checked-date fields; do not assume a College Planner API or export interface. These are editorial proposals, not documented integrations. The useful outcome is verified organization while the student and adviser retain decisions and submission responsibility.</p>\n<p>Evaluate the tutorial by asking viewers which control preserves shared tasks and which removes the full plan. Check the website with keyboard navigation and confirm that students without eligible accounts can complete its checklist.</p>"
+    }
+  ],
+  "useCases": [
+    "Build a source-checked school application checklist with a counselor.",
+    "Teach requirement and deadline verification using a fictional applicant.",
+    "Share a read-only progress view with a trusted reviewer.",
+    "Create an accessible school resource page alongside official admissions links."
+  ],
+  "limitations": [
+    "U.S. personal Free, Go, Plus and Pro accounts; unavailable for plan management in Business, Enterprise or Edu workspaces.",
+    "Designed for grades 10–12 and four-year U.S. college planning; wider institutional or geographic support not established.",
+    "Requirements, dates, eligibility and awards must be checked with official providers; applications are submitted by the user.",
+    "Scheduling and sharing are conditional controls; no numerical task quota established.",
+    "Public documentation reviewed; no product use, admissions outcomes, delivery reliability or data-policy audit performed."
+  ],
+  "sources": [
+    {
+      "id": "source-661f64ddb5f472a2",
+      "title": "Helping teens learn, plan, and shape the future of AI",
+      "url": "https://openai.com/index/teens-learn-and-plan",
+      "accessedAt": "2026-12-07T19:11:04.942110+00:00",
+      "publishedAt": "2026-10-07",
+      "locator": "December 1, 2026 update; Introducing College Planner",
+      "supports": "Original announcement, dated U.S. availability update and intended audience."
+    },
+    {
+      "id": "dec7-college-planner-help",
+      "title": "Using College Planner in ChatGPT",
+      "url": "https://help.openai.com/en/articles/20001603-using-college-planner-in-chatgpt",
+      "accessedAt": "2026-12-07T19:11:04.622933+00:00",
+      "publishedAt": null,
+      "locator": "Overview; Availability; Create your plan through FAQ",
+      "supports": "Eligibility, documented controls, school/task state, verification, scheduling, sharing, deletion and use boundaries."
+    }
+  ],
+  "images": [],
+  "judgment": "Useful for a small, source-checked planning pilot that preserves student choice and adviser review.",
+  "researchNote": "Baseline report on an older announcement with a material December 1, 2026 availability update. Public original article and current help documentation were acquired December 7; the coordinator also captured the help article in Chrome with private header/navigation excluded. No student information, product operation, application submission or outcome study was involved. Proposed exercises are editorial analysis."
+}

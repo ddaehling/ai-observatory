@@ -1,0 +1,123 @@
+{
+  "id": "ai-delegation-failures",
+  "title": "Test the conversation and the document, not only the final answer",
+  "entity": "Microsoft Research / AI delegation and long-horizon reliability",
+  "category": "Research",
+  "tags": [
+    "evaluation",
+    "agents",
+    "document workflows",
+    "education"
+  ],
+  "summary": "Jennifer Neville’s research interview and Microsoft’s methodological follow-up suggest two practical evaluation tasks: reveal requirements across turns and check what survives repeated edits. Their value is diagnosing a particular workflow, with explicit limits on benchmark percentages and claims about current products.",
+  "changeType": "baseline",
+  "publishedAt": "2026-10-06",
+  "discoveredAt": "2026-10-20T16:06:02Z",
+  "updatedAt": "2026-12-07T19:17:42.116Z",
+  "officialUrl": "https://www.microsoft.com/en-us/research/podcast/what-ai-gets-wrong-and-what-failure-teaches-us/",
+  "sections": [
+    {
+      "id": "question",
+      "title": "Evaluate the way people actually ask for work",
+      "html": "<p>A model may solve a task when all requirements arrive together yet struggle when the user discovers those requirements over several messages. It may make a requested document edit while quietly losing an unrelated fact. These are different failures, and a single final-answer score can hide both. A useful evaluation should preserve the sequence of instructions and inspect the artifact that sequence produces.</p>\n<p>In the <a href=\"https://www.microsoft.com/en-us/research/podcast/what-ai-gets-wrong-and-what-failure-teaches-us/\">October 6 Microsoft Research interview</a>, Jennifer Neville explains why her team studies interaction, collaboration and longer workflows. The starting question is what users need a system to do in practice, followed by an evaluation that exposes the relevant behavior. The interview is an attributed account of that research program, not a new experiment conducted for this report.</p>\n<p>The two concrete directions are worth adapting: compare fully specified and gradually clarified tasks, and check information preservation through repeated document transformations. The exercises below are editorial proposals for teachers and builders. They are intended to reveal local failures and repair costs rather than assign a universal reliability ranking to a model.</p>"
+    },
+    {
+      "id": "clarification",
+      "title": "Keep the destination fixed while changing the conversation",
+      "html": "<p>Neville describes taking public single-turn benchmark tasks and having simulated users reveal the specification over multiple turns. The <a href=\"https://www.microsoft.com/en-us/research/publication/llms-get-lost-in-multi-turn-conversation/\">publication landing page for LLMs Get Lost In Multi-Turn Conversation</a> identifies a May 2025 study, later associated with ICLR 2026. Its abstract reports lower performance and increased unreliability in the evaluated conversations. The full paper and experiment code were not inspected here, so this report does not adopt its headline average as a current-model failure rate.</p>\n<p>For a local comparison, begin with a small set of tasks whose final requirements can be checked independently. A lesson handout might need a stated reading level, three source-backed facts, one diagram description and an answer key. In one condition, provide everything together. In another, distribute the same requirements over a planned sequence. The expected final artifact stays the same.</p>\n<p>Record intermediate answers as well as the final result. Did the model ask for missing information, prematurely settle on an assumption, or fail to replace an earlier assumption when the user clarified it? Those observations explain more than a single pass or fail. Use several tasks and repeated runs before interpreting a pattern, and keep the model version, tools and settings fixed within the comparison.</p>"
+    },
+    {
+      "id": "restart",
+      "title": "Treat a fresh prompt as a recovery experiment",
+      "html": "<p>The interview suggests consolidating a confused conversation into a fully specified new prompt. That is a plausible recovery technique with a specific rationale: later clarification can be presented without earlier mistaken assumptions embedded in the interaction. It is not evidence that every difficult conversation improves after a restart or that long conversations are inherently unsuitable.</p>\n<p>A careful application preserves the original conversation and artifact before trying this technique. Write a consolidated specification that distinguishes confirmed requirements from unresolved choices, then check it with the task owner. Start a separate attempt using that specification and compare the result with continuing the original conversation. Do not silently drop constraints while simplifying the prompt.</p>\n<p>Measure the human effort required to prepare the new specification and recheck the output. A better result reached through substantial manual reconstruction may still be useful, but it is a different workflow from an automatic recovery. Keep the failed attempt in the evaluation record; otherwise a successful restart can erase the evidence needed to understand what went wrong.</p>"
+    },
+    {
+      "id": "fidelity",
+      "title": "Repeated edits need an independent record of meaning",
+      "html": "<p>The second research direction asks what happens to document content across extended delegated work. The <a href=\"https://www.microsoft.com/en-us/research/publication/llms-corrupt-your-documents-when-you-delegate/\">April 2026 DELEGATE-52 publication landing page</a> describes document-editing tasks across professional domains. Its abstract is useful for identifying the study, but it does not provide enough detail to reproduce the experiment or interpret every numerical comparison. This assessment read the landing page, not the full paper.</p>\n<p>The authors’ <a href=\"https://www.microsoft.com/en-us/research/blog/further-notes-on-our-recent-research-on-ai-delegation-and-long-horizon-reliability/\">May 15 methodological follow-up</a> provides a more precise boundary. It describes chained transformations and inversions, assessed through domain-specific semantic parsing. The target is preservation of meaningful artifact content, rather than superficial formatting. The authors explicitly distinguish their measure of corruption from task completion and user satisfaction.</p>\n<p>For an everyday document workflow, create an independent list of facts and relationships that must survive. Include names, dates, units, exceptions, references and the relationships between table rows. Store that list outside the artifact being edited. Otherwise an agent could change both the document and its apparent answer key, making the final comparison look consistent while preserving the wrong information.</p>"
+    },
+    {
+      "id": "checks",
+      "title": "Separate the requested change from protected content",
+      "html": "<p>A useful editing test asks two questions after each step: did the requested change happen, and did everything outside its intended scope remain correct? For example, reformatting a lab handout should not change a measurement unit; shortening a project brief should not remove an approval condition; moving a table should not detach its footnotes. The protected content depends on the task, so it must be defined deliberately.</p>\n<p>Combine checks that fit the material. Exact comparison works for an identifier or numeric value that must remain unchanged. A schema validator can check required fields and types in a structured file. A subject-matter reviewer is needed for relationships that a simple comparison cannot judge. A language-model reviewer may help identify suspected changes, but agreement from another generated answer is not independent proof.</p>\n<p>Preserve versions at each step so a reviewer can locate the first change that violated a requirement. Record whether the system detected the problem, whether a human detected it and whether recovery restored all affected content. A final polished document can conceal a costly sequence of errors; the sequence is part of the evidence.</p>"
+    },
+    {
+      "id": "scope",
+      "title": "A stress test does not describe every deployed agent",
+      "html": "<p>The May follow-up states that DELEGATE-52 stresses long delegated execution with limited human intervention. It does not claim to represent every real-world deployment. The tested tool-enabled harness was simplified; the authors warn against treating it as representative of production systems optimized for particular workflows or enterprise domains.</p>\n<p>That qualification changes the practical conclusion. The research motivates tests of long workflows and information preservation. It does not establish that orchestration, specialized tools, retrieval, verification or human review cannot help. Those surrounding components belong in the evaluated system, because they may change both outcomes and costs.</p>\n<p>The report therefore makes no blanket claim that a particular fraction of documents produced by present-day assistants is corrupted. The cited publications describe particular studies and dates, while a current product can use a different model, harness and review process. If a team wants a numerical adoption threshold, it needs measurements on its own representative tasks, including unsuccessful runs and the work required to repair them.</p>"
+    },
+    {
+      "id": "education",
+      "title": "A classroom exercise can make subtle errors visible",
+      "html": "<p>An instructor can prepare a short fictional field-trip plan with a fixed set of constraints: a meeting location, two transport times, accessibility requirements, a contact role and a permitted spending range. Learners first identify which facts must remain unchanged. They then inspect several versions produced after requests to shorten, reorganize or adapt the plan for another audience.</p>\n<p>The assessable output is an annotated change record: intended edits, preserved facts, lost qualifiers and unsupported additions. Learners should explain why a change matters rather than merely label the text fluent or inaccurate. A change in the relationship between a time and a location can be consequential even if both words remain somewhere in the document.</p>\n<p>The instructor supplies the reference specification and validates the examples. No student’s personal data is needed. A second exercise can reveal the same requirements over several turns and ask students to identify the moment an assumption should have been questioned. These proposed activities teach evaluation and source checking; the cited research does not establish that they improve learning outcomes.</p>"
+    },
+    {
+      "id": "applications",
+      "title": "Build review around the state that must survive",
+      "html": "<p>For an application team, a useful pilot is a document-update service operating on synthetic or approved test fixtures. Each request specifies the intended change and the fields or claims that should remain invariant. The service returns a revised artifact and an inspectable change summary. Separate code or a human reviewer checks the summary against the actual difference instead of trusting the model to report its own mistakes.</p>\n<p>A website content workflow offers a concrete example. Begin with a page whose prices, opening times, eligibility conditions and source links are known. Ask for style or accessibility edits while preserving those facts. Check both the rendered page and its structured content. The integration work is in version storage, comparison, validation and a clear rejection path, not simply attaching a stronger model.</p>\n<p>For a video team, the analogous artifact may be a script, subtitle file or shot list. A shorter script must preserve required claims and attribution; a subtitle edit must preserve timing associations. This is a proposed adaptation of the information-preservation question, not a claim that DELEGATE-52 tested the team’s editing software or that this report rendered a video.</p>"
+    },
+    {
+      "id": "measurement",
+      "title": "Read failures before trusting an aggregate",
+      "html": "<p>Near the end of the interview, Neville emphasizes looking at the data when a metric behaves unexpectedly. A rising score can reflect useful progress, but a stubborn or surprising score can also reveal errors in the test set or a mismatch between the evaluation and the work. That observation supports an ordinary but important review habit: inspect representative successes and failures alongside the aggregate.</p>\n<p>For a small pilot, record the requested change, the artifact versions, each failed check, the reviewer’s judgment and the recovery effort. Distinguish an incorrect final artifact from a correct artifact that required several retries. Track human review time and total model or tool usage where those measurements are available. An attempt that is abandoned or refused should remain visible in the denominator.</p>\n<p>Use failure categories that lead to different repairs: an early assumption may call for clarification; a missing reference may require retrieval; repeated editing loss may call for smaller changes or a verified intermediate state. These are hypotheses to test. Changing several components at once may improve results, but it makes the reason for improvement harder to identify.</p><p>When comparing two workflow designs, preserve equivalent inputs and review standards. If one condition receives better instructions or more human corrections, label that difference rather than crediting the model alone. Review a small sample of apparent successes as well as failures: a validator may accept an artifact while missing a relationship it was never designed to check. Record such blind spots and revise the acceptance set before interpreting a better aggregate score as a dependable improvement. This is a proposed evaluation procedure, not a reconstruction of either Microsoft experiment.</p>"
+    },
+    {
+      "id": "adoption",
+      "title": "Define when a result can move forward",
+      "html": "<p>Before a pilot begins, decide what evidence permits the artifact to leave the test environment. A low-consequence draft may need a quick factual check; a document with consequential dates, permissions or scientific statements may need specialist review. The criterion should describe the artifact and its risks, rather than assuming that a model name guarantees suitability.</p>\n<p>Keep a clear route back to the last verified version. If a check fails, preserve the rejected output for analysis, restore the known state and choose a bounded retry or human correction. Do not repeatedly regenerate until something looks acceptable while discarding failed attempts. That process can hide failure frequency and create an unrealistic impression of dependability.</p>\n<p>The useful contribution of this research thread is a set of questions that fit actual work: can requirements evolve without losing earlier constraints, can an artifact change without losing its meaning, and can the system detect and recover from failure? Answering those questions for one workflow is a stronger basis for adoption than borrowing an old benchmark percentage or relying on a polished final answer alone.</p>"
+    }
+  ],
+  "useCases": [
+    "Compare fully specified tasks with controlled staged clarification.",
+    "Audit repeated document edits against an independent fact and relationship checklist.",
+    "Teach students to inspect semantic changes in fictional planning documents.",
+    "Evaluate website, script and subtitle revisions with versioned acceptance checks."
+  ],
+  "limitations": [
+    "Full linked papers and experiment repositories were not read or reproduced; publication landing pages and the methodological follow-up define the cited scope.",
+    "Historical benchmark figures are not current-model failure rates or estimates of real-world document corruption.",
+    "Research harnesses and limited-human-intervention stress tests do not establish production-system performance.",
+    "All classroom, application and recovery workflows are editorial proposals, not tested deployments or measured learning gains."
+  ],
+  "sources": [
+    {
+      "id": "source-a38ad8641743fbf5",
+      "title": "What AI gets wrong and what failure teaches us",
+      "url": "https://www.microsoft.com/en-us/research/podcast/what-ai-gets-wrong-and-what-failure-teaches-us/",
+      "accessedAt": "2026-12-07T19:11:05.074471+00:00",
+      "publishedAt": "2026-10-06",
+      "locator": "Full transcript: staged instructions, document-editing failures, oversight and Look at the data",
+      "supports": "Attributed research-method descriptions and proposed practical responses."
+    },
+    {
+      "id": "dec7-msr-lost-landing",
+      "title": "LLMs Get Lost In Multi-Turn Conversation — publication landing page",
+      "url": "https://www.microsoft.com/en-us/research/publication/llms-get-lost-in-multi-turn-conversation/",
+      "accessedAt": "2026-12-07T19:11:04.049249+00:00",
+      "publishedAt": null,
+      "locator": "Title, publication metadata and abstract",
+      "supports": "Study identity and bounded abstract-level characterization; full paper not read."
+    },
+    {
+      "id": "dec7-msr-delegate-landing",
+      "title": "LLMs Corrupt Your Documents When You Delegate — publication landing page",
+      "url": "https://www.microsoft.com/en-us/research/publication/llms-corrupt-your-documents-when-you-delegate/",
+      "accessedAt": "2026-12-07T19:11:04.054031+00:00",
+      "publishedAt": null,
+      "locator": "Title, publication metadata and abstract",
+      "supports": "DELEGATE-52 identity and abstract-level scope; full paper not read."
+    },
+    {
+      "id": "dec7-msr-delegation-followup",
+      "title": "Further Notes on Our Recent Research on AI Delegation and Long-Horizon Reliability",
+      "url": "https://www.microsoft.com/en-us/research/blog/further-notes-on-our-recent-research-on-ai-delegation-and-long-horizon-reliability/",
+      "accessedAt": "2026-12-07T19:11:04.238747+00:00",
+      "publishedAt": "2026-05-15",
+      "locator": "Main results; Methodological limitations; Implications",
+      "supports": "Semantic fidelity metric, stress-test setting and limits of production-system generalization."
+    }
+  ],
+  "images": [],
+  "judgment": "A useful baseline for designing workflow-specific evaluations, with stronger value in its test questions than in transferable benchmark percentages.",
+  "researchNote": "Public full interview transcript, two publication landing pages and the May 15 clarification were inspected from December 7 captures. The two full papers, code and datasets were not read, installed or executed. No private conversation logs were used. This report does not generalize the interview’s comments about internal research data handling into a product-wide privacy promise."
+}

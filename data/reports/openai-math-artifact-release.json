@@ -1,0 +1,176 @@
+{
+  "id": "openai-math-artifact-release",
+  "title": "OpenAI’s evolving math release: how to inspect a claim before treating it as verified",
+  "entity": "OpenAI math collection",
+  "category": "Research",
+  "tags": [
+    "AI-assisted mathematics",
+    "Lean",
+    "formal verification",
+    "research artifacts",
+    "provenance"
+  ],
+  "summary": "The December 4 addition to OpenAI’s October math collection provides a concrete case for inspecting manuscripts, formal targets, solution dependencies and checker configurations. A bounded source review shows what the release makes inspectable, while leaving theorem correctness and successful execution unverified.",
+  "changeType": "baseline",
+  "publishedAt": "2026-10-06",
+  "discoveredAt": "2026-10-20T16:05:58Z",
+  "updatedAt": "2026-12-07T19:18:03.625Z",
+  "officialUrl": "https://github.com/openai/math",
+  "sections": [
+    {
+      "id": "release-and-scope",
+      "title": "A growing collection with a new December test case",
+      "html": "<p>OpenAI’s mathematical artifact collection began with its October 6, 2026 release and has continued to change. Its December 4 history entry adds family 381, containing six manuscripts about exotic four-spheres and the smooth Poincaré conjecture. OpenAI describes two approaches and an accompanying Lean proof. This report examines the release structure and a small set of source files associated with that addition. It does not certify the mathematical claims.</p><p>The practical development is an inspectable chain: a manuscript description, a formal target, a proposed solution, its imported dependencies, a checking configuration and a revision record. Each element answers a different question. Together they give researchers and educators a more useful object to examine than an announcement alone. Whether the complete argument checks, and whether its formal statement faithfully captures the intended mathematics, require further work.</p><p>This is baseline coverage of an older collection with a material December addition, observed on December 7. This collection requires its own assessment: results about other mathematical artifacts do not establish the correctness of these files. No compiler, Comparator or independent proof checker was run for this report.</p><p><a href=\"https://github.com/openai/math/blob/main/history.md\">Release history and December 4 addition</a>.</p>"
+    },
+    {
+      "id": "artifact-map",
+      "title": "Read the collection as research material",
+      "html": "<p>The repository README calls the manuscripts raw research data, describes results at different verification stages and warns that some unformalized results could contain issues. It points readers to an overview, manuscript map, preprint directories, Lean library and formalization catalogue. Individual manuscript directories supply citation and build instructions. Those distinctions should survive any summary, search index or classroom adaptation.</p><p>The formalization catalogue provides a structured link between a named declaration, its source file and its Comparator configuration. For the sampled target, it identifies OAI.Geometry.SmoothPoincare.smooth_dimension_four_false, the Geometry solution file and the matching challenge configuration. Its review field says unchecked. That is a status in the publisher’s catalogue, not a proof failure, and it cannot be silently promoted into an external review verdict.</p><p>The README’s collection counts also need care. It states totals of 736 manuscripts and 376 families and an approximately 42 percent formalization rate, while the history records later additions numbered 379, 380 and 381. These summary figures should not be presented as a freshly reconciled December total. Counting files would not solve the editorial problem automatically: families, companion manuscripts, revisions and withdrawn work are different units. This report therefore draws no current corpus-wide success rate from those figures.</p><p><a href=\"https://github.com/openai/math/blob/main/README.md\">Collection cautions and navigation</a>.</p><p><a href=\"https://github.com/openai/math/blob/main/lean/formalization.yaml\">Formalization catalogue</a>.</p>"
+    },
+    {
+      "id": "revision-history",
+      "title": "Corrections are part of the evidence",
+      "html": "<p>The October 7 history records three withdrawn manuscripts after a sign error invalidated an argument and a construction used by two dependent papers. It also describes repairs to other manuscripts and subsequent updates to companion citations. The important structural lesson is that one corrected dependency can change several downstream claims. A reader needs the version and dependency relation, not simply the latest title.</p><p>An October 29 entry records a different kind of change: diverging namespaces in the Comparator challenge and solution for a rational Hodge conjecture formalization were adjusted. This concerns the correspondence between artifacts used for checking. It should not be conflated with a mathematical withdrawal, nor should a repaired configuration be treated as evidence that the Observatory executed it successfully.</p><p>The repository promises to preserve earlier public versions; its history says withdrawn-paper READMEs explain gaps and link to archived manuscripts. That makes a version-aware reading workflow possible. For an actual audit, follow those links and retain the precise editions examined. We inspected the central history here, not every withdrawn manuscript or historical edition. The sampled record establishes a published correction process; it does not establish how completely every issue has been identified.</p><p><a href=\"https://github.com/openai/math/blob/main/history.md\">Withdrawals, repairs and formalization fixes</a>.</p>"
+    },
+    {
+      "id": "statement-and-solution",
+      "title": "The challenge is a specification, not the submitted proof",
+      "html": "<p>The December example makes a common inspection trap visible. ComparatorChallenges/SmoothPoincare.lean defines a proposition about smooth manifolds homotopy equivalent to a standard sphere and states its negation in dimension four. Its theorem body contains sorry. In this challenge file, that placeholder belongs to the target specification. Finding it there is not evidence that the separate solution merely assumes its conclusion.</p><p>The configuration explicitly distinguishes the challenge module from OAI.Geometry.SmoothPoincare, the solution module, and names the theorem to compare. The solution file has an implemented body. It invokes Yamabe.exotic_four_sphere_exists, constructs a lifted diffeomorphism and derives a contradiction from the proposed universal statement. Reading these lines establishes what the source says and which prior result it uses. It does not establish that the code compiles or that all imported arguments are valid.</p><p>The target itself still deserves mathematical review. Quantifiers, manifold assumptions, dimensions and the meaning of equivalence are consequential parts of a formal claim. Matching a familiar theorem name is insufficient. A document reviewer should compare the isolated challenge definition with the solution definition and the informal claim, recording any unresolved translation question. Automated checking and expert interpretation address different parts of that task.</p><p><a href=\"https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SmoothPoincare.lean\">Challenge statement</a>.</p><p><a href=\"https://github.com/openai/math/blob/main/lean/OAI/Geometry/SmoothPoincare.lean\">Solution source</a>.</p>"
+    },
+    {
+      "id": "dependencies",
+      "title": "The visible endpoint is only one dependency layer",
+      "html": "<p>The imported Yamabe/ExoticSphere file declares exotic_four_sphere_exists using another result in the same file, filling_has_degree_two_and_is_exotic. The latter combines a filling construction, a calibrated count and a non-diffeomorphism argument. The file imports modules concerning surgery calibration, the four-sphere, manifold atlases, marking, count transfer, localization and round-sphere diffeomorphisms. A short concluding theorem can therefore sit above substantial mathematical machinery.</p><p>This is the limit of our dependency inspection. We read the endpoint and this immediate dependency file; we did not traverse or audit that imported library. The visible chain explains where further investigation must go. It does not establish that the underlying constructions satisfy every hypothesis, that no additional assumptions occur below them, or that the natural-language paper is a faithful explanation of the formal development.</p><p>The December 4 Yamabe manuscript README claims a smooth homotopy four-sphere with a specified negative Yamabe invariant and describes a monopole-count argument and approaching sequence of metrics. Those are OpenAI’s claims in a manuscript description. The PDF and complete mathematical argument were not independently reviewed here. The README also gives LaTeX reconstruction instructions; rebuilding a PDF would establish document production, which is a separate operation from checking a formal proof.</p><p><a href=\"https://github.com/openai/math/blob/main/lean/OAI/Yamabe/ExoticSphere.lean\">Immediate Yamabe dependency</a>.</p><p><a href=\"https://github.com/openai/math/blob/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/README.md\">Manuscript description and build instructions</a>.</p>"
+    },
+    {
+      "id": "two-review-levels",
+      "title": "Separate document inspection from executed verification",
+      "html": "<p>At the first level, a reviewer can work entirely with documents: identify the edition, map the informal claim to a formal target, trace selected imports, inspect configuration fields and record outstanding questions. The output should be a provenance table with source links and explicit states such as read, not inspected and execution not attempted. Our investigation reaches this level for the bounded sample.</p><p>At the second level, a team must obtain the relevant library and tooling and actually execute its chosen checks. The Comparator instructions name comparator, landrun and lean4export as prerequisites and show an example for a different challenge. The sampled SmoothPoincare configuration permits propext, Quot.sound and Classical.choice, while enable_nanoda is false. These are configuration observations, not the results of an axiom audit or an independent checker run.</p><p>A reproducible execution record would identify the repository revision, dependency versions, selected configuration, commands, environment and complete outcomes, including failures. The library README recommends compiling small portions and warns about Linux memory-mapping limits when compiling everything. No resource minimum or runtime was measured here. An isolated environment and a bounded target would be sensible implementation choices. A successful outcome must refer to the exact artifact and checks run; it should not become an unexplained green badge for every manuscript in the collection.</p><p><a href=\"https://github.com/openai/math/blob/main/lean/ComparatorChallenges/README.md\">Documented Comparator procedure</a>.</p><p><a href=\"https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SmoothPoincare.json\">Sampled configuration</a>.</p><p><a href=\"https://github.com/openai/math/blob/main/lean/README.md\">Library build guidance</a>.</p>"
+    },
+    {
+      "id": "access-and-reuse",
+      "title": "Artifact access does not release the generating model",
+      "html": "<p>The README attributes the materials to an unnamed, unreleased internal OpenAI model. Its account of problem selection and compute is a publisher description of production, not a repeatable service specification. The files offer something readers can inspect now; they do not establish an available model endpoint, downloadable weights, a price for reproducing a result or a success rate on a new set of problems.</p><p>The formalization catalogue declares Apache-2.0, and the sampled challenge and solution files carry Apache license notices and attribution to earlier formalization work. Those observations support attention to code provenance. The complete repository license and all third-party dependencies were not inspected, so this report does not promise uniform redistribution rights for every paper, figure or imported component. A publishing workflow should resolve the terms of the particular assets it copies.</p><p>The central AI evaluation question remains open: how often can a comparable workflow produce a novel, correctly specified and verified result? A selected output collection does not supply a controlled comparison across models or account for all expert review time. This report evaluates the usefulness of the released artifact structure, rather than assigning mathematical originality or general model capability from repository availability.</p><p><a href=\"https://github.com/openai/math/blob/main/README.md\">Producing-model description</a>.</p><p><a href=\"https://github.com/openai/math/blob/main/lean/formalization.yaml\">Declared project license</a>.</p>"
+    },
+    {
+      "id": "education",
+      "title": "A lesson can teach the inspection boundary",
+      "html": "<p>A proposed lesson would give advanced students the challenge statement, solution endpoint, configuration and dated history extract. Students would label each item as a specification, argument, dependency, execution instruction or revision record. Their inspectable output would be an annotated evidence table linking each conclusion to a file and explaining why the challenge placeholder differs from an unfinished submitted proof.</p><p>The teacher should review the answer key and use a much smaller, already understood theorem for any live Lean exercise. Success means students can distinguish reading source from running a checker, identify an imported dependency and state what remains unverified. A likely failure is accepting a fluent explanation or a familiar filename as proof. Students need not understand four-dimensional topology to identify that evidence gap, and the lesson should not ask them to certify the sampled research claim.</p><p>An extension could ask students to revise their table after receiving a fictional correction to a shared lemma. The answer key should identify every dependent claim that needs reconsideration while leaving unrelated claims unchanged. That exercises the specific lesson of the release history: evidence updates have a scope, and propagating them requires a dependency map.</p>"
+    },
+    {
+      "id": "builder-workflows",
+      "title": "Build an evidence interface with explicit unknown states",
+      "html": "<p>An app prototype could ingest a pinned copy of the formalization catalogue and selected configuration files into records containing the declaration, source path, challenge, permitted axioms, edition and execution status. Parsing and path resolution are integration work; the catalogue is not an application API. Acceptance checks should include a missing file, an unresolved import, a changed configuration and the deliberate challenge placeholder. All should remain visible without inventing a verification result.</p><p>A website could expose those records as a searchable reading map, with source links and a separate timeline for additions, corrections and withdrawals. A reader should be able to find both the December addition and the October withdrawal notice. Version changes should invalidate any previously attached execution status until its artifact match is established. This is a proposed interface, not a built or tested service.</p><p>A short teaching video could animate the path from manuscript to target, dependencies and checker outcome using a small instructor-reviewed example. Its deliverables would be a source-linked script, captions and a frame marking which checks were actually run. Review the narration for every implied success claim and confirm reuse rights for any copied material. The OpenAI collection can supply a real inspection case; it cannot supply an unearned successful-check animation.</p><p>For a first acceptance set, require four explicit outcomes: a missing path is unavailable, an unresolved dependency is uninspected, a changed configuration needs rechecking, and a challenge placeholder remains a specification marker. None should display a successful proof verdict. The proposed reading interface needs no access to the producing model, and its search speed would be an ordinary application measurement. No latency or hosting cost was tested here.</p><p>For the video, a practical proposed format is 90 seconds at 1080p: introduce the claim, reveal the file roles, then show the actual small-example checker result. Maintain the same example and identifiers across shots, and keep the result label readable in captions. A mathematics teacher should approve both the explanation and its limits before release.</p>"
+    }
+  ],
+  "useCases": [
+    "Teacher-reviewed evidence exercises distinguishing a formal target, proof source, dependencies and execution results",
+    "A proposed artifact browser resolving catalogue paths into explicit inspection and verification states",
+    "A version-aware website preserving additions, withdrawals, corrections and source links",
+    "A proposed 90-second, 1080p lesson using a small checked example with reviewed captions and attribution"
+  ],
+  "limitations": [
+    "No Lean compilation, Comparator execution, axiom audit, independent checker run or independent proof verification was performed.",
+    "Inspection covered selected repository documents, the SmoothPoincare challenge/configuration/solution, one immediate Yamabe dependency file and a manuscript README; deeper imports and full PDFs were not audited.",
+    "OpenAI’s mathematical claims are attributed to its release records, not adopted as established theorems by this report.",
+    "README corpus counts and formalization percentage were not reconciled against later additions and must not be used as current totals or success rates.",
+    "The generating model is described as internal and unreleased; no publicly available endpoint, reproducible model workflow or price was established.",
+    "The formalization catalogue and sampled files declare Apache terms, but the complete repository license and all dependent components were not inspected.",
+    "All educational, app, website and video workflows are proposals, not completed or benchmarked implementations."
+  ],
+  "sources": [
+    {
+      "id": "openai-math-readme",
+      "title": "OpenAI math collection README",
+      "url": "https://github.com/openai/math/blob/main/README.md",
+      "accessedAt": "2026-12-07T19:12:02.040Z",
+      "publishedAt": null,
+      "locator": "Opening cautions; navigation; production method; versions and citations",
+      "supports": "Collection scope, varied verification, unavailable producing model and version policy"
+    },
+    {
+      "id": "openai-math-history",
+      "title": "OpenAI math release history",
+      "url": "https://github.com/openai/math/blob/main/history.md",
+      "accessedAt": "2026-12-07T19:12:02.163Z",
+      "publishedAt": null,
+      "locator": "December 4 and November 24 additions; October 29 fix; October 7 withdrawals; October 26 reference to October 6 release",
+      "supports": "Dated material additions, corrections and withdrawal dependencies"
+    },
+    {
+      "id": "openai-math-lean-readme",
+      "title": "OpenAI math Lean library instructions",
+      "url": "https://github.com/openai/math/blob/main/lean/README.md",
+      "accessedAt": "2026-12-07T19:12:42.558Z",
+      "publishedAt": null,
+      "locator": "Opening build recommendation and Technical note: mmap",
+      "supports": "Large-library compilation constraints and partial-build recommendation"
+    },
+    {
+      "id": "openai-math-comparator",
+      "title": "OpenAI math Comparator instructions",
+      "url": "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/README.md",
+      "accessedAt": "2026-12-07T19:12:42.659Z",
+      "publishedAt": null,
+      "locator": "Installation prerequisites and example command",
+      "supports": "Documented checking tools and example procedure, not execution evidence"
+    },
+    {
+      "id": "openai-math-formalization",
+      "title": "OpenAI math formalization catalogue",
+      "url": "https://github.com/openai/math/blob/main/lean/formalization.yaml",
+      "accessedAt": "2026-12-07T19:12:42.667Z",
+      "publishedAt": null,
+      "locator": "Project license; SmoothPoincare configuration/declaration/file mapping; review status",
+      "supports": "Machine-readable provenance mapping and declared unchecked review status"
+    },
+    {
+      "id": "openai-math-smooth-config",
+      "title": "Smooth Poincaré Comparator configuration",
+      "url": "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SmoothPoincare.json",
+      "accessedAt": "2026-12-07T19:12:55.142Z",
+      "publishedAt": null,
+      "locator": "Complete JSON configuration",
+      "supports": "Challenge/solution identifiers, theorem name, permitted axioms and disabled nanoda"
+    },
+    {
+      "id": "openai-math-smooth-challenge",
+      "title": "Smooth Poincaré challenge statement",
+      "url": "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SmoothPoincare.lean",
+      "accessedAt": "2026-12-07T19:13:48.662Z",
+      "publishedAt": null,
+      "locator": "SmoothConjectureFor definition and smooth_dimension_four_false target",
+      "supports": "Specification-side statement and deliberate sorry placeholder"
+    },
+    {
+      "id": "openai-math-smooth-solution",
+      "title": "Smooth Poincaré solution source",
+      "url": "https://github.com/openai/math/blob/main/lean/OAI/Geometry/SmoothPoincare.lean",
+      "accessedAt": "2026-12-07T19:12:55.160Z",
+      "publishedAt": null,
+      "locator": "Imports; liftDiffeomorph; smooth_dimension_four_false theorem",
+      "supports": "Visible solution body and invocation of Yamabe.exotic_four_sphere_exists"
+    },
+    {
+      "id": "openai-math-yamabe-solution",
+      "title": "Yamabe exotic-sphere dependency",
+      "url": "https://github.com/openai/math/blob/main/lean/OAI/Yamabe/ExoticSphere.lean",
+      "accessedAt": "2026-12-07T19:13:48.668Z",
+      "publishedAt": null,
+      "locator": "Imports; filling_has_degree_two_and_is_exotic; exotic_four_sphere_exists",
+      "supports": "One dependency layer and source-level composition of the existence result"
+    },
+    {
+      "id": "openai-math-yamabe-paper",
+      "title": "The exact Yamabe invariant of an exotic four-sphere: manuscript README",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/README.md",
+      "accessedAt": "2026-12-07T19:13:48.718Z",
+      "publishedAt": "2026-12-04",
+      "locator": "December 4 edition; opening description; Manuscript files and Citation",
+      "supports": "Publisher mathematical claim and manuscript reconstruction/citation instructions"
+    }
+  ],
+  "images": [],
+  "judgment": "Useful as a public artifact and revision protocol that makes bounded mathematical claims inspectable. The December sample exposes a concrete verification path and its dependencies, while this document-level review supplies no proof verdict or general model capability measurement.",
+  "researchNote": "Baseline report for the October 6 release, expanded with the December 4 family-381 addition. Public GitHub connector content was preserved on December 7; acquisition timestamps are distinct from source event dates. Root and manuscript-directory listings were also inspected as inventory only. Main-branch links can change; saved source-response hashes retain this inspection snapshot but do not identify an atomic repository commit. No full PDF review, installation, compilation, Comparator execution, independent proof-checker execution or mathematical certification occurred. This inspection makes no claim about verification of other mathematical artifacts."
+}

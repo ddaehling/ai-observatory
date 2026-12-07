@@ -1,0 +1,126 @@
+{
+  "id": "cohere-transcribe2-nano",
+  "title": "Cohere Transcribe 2 and Nano make recordings easier to inspect, with timing and deployment limits",
+  "entity": "Cohere Transcribe 2 / Transcribe 2 Nano",
+  "category": "Models",
+  "tags": [
+    "speech recognition",
+    "transcription",
+    "open weights",
+    "word timestamps",
+    "education",
+    "audio workflows"
+  ],
+  "summary": "Cohere’s December 7 release pairs a 2B transcription model with a 450M Nano option, adding word timestamps, automatic language detection and clean or verbatim output. A useful candidate for reviewable lecture, dictation and subtitle workflows, subject to serving, language and access limits.",
+  "changeType": "new",
+  "publishedAt": "2026-12-07",
+  "discoveredAt": "2026-12-07T19:16:12.451Z",
+  "updatedAt": "2026-12-07T19:22:10.481Z",
+  "officialUrl": "https://cohere.com/blog/transcribe-2",
+  "sections": [
+    {
+      "id": "what-changed",
+      "title": "The useful change is a transcript tied to the recording",
+      "html": "<p>Cohere announced Transcribe 2 and Transcribe 2 Nano on December 7, 2026. The larger model has 2 billion parameters; Nano has 450 million. Both accept audio and produce text, now with native word timestamps, automatic language detection, and a choice between verbatim and clean transcripts. Their shared feature set makes the smaller model a plausible starting point when compute is limited, while the larger model deserves comparison on difficult recordings. Those are evaluation choices, not results from an Observatory test.</p><p>The practical improvement is the connection between words and the original recording. A teacher can check a disputed phrase, an editor can locate a quotation, and a website can take a reader from a search result to the corresponding audio. The model supplies transcription and timing; the application must still preserve the source, present uncertainty and support corrections. Summarization, speaker identification and translation require additional work.</p><p>The models cover English, French, German, Italian, Spanish, Portuguese, Greek, Dutch, Polish, Mandarin Chinese, Japanese, Korean, Vietnamese and Arabic. Cohere identifies both weight releases as Apache 2.0 in the announcement and model cards. The separate versioned license files were not inspected, so this report establishes the publisher’s stated license rather than a complete distribution audit. The <a href=\"https://cohere.com/blog/transcribe-2\">launch announcement</a> is the dated event source; the documentation and cards are mutable pages inspected that day.</p>"
+    },
+    {
+      "id": "transcript-controls",
+      "title": "Choose the transcript’s purpose before processing audio",
+      "html": "<p>Verbatim output retains fillers and repetitions; clean output removes these disfluencies. That distinction changes the usefulness of the result. A polished note may benefit from clean output, but a language exercise about hesitation or an interview quotation needs an as-spoken record. Preserve the original transcript before editing it. A cleaner sentence can be easier to read without being a better representation of exactly what someone said.</p><p>Automatic language detection also needs a deliberate policy. The <a href=\"https://huggingface.co/CohereLabs/cohere-transcribe-2.0\">2B model card</a> warns that short clips produce more errors, sometimes rendering one or two words in another language. It advises explicitly supplying the language when known and merging voice-activity segments shorter than four seconds. Its local language-detection mode does not return the predicted language label. An application therefore cannot assume it has received a reliable language classification merely because transcription succeeded.</p><p>Neither model accepts free-form prompting or custom vocabulary lists. A domain glossary remains useful for human review, but it is not a documented conditioning feature here. Names, abbreviations, numbers and specialist terms should have their own acceptance checks. Both models transcribe in the spoken language; the official documentation explicitly excludes speech translation.</p>"
+    },
+    {
+      "id": "timestamps",
+      "title": "Word timestamps have a serving-dependent boundary",
+      "html": "<p>Both models can time their own transcripts and act as standalone forced aligners, according to their cards. Forced alignment starts with an existing transcript and places its words on the recording; transcription must also infer the words. Those tasks should be evaluated separately. Correct-looking timing does not establish that the text was recognized correctly, and a trusted transcript can still align poorly around omitted speech or edits.</p><p>Timing resolution changes with the runtime. The cards describe an 80 millisecond CTC timing head in vLLM and a finer 10 millisecond boundary head available through Transformers. These are implementation resolutions, not guarantees that every boundary is accurate within those intervals. Timestamp evaluation covers English, French and Dutch only, although transcription supports fourteen languages. A Japanese subtitle project needs its own timing review rather than borrowing an English alignment result.</p><p>There is no native token-by-token streaming. The card describes voice-activity-segmented WebSocket serving through vLLM, which processes speech segments and should not be presented as native streaming inference. Neither model assigns words to individual speakers. For a meeting archive, use a separate diarization component if speaker labels matter, and expose its mistakes separately. Even excellent word timing cannot establish who spoke a sentence.</p>"
+    },
+    {
+      "id": "benchmark-scope",
+      "title": "The benchmark promise is specific and still vendor-reported",
+      "html": "<p>Cohere reports English word error rates of 4.39% for Transcribe 2 and 5.22% for Nano across the seven public Open ASR datasets. The model-card averages over all nine English sets are 4.97% and 5.77%. These are different aggregates and should retain their dataset labels whenever compared. They are evidence for selecting a pilot, not a forecast of the error rate in a particular classroom or recording studio.</p><p>The smaller model is not interchangeable with the larger one. The <a href=\"https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano\">Nano card</a> reports 14.91% word error rate on SwitchLingua, compared with 7.05% for the 2B model, and recommends the larger model for frequent language switching. That gives a concrete test case: mixed-language speech could erase the practical benefit of faster processing if editors spend longer correcting it.</p><p>Published serving throughput uses one H100 with 80GB memory and 128 concurrent long recordings. The table reports 4,310 and 8,120 audio seconds processed per processing second without timestamps, falling to 3,969 and 6,115 with timestamps. These are aggregate throughput measurements, not laptop response times. The blog’s Nano timestamp slowdown percentage differs from the table; this report retains the table’s raw values.</p><p>Other inconsistencies also matter. The documentation labels its performance figures December 1, and some values differ from the launch and cards. Human preference comparisons use MAI-Transcribe-2; Cohere explains that version 2.5 arrived shortly before publication. No benchmark was reproduced here, and linked live leaderboards and the technical report were not separately inspected. Broad claims of leadership remain Cohere’s assessment.</p>"
+    },
+    {
+      "id": "access-deployment",
+      "title": "Choose an actual access path, then measure its costs",
+      "html": "<p>The <a href=\"https://docs.cohere.com/docs/transcribe\">official model documentation</a> describes a free, rate-limited API experimentation path and a 25MB maximum file size per request. A free trial establishes a way to explore the model, not sustainable production capacity or a verified price per audio hour. OpenRouter pay-as-you-go access is described as coming soon. It should not appear as an available dependency in a project plan.</p><p>For dedicated production hosting, the documentation specifies Standard Model Vaults, with one H100 80GB GPU per replica for either model. The new models are not yet available in Encrypted Vaults. This is a material deployment distinction: do not infer the encrypted offering’s properties from the general Vault name. Exact prices, account eligibility, retention settings and contractual conditions were not verified in this bounded research.</p><p>Self-hosting is documented through Transformers, requiring Python 3.11 or later and its main branch at the time of inspection; the card says support will arrive in the next release. A generic stable-package installation snippet is therefore insufficient evidence of readiness. The documented processor converts files and URLs to 16kHz mono and splits audio longer than 35 seconds at quiet points before rejoining it. Preserve an original copy when channel separation matters.</p><p>The model-card Resources section omits the Cohere prefix from API model names that the launch and documentation include. The endpoint reference was not inspected, so this report supplies no purportedly runnable API recipe. Parameter counts and vendor integration lists also do not establish device memory needs, battery behavior or independently tested app availability.</p>"
+    },
+    {
+      "id": "education-workflow",
+      "title": "Education: make listening and correction part of the exercise",
+      "html": "<p>A useful first lesson begins with a permissioned instructor recording and a human-checked reference transcript. Process a short lecture in verbatim mode with timestamps, then build a worksheet that links each disputed phrase to its audio interval. Students can compare recognizer output with what they hear, identify terminology errors and discuss why clean mode changes the evidence. The inspectable outputs are the recording, original transcript, corrected transcript and a correction log.</p><p>The teacher should prepare an answer key for names, dates, quantities and subject terms before comparing models. Include a short utterance, background noise and a longer explanation in the sample. Keep language known for short clips and compare that result with automatic detection. A practical acceptance rule is that every quoted fact used in teaching material has been checked against the recording; a low average error rate cannot excuse an incorrect quantity.</p><p>This is a proposed classroom preparation workflow, not a tested integration or automated grading system. If students cannot reach the source audio, if corrections lose their history, or if a clean transcript silently removes the feature being studied, the exercise fails. Start with instructor-created material so recording permission and sharing boundaries are straightforward.</p>"
+    },
+    {
+      "id": "app-and-website",
+      "title": "Apps and websites: make the source jump the first feature",
+      "html": "<p>For an app, a bounded feature is a voice memo that becomes an editable transcript with clickable words. Store the audio asset identifier, original text, word start and end times, model variant, transcript mode and language setting. Those are proposed application fields, not a claimed API response schema. Validate the actual response before mapping it. Keep processing, ready, failed and needs-review states visible, and retain the original input when a request fails.</p><p>Test both models on the same small acceptance set before choosing a default. Measure time to usable output, correction time and critical-term mistakes on the intended device or service. A two-second memo deserves separate attention because the language-detection caveat directly affects that interface. If the feature promises immediate partial text as someone speaks, the absence of native streaming requires another design or a separately evaluated segmentation layer.</p><p>For a website, turn an approved collection of talks into a searchable transcript library. Search results should show a short passage, the recording title and a link that starts playback near the quoted words. Transcription provides text and timing; indexing, search, access control and the player are additional engineering. A useful acceptance test samples result links across the recording, including after chunk boundaries, and checks that playback reaches the intended phrase.</p><p>When timing is missing or clearly wrong, fall back to the full recording and mark the excerpt for review. Avoid generating an authoritative-looking summary before this evidence path works. A search result that retrieves the right sentence but jumps to unrelated audio defeats the reason to use timestamps.</p>"
+    },
+    {
+      "id": "video-workflow",
+      "title": "Video: produce reviewed subtitle drafts before fine editing",
+      "html": "<p>A practical video pilot uses a five-minute, permissioned instructional clip. Extract an audio copy, request a verbatim transcript with word timing, then assemble subtitle cues in an editor or a small conversion layer. The model output is not itself a finished subtitle track: cue grouping, line length, reading speed, punctuation and synchronization still require decisions. Export a reviewed SRT or WebVTT file alongside a correction list and the untouched source transcript.</p><p>Check proper nouns, units and clipped words at the beginning and end of the video. Inspect cue transitions during fast speech and after quiet sections. For a source-jump player, the vLLM timing path may be worth testing; for tighter boundary work, compare Transformers’ finer timing head. Neither choice guarantees a particular editorial tolerance, which should be specified and measured on the actual material.</p><p>Failure conditions include subtitles that precede speech, drift after segmentation, or omit meaningful repetitions. Multi-speaker cues need a separate attribution process. Translation into another subtitle language is also an additional stage with its own review. The benefit to test is reduced correction and locating time across the whole editing task, rather than transcription speed alone.</p>"
+    },
+    {
+      "id": "pilot-decision",
+      "title": "A small comparison can establish the next decision",
+      "html": "<p>Begin with approximately twenty permitted clips spanning the intended languages and acoustic conditions. Include silence, very short speech, a longer recording, unfamiliar names and a code-switched example if relevant. Fix a reference transcript and manually checked timing points before running Nano and the 2B model. Preserve the runtime revision, settings and hardware alongside each result so differences can be investigated.</p><p>Record word errors, critical-term errors, timing misses, correction minutes and elapsed processing time separately. Inspect silence rather than assuming it is solved: the model-card benchmark reports some non-speech outputs for Nano, despite broader documentation language about silence. Decide in advance which errors block publication and what happens when processing fails. A model that produces fewer ordinary word errors but repeatedly corrupts course-specific terms may be the wrong choice.</p><p>Transcribe 2 is worth evaluating for recordings that need a reviewable connection between text and sound. Nano offers the same headline controls with a smaller parameter count, but difficult language mixtures and short clips remain discriminating tests. No weights were downloaded, software installed, audio uploaded or inference run for this report. The next justified step is a measured pilot on the intended workflow, with deployment access and license details checked before commitment.</p>"
+    }
+  ],
+  "useCases": [
+    "Teacher-reviewed listening worksheets with source-linked corrections and a reference answer key",
+    "Editable voice memos with word-level playback and explicit processing failures",
+    "Searchable talk libraries that preserve the link between excerpts and source audio",
+    "Human-reviewed subtitle drafts exported through an editor or conversion layer"
+  ],
+  "limitations": [
+    "All performance figures are publisher/model-card reporting; no independent benchmark reproduction or runtime test was performed.",
+    "The announcement and model-card Terms of Use state Apache 2.0; separate versioned license files were not inspected.",
+    "No native streaming, speaker diarization, custom vocabulary prompting or speech translation is documented.",
+    "Timestamp evaluations cover only English, French and Dutch; vLLM uses an 80ms timing head while Transformers exposes the 10ms boundary head.",
+    "Automatic language detection worsens on short clips; Nano shows a larger code-switching error rate in the vendor comparison.",
+    "Transformers setup requires Python 3.11+ and the main branch in the inspected model card; released-package support was forthcoming.",
+    "API trial access is rate-limited with a 25MB request limit. Standard Model Vault uses one H100 80GB per replica; Encrypted Vault support and OpenRouter availability are not established for these models.",
+    "Exact API endpoint reference, production prices, account terms and retention settings were not inspected. API model-name prefixes differ between card Resources and launch/docs examples.",
+    "December 1 documentation figures, launch prose and current cards contain discrepancies; benchmark scopes and model-card raw throughput rows are preserved rather than merged.",
+    "No local memory, latency, battery, app integration, classroom outcome or subtitle quality was measured; linked technical report and live leaderboards were not separately inspected."
+  ],
+  "sources": [
+    {
+      "id": "dec7-cohere-transcribe2-launch",
+      "title": "Cohere Transcribe 2: Open-Weight Speech Recognition | Cohere",
+      "url": "https://cohere.com/blog/transcribe-2",
+      "accessedAt": "2026-12-07T19:16:12.451Z",
+      "publishedAt": "2026-12-07",
+      "locator": "Date header; Snapshot; Performance; Serving throughput; New capabilities; Get started",
+      "supports": "Dated launch, model sizes, supported languages, stated license, new features and scoped publisher performance claims"
+    },
+    {
+      "id": "dec7-cohere-transcribe2-card",
+      "title": "CohereLabs/cohere-transcribe-2.0 · Hugging Face",
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+      "accessedAt": "2026-12-07T19:16:21.146Z",
+      "publishedAt": null,
+      "locator": "Cohere Transcribe 2; Usage; Results; Human-preference results; Strengths and Limitations; Terms of Use",
+      "supports": "Setup prerequisites, preprocessing, timing behavior, benchmark scopes, throughput conditions, unsupported features and short-clip caveats"
+    },
+    {
+      "id": "dec7-cohere-transcribe2-nano-card",
+      "title": "CohereLabs/cohere-transcribe-2.0-nano · Hugging Face",
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+      "accessedAt": "2026-12-07T19:16:28.554Z",
+      "publishedAt": null,
+      "locator": "Cohere Transcribe 2 Nano; Usage; Results; Strengths and Limitations; Terms of Use",
+      "supports": "Nano size and shared features, code-switching comparison, non-speech benchmark, stated license and deployment caveats"
+    },
+    {
+      "id": "dec7-cohere-transcribe2-docs",
+      "title": "Cohere Transcribe Speech Recognition Models | Cohere",
+      "url": "https://docs.cohere.com/docs/transcribe",
+      "accessedAt": "2026-12-07T19:16:29.651Z",
+      "publishedAt": null,
+      "locator": "Cohere Transcribe 2 / Model details; New capabilities; Limitations; Availability",
+      "supports": "API experiment access, file-size limit, transcript controls, speech-translation exclusion, Standard versus Encrypted Vault availability and OpenRouter coming soon"
+    }
+  ],
+  "images": [],
+  "judgment": "A credible candidate for a bounded transcription pilot, especially when words must link back to source audio. Choose between Nano and 2B using correction effort and critical errors on the intended recordings; vendor benchmark leadership and parameter counts do not establish production suitability.",
+  "researchNote": "Written from four primary public Chrome captures retrieved on December 7, 2026: the dated announcement, both model cards and official model documentation. Publication date belongs to the announcement; documentation and model-card publication dates remain unknown. Evidence passages and capture hashes are retained separately. Workflows and acceptance tests are editorial proposals, not executed results."
+}

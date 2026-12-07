@@ -1,28 +1,32 @@
 {
   "reportId": "datasette-agent-apps",
-  "reviewerId": "/root/nov18_astra_final_a",
+  "reviewerId": "/root/dec7_astra_batch4_a",
   "model": "gpt-6-astra",
   "effort": "high",
-  "reviewedAt": "2026-11-18T19:31:17.864782Z",
-  "reportHash": "575eb729c2e6c09dca983d79bf6dc778a6c4e8453c057ab0decebc80868d7fe1",
-  "evidenceHash": "0b2228a0a96e7e2b6c26f710cacc296d623fccd65417564566d7ae3b994beaf6",
+  "reviewedAt": "2026-12-07T19:41:03.823327Z",
+  "reportHash": "adad46f5315f4f0c1dab4f0c6a678bd8e8478f350579cd9158bc2d907169bfda",
+  "evidenceHash": "d12e36102ef39da58faac4d63ece561ae08fef7e0bbf19a551561945b3192869",
   "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
   "rubricVersion": "1.0",
   "verdict": "approve",
   "scores": {
     "usefulness": 7,
-    "impact": 4,
+    "impact": 5,
     "novelty": 4,
     "maturity": 5,
     "openness": 8
   },
   "rationale": {
-    "usefulness": "Linked app views, permission-checked references and direct local endpoints form a practical database-to-interface workflow for existing Datasette users. The report specifies instructor answer keys, forbidden-record checks, missing data, browser navigation, removed grants and accessibility tests, with an inspectable SQL-to-record video example. It also identifies actionable patched versions and credential configuration. No learning, cost or runtime benefit is claimed without testing.",
-    "impact": "The November 14–15 changes improve an existing ecosystem through linkable views, a homepage prompt, endpoint configuration and permission corrections. These are valuable operational refinements, particularly for local-model users, but the saved release notes do not demonstrate a new general AI capability or a domain-wide performance advance. A below-five impact rating reflects this incremental scope, independently of the report length.",
-    "novelty": "Fragment manifests discoverable by app_links and direct endpoint dictionaries meaningfully integrate established browser navigation and model-service mechanisms into Datasette. The report does not portray URL fragments, OpenAI-compatible endpoints or permission grants as newly invented techniques. Demonstrated differentiation is mainly workflow composition and reduced configuration friction within an existing product.",
-    "maturity": "Tagged releases and detailed current documentation expose concrete behavior, dependencies and failure boundaries, supporting a usable-with-limits score. However Agent, Apps, datasette-llm and Datasette 1.0a43 remain prereleases, recent permission/configuration bugs require attention, and no combined installation or local-model compatibility test was performed. The report accurately distinguishes stopping from rollback, documentation from enforcement testing, and HTML sandbox scope from unrestricted Python plugins.",
-    "openness": "Saved Agent and Apps LICENSE pages identify Apache 2.0; public repositories, stored SQL/app source and configurable OpenAI-compatible endpoints support inspection and portability. The report keeps dataset and model-service rights separate. Dependence on a compatible tool-calling model, alpha package combinations and untested integration prevents claiming exceptional reproducibility or universal local-server support."
+    "usefulness": "The combined model configuration, content-limited telemetry, streamed imports and related-row permission repair are actionable for educational database applications. Version-specific guidance and proposed answer-key/denied-access checks make the update useful to existing Datasette builders.",
+    "impact": "The integrated workflow meaningfully improves operating and inspecting database-backed AI applications in its domain. It is an ecosystem improvement with a bounded audience rather than evidence of new model capability or a field-wide advance.",
+    "novelty": "Most additions are familiar operational patterns: an environment-aware CLI wrapper, telemetry spans, streaming imports and clearer relationship navigation. Their integration is useful, but the evidence establishes incremental differentiation.",
+    "maturity": "Tagged notes and precise core changelog behavior support an evaluable stack, while every relevant version remains alpha and the package combination was not installed or tested. Recent permission repairs and template/API changes require the compatibility checks already described.",
+    "openness": "Public repositories, historical inspected Apache 2.0 code licenses, inspectable SQL and configurable provider/local endpoints support substantial portability. Provider terms, current component licenses and a reproducible tested version combination are separate and unresolved."
   },
   "confidence": "high",
-  "concerns": []
+  "concerns": [
+    "Nonblocking provenance cleanup: some historical source supports strings still say current or observed November 8 although accessedAt records November 18; the report body correctly marks this material as historical and makes no latest-version claim.",
+    "Nonblocking: the source registry still marks the December 5 author post unverified, whereas the report carries an inspection timestamp. The tagged release and core capture directly support the material change; registry access accounting should be reconciled separately.",
+    "Nonblocking: the approval covers documentary reporting, not enforcement of permissions, telemetry privacy outside the stated spans, rollback, or compatibility of a deployed package combination."
+  ]
 }

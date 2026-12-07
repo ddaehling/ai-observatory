@@ -1,0 +1,129 @@
+{
+  "id": "prompt-caching-practice",
+  "title": "Prompt caching works best when the application preserves what it wants to reuse",
+  "entity": "Prompt caching and browser-agent history management",
+  "category": "Tools",
+  "tags": [
+    "developer tools",
+    "agents",
+    "cost optimization",
+    "evaluation"
+  ],
+  "summary": "Current OpenAI documentation connects explicit cache boundaries, diagnostics and lifetime-aware billing to a practical engineering problem: changing old context can undo reuse. Asana’s browser-agent case makes that failure visible, while its headline savings remain a particular publisher-reported experiment.",
+  "changeType": "baseline",
+  "publishedAt": null,
+  "discoveredAt": "2026-10-20T16:05:58Z",
+  "updatedAt": "2026-12-07T19:17:42.116Z",
+  "officialUrl": "https://developers.openai.com/api/docs/guides/prompt-caching",
+  "sections": [
+    {
+      "id": "mechanism",
+      "title": "Reuse depends on the request the model receives",
+      "html": "<p>Prompt caching reuses computation for an unchanged beginning of a request. It does not retrieve a previous answer. The model still processes new input and generates a new response, and identical requests need not produce identical outputs. For an application builder, the useful question is therefore which part of the rendered request remains stable across calls.</p>\n<p>The <a href=\"https://developers.openai.com/api/docs/guides/prompt-caching\">current OpenAI guide</a>, inspected December 7, includes tool definitions, developer messages and conversation history among the material that can form this prefix. Changing a relevant setting or earlier content can prevent reuse after the change. A session identifier or an application-level memory feature does not by itself guarantee a cache hit.</p>\n<p>This report is a practical baseline for the capability described in the current API documentation. It complements model-selection and migration coverage by concentrating on request construction, diagnostics and measurement. No API requests or cost benchmarks were run for this assessment. Documentation describes supported behavior; the examples below are proposed experiments for checking it in a real integration.</p>"
+    },
+    {
+      "id": "case",
+      "title": "Asana’s case exposes a history-management problem",
+      "html": "<p>In its <a href=\"https://asana.com/inside-asana/cut-browsers-agent-cost\">October 8 engineering account</a>, Asana describes a browser agent that cached tools and instructions while repeatedly editing its accumulated history. Removing the previous screenshot and trimming older text changed earlier request content. The proposed remedy combined caching history with less frequent pruning and a larger history budget.</p>\n<p>The publisher reports six policies, two budgets, four models and three runs per condition, followed by a smaller experiment. Its 76-fold cost and fivefold speed headline compares the original Model B setup with an optimized GPT-6.1 Sol setup. Model choice and application changes are both involved. It is not a controlled estimate of the benefit of switching only the model or only a cache setting.</p>\n<p>Asana also reports that adding history caching without changing pruning could increase cost because the cache was repeatedly rewritten. The <a href=\"https://www.stackai.com/blog/how-stackai-by-asana-used-astra-codex-and-command-to-reduce-browser-agent-costs\">StackAI article</a> presents the same originating account, not an independent replication. The linked full-study PDF was unavailable in the bounded follow-up, so per-run records and the full scoring protocol remain uninspected. Use the case to identify a mechanism worth testing, not to promise its savings.</p>"
+    },
+    {
+      "id": "boundaries",
+      "title": "Choose the reusable boundary deliberately",
+      "html": "<p>For supported GPT-5.6 and later models, the guide specifies a minimum cacheable prefix of 1,024 visible input tokens, excluding hidden system content. It supports implicit placement and developer-selected explicit breakpoints. The latter make a useful design decision visible: exactly which instructions, reference material or history are expected to recur?</p>\n<p>In explicit-only mode, set prompt_cache_options.mode to explicit and place a prompt_cache_breakpoint on a supported content block. With no explicit markers, that mode creates no cache writes or reuse. Content after the last selected boundary is processed as ordinary input rather than written to cache. This can suit a fixed evaluation rubric followed by a different example on every request.</p>\n<p>The current documentation contains model-specific rules for eligible messages and lookup boundaries. Avoid assuming that a shared string anywhere in the request will be reused. A practical integration should preserve the boundary in later requests and verify usage counters. For reusable developer instructions, the guide recommends a developer message in input; top-level instructions cannot contain an explicit breakpoint.</p>"
+    },
+    {
+      "id": "history",
+      "title": "Stable history is an optimization, not an unlimited-memory policy",
+      "html": "<p>Appending a new message preserves earlier content more reliably than rewriting old turns. Editing, reordering, truncating or compacting history can change the prefix. Stable tool definitions and ordering matter too. The guide documents tool_choice set to none and allowed_tools as ways to change which tools can run while preserving the supplied definitions.</p>\n<p>Supported models also have append-only configuration updates for changes such as reasoning effort. These features have compatibility limits; an application should follow the selected model’s current guide instead of assuming every older endpoint supports them. For GPT-6.2, the inspected guide says top-level instructions are appended after input and billed uncached, including on a cache hit.</p>\n<p>Keeping all history indefinitely is not the goal. Longer context can consume capacity, increase total cost or preserve irrelevant material. Compaction may reduce reuse while still lowering total input expense. The decision should compare completed work, correctness and total cost under a deliberate context policy. The Asana study’s larger budget did not constrain its reported runs, so it does not establish a safe universal context size.</p>"
+    },
+    {
+      "id": "lifetime",
+      "title": "A longer cache lifetime changes the purchase",
+      "html": "<p>For the documented GPT-5.6-and-later Responses behavior, the default 30-minute cache-write rate is 1.25 times ordinary input. A 12-hour minimum lifetime costs 2.5 times ordinary input for writes. These are total write rates, not surcharges added to a second ordinary-input charge. Read rates are model-dependent and unchanged by the selected lifetime.</p>\n<p>The guide lists a 0.05 ordinary-input multiplier for cached reads on GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Sol and GPT-6.1 Terra, and 0.1 on most other models in this group. Absolute prices and service-tier or context adjustments still need the applicable model pricing. A ratio alone cannot price an entire agent task.</p>\n<p>The longer lifetime can make sense for stable material reused after longer gaps, but upgrading existing 30-minute coverage triggers a new 12-hour write without credit for the earlier write. Reads do not simply restart a fresh 12-hour clock. The minimum lifetime concerns eligibility for cache-read pricing; it is not a guarantee of lower latency on every request or a maximum data-deletion deadline.</p>"
+    },
+    {
+      "id": "diagnostics",
+      "title": "Compare a disappointing request with the right baseline",
+      "html": "<p>The <a href=\"https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics\">diagnostics guide</a> describes a targeted comparison. Select a recent completed response in the same organization whose prefix the current request should reuse, then supply its ID through prompt_cache_options.comparison_response_id. This asks for diagnostics; it does not load the old conversation or change caching behavior.</p>\n<p>Read prompt_cache_diagnostics on the response. A cache_miss result can identify a changed model, service tier, tool configuration, output format, reasoning effort, verbosity, compacted context or earlier input. Address the reported cause and repeat the comparison, because diagnostics report the first classified reason. Preserve the baseline while testing the proposed fix so the comparison remains interpretable.</p>\n<p>A cache_hit means no miss was detected for that comparison, not that every input token was billed as cached. New suffix tokens can still require processing. comparison_response_not_found can mean the diagnostic record expired; unavailable is inconclusive, not proof of either a hit or miss. Use the actual usage fields to measure reuse, because diagnostic token estimates can differ from billed usage.</p>"
+    },
+    {
+      "id": "accounting",
+      "title": "Count each input token once",
+      "html": "<p>The guide’s accounting separates ordinary input, cached reads and cache writes. Subtract cached_tokens and cache_write_tokens from input_tokens to obtain the ordinary-input count. When both lifetimes appear, ttl_30m_tokens and ttl_12h_tokens are nonoverlapping parts of the write total. Price those parts at their respective rates; do not add the parent write total a second time.</p>\n<p>An illustrative calculation makes the distinction concrete. Suppose ten requests reuse the same prefix perfectly, with one 30-minute write and nine reads at a 0.05 multiplier. That prefix costs 1.25 plus nine times 0.05, or 1.70 ordinary-prefix equivalents, instead of ten. This is arithmetic under stated assumptions, not an observed saving. Changing suffixes, output, tools, retries and human review are outside that calculation.</p>\n<p>Aggregate cached tokens divided by aggregate input tokens gives a token-weighted reuse rate. Averaging request percentages can tell a different story when request sizes vary. Record completed-task cost alongside reuse: a high hit rate can coexist with expensive repeated mistakes or unnecessary context. Use the actual selected model’s prices and keep the measurement date.</p>"
+    },
+    {
+      "id": "prewarm",
+      "title": "Prepare known context only when there is a reason",
+      "html": "<p>The guide documents prompt_cache_options.prewarm set to true for supported Responses models to prepare context without generating output. After completion, the real request uses the same prefix with prewarm omitted or false. This could prepare a shared reference before a user asks the first question, but written tokens are billed at the chosen cache-write rate.</p>\n<p>Prewarming is therefore a spending and timing decision, not a free performance switch. A proposed test compares the first response with and without prewarming, includes the preparation cost and records whether the prepared context was actually reused. If users frequently leave before asking, unused preparations belong in the accounting.</p>\n<p>Diagnostics themselves have no additional charge according to the inspected reference, but extra baseline and retry API calls are billed normally. Cached input still counts toward token-per-minute limits. These details matter when an apparently cheap optimization creates more requests or moves work earlier without reducing the total work needed.</p>"
+    },
+    {
+      "id": "experiments",
+      "title": "Test one request-construction change at a time",
+      "html": "<p>A useful first pilot uses a stable, approved reference document and a small set of checkable questions. Save the exact input structure, model, service tier, tool definitions and usage fields. Establish a baseline with acceptable answers, then change one factor such as moving a timestamp after the stable prefix or adding a deliberate breakpoint.</p>\n<p>For a browser-agent workflow, compare the current pruning policy with a bounded alternative while keeping the task and model fixed. Set step, token and cost limits before running either condition. Record unsuccessful attempts, output quality, latency and cache reads and writes. Increasing history capacity and changing the model simultaneously may produce a useful system, but cannot isolate either change’s contribution.</p>\n<p>An educational application can use an instructor-approved source and rubric as the stable prefix while appending each fictional response to evaluate. The inspectable output is a judgment linked to evidence, checked against an instructor’s answer set. Caching changes input economics; it does not establish that the judge is accurate or that learners benefit. Keep those evaluations separate.</p>"
+    },
+    {
+      "id": "failure-cases",
+      "title": "Include the requests that should miss",
+      "html": "<p>A useful acceptance set contains intentional misses. Change the reference version, switch the model, alter one tool schema and compact the history in separate cases. Check that the application records the resulting cost and can explain why reuse changed. A monitoring system that treats every miss as a defect may pressure a team to retain outdated or irrelevant context.</p>\n<p>Include an expired diagnostic comparison and an unavailable result as well. The reference says those outcomes do not prevent the response from being used. The application should preserve ordinary request handling while recording that the cache explanation was inconclusive; it should not infer successful reuse or launch unlimited retries. Use usage fields for accounting even when the explanation is missing.</p>\n<p>Finally, compare a short request that does not qualify for caching with an expanded prefix only when the added material has a real purpose. The guide discusses this cost tradeoff, but added tokens can change behavior and create writes that are never reused. Measure quality and total expense together. Padding a prompt to reach a threshold is not a generally justified optimization.</p>"
+    },
+    {
+      "id": "adoption",
+      "title": "Optimize the accepted artifact, not the cache percentage",
+      "html": "<p>For a website assistant, the stable material might be a versioned public help policy, followed by the visitor’s question. Version the policy and verify that an update intentionally changes the prefix; a high reuse rate for obsolete guidance would be a failure. For a video planning workflow, a fixed creative brief can precede changing shot requests, while a human checks continuity and factual claims in the resulting plan.</p>\n<p>These are proposed integrations, not tested products. They need observable failure paths and controls suited to their data. Caches are organization- and region-scoped in the inspected guide; optional keys on newer models can separate accounting between customers. A cache key should not be mistaken for a complete application authorization or privacy system.</p>\n<p>The adoption test is whether a clearly defined task reaches the same acceptance standard with less total cost or delay. Preserve the request structure and measurements so someone else can challenge the result. Stable prefixes, explicit boundaries and diagnostics make the mechanism inspectable. They do not replace context management, reliable tools or human review of consequential output.</p>"
+    }
+  ],
+  "useCases": [
+    "Diagnose cache misses by comparing recent Responses requests.",
+    "Benchmark browser-agent history policies with fixed tasks and acceptance checks.",
+    "Reuse a versioned educational rubric while evaluating fictional responses.",
+    "Measure first-response latency and total cost before adopting prewarming."
+  ],
+  "limitations": [
+    "No API execution, billing verification or independent benchmark replication was performed.",
+    "Asana and StackAI are the same originating study; headline gains combine model and harness changes.",
+    "The linked full-study PDF could not be inspected in the bounded follow-up.",
+    "Caching behavior, thresholds, prices and configuration support vary by model and endpoint.",
+    "Higher reuse does not establish better answers, lower complete-task cost or guaranteed latency improvement."
+  ],
+  "sources": [
+    {
+      "id": "dec7-openai-prompt-caching",
+      "title": "Prompt caching — current developer guide",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "accessedAt": "2026-12-07T19:11:03.617687+00:00",
+      "publishedAt": null,
+      "locator": "How caching works; Cache lifetime; How to optimize prompt caching; Monitor cache performance; Gotchas",
+      "supports": "Prefix matching, breakpoint/TTL behavior, billing categories, prewarming and configuration limits."
+    },
+    {
+      "id": "dec7-openai-cache-diagnostics",
+      "title": "Prompt cache diagnostics — current developer guide",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics",
+      "accessedAt": "2026-12-07T19:11:03.983139+00:00",
+      "publishedAt": null,
+      "locator": "How it works; Understand the response; Fix a cache miss; Limitations",
+      "supports": "Comparison request, outcomes, usage-versus-diagnostic counts and remedy workflow."
+    },
+    {
+      "id": "dec7-asana-browser-cost",
+      "title": "How we cut a browser agent’s cost 76x and made it 5x faster by keeping its cache intact",
+      "url": "https://asana.com/inside-asana/cut-browsers-agent-cost",
+      "accessedAt": "2026-12-07T19:11:03.611686+00:00",
+      "publishedAt": "2026-10-08",
+      "locator": "What was going wrong; The fix; How we ran it; Results; Learnings",
+      "supports": "Publisher-reported history/caching study, configuration counts and limitations."
+    },
+    {
+      "id": "dec7-stackai-browser-cost",
+      "title": "How StackAI by Asana used Astra, Codex and Command to Reduce Browser Agent Costs",
+      "url": "https://www.stackai.com/blog/how-stackai-by-asana-used-astra-codex-and-command-to-reduce-browser-agent-costs",
+      "accessedAt": "2026-12-07T19:11:03.615957+00:00",
+      "publishedAt": "2026-10-08",
+      "locator": "Study and Learnings",
+      "supports": "Same originating case-study account; not independent replication."
+    }
+  ],
+  "images": [],
+  "judgment": "Worth testing where repeated context is substantial and task quality is already measurable; use provider counters and complete-task costs to decide.",
+  "researchNote": "Current public API documentation and the two originating October 8 case-study articles were inspected from December 7 captures. A bounded full-study acquisition attempt failed through web parsing and Chrome availability; the report therefore does not claim per-run PDF verification. Proposed experiments and the prefix-cost example are editorial analysis."
+}

@@ -1,0 +1,33 @@
+{
+  "reportId": "opengigaflow",
+  "reviewerId": "/root/dec7_astra_batch4_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-07T19:41:10.322682Z",
+  "reportHash": "4fc829e720a8c5b1d38617d5d9476c7df077d5b68e85ae6a4f8d3227b768fee2",
+  "evidenceHash": "43c596cadb440ca5156fd4ccd904ea265323729b61cdbd21d9ba601e2d8092bc",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "Released checkpoints, a documented simulator/trainer and HTML failure replays form a useful planning laboratory for researchers and advanced teaching. Concrete local evaluation and provenance checks make the report actionable, but dependencies, unavailable visual demos and large-scale resource requirements constrain accessibility.",
+    "impact": "An inspectable self-play planning stack with released policies and substantial author-reported throughput is meaningful within reinforcement-learning and autonomous-planning research. It does not establish real-world driving safety, an end-to-end perception system or broadly validated transfer.",
+    "novelty": "The open combination of a compact shared policy, simulator, training recipe and replay tools is a meaningful differentiated release. Self-play and PPO are established methods, and the cross-project hardware comparison cannot demonstrate a novel algorithmic speedup.",
+    "maturity": "The repository documents checkpoints, small evaluation routes, hardware, tests, configuration caveats and benchmark setups. No installation or benchmark was reproduced, demonstration playback failed, and external datasets and versioned environments are needed for broader evaluation.",
+    "openness": "Code, checkpoint references, maps, configurations and evaluation/replay routes offer substantial inspection and modification under project-identified Apache 2.0 licensing. Full benchmark data are absent, external terms need review and the report does not claim a completed distribution-rights audit."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Non-blocking: the December 3 event is tied to the original coauthor post, while the announcement webpage stays undated; the later repost/retrieval is not substituted for release time.",
+    "Non-blocking: simulated infraction rates, shared training/evaluation towns and different-hardware throughput comparisons are qualified prominently. These are author claims, not validated road-safety or generalization evidence.",
+    "Non-blocking: project licensing is identified from repository/announcement metadata; external dataset and dependency terms remain unresolved as stated.",
+    "The packet has 1,837 body words, within the 1,800–2,200 band associated with my impact score of 6. Check the final paired mean before publication."
+  ]
+}

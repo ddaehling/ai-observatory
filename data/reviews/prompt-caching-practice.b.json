@@ -1,0 +1,32 @@
+{
+  "reportId": "prompt-caching-practice",
+  "reviewerId": "/root/dec7_astra_final_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-07T19:46:45Z",
+  "reportHash": "aec42844c29e1d18aecb023db7b9baea41f8ed7faa58a3067a8bffa55596cde5",
+  "evidenceHash": "50d7edc2d313eccda151fd939b7cee5f97c3ab14921e0df5cc55a9346db23181",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 6,
+    "novelty": 5,
+    "maturity": 7,
+    "openness": 4
+  },
+  "rationale": {
+    "usefulness": "The report gives builders an actionable sequence for preserving prefixes, choosing explicit boundaries, diagnosing misses and accounting for reads, writes and ordinary input without double-counting. Proposed educational, website and browser-agent experiments include acceptance checks, deliberate misses and complete-task costs rather than promising savings from cache-hit rates alone.",
+    "impact": "Prompt-cache economics and history management can materially affect the feasibility of repeated-context agents and educational or creative applications. The documentation and Asana mechanism support meaningful domain-wide engineering significance, while the combined model/harness comparison and missing full-study records do not justify exceptional field-wide impact.",
+    "novelty": "Explicit boundaries, lifetime-aware writes, diagnostic comparisons and prewarming provide a meaningful set of inspectable controls. Prefix caching itself is established and this baseline report does not demonstrate a new underlying algorithm or independently verified breakthrough.",
+    "maturity": "Detailed current provider documentation specifies configuration, billing categories, diagnostic outcomes and limitations, and the originating Asana account describes production application. The report accurately scopes support by model and endpoint. No API execution, billing verification or independent benchmark replication was performed, limiting confidence in realized reliability and savings.",
+    "openness": "Public API guides expose parameters and accounting semantics, and the conceptual experiments can be reproduced by an eligible API user. The cache implementation is proprietary and model-specific, the article does not establish permissive implementation licensing, and the full Asana study and per-run protocol were not inspected."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Nonblocking source limit: the Asana and StackAI articles are one originating account, and the linked full-study PDF was unavailable. The report explicitly attributes the 76-fold cost and fivefold speed headline and explains that model and harness changes are combined.",
+    "Nonblocking verification limit: the API behavior and relative billing rates were checked against dated local documentation captures; no calls, invoices or benchmark runs were independently tested. The 1.70 prefix-cost illustration is correct under its stated one-write, nine-read assumptions and is not represented as an observed saving.",
+    "Length check: the supplied 1877-word body is within the 1800–2200 band corresponding to my independently assigned impact score of 6. Final publication still depends on the independent mean impact and the second approval."
+  ]
+}

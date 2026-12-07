@@ -1,0 +1,31 @@
+{
+  "reportId": "prompt-caching-practice",
+  "reviewerId": "/root/dec7_astra_final_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-07T19:47:07.768511Z",
+  "reportHash": "aec42844c29e1d18aecb023db7b9baea41f8ed7faa58a3067a8bffa55596cde5",
+  "evidenceHash": "50d7edc2d313eccda151fd939b7cee5f97c3ab14921e0df5cc55a9346db23181",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 6,
+    "novelty": 5,
+    "maturity": 7,
+    "openness": 4
+  },
+  "rationale": {
+    "usefulness": "The report gives builders an actionable method for preserving reusable prefixes, diagnosing misses, separating read and write billing, and testing completed-task cost. The educational, website and creative examples have observable acceptance criteria and are explicitly proposed experiments rather than executed integrations.",
+    "impact": "Reducing repeated context computation and exposing its billing and failure modes can materially affect long-context agents and repeated evaluation workloads. Official interface documentation and the bounded publisher case support meaningful engineering significance, but do not establish exceptional field-wide gains or transferable headline savings.",
+    "novelty": "Prompt reuse itself is an established optimization. Explicit boundaries, lifetime-aware writes, diagnostics and the history-pruning interaction provide meaningful practical differentiation without demonstrating an entirely new model capability or independent breakthrough.",
+    "maturity": "Detailed official request controls, counters, diagnostic outcomes, compatibility limits and billing semantics make the capability practically usable and reasonably well documented. The lack of executed API tests, billing validation or independent replication prevents an exceptional dependability rating.",
+    "openness": "Public API documentation and observable usage fields allow substantial inspection of request construction and accounting. The backend remains provider-controlled and model-specific, while the case-study PDF and per-run records were not inspected, limiting portability and reproducibility."
+  },
+  "concerns": [
+    "Non-blocking evidence limit: the Asana/StackAI result is one publisher-reported study, with a cross-model and harness comparison; the full study and per-run scoring records were not inspected. The report correctly discloses these limits and makes no replicated savings claim.",
+    "Non-blocking applicability limit: model-specific behavior and rates are a December 7 documentation snapshot. No API execution or billing verification was performed; all practical workflows remain proposals."
+  ],
+  "confidence": "high"
+}

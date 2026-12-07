@@ -1,28 +1,32 @@
 {
   "reportId": "datasette-agent-apps",
-  "reviewerId": "/root/nov18_astra_final_b",
+  "reviewerId": "/root/dec7_astra_batch4_b",
   "model": "gpt-6-astra",
   "effort": "high",
-  "reviewedAt": "2026-11-18T19:31:39.802338Z",
-  "reportHash": "575eb729c2e6c09dca983d79bf6dc778a6c4e8453c057ab0decebc80868d7fe1",
-  "evidenceHash": "0b2228a0a96e7e2b6c26f710cacc296d623fccd65417564566d7ae3b994beaf6",
+  "reviewedAt": "2026-12-07T19:41:10.322682Z",
+  "reportHash": "adad46f5315f4f0c1dab4f0c6a678bd8e8478f350579cd9158bc2d907169bfda",
+  "evidenceHash": "d12e36102ef39da58faac4d63ece561ae08fef7e0bbf19a551561945b3192869",
   "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
   "rubricVersion": "1.0",
   "verdict": "approve",
   "scores": {
-    "usefulness": 7,
-    "impact": 4,
-    "novelty": 4,
+    "usefulness": 8,
+    "impact": 5,
+    "novelty": 5,
     "maturity": 5,
     "openness": 8
   },
   "rationale": {
-    "usefulness": "The tagged Apps, Agent and datasette-llm releases support concrete improvements for database-backed teaching labs and collection websites: linked record views, a homepage entry point and directly configured local endpoints. The report supplies checkable answer keys, forbidden-record and missing-value tests, accessibility checks and a narrated SQL demonstration. It also gives useful deployment guidance about credentials, grants, partial write completion and patch scope. Actual model/server compatibility remains untested.",
-    "impact": "These are useful incremental improvements to an existing Datasette ecosystem rather than a substantial advance in AI methods or broadly demonstrated agent capability. Local endpoint configuration and linked app state lower integration friction; the permission corrections are operationally important for affected users but do not establish field-wide significance. I assign impact 4 independently of length. The supplied 993-word count fits the 900–1,100 band for that impact; the coordinator must still apply the final two-review mean.",
-    "novelty": "Fragment manifests, app_links and hash-aware debugging make the established database-to-app workflow more coherent, and direct OpenAI-compatible endpoint dictionaries reduce setup work. The underlying ideas of linked views, model adapters, human write approval and access controls are established. The report accurately treats earlier panel/grant features as context and does not claim a new general-purpose app-generation capability.",
-    "maturity": "Tagged prereleases and clear documentation support a bounded pilot, not a dependable production guarantee. Saved primary pages confirm Stop lets an in-flight tool finish, earlier successful write statements are not rolled back, and the managed HTML sandbox does not encompass Python plugin apps. I checked the advisory affected range 1.0a31–1.0a42, patch 1.0a43, metadata/SQL-only disclosure scope, stable-branch exemption, and the distinct route/name download issue fixed in 0.65.6. The report preserves these boundaries and acknowledges main-branch documentation drift, without claiming runtime or security verification.",
-    "openness": "The inspected Agent and Apps LICENSE captures show Apache 2.0, and the public release/README material describes inspectable SQL, stored app source, permissions and model endpoint configuration. Direct local endpoints strengthen portability without requiring a provider key in every setup. This is strong practical openness, but model/provider and dataset terms remain separate and no full reproducible deployment or arbitrary local-model compatibility has been demonstrated."
+    "usefulness": "The integrated LLM command, content-limited telemetry, streamed imports and related-row permission fix give existing Datasette builders actionable upgrade and evaluation work. The report supplies representative data, denied-access and failure-state checks instead of treating generated SQL as correct.",
+    "impact": "This is a meaningful operational improvement within the inspectable database-agent/app workflow. Its likely reach is narrower than a new model capability or general agent breakthrough, and production outcomes have not been measured.",
+    "novelty": "The integration of model-call observability and same-environment command access with versioned database/app behavior is distinct and useful, while the component techniques are incremental and familiar.",
+    "maturity": "Tagged alpha releases and explicit release notes support a real evaluation path. Multiple permission repairs, compatibility changes and untested package combinations prevent a high dependability rating; the article consistently presents a pilot rather than a certified deployment.",
+    "openness": "Public repositories, historical inspected Apache license texts, configurable model endpoints and inspectable SQL/application boundaries provide strong transparency and portability. The article does not generalize those licenses to data or model providers, nor pretend all current repository terms were rechecked."
   },
   "confidence": "high",
-  "concerns": []
+  "concerns": [
+    "Non-blocking: November source descriptions sometimes retain the word current, but the article explicitly dates that architectural and licensing context and disclaims knowledge of the latest Agent/Apps versions.",
+    "Non-blocking: release documentation, not exploitation or runtime tests, supports the security and telemetry behavior; the three different fixes and telemetry scope are correctly separated.",
+    "The packet has 1,897 body words, within the 1,800–2,200 band associated with my impact score of 5. The final paired mean remains authoritative."
+  ]
 }

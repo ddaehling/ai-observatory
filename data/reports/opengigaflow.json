@@ -1,0 +1,111 @@
+{
+  "id": "opengigaflow",
+  "title": "OpenGigaflow opens a self-play driving laboratory, with a clear simulation boundary",
+  "entity": "OpenGigaflow",
+  "category": "Open source",
+  "tags": [
+    "self-play",
+    "reinforcement learning",
+    "simulation",
+    "autonomous driving",
+    "education"
+  ],
+  "summary": "An Apache-2.0 research stack combines a C traffic simulator, PyTorch PPO training and three released driving-policy checkpoints. Its strongest practical contribution is inspectable planning experiments; simulated infraction rates do not establish road safety.",
+  "changeType": "new",
+  "publishedAt": null,
+  "discoveredAt": "2026-12-05T05:35:34.350369+00:00",
+  "updatedAt": "2026-12-07T19:29:18Z",
+  "officialUrl": "https://opengigaflow.github.io/blog/announcing-opengigaflow.html",
+  "sections": [
+    {
+      "id": "what-changed",
+      "title": "A released research stack for studying learned driving",
+      "html": "<p>OpenGigaflow brings together a traffic simulator, training code and pretrained agents for studying motion planning through self-play. The project is a collaboration between Valeo, KE:SAI and NYU’s EMERGE lab. Coauthor Eugene Vinitsky’s <a href=\"https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3rwxd5ezc2z\">December 3, 2026 announcement</a> explicitly describes a release that day. The longer announcement page is undated; its publication date remains unknown. This report covers the released materials inspected on December 7, rather than assigning the retrieval date to the launch.</p><p>The consequential change is that another team can inspect and modify the training environment, start from released policies and examine unsuccessful episodes. The <a href=\"https://github.com/OpenGigaflow/OpenGigaflow\">public repository</a> documents three version 1.0.0 checkpoints, corresponding to three training seeds. The repository and announcement identify the project as Apache 2.0. External benchmark datasets and simulator dependencies still need their own setup and terms.</p><p>The agents operate after perception, in a simplified world of represented road geometry and actors. They do not learn directly from camera footage in this release. A strong planning score therefore supports a narrower proposition than a complete autonomous-driving system. That distinction should stay visible in a classroom, application demo or research presentation.</p>"
+    },
+    {
+      "id": "mechanism",
+      "title": "What the shared policy actually learns",
+      "html": "<p>The C simulation engine has a Python binding and models dense traffic, collisions, departures from the road, traffic signals, stop signs, speed limits and scripted pedestrians. A PyTorch trainer uses proximal policy optimization, or PPO, to learn one policy shared across agents. Randomized reward weights and speed caps condition that network to produce different driving styles. The repository also exposes rule-based IDM and PDM-Closed-style controllers, giving researchers alternatives to policy-against-policy traffic.</p><p>Training maps are synthetic CARLA towns. The supplied set contains 128 maps, constructed from eight original towns and their mirrored, scaled and sheared variants. This is useful variation, but 128 map files do not mean 128 unrelated cities. The eight original towns also serve as the self-play evaluation maps. Researchers examining generalization should record those relationships instead of treating every evaluation as unseen geography.</p><p>The authors describe a memoryless, permutation-invariant network with 3.8 million parameters. Its modest size is attractive for examining policy behavior, but it does not determine the cost of the surrounding simulator or training run. The reported training uses no human driving trajectories. That statement concerns the learning recipe; it does not imply the complete research stack is independent of prior map design, benchmark construction or hand-chosen simulation assumptions.</p>"
+    },
+    {
+      "id": "evidence",
+      "title": "Read the benchmark table by traffic regime",
+      "html": "<p>The <a href=\"https://opengigaflow.github.io/blog/announcing-opengigaflow.html\">announcement</a> reports mean results across three training seeds: 91.8 on reactive nuPlan Val14, 87.5 on non-reactive Val14, and CARLA longest6 driving scores of 90 ± 4 for version 1 and 61 ± 5 for version 2. These are author-reported planning evaluations. They are promising zero-shot results, but the table does not show OpenGigaflow winning every benchmark, and this report has no independent reproduction.</p><p>Reactive and non-reactive traffic ask meaningfully different questions. In the reactive nuPlan setting, other vehicles respond through an IDM controller. In the non-reactive setting, they follow recorded trajectories. The README acknowledges that a self-play-trained policy can expect another vehicle to react and receive a lower score when that expectation fails. This is a concrete transfer weakness worth teaching and measuring, rather than smoothing away with a single overall score.</p><p>The widely shareable figure of roughly 680,000 kilometres between infractions concerns simulated self-play, with every car controlled by the same policy on in-distribution maps. The README gives 678,441 kilometres per infraction and defines an infraction here as a collision or leaving the road. It is not a real-road exposure record, a complete count of traffic-law violations or proof of behavior around unfamiliar human drivers. The authors themselves distinguish this result from generalization to unseen maps and actors.</p>"
+    },
+    {
+      "id": "compute",
+      "title": "Accessible inspection and expensive reproduction are different tasks",
+      "html": "<p>The README provides a short CPU training recipe and a reduced self-play evaluation route. Those entrypoints let a small lab investigate installation, configuration and saved outputs before reserving a cluster. The documented <code>selfplay_fast</code> evaluation comprises 250 scenarios of 33 seconds and can export failure episodes as HTML. Lowering environment workers and agents is part of the suggested laptop setup. These are documented routes, not runtimes verified for this report.</p><p>Full reproduction has a different resource scale. The project’s default configuration targets a server with eight RTX PRO 6000 Blackwell GPUs with 96 GB each, 256 CPU cores and 1,024 GB RAM. The authors report around 10.5 million agent samples per second and roughly 26 hours for a trillion-step training run. A separate announcement row reports about 1.3 million agent steps per second on one RTX PRO 6000. Neither figure establishes a minimum machine specification for every experiment.</p><p>The published throughput comparison spans different GPU generations and hardware configurations. It should not be read as a controlled speedup over GIGAFLOW, Waymax or another simulator. Similarly, a reported large-server training duration does not price a classroom exercise. Measure the selected workload, actual utilization and failure rate on the intended machine. CPU simulation, memory capacity, encoder kernels and evaluation dependencies all matter alongside the policy parameter count.</p>"
+    },
+    {
+      "id": "education",
+      "title": "A lesson built around a failure, not a highlight reel",
+      "html": "<p>A proposed teaching exercise begins with one released checkpoint, a fixed map and seed list, and a worksheet defining collision and off-road events. Students run a small self-play evaluation, preserve its configuration and inspect the resulting failure replays. The inspectable output is an episode collection with a short explanation of what the agent observed, what it did and which event made the episode fail. The README says replay pages can display the policy’s observations, which helps separate information available to the policy from an observer’s hindsight.</p><p>The instructor should establish a checked reference episode before assigning the exercise. Require students to locate the relevant actor and event in that episode, distinguish observation from inference, and explain one limitation of evaluating on training-related maps. A passing submission ties its account to a specific replay and recorded result. A plausible narrative without matching evidence, a missing configuration or an unexplained difference in scenario selection should fail the exercise.</p><p>An extension compares the same policy with reactive controllers and log-replay traffic, where the available setup permits it. The learning objective is to explain why an assumption about another driver changes the outcome. It is not to award the highest aggregate score after unconstrained tuning. Keep the comparison small enough that the instructor can inspect every selected failure, and report uncompleted runs rather than excluding them silently.</p>"
+    },
+    {
+      "id": "apps",
+      "title": "A planner-comparison tool with a narrow interface",
+      "html": "<p>For application builders, the realistic starting point is an offline research workbench. Its input would be a checkpoint, configuration, scenario identifier and evaluation regime. A worker runs the documented evaluator and returns metrics plus replay links. The interface should display the map, traffic regime, seed and checkpoint next to each result. That is proposed integration work around the project, not a hosted API supplied by OpenGigaflow.</p><p>A useful acceptance set contains a normal drive, an intentional failure and an invalid configuration. The application passes when each request ends in a traceable result or explicit error, every replay matches its scenario metadata, and the same recorded inputs can be rerun under a defined reproducibility tolerance. It fails if it merges results from different benchmarks, hides a failed worker or calls an unfinished run successful. Record environment versions before expecting identical behavior across hardware.</p><p>The authors suggest fine-tuning planners and using a policy as a teacher for an end-to-end learner. Those are research directions, not an already demonstrated integration in this report. A teacher-data experiment would need a separate observation pipeline, target model, training objective and held-out evaluation. Good simulator behavior alone does not establish that a student consuming pixels will inherit it.</p>"
+    },
+    {
+      "id": "websites-video",
+      "title": "Make behavior inspectable in a website or explanatory video",
+      "html": "<p>A research website could organize exported HTML replays by town, checkpoint, traffic regime and failure type. Start from a reviewed set of episodes and a small metadata index; link each result to its source configuration. Include a text account of the event and a static fallback when the interactive replay cannot load. The integration boundary is the exported replay and index, not an assumption that the native simulator runs inside the browser.</p><p>Acceptance checks should open every linked episode, confirm its labels and make the explanation usable without relying only on motion or colour. A broken replay must show an unavailable state rather than a blank success panel. This matters here: the announcement’s embedded videos could not be played during the recorded Chrome inspection, and its interactive replay remained loading. Their visual quality was not independently assessed.</p><p>For video, a proposed deliverable is a short annotated explanation contrasting one successful encounter with one failure. Use a fixed scenario selection, identify the simulated setting on screen, and check captions against the actual replay timeline. Capture or rendering, editing and accessibility work remain separate production steps. Agree the target duration and resolution with the editor; this release does not provide a verified finished-video export workflow. The review should reject cuts that imply camera-based perception or real-road testing when only simulated planning is shown.</p>"
+    },
+    {
+      "id": "reproduce",
+      "title": "Preserve enough context to make a result useful",
+      "html": "<p>Before running an experiment, record the repository revision, checkpoint, configuration and dependency versions. The README requires rebuilding C extensions after C or header changes. It also warns that an unknown configuration override is ignored with a warning. A misspelled setting can therefore leave a run looking successful while testing the wrong condition. Read the log and archive the resolved configuration, rather than keeping only the command someone intended to run.</p><p>Give each training experiment its own directory. The documented trainer resumes when it finds an existing trainer-state file in the run folder; reusing a directory can turn an intended fresh run into a continuation. Preserve checkpoints and training state alongside the evaluation selection. The project includes Python, evaluation and C simulator test targets, but their existence does not establish that a particular local installation passes them.</p><p>NuPlan and CARLA co-simulation require additional datasets, maps, devkits and version-specific environments. The repository ships town maps and small test scenarios, but not the full converted nuPlan or Waymo scenario collections or nuPlan city maps. A team should first validate one documented small evaluation before committing to a broad comparison. An inability to acquire a required dataset is an incomplete experiment, not evidence that the policy failed its benchmark.</p><p>For a comparison, freeze the scenario list before tuning and keep a separate development set. Record missing scenarios, timeout counts and any changes to the traffic controller. This is a proposed experimental discipline, not a feature the repository enforces. It makes a modest local result more interpretable than a larger score whose exclusions and configuration changes cannot be reconstructed.</p>"
+    },
+    {
+      "id": "assessment",
+      "title": "A strong experimental starting point with unresolved transfer",
+      "html": "<p>OpenGigaflow is most useful as an inspectable planning research base: released checkpoints make behavior accessible, the simulator makes training choices examinable, and replay tools make failures discussable. The combination is more valuable to a teaching lab or planner researcher than an isolated performance claim.</p><p>The adoption test is concrete. Can the team run a bounded evaluation, explain a failure from the recorded observations, and reproduce a comparison without changing its scenario set? If so, it has a useful laboratory. Claims about real-road safety, complete end-to-end driving or generalization to arbitrary actors remain beyond that evidence. No installation, native execution, benchmark reproduction or deployment was performed for this report.</p>"
+    }
+  ],
+  "useCases": [
+    "Teach self-play and distribution shift using fixed scenarios and inspected failure replays.",
+    "Build an offline planner workbench returning traceable metrics and replay links.",
+    "Publish a reviewed replay library or annotated simulation explainer with explicit limitations."
+  ],
+  "limitations": [
+    "All performance numbers are author-reported; no native execution or independent benchmark reproduction was performed.",
+    "The policy is post-perceptual and operates in a simplified box-world; simulated self-play is not real-road safety evidence.",
+    "Training and self-play evaluation share the original CARLA towns; affine variants are not independent cities.",
+    "Throughput comparisons use different hardware, and full training targets a large GPU and CPU server.",
+    "Full nuPlan and Waymo scenario data and nuPlan city maps are not shipped; external dependencies and terms need separate review.",
+    "Embedded demonstration videos failed to play and the interactive replay remained loading during Chrome inspection."
+  ],
+  "sources": [
+    {
+      "id": "dec5-opengigaflow-blog",
+      "title": "Announcing OpenGigaflow",
+      "url": "https://opengigaflow.github.io/blog/announcing-opengigaflow.html",
+      "accessedAt": "2026-12-07T19:15:25.421590+00:00",
+      "publishedAt": null,
+      "locator": "Opening release description; throughput table; self-play qualification; benchmark table; What does all this enable?; footer",
+      "supports": "Architecture, author-reported results, transfer limits and project license identification"
+    },
+    {
+      "id": "dec5-opengigaflow-repo",
+      "title": "OpenGigaflow public repository and README",
+      "url": "https://github.com/OpenGigaflow/OpenGigaflow",
+      "accessedAt": "2026-12-07T19:16:26.858691+00:00",
+      "publishedAt": null,
+      "locator": "README: introduction; Data; Train; Evaluation; Performance; Recommended hardware; Tests",
+      "supports": "Released checkpoints, map composition, evaluation prerequisites, replay outputs and runtime configuration caveats"
+    },
+    {
+      "id": "source-204fc7c6aaeee118",
+      "title": "Eugene Vinitsky announces OpenGigaflow",
+      "url": "https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3rwxd5ezc2z",
+      "accessedAt": "2026-12-07T19:10:38.319126+00:00",
+      "publishedAt": "2026-12-03T18:50:09.537Z",
+      "locator": "Original post record createdAt and text, observed within the public Togelius author feed; URI ends 3n3rwxd5ezc2z",
+      "supports": "Coauthor’s December 3 release announcement, independent of the repost timestamp"
+    }
+  ],
+  "images": [],
+  "judgment": "Worth evaluating as an open planning laboratory for self-play research and education. Released code, checkpoints and replay tools make the work inspectable, while domain transfer, full reproduction cost and real-world safety remain separate questions.",
+  "researchNote": "Based on the December 7 frozen public-source dossier: the announcement and README, plus the original coauthor post preserved in a public Bluesky feed. The announcement page is undated; the December 3 release event comes from the original author post. No installation, native run, benchmark reproduction or visual demonstration validation was performed. Practical workflows are editorial proposals."
+}

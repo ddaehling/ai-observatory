@@ -1,0 +1,32 @@
+{
+  "reportId": "college-planner",
+  "reviewerId": "/root/dec7_astra_final_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-07T19:46:45Z",
+  "reportHash": "edda39bc2e3591a354266907da49d6b5f859f7e4a684dbec183ea83e9424d763",
+  "evidenceHash": "622c302d5caa79e5720c96dc722f2adf83f78b2e9a360a1e1041fbbf65681962",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 6,
+    "impact": 4,
+    "novelty": 3,
+    "maturity": 6,
+    "openness": 2
+  },
+  "rationale": {
+    "usefulness": "The documented checklist, source links, timeline and read-only sharing support a concrete educational planning task. The report turns these into bounded fictional-applicant exercises with official-source checks and accessible alternatives. U.S. personal-account restrictions and the absence of observed student outcomes limit broader value.",
+    "impact": "A useful domain-specific integration of planning and conversational assistance, but the evidence establishes availability and controls rather than a new AI method or demonstrated improvement in education or admissions. Its potential significance to AI development is incremental.",
+    "novelty": "Persistent school and aid task organization within ChatGPT is a product-level differentiation. The packet does not establish a novel planning technique or compare this capability with existing tools.",
+    "maturity": "The dated rollout and detailed help article document usable controls, shared-task behavior, corrections, sharing and deletion. The report faithfully separates documented behavior from testing and preserves conditional controls. No runtime, delivery-reliability or outcome evaluation supports a higher reliability rating.",
+    "openness": "Public documentation makes the interface and limitations inspectable, but this is a closed hosted product with geographic and workspace restrictions. No API, export interface, source code, reproducible implementation or portability guarantee is established; the report appropriately treats companion applications as proposals."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Nonblocking evidence limit: availability and behavior are supported by the archived official announcement and help article, not by product execution. The report states this explicitly and distinguishes the October 7 publication, December 1 rollout update and December 7 inspection.",
+    "Nonblocking evaluation limit: the classroom, website, app and tutorial workflows are proposals. No student information, admissions outcome or data-policy audit was evaluated.",
+    "Length check: the supplied 984-word body is within the 900–1100 band corresponding to my independently assigned impact score of 4. Final publication still depends on the independent mean impact and the second approval."
+  ]
+}

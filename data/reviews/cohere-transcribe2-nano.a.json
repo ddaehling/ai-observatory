@@ -1,0 +1,31 @@
+{
+  "reportId": "cohere-transcribe2-nano",
+  "reviewerId": "/root/dec7_astra_batch4_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-07T19:41:03.822588Z",
+  "reportHash": "7e89b9769c8ee7c61cccba15e61123e172ae5c27868859c798b16d6be99ddfe1",
+  "evidenceHash": "eb32784010709cf4823a08f27a6c9bd5ff6b2eada53c34806918e5d252f8a18d",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 6,
+    "novelty": 5,
+    "maturity": 6,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "Native word timing, two transcript modes, forced alignment and a smaller alternative provide broad practical value for lecture, dictation and subtitle work. The report turns these documented controls into concrete, explicitly proposed acceptance tasks without claiming successful integrations.",
+    "impact": "A meaningful speech-recognition release with two sizes, fourteen languages and publisher-reported quality and throughput improvements. Its significance is bounded to ASR: independent reproduction, difficult deployment conditions and general application outcomes remain absent.",
+    "novelty": "The combined controls and compact alternative are useful differentiation for this release, but timestamps, language detection and alignment are established ASR capabilities. The supplied evidence does not establish a fundamentally new speech-recognition approach.",
+    "maturity": "Model-specific usage instructions, cards, API experimentation and dedicated hosting support a usable pilot. Main-branch Transformers support, limited timing evaluation, no native streaming or diarization, short-clip caveats and contradictory publisher figures prevent a higher readiness score.",
+    "openness": "Public weights and detailed cards with explicit Apache 2.0 Terms of Use, plus documented self-hosting, enable inspection and portability. The report properly limits this to stated terms; versioned license files, training reproducibility and actual local execution were not verified."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Nonblocking: benchmark and practical quality remain publisher-reported, and the report explicitly preserves the differing seven-set/nine-set scopes and throughput discrepancy.",
+    "Nonblocking: Apache terms were read in model cards rather than separate versioned license files; no production-price, retention or endpoint validation is implied."
+  ]
+}

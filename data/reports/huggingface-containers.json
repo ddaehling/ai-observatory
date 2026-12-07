@@ -1,0 +1,102 @@
+{
+  "id": "huggingface-containers",
+  "title": "Hugging Face Container Repos put OCI images beside models, with digest and retention tradeoffs",
+  "entity": "Hugging Face Container Repos",
+  "category": "Tools",
+  "tags": [
+    "containers",
+    "deployment",
+    "Xet",
+    "developer tools",
+    "reproducibility"
+  ],
+  "summary": "Hugging Face’s registry stores OCI images on Xet under existing Hub organizations. Its preferred client can reuse changed chunks, but uncompressed layers change digests and storage accounting; tagged retention and deployment identity need deliberate handling.",
+  "changeType": "new",
+  "publishedAt": null,
+  "discoveredAt": "2026-12-07T19:15:25.425716+00:00",
+  "updatedAt": "2026-12-07T19:29:18Z",
+  "officialUrl": "https://huggingface.co/docs/hub/containers",
+  "sections": [
+    {
+      "id": "what-changed",
+      "title": "A registry within the existing Hub organization",
+      "html": "<p>Hugging Face announced Container Repos on <a href=\"https://x.com/huggingface/status/2128879369602867696\">December 4, 2026</a>. They add a repository type for Docker and other OCI images, served through <code>cr.hf.co</code> and backed by Xet. Images can sit beside an organization’s models, datasets and Spaces, using its members, roles, visibility settings, access tokens and storage allocation. The documentation itself is undated; the dated official post establishes the announcement event.</p><p>The practical attraction is fewer separate places to manage an AI application’s assets. A model-serving image can live in the same organization as its model repository and evaluation data. This does not automatically connect their versions: builders still need to record which image, model revision and configuration belong together. Container Repos provide distribution and storage, not evidence that an application runs correctly.</p><p>The <a href=\"https://huggingface.co/docs/hub/containers\">official documentation</a> describes standard OCI clients, multi-architecture images and referrers such as signatures and software bills of materials. It also offers a preferred <code>hf containers</code> client with a different storage and transfer strategy. That choice affects image identity, retained storage and reproducibility, making this more than a change of registry hostname.</p>"
+    },
+    {
+      "id": "xet",
+      "title": "Changed-chunk transfer trades compression for reuse",
+      "html": "<p>The recommended client stores layers uncompressed on Xet. On a later push, it can reuse unchanged chunks and upload the portions that changed. Pulls download through multiple connections and unpack arriving layers without a decompression step. Ordinary Docker and other OCI clients remain supported, and the documentation says images pushed through either route can be pulled through the other. The registry therefore does not require every consumer to use the new client.</p><p>The documentation illustrates the intended benefit with a rebuilt 2 GB layer containing a 100 MB dependency update. If Xet can reuse the remaining 1.9 GB, roughly 100 MB needs uploading. The condition matters: this is an explanatory scenario, not a measured promise for every rebuild. Changed build ordering or bytes can reduce reuse. This report did not compare network transfers, cache behavior or elapsed times.</p><p>Uncompressed storage also changes the billable representation. In that example, the rebuilt layer counts as 2 GB of organization storage even when the incremental upload is much smaller. Network transfer saved is not the same quantity as storage charged. A team with large, frequently revised inference images may value the tradeoff; a small stable image or strict storage budget may favor conventional compressed pushes. Compare the actual image history rather than inferring savings from the word deduplication.</p>"
+    },
+    {
+      "id": "digests",
+      "title": "Choose how identity survives a push or copy",
+      "html": "<p>By default, images pushed with <code>hf containers</code> get different digests from images uploaded with <code>docker push</code>, because the layers are stored uncompressed. The same issue applies to copying an image from another registry with the recommended client. A migration can therefore produce an image that runs the same software while having a different content identity. Deployments pinned to the original digest cannot simply assume it remains valid at the destination.</p><p>The documented <code>--preserve-digests</code> option retains the original digests. The tradeoff is that a changed layer is uploaded in full and must be decompressed when pulled, as with a conventional Docker push. This is the relevant choice when existing signatures or deployment references require the original identity. If the team deliberately chooses the transformed representation instead, its release process must record the destination digest and verify whatever signing or attestation workflow it uses against that representation.</p><p>A useful acceptance check is to compare the expected source and destination digests under the selected mode and then pull the exact destination reference in a clean environment. A successful upload alone does not verify signature handling, platform selection or application behavior. The docs describe compatible artifact mechanisms; this report did not test a signing tool, migration or deployment. Retain the original release record so an unexpected digest change is diagnosable rather than quietly accepted.</p>"
+    },
+    {
+      "id": "retention",
+      "title": "Digest pinning does not keep an untagged image alive",
+      "html": "<p>The registry automatically removes images that no tag references, either directly or through a multi-architecture image. It also removes layers unused by remaining images. The docs say removing an image’s tags is sufficient for collection a few hours later, while deletion by digest removes the image immediately if nothing still references it. A moving tag such as latest can consequently leave its previous target eligible for collection.</p><p>The operational rule is explicit: keep a tag on an image that must remain pullable by digest. A release manifest containing a digest is useful for selecting the right content, but it is not itself a registry retention reference. An archive or rollback plan therefore needs both exact references and tags retained for the intended lifetime. Do not equate automatic cleanup with a backup or assume old deployments can always be recreated.</p><p>For a proposed retention check, use a disposable image and distinct release tags, verify that a documented rollback version still has a tag, and confirm its digest remains pullable after routine tag updates. Production cleanup should follow an inventory of releases that must survive. The test should fail if an apparently supported rollback points to an untagged image, even while that image remains temporarily retrievable before collection.</p>"
+    },
+    {
+      "id": "access",
+      "title": "Enable the repository and give each caller the right access",
+      "html": "<p>Container Repos must be enabled in personal or organization settings. The destination repository must exist before a push or copy; a missing repository produces the documented <code>NAME_UNKNOWN</code> error. Public and private repositories follow visibility and member roles, with Resource Groups available for scoped organization access. This is reuse of Hub administration, not automatic permission for every existing workflow.</p><p>The recommended client needs Docker with its containerd image store on Linux or macOS and uses a Hugging Face User Access Token: read access for pulls and write access for pushes. Standard OCI clients authenticate with the username and token, while public images can be pulled anonymously. Kubernetes can use a read-token pull secret for private images; for public images, authenticated pulls are charged to the account’s rate limits rather than the cluster’s shared IP. Configure credentials in the intended environment; they need not be shared in a report or chat.</p><p>GitHub Actions has a documented trusted-publisher route. After configuring the repository’s trusted publisher, a job exchanges its OIDC identity for a token scoped to that container repository and expiring after 60 minutes. A read-only publisher is limited to pulls. This reduces the need to store a long-lived write token in that workflow, but the trust configuration and job permissions still need review and testing.</p>"
+    },
+    {
+      "id": "costs",
+      "title": "Count storage, egress and rate limits separately",
+      "html": "<p>The December 7 documentation snapshot says images share the owning organization’s Hub storage allowance with models, datasets and buckets. Private repositories consume private storage and public repositories consume public storage. Within each repository, a layer is counted once even when several tags or images use it, at the representation size uploaded. This does not promise that arbitrary similar images or copies across repositories occupy zero additional billable space.</p><p>The page lists 100 GB of private storage for a free organization and 1 TB per seat for Team and Enterprise organizations, with additional eligible storage at $18 per TB per month and volume discounts. It says a free organization must upgrade when exceeding its allowance. These are documented snapshot terms, not an account-specific quote or observed invoice. Public-storage terms and actual available allowance should be checked for the intended organization.</p><p>Pulls consume the plan’s included egress allowance and count as Hub resolver requests for rate limiting. The documented technical limits include a 100 GB maximum layer and 4 MiB maximum manifest. Newly pushed tags can take a few seconds to appear in lists. A rollout should therefore distinguish delayed listing visibility from failed upload, while tracking storage and download usage independently. Neither the announcement nor the captured documentation supports unlimited free storage or transfers.</p>"
+    },
+    {
+      "id": "first-trial",
+      "title": "A small trial should prove the whole release path",
+      "html": "<p>Start with a disposable repository and a tiny application image whose behavior is easy to inspect. Choose one push mode and record why. Build a baseline, push it, record the destination digest, and pull that exact reference from a clean consumer. Then change one small application file, rebuild and repeat. Keep build metadata, transfer measurements, retained size and the observed application output together. These steps are a proposed trial; none was executed for this report.</p><p>The acceptance set should include a successful authorized push, an unauthorized write that is rejected, a clean pull on each required architecture and a missing-repository error handled explicitly. Set a task-specific time and transfer budget before running. For an inference service, add known requests with expected response shapes and a clear startup failure path. The registry can distribute a broken image successfully, so its status cannot substitute for application checks.</p><p>Only expand the trial after checking rollback: keep the previous version tagged, launch its exact digest and verify its original expected behavior. Compare conventional and Xet-oriented pushes using the same build inputs and clearly recorded cache conditions. If the image is transformed, check the destination identity as well as payload behavior. A trial fails when results cannot be tied to a specific build, platform and retained version, even if a demo happens to work.</p>"
+    },
+    {
+      "id": "education-apps",
+      "title": "Reproducible lessons and model-serving applications",
+      "html": "<p>For education, an instructor could publish a versioned programming-lab image alongside a public exercise dataset. Inputs are a reviewed Dockerfile, dependency versions, fixtures and an answer-key test suite. Students pull the retained lesson version and produce test results plus their changed code. The success check is that the baseline exercise and answer key behave consistently on supported machines. Missing architecture support, unavailable old tags or an image that silently downloads changing dependencies should block the lesson until corrected.</p><p>For an application team, the useful output is a release record joining a container digest, model revision, configuration and evaluation results. CI can build and push through the documented trusted-publisher path, while a separate deployment system consumes the image. A small acceptance set should cover startup, a known valid inference request, malformed input and a deliberately unavailable model asset. Define expected errors and a latency budget before testing. Container Repos do not choose the serving framework, provision the inference hardware or establish model quality.</p><p>In both cases, keep credentials outside the image and confirm redistribution rights for included code and model assets. Public registry visibility is not an open-source license. Packaging a dependency makes it easier to distribute, but does not expand the rights its license grants.</p>"
+    },
+    {
+      "id": "websites-video",
+      "title": "A traceable website build or rendering environment",
+      "html": "<p>A website team could store the image for a searchable model demonstration and maintain a release page linking its code revision, model revision and container tag. Deployment and hosting remain separate work. The inspectable output is a site whose running version can be traced to the release record. Test one normal query, an unavailable backend and an old-version rollback. A missing image should produce an explicit deployment failure rather than a misleading claim that the latest build is live.</p><p>For video production, the registry could distribute a known rendering or transcription environment with pinned tool versions. Inputs are the image definition and a small rights-cleared reference clip; outputs are an encoded clip, subtitle file or other defined deliverable produced by a separate runtime. Check duration, resolution, subtitle timing and representative frames against the reference before adopting it. GPU drivers, codecs and host compatibility remain environmental concerns that the registry does not solve.</p><p>The result is reproducible distribution infrastructure, not native media generation. The strongest reason to adopt Container Repos is a measured improvement in an existing build-and-release workflow, with correct identity and retention. Its documented interoperability is encouraging; production reliability, performance savings and account-specific costs still require an actual trial.</p>"
+    }
+  ],
+  "useCases": [
+    "Distribute a retained classroom programming environment with a tested answer key.",
+    "Version model-serving containers beside model assets and tie both to a release manifest.",
+    "Keep website and media-processing build environments traceable across releases and rollbacks."
+  ],
+  "limitations": [
+    "Documentation and official announcement only; no registry account changes, upload, download, native runtime or benchmark performed.",
+    "Default hf containers pushes and copies change digests and increase representation size; preserve-digests sacrifices changed-chunk transfer.",
+    "Untagged images are automatically collected; a digest reference alone does not preserve availability.",
+    "Recommended client requires Docker with containerd image store on Linux or macOS; access and CI trust need configuration.",
+    "Storage, egress and resolver rate limits follow Hub plans; published pricing is a December 7 documentation snapshot.",
+    "OCI distribution does not establish workload reliability, model quality, hardware compatibility or rights to redistribute image contents."
+  ],
+  "sources": [
+    {
+      "id": "source-437964459695c0e4",
+      "title": "Hugging Face Hub documentation: Container Repos",
+      "url": "https://huggingface.co/docs/hub/containers",
+      "accessedAt": "2026-12-07T19:16:26.863109+00:00",
+      "publishedAt": null,
+      "locator": "Container Repos; Why Host Containers; Creating a Repository; Pushing and Pulling; Copying Images; OCI Clients; Kubernetes; GitHub Actions; Deleting Images; Garbage Collection; Limits; Pricing",
+      "supports": "Registry behavior, prerequisites, digest and retention rules, access model and documented plan allowances"
+    },
+    {
+      "id": "source-d4d76e620c2ac6d2",
+      "title": "Hugging Face announces Container Repos",
+      "url": "https://x.com/huggingface/status/2128879369602867696",
+      "accessedAt": "2026-12-07T19:15:25.425716+00:00",
+      "publishedAt": "2026-12-04",
+      "locator": "Official post text and displayed date: 3:49 PM, December 4, 2026",
+      "supports": "Official release announcement date and public feature summary"
+    }
+  ],
+  "images": [],
+  "judgment": "A useful registry option for teams already organizing AI assets on the Hub. Its practical value depends on measured transfer benefits and deliberate digest, storage and retention policies; it is not an automatic deployment or reproducibility solution.",
+  "researchNote": "Based on the frozen December 7 capture of official Container Repos documentation and the December 4 official announcement. The documentation has no established publication date. All workflow examples and acceptance tests are editorial proposals. No account configuration, credential exchange, image transfer, deployment, media render or performance test was performed."
+}

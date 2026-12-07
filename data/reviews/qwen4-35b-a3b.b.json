@@ -1,32 +1,32 @@
 {
   "reportId": "qwen4-35b-a3b",
-  "reviewerId": "/root/dec5_astra_batch2_b",
+  "reviewerId": "/root/dec7_astra_batch2_b",
   "model": "gpt-6-astra",
   "effort": "high",
-  "reviewedAt": "2026-12-05T05:54:20Z",
-  "reportHash": "222be49b57a56e1c37c417fecdcb72fd702c2a4f158c774c03fbbfbb2db31db4",
-  "evidenceHash": "af815faf467d21453d4282b4669f3bf5eeb2f299f3ef2ffa3d6c33cef31c6cf9",
-  "rubricVersion": "1.0",
+  "reviewedAt": "2026-12-07T19:31:37.609305+00:00",
+  "reportHash": "6f9bac2d9686b3f464eef909853793f92fc03141077b0f168d51ddce4b170133",
+  "evidenceHash": "39337b61b41e34805ef3b0d28ce7cf2e0290ca04b797d95227c5e752499a8676",
   "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
   "verdict": "approve",
-  "confidence": "medium",
   "scores": {
     "usefulness": 7,
     "impact": 7,
     "novelty": 6,
-    "maturity": 6,
+    "maturity": 5,
     "openness": 8
   },
   "rationale": {
-    "usefulness": "The released text/image/video checkpoint, four effort settings and documented serving routes support several concrete educational and creative integrations. Token-ID compatibility, substantial stored size and unexecuted workflows prevent treating this as broadly turnkey value.",
-    "impact": "A downloadable multimodal model with native 1,048,576-token capacity, a sparse architecture and an established serving ecosystem is a significant deployment option. The captured specification supports that potential, while absent numerical chart inspection and external replication do not support exceptional field-wide performance impact.",
-    "novelty": "The combined Gated DeltaNet/Qwen Sparse Attention architecture, n-gram capacity, four residual branches and reference tokenizer offer meaningful technical differentiation. The README locates much architectural lineage in Qwen3.8-Flash-Next; neither the components nor the reasoning controls establish an entirely new capability by themselves.",
-    "maturity": "The model card supplies exact tokenizer requirements, multimodal request examples, preserved reasoning state, sampling guidance and engine-specific routes. A public file inventory supports release availability. No route was executed, no hardware minimum established and no production reliability demonstrated, so readiness remains materially conditional.",
-    "openness": "The inspected complete LICENSE is Apache 2.0 with the Alibaba Cloud notice, and visible model, tokenizer and processor artifacts plus multiple documented runtimes support inspectability and portability. The 114 GB inventory is not a tensor audit; complete training data, retraining reproducibility and hosted-service terms are not established."
+    "usefulness": "The downloadable multimodal model, adjustable reasoning and documented serving routes offer substantial value for educational and creative application pilots. The report makes tokenizer serialization, actual memory use, sampled-video evidence and completed-task evaluation actionable. Large artifacts and untested runtime combinations make adoption materially less straightforward than a broadly proven ready-to-use tool.",
+    "impact": "The combination of an openly licensed multimodal sparse model, million-token capacity and multiple deployment routes is potentially significant for builders and AI deployment research. The December 7 MTP change adds a concrete workload-qualified efficiency improvement. Missing independently inspected capability benchmarks and unmeasured full-workflow performance keep this below exceptional field-wide significance.",
+    "novelty": "The documented hybrid attention/MoE layout, n-gram capacity, tokenizer contract and reasoning controls show meaningful differentiation, and the MTP update has a specific measured acceptance/throughput effect in Unsloth’s setup. The architecture has an explicit earlier lineage and speculative decoding is an incremental update here; the packet does not demonstrate a fundamentally new general capability.",
+    "maturity": "Public artifacts, licensing and framework recipes establish a plausible working platform, but compatibility needs pinning and neither model inference nor migration was tested. The observed requests-style graft code and participant-reported newer-client issue add a concrete adoption limit. Benchmark throughput on one B200 does not establish operational reliability, so readiness remains moderate.",
+    "openness": "The actual Apache 2.0 model license, downloadable weights, reference tokenizer/processor, multiple local formats and inspectable migration source give strong portability and auditability. Complete training-data provenance and training reproduction are not established, and hosted service features/terms are separate, so exceptional full reproducibility is not supported."
   },
+  "confidence": "medium",
   "concerns": [
-    "No blocking factual defect found in the frozen report. Canonical report/evidence/rubric hashes and every evidence-linked archive hash were recomputed and matched.",
-    "Architecture and runtime benefits remain publisher claims; benchmark chart values, external evaluations, quantized behavior, long-context quality and hosted terms were not verified. These limitations are accurately disclosed.",
-    "This approval concerns documentary accuracy and rubric assessment. Agreement between reviewers would not validate a model run or an experimental result."
+    "Non-blocking validation boundary: the main capability benchmark chart and external evaluations were not inspected, and no runtime test was performed. The report correctly avoids numerical superiority and treats the practical projects as proposals.",
+    "Non-blocking update boundary: the 15% and 21% MTP gains are correct arithmetic on Unsloth’s published B200 rows, not independent results or universal speedups. The script checks old and proposed complete-file hashes before writing; its reported HTTP-client compatibility fix remains untested and is identified as such.",
+    "The checked body contains 2165 words, within the 1800–2200 band corresponding to my independently assigned impact score of 7; the final dual-review mean still controls publication length."
   ]
 }

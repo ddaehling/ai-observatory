@@ -1,31 +1,32 @@
 {
   "reportId": "openai-decisions-api",
-  "reviewerId": "/root/edition_20261024_astra_b",
+  "reviewerId": "/root/dec7_astra_batch3_b",
   "model": "gpt-6-astra",
   "effort": "high",
-  "reviewedAt": "2026-10-24T18:12:40.947800Z",
-  "reportHash": "8ee9a295425e81cf7c92d7cf0af51490c4a6563a05c365def2663e18ab064013",
-  "evidenceHash": "9c8ce7724dbf547ffe0a22244049f4c71233cdb97cec9d84bcc09ae156627896",
+  "reviewedAt": "2026-12-07T19:41:00.694825Z",
+  "reportHash": "1116a85d5c6f3a401223a6ac807af96abf5f43699de7bbe891ebffa86f84e688",
+  "evidenceHash": "6f44192c103932e6840de810a281dcb15c5ea25103213cb3a21e8491260f7d5c",
   "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
   "rubricVersion": "1.0",
   "verdict": "approve",
   "scores": {
     "usefulness": 8,
-    "impact": 7,
+    "impact": 6,
     "novelty": 6,
-    "maturity": 7,
-    "openness": 3
+    "maturity": 6,
+    "openness": 4
   },
   "rationale": {
-    "usefulness": "The bounded answer types, documented endpoint, costs, input exclusions and voice event-handling rules make concrete routing, visual-review and avatar pilots actionable. The report explains labeled examples, fallback choices and correction costs; it accurately treats the proposed educational and creative uses as untested.",
-    "impact": "A generally available low-cost judgment endpoint integrated with live voice could materially broaden how applications use model inference. The scope is substantial across applications, but the supplied evidence is interface documentation and producer latency comparisons, not a demonstrated field-wide capability breakthrough.",
-    "novelty": "Native voice delegation, transcript triggers, image-specific questions, caching and 400-question requests distinguish this release. Typed judgments and routing themselves are established ideas, including the prior Jev comparison acknowledged by the report, so differentiation is meaningful rather than exceptional.",
-    "maturity": "GA status plus detailed examples, usage accounting, pricing, input limits and out-of-order event guidance support a usable pilot. No independent execution, latency distribution, reliability study or application calibration is supplied, preventing a higher readiness rating.",
-    "openness": "The public API guide makes behavior and integration inspectable, but the sole supported model is a hosted dependency with no released weights or training recipe. Public documentation and typed outputs offer some integration clarity without reproducibility or provider independence."
+    "usefulness": "The endpoint and answer-type distinctions, input constraints, threshold calibration, application-owned actions and out-of-order voice events yield concrete design guidance. Education, visual-review and creative workflows have observable evaluation and correction paths rather than promised outcomes.",
+    "impact": "A dedicated interface for bounded probabilities, choices and scores can make model judgment easier to embed in recurring application and voice workflows. This is a meaningful developer-platform contribution, but the vendor latency claim is not reproduced and no complete-task improvement is established.",
+    "novelty": "Native JSON and image evidence, bounded typed questions and Live delegation differentiate the interface from parsing general-purpose prose. The underlying idea has related predecessors acknowledged in the report, and the evidence does not establish unique calibration or reasoning capabilities.",
+    "maturity": "General availability, explicit API semantics, documented pricing and voice event handling support a bounded implementation pilot. Only one model is documented, the project did not run the API, and the December changelog correction does not reverify Decisions voice compatibility or performance.",
+    "openness": "The public guides expose useful contracts and limits, and software retains ownership of resulting actions. The system remains a hosted, single-model dependency without inspected weights or implementation, and interoperability is constrained by provider-specific request and voice interfaces."
   },
   "confidence": "high",
   "concerns": [
-    "No runtime or independent latency verification; model probabilities require local calibration. The report explicitly preserves both limits.",
-    "Final publication length must follow the two independent impact scores; this review does not authorize adjusting ratings to preserve the current length."
+    "Nonblocking freshness boundary: the Decisions guide, rates and voice integration evidence remain the explicitly disclosed October 24 snapshot. The December 7 correction only establishes the November 19 GPT-Live-1.1 model-ID, session availability and standby entry; it does not refresh the separate integration or account entitlements.",
+    "The shared changelog envelope legitimately includes GPT-6.2 launch evidence. The report uses the November 19 locator for the Live correction and does not misattribute the November 17 model release.",
+    "The 1,970-word body fits the middle length band; enforce the final two-review mean impact before publication."
   ]
 }
