@@ -15,10 +15,15 @@ import secrets
 import subprocess
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+if __package__:
+    from .observatory import cadence_anchor, completed_runs, next_scan_at, parse_date
+else:
+    from observatory import cadence_anchor, completed_runs, next_scan_at, parse_date
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -42,16 +47,6 @@ def validate_interval(value: str) -> str:
     return format(days.normalize(), "f")
 
 
-def parse_timestamp(value: object) -> datetime | None:
-    if not isinstance(value, str):
-        return None
-    try:
-        result = datetime.fromisoformat(value.replace("Z", "+00:00"))
-        return result.astimezone(timezone.utc) if result.tzinfo else None
-    except (ValueError, OverflowError):
-        return None
-
-
 def read_state(root: Path) -> tuple[dict, list, str | None]:
     """Read only. A missing run ledger means no completed scan is recorded."""
     try:
@@ -63,6 +58,7 @@ def read_state(root: Path) -> tuple[dict, list, str | None]:
             raise ValueError("intervalHours must be between 1 and 8760")
         if not isinstance(config.get("enabled", True), bool):
             raise ValueError("enabled must be true or false")
+        cadence_anchor(config)
     except (OSError, ValueError, InvalidOperation) as exc:
         return {}, [], f"Could not read the local configuration: {exc}"
     try:
@@ -77,13 +73,10 @@ def read_state(root: Path) -> tuple[dict, list, str | None]:
 
 def schedule_summary(config: dict, runs: list, now: datetime | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
-    completed = [
-        parsed for run in runs if isinstance(run, dict) and run.get("status") == "complete"
-        if (parsed := parse_timestamp(run.get("finishedAt"))) is not None
-    ]
-    last = max(completed) if completed else None
+    completed = completed_runs(runs)
+    last = parse_date(completed[-1]["finishedAt"]) if completed else None
     enabled = config.get("enabled", True)
-    next_at = last + timedelta(hours=float(config.get("intervalHours", 48))) if last else None
+    next_at = next_scan_at(config, runs)
     return {
         "last": last,
         "next": next_at if enabled else None,
@@ -299,12 +292,12 @@ a{{color:var(--green);text-underline-offset:4px}}:focus-visible{{outline:3px sol
 {feedback}
 <form method="post" action="/">
 <input type="hidden" name="csrf" value="{esc(self.server.sign('csrf', session), quote=True)}">
-<label for="interval-days">Days between completed scans</label>
+<label for="interval-days">Scan interval (days)</label>
 <input id="interval-days" name="interval_days" type="number" min="0.041666666666666664" max="365" step="any" value="{esc(days, quote=True)}" required aria-describedby="interval-hint">
 <p id="interval-hint" class="hint">For example, 2 means every two days. Fractions are welcome: 0.5 means every twelve hours. Minimum one hour, maximum 365 days.</p>
 <label class="pause"><input type="checkbox" name="paused" value="1"{checked}><span>Pause future scans</span></label>
 <button type="submit">Save scan settings</button></form>
-<div class="explain"><p>The Codex heartbeat checks this configuration hourly. A due scan starts when that heartbeat can run; it may start later than the time shown. Codex and this Mac must be available. Saving settings does not start a scan, and pausing does not stop research already in progress.</p>
+<div class="explain"><p>The Codex heartbeat follows its separately saved schedule. Changing the interval here does not reschedule that heartbeat; keep both settings aligned. A due scan starts when the heartbeat can run; it may start later than the time shown. Codex and this Mac must be available. Saving settings does not start a scan, and pausing does not stop research already in progress.</p>
 <p>These settings are saved in this project's local config.json. The public website's schedule updates with the next publication. You can close this page after saving. Stop this controls server with Control+C in its terminal.</p>{site_link}</div>
 <p class="local">Local controls at {esc(self.server.origin)} · Times shown in {esc(zone_name)}</p>
 </main></body></html>'''

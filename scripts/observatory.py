@@ -32,6 +32,7 @@ import time
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 import uuid
 import xml.etree.ElementTree as ET
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parents[1]
 UTC = dt.timezone.utc
@@ -483,11 +484,60 @@ def completed_runs(runs):
     return sorted([run for run in runs if isinstance(run, dict) and run.get("status") == "complete" and parse_date(run.get("finishedAt"))], key=lambda run: parse_date(run["finishedAt"]))
 
 
+def cadence_anchor(config):
+    """Validate an optional local calendar anchor, including its UTC offset."""
+    if "cadenceAnchorAt" not in config:
+        return None
+    try:
+        zone = ZoneInfo(config.get("timezone", "Europe/Berlin"))
+    except (ZoneInfoNotFoundError, TypeError, ValueError) as exc:
+        raise ValueError("An anchored cadence requires a valid IANA timezone") from exc
+    value = config["cadenceAnchorAt"]
+    try:
+        anchor = dt.datetime.fromisoformat(value.replace("Z", "+00:00")) if isinstance(value, str) else None
+    except ValueError as exc:
+        raise ValueError("cadenceAnchorAt must be an ISO datetime with a UTC offset") from exc
+    if anchor is None or anchor.tzinfo is None:
+        raise ValueError("cadenceAnchorAt must be an ISO datetime with a UTC offset")
+    local = anchor.astimezone(zone)
+    if local.replace(tzinfo=None) != anchor.replace(tzinfo=None):
+        raise ValueError("cadenceAnchorAt UTC offset must match its timezone at that local time")
+    return local
+
+
+def next_scan_at(config, runs):
+    """Return the next eligible instant, or None when paused/history is absent.
+
+    Anchored intervals use local calendar time so a five-day cadence keeps its
+    hour across DST. Completion consumes its slot without moving later slots.
+    Without an anchor, retain the original completion-plus-elapsed-hours rule.
+    """
+    if config.get("enabled", True) is not True:
+        return None
+    anchor = cadence_anchor(config)
+    complete = completed_runs(runs)
+    last = parse_date(complete[-1]["finishedAt"]) if complete else None
+    interval = dt.timedelta(hours=float(config.get("intervalHours", 48)))
+    if anchor is None:
+        return last + interval if last else None
+    if last is None or last < anchor:
+        return anchor.astimezone(UTC)
+    elapsed = last.astimezone(anchor.tzinfo).replace(tzinfo=None) - anchor.replace(tzinfo=None)
+    slot = elapsed // interval + 1
+    next_at = (anchor + slot * interval).astimezone(UTC)
+    # Subday intervals can land in a repeated DST hour. Consume each calendar
+    # slot once and compare actual instants, including around that transition.
+    while next_at <= last:
+        slot += 1
+        next_at = (anchor + slot * interval).astimezone(UTC)
+    return next_at
+
+
 def is_due(config, runs, now=None):
     if config.get("enabled", True) is not True:
         return False
-    completed = completed_runs(runs)
-    return not completed or (now or now_utc()) >= parse_date(completed[-1]["finishedAt"]) + dt.timedelta(hours=float(config.get("intervalHours", 48)))
+    next_at = next_scan_at(config, runs)
+    return next_at is None or (now or now_utc()) >= next_at
 
 
 @contextlib.contextmanager
@@ -511,6 +561,7 @@ def config_for(root):
         raise ValueError("intervalHours must be between 1 and 8760")
     if type(config.get("enabled", True)) is not bool:
         raise ValueError("enabled must be a boolean")
+    cadence_anchor(config)
     for key, default, maximum in (("maxCandidatesPerRun", 40, 10000), ("bootstrapLookbackDays", 30, 3650), ("overlapHours", 72, 87600)):
         value = config.get(key, default)
         if type(value) is not int or not 1 <= value <= maximum:
@@ -794,7 +845,8 @@ def build(root, strict=False):
     complete = completed_runs(runs)
     last = complete[-1] if complete else None
     last_scan = last["finishedAt"] if last else None
-    next_scan = timestamp(parse_date(last_scan) + dt.timedelta(hours=config.get("intervalHours", 48))) if last_scan and config.get("enabled", True) else None
+    next_at = next_scan_at(config, runs)
+    next_scan = timestamp(next_at) if next_at is not None else None
     allowed_run_keys = {"id", "startedAt", "finishedAt", "status", "windowStart", "windowEnd", "sourcesChecked", "sourcesFailed", "candidatesFound", "publishedCount", "coverageNote", "limitations"}
     payload = {"metadata": {"title": "AI Observatory", "generatedAt": timestamp(), "lastScanAt": last_scan, "nextScanAt": next_scan, "intervalHours": config.get("intervalHours", 48), "enabled": config.get("enabled", True), "timezone": config.get("timezone", "Europe/Berlin"), "coverageNote": (last or {}).get("coverageNote", "Initial research is in progress. Coverage is bounded; no claim of internet-wide completeness."), "repository": config.get("repository"), "siteUrl": config.get("siteUrl"), "rubricVersion": RUBRIC_VERSION, "rubricHash": RUBRIC_HASH, "sourceCount": len(sources), "monitoringSourceCount": sum(is_monitoring_source(source) for source in sources), "reportCount": len(entries), "pendingReportCount": len(rejected)}, "entries": sorted(entries, key=lambda item: item.get("discoveredAt", ""), reverse=True), "sources": sources, "runs": [{key: value for key, value in run.items() if key in allowed_run_keys} for run in runs]}
     staging = Path(tempfile.mkdtemp(prefix=".dist-stage-", dir=str(root)))
@@ -1201,7 +1253,8 @@ def main(argv=None):
                 runs = read_json(root / "data/runs.json", [])
                 completed = completed_runs(runs)
                 last = completed[-1]["finishedAt"] if completed else None
-                output = {"due": is_due(config, runs), "enabled": config.get("enabled", True), "intervalHours": config.get("intervalHours", 48), "lastCompleteScan": last, "nextScanAt": timestamp(parse_date(last) + dt.timedelta(hours=config.get("intervalHours", 48))) if last and config.get("enabled", True) else None, "pendingRuns": [run["id"] for run in runs if run.get("status") in {"collecting", "acquisition_complete"}]}
+                next_at = next_scan_at(config, runs)
+                output = {"due": is_due(config, runs), "enabled": config.get("enabled", True), "intervalHours": config.get("intervalHours", 48), "lastCompleteScan": last, "nextScanAt": timestamp(next_at) if next_at is not None else None, "pendingRuns": [run["id"] for run in runs if run.get("status") in {"collecting", "acquisition_complete"}]}
             elif args.command == "configure":
                 config = config_for(root)
                 if args.interval_days is not None:

@@ -8,7 +8,7 @@ The reading experience takes inspiration from the owner's Second Look bookmark p
 
 ## How it works
 
-1. A native Codex heartbeat checks whether a scan is due. The default interval is 48 hours, measured from the last **completed** scan. Collection attempts do not reset the clock.
+1. A native Codex heartbeat checks every five calendar days at **20:00 Europe/Berlin**, starting **12 December 2026**. The project uses the same fixed cadence anchor, so a late completion does not shift subsequent dates. Failed or unfinished collection attempts do not count as completed scans.
 2. The Webcrawl skill visits and researches public sources through Chrome, complemented by bounded RSS/Atom collection. It maintains a source registry, evidence ledger, candidate queue, inclusion/rejection decisions and honest coverage records. New originating publishers become monitored sources; individual story records stay in the ledger without becoming perpetual scan targets.
 3. Codex writes original reports, then two separate fresh-context `gpt-6-astra` agents at `high` effort independently check and rate the exact final report and its evidence. No OpenAI API key is needed for these native Codex agents.
 4. The Python publication gate accepts only two current approvals from distinct reviewer IDs, exact report/evidence/rubric hashes, valid scores, safe markup and an appropriate report length. A difference greater than two points on any rating blocks that report.
@@ -16,7 +16,7 @@ The reading experience takes inspiration from the owner's Second Look bookmark p
 
 The Mac, Codex and the relevant browser session must be available for a scheduled research run. GitHub Pages serves the static site independently. GitHub Actions does not impersonate Codex or run the research agents; it validates and deploys committed results. An unavailable Mac can delay a run. The displayed next scan time is an eligibility time, not a promise of execution at that instant.
 
-The owner's installed hourly heartbeat is named **Update AI Observatory**. Its configuration belongs to the Codex app and is not embedded in this repository. Cloning the repository does not install a schedule. If the project folder moves, update the heartbeat's project path in Codex. For another installation, create a Codex heartbeat that checks `due` hourly and follows `MAINTENANCE.md` only when enabled and due.
+The owner's active heartbeat is named **Update AI Observatory**. Its scheduler configuration belongs to the Codex app; cloning the repository does not install it. If the project folder moves, update the heartbeat's project path in Codex. For another installation, create a heartbeat matching the project's cadence and timezone, checking `due` and following `MAINTENANCE.md` only when enabled and due.
 
 ## Run locally
 
@@ -43,12 +43,12 @@ python3 -m unittest discover -s tests
 ## Change the cadence
 
 ```sh
-python3 scripts/observatory.py configure --interval-days 2
+python3 scripts/observatory.py configure --interval-days 5
 python3 scripts/observatory.py configure --interval-days 0.5 --enabled true
 python3 scripts/observatory.py configure --enabled false
 ```
 
-The supported interval is one hour through 365 days. `config.json` is authoritative; an hourly Codex heartbeat can check it and skip when nothing is due. Changing the interval does not require changing that heartbeat. Pausing prevents new due runs. Double-click **Open Observatory Controls.command** to open the local controls at `http://127.0.0.1:8893`; the same settings are available without a terminal. Preferences such as the website's reading queue live in the reader's browser and do not change the actual research schedule.
+The supported interval is one hour through 365 days. `config.json` is authoritative for eligibility. When a fixed cadence is configured, keep the Codex heartbeat aligned with its interval, anchor and timezone; changing local configuration alone does not reschedule the heartbeat. Pausing prevents new due runs. Double-click **Open Observatory Controls.command** to open the local controls at `http://127.0.0.1:8893`; the same settings are available without a terminal. Preferences such as the website's reading queue live in the reader's browser and do not change the actual research schedule.
 
 ## Publication and review
 
@@ -84,4 +84,4 @@ Feeds can be truncated, blocked, delayed or incomplete, and social platforms can
 
 The current design, **Long Exposure**, was designed and built by Claude Opus 5.5 through Claude Code: the identity, the HTML shell, the stylesheet, the interface's JavaScript (`src/app.js`, including the canvas plate) and the font subsets. Codex built the research pipeline, the build and the data contract, and implemented the previous design's application behavior. See [DESIGN.md](DESIGN.md) and [the design specification](docs/LONG_EXPOSURE.md); the [measured design provenance](docs/design-provenance.json) records the first design session.
 
-The **AI accounts** directory (`#accounts`, also linked from Sources) publishes an allowlisted view of `data/publisher-catalogue.json` as `accounts.json`. It offers profile links, topics, usefulness, dated examples and access limits, with provisional accounts excluded from the default selection. Unvisited discovery leads and local provenance are not exported. Research runs expand this catalogue through observed public reposts, quotes, substantive replies and author attribution, complemented by other discovery routes; interactions are leads, not endorsements.
+The **AI accounts** directory (`#accounts`, also linked from Sources) publishes an allowlisted view of `data/publisher-catalogue.json` as `accounts.json`. It offers profile links, topics, usefulness, dated examples and access limits, with provisional accounts excluded from the default selection. Unvisited discovery leads and local provenance are not exported. Account discovery is optional: runs can focus entirely on news and existing sources. Worthwhile verified accounts can still be added opportunistically or through a dedicated discovery pass using public reposts, quotes, substantive replies, attribution and other routes. There is no minimum growth requirement; interactions are leads, not endorsements.

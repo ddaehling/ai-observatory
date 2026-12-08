@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -16,7 +17,8 @@ from datetime import datetime, timezone
 
 SPEC = importlib.util.spec_from_file_location("control_panel", Path(__file__).resolve().parents[1] / "scripts" / "control_panel.py")
 controls = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(controls)
+with patch.object(sys, "path", [str(Path(SPEC.origin).parent), *sys.path]):
+    SPEC.loader.exec_module(controls)
 
 
 class IntervalTests(unittest.TestCase):
@@ -67,6 +69,29 @@ class ScheduleTests(unittest.TestCase):
         state = controls.schedule_summary({}, [])
         self.assertTrue(state["due"])
         self.assertIsNone(state["last"])
+
+    def test_anchored_schedule_uses_local_slots_and_completed_history(self):
+        config = {"intervalHours": 120, "timezone": "Europe/Berlin", "cadenceAnchorAt": "2026-12-12T20:00:00+01:00"}
+        runs = [{"status": "complete", "finishedAt": "2026-12-07T22:30:00+01:00"}]
+        state = controls.schedule_summary(config, runs, datetime(2026, 12, 12, 18, 59, tzinfo=timezone.utc))
+        self.assertFalse(state["due"])
+        self.assertEqual(state["next"].isoformat(), "2026-12-12T19:00:00+00:00")
+        self.assertTrue(controls.schedule_summary(config, runs, state["next"])["due"])
+        runs.extend([
+            {"status": "complete", "finishedAt": "2026-12-12T23:30:00+01:00"},
+            {"status": "failed", "finishedAt": "2026-12-17T22:00:00+01:00"},
+        ])
+        state = controls.schedule_summary(config, runs, datetime(2026, 12, 17, 19, tzinfo=timezone.utc))
+        self.assertTrue(state["due"])
+        self.assertEqual(state["next"].isoformat(), "2026-12-17T19:00:00+00:00")
+        self.assertEqual(state["last"].isoformat(), "2026-12-12T22:30:00+00:00")
+
+    def test_anchored_schedule_preserves_twenty_hundred_through_dst(self):
+        config = {"intervalHours": 120, "timezone": "Europe/Berlin", "cadenceAnchorAt": "2026-12-12T20:00:00+01:00"}
+        runs = [{"status": "complete", "finishedAt": "2027-03-27T20:10:00+01:00"}]
+        state = controls.schedule_summary(config, runs, datetime(2027, 4, 1, 18, tzinfo=timezone.utc))
+        self.assertTrue(state["due"])
+        self.assertEqual(state["next"].isoformat(), "2027-04-01T18:00:00+00:00")
 
     def test_unsafe_site_urls_are_not_linked(self):
         for url in ("javascript:alert(1)", "http://example.com", "https://user:password@example.com", "https://example.com/\n", "https://[invalid", None):
@@ -213,6 +238,14 @@ class HTTPControlsTests(unittest.TestCase):
         status, _, body = self.request("GET")
         self.assertEqual(status, 200)
         self.assertIn("Could not read the local configuration", body)
+        self.assertIn("Unavailable", body)
+
+    def test_invalid_anchor_does_not_report_a_fictional_schedule(self):
+        self.config["cadenceAnchorAt"] = "2026-12-12T20:00:00"
+        (self.root / "config.json").write_text(json.dumps(self.config))
+        status, _, body = self.request("GET")
+        self.assertEqual(status, 200)
+        self.assertIn("cadenceAnchorAt must be an ISO datetime with a UTC offset", body)
         self.assertIn("Unavailable", body)
 
 

@@ -4,6 +4,7 @@ from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import socket
@@ -368,6 +369,84 @@ class DueTests(unittest.TestCase):
         run = {"status": "complete", "finishedAt": "not-a-date"}
         self.assertTrue(observatory.is_due({}, [run], self.now))
 
+    def test_next_scan_retains_legacy_elapsed_hours_and_empty_history(self):
+        self.assertIsNone(observatory.next_scan_at({}, []))
+        runs = [{"status": "complete", "finishedAt": "2027-03-27T20:10:00+01:00"}]
+        self.assertEqual(observatory.next_scan_at({"intervalHours": 120}, runs), datetime(2027, 4, 1, 19, 10, tzinfo=timezone.utc))
+
+
+class AnchoredCadenceTests(unittest.TestCase):
+    def setUp(self):
+        self.config = {"intervalHours": 120, "timezone": "Europe/Berlin", "cadenceAnchorAt": "2026-12-12T20:00:00+01:00"}
+        self.anchor = datetime(2026, 12, 12, 19, tzinfo=timezone.utc)
+
+    def test_first_anchor_boundary_with_no_history_or_pre_anchor_completion(self):
+        for runs in ([], [{"status": "complete", "finishedAt": "2026-12-07T23:30:00+01:00"}]):
+            with self.subTest(runs=runs):
+                self.assertEqual(observatory.next_scan_at(self.config, runs), self.anchor)
+                self.assertFalse(observatory.is_due(self.config, runs, self.anchor - timedelta(microseconds=1)))
+                self.assertTrue(observatory.is_due(self.config, runs, self.anchor))
+
+    def test_completion_duration_does_not_shift_the_next_slot(self):
+        next_at = datetime(2026, 12, 17, 19, tzinfo=timezone.utc)
+        for finished_at in ("2026-12-12T20:00:00+01:00", "2026-12-12T20:10:00+01:00", "2026-12-13T04:30:00+01:00"):
+            with self.subTest(finished_at=finished_at):
+                runs = [{"status": "complete", "startedAt": "2026-12-12T20:00:00+01:00", "finishedAt": finished_at}]
+                self.assertEqual(observatory.next_scan_at(self.config, runs), next_at)
+                self.assertFalse(observatory.is_due(self.config, runs, next_at - timedelta(seconds=1)))
+                self.assertTrue(observatory.is_due(self.config, runs, next_at))
+
+    def test_failed_unfinished_and_malformed_runs_never_consume_a_slot(self):
+        runs = [
+            {"status": "complete", "finishedAt": "2026-12-12T22:00:00+01:00"},
+            {"status": "failed", "finishedAt": "2026-12-17T22:00:00+01:00"},
+            {"status": "acquisition_complete", "finishedAt": "2026-12-18T22:00:00+01:00"},
+            {"status": "collecting", "startedAt": "2026-12-19T22:00:00+01:00"},
+            {"status": "complete", "finishedAt": None},
+            {"status": "complete", "finishedAt": "invalid"},
+        ]
+        self.assertEqual(observatory.next_scan_at(self.config, runs), datetime(2026, 12, 17, 19, tzinfo=timezone.utc))
+        # A late heartbeat must still see overdue work, not jump to a future slot.
+        self.assertTrue(observatory.is_due(self.config, runs, datetime(2027, 1, 1, tzinfo=timezone.utc)))
+
+    def test_latest_completed_run_selects_the_slot_regardless_of_ledger_order(self):
+        runs = [
+            {"status": "complete", "finishedAt": "2026-12-22T23:00:00+01:00"},
+            {"status": "complete", "finishedAt": "2026-12-12T21:00:00+01:00"},
+        ]
+        for ordered in (runs, list(reversed(runs))):
+            self.assertEqual(observatory.next_scan_at(self.config, ordered), datetime(2026, 12, 27, 19, tzinfo=timezone.utc))
+
+    def test_calendar_cadence_keeps_twenty_hundred_across_both_dst_changes(self):
+        for finished_at, expected in (
+            ("2027-03-27T20:10:00+01:00", datetime(2027, 4, 1, 18, tzinfo=timezone.utc)),
+            ("2027-10-28T20:10:00+02:00", datetime(2027, 11, 2, 19, tzinfo=timezone.utc)),
+        ):
+            with self.subTest(finished_at=finished_at):
+                runs = [{"status": "complete", "finishedAt": finished_at}]
+                self.assertEqual(observatory.next_scan_at(self.config, runs), expected)
+                self.assertFalse(observatory.is_due(self.config, runs, expected - timedelta(seconds=1)))
+                self.assertTrue(observatory.is_due(self.config, runs, expected))
+
+    def test_paused_anchor_has_no_due_or_next_scan(self):
+        self.config["enabled"] = False
+        self.assertIsNone(observatory.next_scan_at(self.config, []))
+        self.assertFalse(observatory.is_due(self.config, [], self.anchor))
+
+    def test_invalid_anchor_or_timezone_is_rejected_when_reading_config(self):
+        invalid = [
+            {"cadenceAnchorAt": value} for value in (None, 42, "invalid", "2026-12-12", "2026-12-12T20:00:00", "2026-12-12T20:00:00+02:00", "2027-03-28T02:30:00+01:00")
+        ] + [{"timezone": value} for value in (None, "Invalid/Timezone", "../Berlin", 42)]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for changes in invalid:
+                with self.subTest(changes=changes):
+                    observatory.save_json(root / "config.json", {**self.config, **changes})
+                    with self.assertRaises(ValueError):
+                        observatory.config_for(root)
+            observatory.save_json(root / "config.json", self.config)
+            self.assertEqual(observatory.config_for(root), self.config)
+
 
 class HashTests(unittest.TestCase):
     def test_report_hash_is_sha256_of_canonical_utf8_json(self):
@@ -694,6 +773,28 @@ class BuildTests(unittest.TestCase):
 
     def built_data(self):
         return self.built_json("data.json")
+
+    def test_anchored_schedule_is_shared_by_public_metadata_and_due_cli(self):
+        config = observatory.read_json(self.root / "config.json")
+        config.update(intervalHours=120, timezone="Europe/Berlin", cadenceAnchorAt="2026-12-12T20:00:00+01:00")
+        self.write_json("config.json", config)
+        for runs, expected in (
+            ([], "2026-12-12T19:00:00Z"),
+            ([{"status": "complete", "finishedAt": "2026-12-07T23:00:00+01:00"}], "2026-12-12T19:00:00Z"),
+            ([{"status": "complete", "finishedAt": "2026-12-12T23:00:00+01:00"}], "2026-12-17T19:00:00Z"),
+        ):
+            with self.subTest(runs=runs):
+                self.write_json("data/runs.json", runs)
+                observatory.build(self.root, strict=True)
+                metadata = self.built_data()["metadata"]
+                self.assertEqual(metadata["nextScanAt"], expected)
+                self.assertEqual(metadata["intervalHours"], 120)
+                self.assertNotIn("cadenceAnchorAt", metadata)
+                with patch.object(observatory, "now_utc", return_value=datetime(2026, 12, 8, 12, tzinfo=timezone.utc)), patch("sys.stdout", new_callable=io.StringIO) as stdout:
+                    self.assertEqual(observatory.main(["--root", str(self.root), "due"]), 0)
+                due = json.loads(stdout.getvalue())
+                self.assertFalse(due["due"])
+                self.assertEqual(due["nextScanAt"], expected)
 
     def build_library(self):
         """Publish two reports with a mixed source ledger and edition history; return data.json."""

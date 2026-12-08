@@ -24,7 +24,7 @@ If exact Astra is unavailable, save pending work and report the blocker. Never u
 
 ## Closing and verifying
 
-Reconcile source results against the run's expected IDs, each candidate against its disposition, and catalogue discovery against actual considered identities. Distinguish source accessibility from full date-window coverage. An independent accounting pass is useful when integrating multiple worker bundles.
+Reconcile source results against the run's expected IDs, each candidate against its disposition, and, when discovery was undertaken, catalogue discovery against actual considered identities. Account discovery or additions are not a publication prerequisite. Distinguish source accessibility from full date-window coverage. An independent accounting pass is useful when integrating multiple worker bundles.
 
 Run the contract's validation, completion, baseline inclusion, strict build and relevant tests in the documented order. The baseline protects all published IDs; pending updates must not silently remove old reports from the site. Inspect the generated index, a full changed report, citations, edition coverage, scores and both reviewer rationales. Interface changes also need mobile/keyboard and empty/pending-state inspection.
 
