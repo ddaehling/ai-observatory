@@ -1,0 +1,30 @@
+{
+  "reportId": "magenta-realtime3",
+  "reviewerId": "/root/dec16_astra_creative_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-16T16:43:27.385310Z",
+  "reportHash": "3ae9a59449eca15c411e29261ab27a0a5ac83e7b08a717772123d109ffaf043a",
+  "evidenceHash": "53d1cbfa34099a1374e78684928908917142379018c86703e96fc96183937898",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 7,
+    "novelty": 7,
+    "maturity": 5,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "Live audio conditioning, role/style controls and documented file-to-file examples support concrete practice and classroom experiments. Hardware eligibility and audio-routing/calibration work narrow access; the report supplies reasonable offline and bypass alternatives.",
+    "impact": "An inspectable local model that accompanies live performance is a substantial advance within interactive music creation. The launch explains a workable anticipatory architecture, but forthcoming evaluation and untested musical responsiveness do not establish exceptional field-wide impact.",
+    "novelty": "The launch and card distinguish live audio accompaniment from MRT2 MIDI/style control and explain a causal encoder, role conditioning and 320 ms anticipation. This is meaningful technical differentiation; the first-of-kind language remains a vendor claim.",
+    "maturity": "HelloA2A and Python/C++ inference paths are documented, with explicit supported Mac tiers. The plugin, song-level controls and supervised fine-tuning remain future work; evaluation metrics and independent end-to-end timing are absent, matching a usable but limited release.",
+    "openness": "The inspected README, model card and actual license texts establish Apache 2.0 code and CC BY 4.0 weights with local inference and architectural detail. Training-data availability and complete training reproducibility are not established, and live deployment remains hardware constrained."
+  },
+  "confidence": "medium",
+  "concerns": [
+    "Conditional length gate: the packet reports 1,914 words, which fits a final mean impact of 5–7. If the paired mean impact exceeds 7, expand to 2,700–3,300 words and review the new hashes before publication."
+  ]
+}

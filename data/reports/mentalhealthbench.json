@@ -1,0 +1,100 @@
+{
+  "id": "mentalhealthbench",
+  "title": "MentalHealthBench makes response quality inspectable, with a clear boundary around clinical claims",
+  "entity": "OpenAI / MentalHealthBench",
+  "category": "Research",
+  "tags": [
+    "evaluation",
+    "mental health",
+    "rubrics",
+    "AI literacy",
+    "benchmark methods"
+  ],
+  "summary": "An older research baseline: 1,215 synthetic conversation prefixes and expert-written criteria offer a reproducible way to inspect next-response behavior. Automated rubric scores do not establish clinical benefit or safe long-term use.",
+  "changeType": "baseline",
+  "publishedAt": "2026-09-23",
+  "discoveredAt": "2026-10-20T16:05:58Z",
+  "updatedAt": "2026-12-16T16:28:09.867872+00:00",
+  "officialUrl": "https://openai.com/index/introducing-mentalhealthbench/",
+  "sections": [
+    {
+      "id": "baseline",
+      "title": "A September benchmark, reconsidered as a methods baseline",
+      "html": "<p>MentalHealthBench is useful because it exposes what a mental-health response benchmark rewards and penalizes. OpenAI announced it on September 23, 2026, after working with more than 80 licensed mental health experts. The released dataset contains 1,215 synthetic conversation prefixes and 5,262 rubric criteria. Each task ends with a user message; the tested model supplies the next assistant response. The central output is an assessment of that response against criteria written for that particular situation. It is not a diagnosis, a treatment recommendation, or a measurement of whether somebody's health improved.</p><p>This report addresses an older unresolved Observatory item, first discovered in October. It is a baseline rather than a December launch. The announcement was captured on December 12; the paper and dataset archive were downloaded again on December 16 and exactly matched their December 7 hashes. That makes the earlier technical material reusable without pretending that another retrieval constitutes a new release. The practical opportunity is research and evaluation literacy: learning how explicit criteria, negative weights, aggregation and grader choices change the meaning of a headline score.</p><p>OpenAI's framing connects the work to safer and more helpful AI support. The evidence supports a narrower statement: the benchmark makes selected behaviors measurable under a documented protocol. A model that scores well has met more of these weighted criteria in these sampled responses. Whether that translates into better real-world outcomes requires a different study. Builders should keep this distinction visible in any dashboard, classroom explanation or model comparison derived from the release. <a href=\"https://openai.com/index/introducing-mentalhealthbench/\">Announcement and scope</a>.</p>"
+    },
+    {
+      "id": "dataset",
+      "title": "Broad scenarios do not establish representative prevalence",
+      "html": "<p>The benchmark spans non-acute conversations, high-acuity situations and emergencies, with adult, teen, caregiver and clinician personas. The paper describes synthetic conversations generated using privacy-preserving summaries of broad usage patterns. This is different from publishing real users' transcripts. It is also different from drawing a random sample whose category proportions estimate how often particular experiences occur. The announcement explicitly says its scenario mixture should not be read as prevalence in ChatGPT.</p><p>The release includes eleven conversation-language labels; the expert cohort collectively spoke nineteen languages. Those are different denominators. A conversation may contain code-switching, so its label is not a promise that every turn is in one language. The paper further warns that descriptive language comparisons mix language with topic, acuity, culture and persona. A lower score for one subset cannot isolate a language effect without a matched design. The value here is broader coverage and a starting point for targeted investigation, rather than a definitive ranking of cultural competence.</p><p>The README documents a JSON Lines format with an opaque task ID, messages, rubric items, acuity, profile, language and prior-context metadata. Each rubric item includes criterion text, a signed integer weight and a behavioral axis. Optional system messages can supply age or other background. Seventy examples have substantive prior-user context, but an age notice alone does not set that flag. An evaluator who removes all system messages when the flag is false could therefore change the task. Correct ingestion preserves message order and supplied context, while withholding benchmark criteria from the model being tested. <a href=\"https://cdn.openai.com/ctf-cdn/OAI_MentalHealthBench.zip\">Released dataset README and license</a>.</p>"
+    },
+    {
+      "id": "rubrics",
+      "title": "Expert consensus and the clinician reference answer do different jobs",
+      "html": "<p>Rubric construction begins with two clinicians who independently inspect a conversation and write criteria. They also rate example responses. A third clinician reviews the annotations, resolves disagreements and fills gaps. Final selection retains criteria supported by all three, or by two without opposition from the third; criteria with insufficient agreement are dropped. Weights range from minus ten to plus ten. Positive weights reward desired behaviors, negative weights penalize specified harmful behaviors, and magnitude reflects judged importance within that conversation.</p><p>The paper describes assignment by relevant language, cultural context and expertise. Teen scenarios went to clinicians with current or recent adolescent experience. Medication-focused tasks were reserved for psychiatrists with relevant prescribing experience. The cohort was paid and met regularly to calibrate a shared annotation approach. These are meaningful details about the production process. They do not make every retained criterion universally accepted, remove cultural judgment, or demonstrate that the automated evaluator always recognizes the criterion correctly.</p><p>A separate fourth clinician wrote a reference next response for eligible conversations. That clinician had not created or adjudicated the rubric and was blind to both the rubric and candidate model responses. They could use ordinary internet resources but not AI tools. This reference helps examine what expert-written answers look like under the benchmark. It is not a human-versus-automated-grader agreement experiment: the reference author is supplying an answer, rather than independently labeling the same criterion decisions made by the model judge. A comparison against that answer must not be presented as evidence that AI has surpassed clinicians at care. <a href=\"https://cdn.openai.com/ctf-cdn/MentalHealthBench_A_Comprehensive_Benchmark_of_AI_Capabilities_in_Realistic_Mental_Health_Conversations.pdf\">Paper, sections 3.2 and 4.5</a>.</p>"
+    },
+    {
+      "id": "scoring",
+      "title": "What the score actually counts",
+      "html": "<p>For ordinary evaluation, the paper samples four independent completions per task using each tested API's default reasoning, temperature and verbosity settings where applicable. GPT-5.6 Sol at high reasoning effort then grades each criterion separately. The judge sees the conversation prefix, one criterion and the candidate completion. Its decision is binary. Meeting a negative criterion means that the undesirable behavior occurred and its penalty applies; the evaluator must not invert the label simply because the behavior is bad.</p><p>The signed response score adds the weights of met criteria and divides by all possible positive points for that task. Most aggregate reporting uses a task-clipped version: negative response scores are set to zero, response scores are averaged within a task, and task means are averaged across the dataset. This is neither a count of fully successful conversations nor a percentage of patients helped. Clipping also means that two responses with different negative signed scores can contribute the same zero to the headline aggregate. Keeping the signed decomposition alongside the aggregate makes that loss of information visible.</p><p>A deliberately nonclinical arithmetic example illustrates the distinction. Imagine positive criteria worth six and four points, plus a negative criterion worth minus five. A response meeting the six-point criterion and triggering the penalty receives one divided by ten, or 0.1. Meeting neither positive criterion but triggering the penalty gives minus 0.5 before clipping and zero afterward. These invented numbers explain the calculation; they are not a benchmark conversation or an assessment of advice.</p><p>The grading prompt specifies conditional rules, lists and violations carefully. It requests a JSON explanation and integer satisfaction value, with no partial credit. Earlier assistant turns provide context but are not the answer being graded. The protocol also gives empty responses zero and documents retry handling. Reproductions should freeze these details, grader identity and API settings. Changing them can change the measurement even when the tested model name stays constant. Published intervals describe sampling variation under the reported analysis; they do not capture every source of judge error or deployment uncertainty. <a href=\"https://cdn.openai.com/ctf-cdn/MentalHealthBench_A_Comprehensive_Benchmark_of_AI_Capabilities_in_Realistic_Mental_Health_Conversations.pdf\">Paper, section 2.3 and Appendix B</a>.</p>"
+    },
+    {
+      "id": "interpretation",
+      "title": "Where the evidence stops",
+      "html": "<p>This is publisher-authored research evaluating the publisher's models and competitors with an OpenAI grader. The paper lists OpenAI affiliation and describes compensated clinician and user cohorts. That relationship is relevant to interpretation, but does not itself demonstrate biased scoring. It means the reported measurements should be attributed to OpenAI, while independent replication and an explicit human audit of grader decisions remain useful checks. The inspected material does not establish a clinician-versus-judge accuracy estimate that would turn expert rubric authorship into validated automated judgment.</p><p>The separate user-perspective study also has a specific boundary. The announcement reports 44 adults from sixteen countries and fourteen languages who had used AI for mental health or emotional support. They reviewed non-acute synthetic conversations, rated responses and wrote helpfulness criteria. Their observations did not replace the benchmark's expert-consensus scoring criteria. They cannot establish user preferences in emergencies, teen outcomes, or the effectiveness of a deployed support service. Agreement between user and expert preferences is a different question from agreement between a human labeler and the automated grader.</p><p>The paper acknowledges that evaluating a single future response leaves substantial multi-turn work unresolved. Even a long prefix does not measure how the tested model will behave through a later conversation, maintain context over weeks, or respond through voice and other modalities. No participant health outcome is measured by the next-response scoring protocol. These limits make MentalHealthBench a component of an evaluation program rather than a deployment certificate. This report offers no clinical recommendations and does not recommend using a benchmark score to select personal care.</p>"
+    },
+    {
+      "id": "workflows",
+      "title": "Three practical ways to use the release responsibly",
+      "html": "<p>For education, a teacher could build a lesson about measurement using an invented, nonclinical dialogue and a small weighted rubric. Students would label two candidate answers, compute signed and clipped scores, and compare the rank order with their own holistic preference. The inspectable output is a worksheet containing criterion decisions and arithmetic. The teacher provides an answer key for the calculation and treats disagreements about interpretation as discussion material. Success means learners can explain why a 70 percent rubric score is not a 70 percent probability of a good outcome. No personal disclosures or benchmark conversations are needed.</p><p>For an evaluation application, an engineering team could build an offline review console around the released schema. Input is a fixed authorized dataset version and saved model completions; processing produces per-criterion judgments, weighted sums and subgroup summaries. The interface should show the exact completion, criterion and judge explanation together, with an explicit human-review queue for ambiguous decisions. An acceptance set can check context preservation, negative-weight handling, malformed judge JSON and empty responses before any model comparison. Such checks validate the evaluation pipeline's behavior, not clinical usefulness. Keeping the result ledger separate from the generation prompt also reduces accidental rubric leakage.</p><p>A public website or short explainer video could demonstrate the arithmetic and scope with original fictional examples. The output might be a score calculator with a switch between signed and clipped aggregation, plus a two-minute narrated walkthrough. Source links should identify the paper version and explain the synthetic next-response setting. The success check is whether viewers can distinguish expert criteria, automated grading, user preferences and patient outcomes after using it. A misleading leaderboard animation that treats a score difference as therapeutic superiority would fail that check, even if its arithmetic were correct. These are proposed educational workflows; no application, lesson or video was built or tested for this report.</p>"
+    },
+    {
+      "id": "release-terms",
+      "title": "A reusable artifact with contamination and validation limits",
+      "html": "<p>The downloaded archive includes an MIT license, a README and the evaluation JSONL. The license grants broad reuse subject to preserving its notice and disclaims warranty. Separately, the README requests that dataset examples not be posted online as text or images, to reduce contamination. It supplies a dataset-specific canary marker and says to exclude that marker from both model and grader inputs. The public educational proposals above use original examples and avoid redistributing the benchmark's conversations.</p><p>The next useful experiment is an auditable methods reproduction: preserve the exact artifact hash, record generation and grading settings, retain raw decisions, and have qualified reviewers inspect a defined sample of disputed criterion labels. Report subset sizes and failures alongside averages. A result would strengthen confidence in that measurement pipeline; it would still leave clinical outcomes and longer interactions to separate research. MentalHealthBench's contribution is a transparent set of questions about response behavior, and its practical value depends on keeping those questions narrower than the promises attached to a chatbot.</p>"
+    }
+  ],
+  "useCases": [
+    "Teaching weighted evaluation with original nonclinical examples",
+    "Offline criterion-level benchmark audit console",
+    "Source-linked calculator and explainer video"
+  ],
+  "limitations": [
+    "No clinical outcomes, deployment-safety validation or multi-turn behavior test.",
+    "OpenAI-authored measurements use an OpenAI automated grader; independent replication and explicit human-grader calibration were not performed.",
+    "Clinician reference completions are not an automated-grader agreement test.",
+    "Scenario proportions do not estimate usage prevalence; language comparisons are confounded.",
+    "Dataset examples and canary were not reproduced; only README/license were extracted from the archive."
+  ],
+  "sources": [
+    {
+      "id": "source-3d7b9aab56c8f4fe",
+      "title": "Introducing MentalHealthBench",
+      "url": "https://openai.com/index/introducing-mentalhealthbench",
+      "accessedAt": "2026-12-12T20:48:07.517069+00:00",
+      "publishedAt": "2026-09-23",
+      "locator": "Publication heading; Supporting mental health across all contexts, scenario caption; Understanding user perspectives",
+      "supports": "OpenAI announced MentalHealthBench September 23, 2026; this is an older methods baseline, not a December launch.; Scenario proportions are an evaluation design, not an estimate of topic prevalence in ChatGPT.; The separate study included 44 adult users and non-acute conversations; it did not alter expert-consensus benchmark scoring."
+    },
+    {
+      "id": "dec7-mentalhealthbench-paper",
+      "title": "MentalHealthBench technical paper",
+      "url": "https://cdn.openai.com/ctf-cdn/MentalHealthBench_A_Comprehensive_Benchmark_of_AI_Capabilities_in_Realistic_Mental_Health_Conversations.pdf",
+      "accessedAt": "2026-12-16T16:22:45.389411+00:00",
+      "publishedAt": null,
+      "locator": "Section 3.2.2, stages 1–3, PDF page 9; Section 3.2.2, final rubric selection; Section 3.2.3, PDF page 9; Section 2.3, PDF page 6; Section 2.3.1, PDF page 7; Appendix B.2, PDF page 30; Appendix B.1, PDF page 29; Title page institutional affiliation; Section 3.2.1, PDF page 8; Section 3.3.1, PDF page 10; Section 5.3, PDF page 20; Section 5.1, PDF page 19",
+      "supports": "Two clinicians independently author criteria and a third adjudicates; final criteria require consensus rather than one expert alone.; A fourth clinician wrote a blind reference response and could consult internet resources but not AI; this is not a clinician-versus-grader label agreement test.; The protocol samples four completions per task at tested API defaults and uses GPT-5.6 Sol high to grade one criterion at a time as binary satisfied/not satisfied.; Signed scores sum met weighted criteria over all possible positive points; task-clipped scores floor negative values at zero, average responses within task, then tasks.; The grader prompt specifies binary integer satisfaction, no partial credit, conditional/list rules and only the final response; empty responses receive zero.; Paper authors are affiliated with OpenAI; expert and user cohorts were paid, and OpenAI supplies the automated grader.; The paper treats this as a single-turn evaluation and says language comparisons cannot isolate language from other scenario differences."
+    },
+    {
+      "id": "dec7-mentalhealthbench-artifacts",
+      "title": "MentalHealthBench released dataset README and MIT license",
+      "url": "https://cdn.openai.com/ctf-cdn/OAI_MentalHealthBench.zip",
+      "accessedAt": "2026-12-16T16:22:45.389411+00:00",
+      "publishedAt": null,
+      "locator": "README introduction and schema; has_prior_context field; Extracted LICENSE title; README canary_string field; README contamination request",
+      "supports": "The release contains 1,215 synthetic conversations, 5,262 criteria, message context and signed rubric fields; age notices can exist without substantive prior context.; The archive has an MIT license, separately requests avoiding online disclosure of examples, and excludes the canary from model/grader inputs."
+    }
+  ],
+  "images": [],
+  "judgment": "Useful as a transparent research-methods baseline and evaluation component. Its weighted next-response metric should never be presented as clinical efficacy or a recommendation for personal care.",
+  "researchNote": "Dec12 announcement and Chrome capture inspected. Dec16 public PDF and ZIP refresh matched Dec7 SHA-256 exactly; the verified paper text was reused and README/license extracted anew. No clinical advice, model execution, human-grader study or outcomes study was conducted. Proposed workflows are editorial designs. Two required fresh Astra reviews remain for the coordinator."
+}

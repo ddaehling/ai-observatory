@@ -1,0 +1,31 @@
+{
+  "reportId": "gpt63-astra",
+  "reviewerId": "/root/dec16_astra_models_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-16T16:44:17.312962Z",
+  "reportHash": "569f677abc3651cc2c0ca71b133fda41a466624b4906d7218053ff01f2f9adbb",
+  "evidenceHash": "8139ff5c9cb8998a835cc6fdce690ac291227e369541cd97163f9f72033e37ed",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 8,
+    "novelty": 7,
+    "maturity": 6,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "The launch and current model/video guides support broadly useful coding and audiovisual review workflows. The report supplies concrete timestamp, coverage, cost and acceptance checks while marking every workflow as untested.",
+    "impact": "Combining frontier coding, direct audiovisual perception and documented long-running reasoning could materially widen general-purpose agent workflows. Launch benchmark and persistence gains support substantial potential, though all cited performance evidence remains provider-reported.",
+    "novelty": "Joint audiovisual processing, selective segment rereads and deadline-managed persistence are meaningful differentiated additions to this model family. The evidence does not establish an unprecedented field-wide architecture or independently demonstrated superiority.",
+    "maturity": "Hosted rollout, detailed API lifecycle documentation and a substantive system card establish usable access. Beta persistence, recovery complexity, documented permission/injection regressions and absence of runtime validation limit dependability.",
+    "openness": "Public implementation guides and a system card improve inspectability, but the inspected access is hosted, fine-tuning is explicitly unsupported, and weights/training data are not supplied. Portability and reproduction remain materially constrained."
+  },
+  "confidence": "high",
+  "concerns": [
+    "No substantive correction identified in the frozen report. December 11 release evidence and December 16 implementation checks are explicitly separated; pricing tiers, modality boundaries and safety regressions match the inspected captures.",
+    "Length is conditional on the final pair mean: the frozen 2,744-word body fits the above-7 impact band. If the final mean impact is 7 or below, it must be resized to the applicable band; this independent impact rating is 8."
+  ]
+}

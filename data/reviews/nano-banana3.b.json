@@ -1,0 +1,31 @@
+{
+  "reportId": "nano-banana3",
+  "reviewerId": "/root/dec16_astra_creative_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-16T16:43:27.769328Z",
+  "reportHash": "578535c272ceac091c9baae200d9b0f3c7de61b04f78a1750991a29b12403341",
+  "evidenceHash": "c10179b11584dbf4ed997e7f21605700c5b5e310c16b6eb09c43bf033d0eeb99",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 6,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "The documented alpha, mask, full-canvas layer and SVG contracts give asset builders concrete controls; the report supplies practical validation and cost examples without pretending the proposed pilots were run (dec12-nano-layer-contract, dec12-nano-svg, dec12-nano-mask, dec12-nano-prices).",
+    "impact": "Reusable image components and constrained edits can materially improve creative revision workflows, but the inspected sources establish a domain advance rather than field-wide transformation; comparative quality and actual time savings are untested.",
+    "novelty": "Integrated native alpha, decomposition, hard masks and a distinct editable SVG task are meaningful additions to the documented model family. Evidence does not establish that the individual techniques are unprecedented or superior to competing tools.",
+    "maturity": "Official API documentation provides formats, mask validation, latency guidance, billing and explicit failure boundaries. Variable output counts, regenerated backgrounds and several-minute operations remain material limitations, with no inspected runtime or editor-import validation.",
+    "openness": "Public API documentation and standard PNG/SVG outputs support integration and some artifact portability. The packet establishes neither downloadable model weights nor training reproducibility, and comprehensive service/output terms remain outside the inspection."
+  },
+  "concerns": [
+    "Nonblocking: exact output rights and host-specific eligibility remain unreviewed, as disclosed in report.limitations; keep that qualification when recommending commercial deployment.",
+    "Length is 1,941 words and fits a final mean impact of 5–7. Recheck the required band after the independent pair mean is computed; this review alone cannot certify the final band."
+  ],
+  "confidence": "high"
+}

@@ -1,0 +1,28 @@
+{
+  "reportId": "molmoweb2",
+  "reviewerId": "/root/dec16_astra_research_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-16T16:44:09.424435+00:00",
+  "reportHash": "9142bac49e82922cc8ebd31ea15099a49b96305fef40f0b2e85f7a1bebd304dd",
+  "evidenceHash": "dfb25a7bf3d98247c647c005402bdae308b602a5d475f3c02419c29ffc24a0ed",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 7,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "Released agents, stage checkpoints, harness and extension provide an actionable route to supervised browser research and staging-site pilots. Fixed actions, single-instruction training, substantial serving requirements and verification needs limit general use (27B card Uses; repository Quick Start; extension README).",
+    "impact": "The documented 27B progression from 64.8% to 75.3% Online-Mind2Web and 37.8% to 46.0% perfect Odysseys, together with a released training route, is a substantial domain contribution. Publisher measurements and volatile live-web evaluation do not establish a general autonomous-agent breakthrough.",
+    "novelty": "The combination of harder staged demonstrations, refusal examples and asynchronous live-web GRPO is meaningfully differentiated and inspectable. It extends an existing visual-agent approach and established RL methods; the threefold figure concerns training steps, not browsing latency (announcement Learning through RL; card Technical Specifications).",
+    "maturity": "The current documentation specifies action coordinates, dependency pins, templates, serving hardware and intervention controls. Remaining task failures, incomplete safety coverage, documentation conflicts and lack of deployment validation support usable-with-material-limits readiness (repository; card limitations and safety evaluation).",
+    "openness": "Weights, intermediate checkpoints, datasets, data-generation pipeline and training/evaluation code are documented. Actual code Apache 2.0 text and the checkpoint card declaration support substantial inspectability, with separate data, website and extension terms plus proprietary judge dependencies limiting full reproducibility."
+  },
+  "confidence": "high",
+  "concerns": []
+}

@@ -1,0 +1,105 @@
+{
+  "id": "nano-banana3",
+  "title": "Nano Banana 3: build an editable asset workflow around explicit boundaries",
+  "entity": "Google / Nano Banana 3",
+  "category": "Models",
+  "tags": [
+    "image editing",
+    "transparency",
+    "layers",
+    "SVG",
+    "education"
+  ],
+  "summary": "Google’s December 8 release adds object isolation, raster layers, alpha transparency and a separate layered SVG task. The practical opportunity is reusable creative assets, provided builders respect API-specific limits, preserve originals and budget for more than a single image.",
+  "changeType": "new",
+  "publishedAt": "2026-12-08",
+  "discoveredAt": "2026-12-12T20:49:02.566Z",
+  "updatedAt": "2026-12-16T16:29:38.116340Z",
+  "officialUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+  "sections": [
+    {
+      "id": "release",
+      "title": "A release about what happens after the first image",
+      "html": "<p>Google announced <a href=\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/\">Nano Banana 3</a> on December 8, 2026, and updated the announcement on December 9. Its useful proposition is that a generated image can become material for further work: isolate an object, separate a composition, preserve a transparent background or change lettering. That matters when a teacher needs six related diagrams or a designer must revise a campaign after its layout is approved. A beautiful first result is only part of those jobs.</p><p>The announcement describes availability across Gemini, Flow, AI Studio and other Google products, while explicitly warning that features vary by host. The API model identifier is <code>gemini-nano-banana-3</code>. Our December 12 discovery was completed with official documentation and pricing inspected on December 16. Those later observations describe the documented integration surface at retrieval time; they are not evidence that every detail was present on launch day. We did not generate images, test an editor or time a request.</p><p>The central practical distinction is between three deliverables: a flat image, several aligned raster layers, and a layered SVG with editable typography. They have different controls and failure modes. Treating them as one generic “editable image” feature would make an app promise more than it can consistently deliver. The workflows below are proposed pilots with observable acceptance checks, rather than demonstrations we performed.</p>"
+    },
+    {
+      "id": "formats",
+      "title": "Transparency, raster layers and SVG are different outputs",
+      "html": "<p>The <a href=\"https://aistudio.google.com/docs/image-generation#native-alpha-transparency\">API guide</a> documents true RGBA PNG output on the v1beta API. A transparent background must use PNG or leave the MIME type unset; pairing transparency with JPEG returns an invalid-argument error. An RGBA file alone is insufficient proof of transparency because its alpha channel can still be fully opaque. Inspect the alpha range and composite the asset over both light and dark backgrounds. Fringes that disappear on one background can become obvious on another.</p><p>Raster decomposition returns three to six full-canvas PNG layers. The first is an inpainted background; subsequent images contain foreground elements at their intended positions. The documentation warns that the background is regenerated across the entire frame, so areas outside removed objects may change. For exact preservation, its suggested approach retains the original and blends the reconstructed background only within an expanded foreground mask. This qualifies the launch’s broad promise of changing one piece without disturbing the rest.</p><p>The separate <code>svg_layering</code> task produces an SVG with text elements and groups plus a flattened PNG preview. It is single-turn: previous-interaction chaining is unsupported, and tools including Search are unavailable during that task. It does not turn every raster split into editable vector typography. A production workflow should verify the SVG structure, font substitution and target editor rendering. Keep its preview as a comparison artifact, not proof that the editable file will render identically everywhere. For handoff, specify the target editor and a short editing task: replace a headline, move a group and export the result. A file that opens but loses its editable text has failed that task even if its preview looks correct. This makes portability a practical check instead of an assumption based on the filename.</p>"
+    },
+    {
+      "id": "controls",
+      "title": "Choose the preservation rule before generating",
+      "html": "<p>Object segmentation is useful for extracting a product, prop or character. The guide distinguishes an object kept at its original canvas coordinates from a centered standalone asset. A request should state which one is required. Otherwise a clean cutout could still be unusable in a layered composition because its position changed. For crowded scenes, Google recommends sending the clean original and a separately annotated copy to identify the intended object without embedding the markup in the output.</p><p>Hard-mask editing provides a more explicit boundary. The documented mask must be a lossless PNG matching the base image’s dimensions after EXIF orientation. White pixels above 127 are editable and black pixels at or below 127 are preserved; at least one editable pixel is necessary. The base image must satisfy the documented range from 512 by 512 to the 2K patch budget and an aspect ratio no wider than 8:1. These constraints belong in request validation, before a user waits for a job that cannot be accepted.</p><p>For a protected product photograph, archive the original, record the intended editable region, then compare the result outside that region. A semantic instruction such as “keep the label unchanged” is a creative request, whereas a binary preservation mask is an interface contract worth testing. Neither our reading nor the documentation proves success on a particular photograph. Reject an output that changes regulated text, geometry or other details that the project marked as fixed.</p>"
+    },
+    {
+      "id": "resolution",
+      "title": "Native resolution and finishing should remain visible",
+      "html": "<p>The launch distinguishes native 1K and 2K images from options to upscale to 4K and 8K. Current documentation exposes those larger output tiers and also a direct upsampling task. Requesting a larger file should therefore not be described as proof that the model generated all its detail natively at that size. The right comparison is whether a larger result preserves useful edges and texture at the delivery scale, not whether its pixel count increased.</p><p>Resolution names also differ from ordinary video dimensions. The API documentation defines Nano Banana 3 tiers by pixel area: a square 8K output is 8192 by 8192, while its 16:9 counterpart is 10880 by 6120. Those are image assets, not a promise of standard 8K video delivery. Choose the actual aspect-ratio table entry and then plan the crop or resize required by the destination. Preserve the full original so later reframing does not require another generation.</p><p>The guide warns that complex layer splits and larger outputs can take several minutes and recommends client timeouts of at least 300 seconds. It also says the model may not obey the exact requested number of images. An integration must iterate through returned image blocks, identify their MIME types and check completeness. A convenience property that retrieves only the last image cannot serve as a reliable layer-package exporter. Slow and partial results need visible recovery paths. The original source image should remain available during that wait, and an export should distinguish requested layers from received layers. Preserve both the generation result and any corrected derivative so later users can tell whether a boundary was produced by the model or repaired by a designer. That distinction is especially useful when the same asset is reused across a lesson, a website and a motion sequence.</p>"
+    },
+    {
+      "id": "cost",
+      "title": "Budget the whole revision rather than one output",
+      "html": "<p>The <a href=\"https://aistudio.google.com/docs/pricing\">pricing table</a> inspected on December 16 lists no free API tier for this model. Standard USD rates are $1.50 per million input tokens for text, images and video; $7.50 per million text and thinking output tokens; and $30 per million image output tokens. The table gives image-only equivalents of $0.0336 for 1K, $0.0504 for 2K, about $0.113 for 4K and $0.3402 for 8K. These are components of a bill, not all-inclusive prices for an edit.</p><p>As a planning calculation, ten returned 2K images account for $0.504 in Standard image-output charges before inputs, text, thinking, Search or retries. Ten 8K images account for $3.402 on the same limited basis. Multi-layer requests can return several billable images; SVG layering uses ordinary text and image token rates rather than a separate flat fee. Google also prices individual Search queries, so one grounded request need not equal one Search charge.</p><p>Use a server-side budget, return the actual usage metadata to the job record and cap deliberate attempts. The guide specifically says <code>max_output_tokens</code> does not cap image tokens or billed image output and can cause incomplete requests. Do not expose it as a dependable spending control. AI Studio subscription access and Gemini API paid access are separate product paths; this inspection did not establish every subscriber’s quota, region eligibility or partner-host price.</p>"
+    },
+    {
+      "id": "education",
+      "title": "A lesson in visual evidence and revision",
+      "html": "<p>An educational pilot could start with a teacher-authored diagram of a simple electrical circuit, a verified answer key and a short list of permitted visual changes. Ask for a clearer illustration, then isolate the battery, switch and lamp into layers. The inspectable deliverable is the original, the generated composition, each returned layer and a teacher-approved labeled version. Students can compare how opening a switch is represented without mistaking a plausible drawing for a validated circuit simulation.</p><p>The integration work is modest but real: retain the answer key outside the image, preserve source attribution, and render labels as ordinary text where accessibility matters. A teacher should check every connection, symbol and label before showing the result. A failed layer split becomes an instructive example of visual inference: a model can reconstruct hidden background plausibly while still misrepresenting the underlying object. The exercise should reward finding those errors, not accepting attractive output.</p><p>A useful acceptance set contains several small diagrams with known topology and deliberately similar objects. Require exact labels, correct relationships, legibility at classroom display size and an accessible text explanation. Compare the time needed to repair each result with editing the original manually. If most work is spent correcting structural errors, use the model for decorative context or cutouts while retaining authoritative diagrams. That decision can be made without claiming a general benchmark victory.</p>"
+    },
+    {
+      "id": "products",
+      "title": "An app and a website that can expose the boundaries",
+      "html": "<p>A small asset-preparation app could accept a rights-cleared product image, an optional selection mask and a named operation: cutout, layer split or SVG poster. Its backend would validate dimensions and formats, store the original, submit the supported API request and return a package with a manifest. Each entry should include file type, dimensions, intended role and review state. An incomplete package must remain a draft instead of silently appearing as a finished export.</p><p>The initial acceptance set could cover a solid object, fine hair or foliage, translucent glass and a dense poster. Check alpha edges, object position, text editability and whether the file opens in the target application. Glass is particularly revealing: the guide notes that alpha coverage is not physical refraction. A transparent asset can therefore be technically valid while looking wrong against a different background. Let the user replace a failed asset with the original or a manually edited version.</p><p>For a website, the strongest use is a reviewed asset library. Generate alternate backgrounds or decorative objects offline, publish accepted derivatives, and keep search, titles and substantive explanations in HTML. A visitor should receive a stable page with alt text, responsive sizes and an ordinary image fallback. Generating every page illustration on demand would add latency and spending without improving the essential reading task. Editable SVG files should pass the site’s normal asset review before distribution.</p>"
+    },
+    {
+      "id": "motion",
+      "title": "Use layers as ingredients for a finished sequence",
+      "html": "<p>For a short explainer video, begin with a reviewed scene and request a background, a main object and a foreground element at matching canvas coordinates. Import the accepted PNG layers into an editing or motion tool, then animate a restrained camera move or parallax. The deliverable is a deliberately assembled shot with an edit timeline, not a video generated by Nano Banana 3. The model supplies image components; timing, motion, audio, captions and final encoding remain separate work.</p><p>Inspect the filled-in background where moving foreground objects reveal previously hidden pixels. Check that the layers align at the first frame and do not expose halos during movement. Raster lettering is awkward to revise and can soften when scaled, so add important titles in the finishing tool or use the separate SVG route after verifying its editing constraints. For a multilingual version, have a competent reader review the actual translated wording before typography is finalized.</p><p>Nano Banana 3 is worth evaluating where repeated revisions and reusable assets dominate the work. Its documented controls are more actionable than the launch’s partner praise, but they do not establish comparative quality or reliability. We did not verify every host integration, inspect downloaded outputs or establish a local weights/runtime option. The adoption decision should depend on accepted assets per revision, preservation of fixed details and total finishing effort. Larger files and more layers are useful only when they reduce that effort.</p>"
+    }
+  ],
+  "useCases": [
+    "Teacher-reviewed layered diagrams with an external answer key.",
+    "Asset-preparation app returning a validated manifest of cutouts, layers or SVG.",
+    "Reviewed website image library with HTML labels and fallback assets.",
+    "Layered image ingredients for a separately edited explainer video."
+  ],
+  "limitations": [
+    "Documentary research only; no image generation, editor import or latency test.",
+    "December 16 API/pricing observations complete a December 12 discovery; they do not backdate all details to launch.",
+    "Host feature availability, subscriber quotas, partner prices and exact output rights were not comprehensively reviewed.",
+    "Raster decomposition can regenerate background pixels; SVG is a separate single-turn task."
+  ],
+  "judgment": "Promising for repeatable asset preparation when the workflow validates edit boundaries, returned file types and total revision cost.",
+  "researchNote": "Original synthesis from the December 12 launch capture and December 16 official API/pricing repair. No independent quality comparison, native runtime test or installed software. Workflow examples are proposed acceptance pilots.",
+  "sources": [
+    {
+      "id": "dec12-nano-banana3-launch",
+      "title": "Google: Introducing Nano Banana 3",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "accessedAt": "2026-12-12T20:49:02.566Z",
+      "publishedAt": "2026-12-08",
+      "locator": "What is new; What is improved; Try Nano Banana 3",
+      "supports": "What is new; What is improved; Try Nano Banana 3"
+    },
+    {
+      "id": "dec12-nano-banana3-docs",
+      "title": "Gemini API: Nano Banana image generation",
+      "url": "https://aistudio.google.com/docs/image-generation",
+      "accessedAt": "2026-12-16T16:23:07.176Z",
+      "publishedAt": null,
+      "locator": "Native alpha transparency; Layer decomposition; Layered SVG generation; Hard mask-based editing; Limitations",
+      "supports": "Native alpha transparency; Layer decomposition; Layered SVG generation; Hard mask-based editing; Limitations"
+    },
+    {
+      "id": "nov14-gemini-decision-pricing",
+      "title": "Gemini Developer API pricing",
+      "url": "https://aistudio.google.com/docs/pricing",
+      "accessedAt": "2026-12-16T16:23:20.802Z",
+      "publishedAt": null,
+      "locator": "Gemini Nano Banana 3: Standard table and footnotes",
+      "supports": "Gemini Nano Banana 3: Standard table and footnotes"
+    }
+  ],
+  "images": []
+}

@@ -1,11 +1,11 @@
 {
   "reportId": "gemini-decisions-api",
-  "reviewerId": "/root/dec5_astra_batch1_b",
+  "reviewerId": "/root/dec16_astra_shared_b",
   "model": "gpt-6-astra",
   "effort": "high",
-  "reviewedAt": "2026-12-05T05:52:41.145341Z",
+  "reviewedAt": "2026-12-16T16:45:42.207911Z",
   "reportHash": "e1f82ea2d68d0eca07e9f53dd4e8d6ee5105eabbe4bd926d3e15e5736a4b45fb",
-  "evidenceHash": "e70ff41f007a4ebc334ba985935055e19fb9ee90b8dc2c345c8eb9cc7878c926",
+  "evidenceHash": "e524b905d2b9165f711c3de1856cdd5bbe2a5efa385cff2a2304cf56a9b18323",
   "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
   "rubricVersion": "1.0",
   "verdict": "approve",
@@ -13,15 +13,15 @@
     "usefulness": 8,
     "impact": 6,
     "novelty": 6,
-    "maturity": 5,
-    "openness": 3
+    "maturity": 6,
+    "openness": 2
   },
   "rationale": {
-    "usefulness": "The inspected guide supports independent typed questions, probability-weighted scores, real media ingestion boundaries and explicit error handling. Dated pricing and quota arithmetic plus reversible teacher/editor queues give builders concrete pilot designs and meaningful local acceptance tests.",
-    "impact": "Native multimedia evidence in a low-latency decision endpoint is a meaningful addition to routing and review workflows. The product enters an existing decision-model category, and vendor latency and calibration claims plus a single independent video example do not establish transformative reliability.",
-    "novelty": "Direct audio, video and PDF input meaningfully extends the typed-decision pattern. The report correctly acknowledges existing Jev and OpenAI products; fixed question types and one-pass scoring alone are not new categories of intelligence.",
-    "maturity": "Substantial model, API, input-limit, pricing and quota documentation and one independent author experiment support a usable pilot. The service is v1beta, no account integration or representative reliability test was performed, and task-specific confidence calibration remains necessary.",
-    "openness": "Public schema, constraints and billing documentation make integration inspectable. This is a proprietary hosted endpoint with no verified released weights or reproducible training/evaluation package; the independent video observation is too small to substitute for reproducibility."
+    "usefulness": "The saved guide supports typed multimedia checks, independent-question semantics and concrete ingestion limits. Reversible teacher, support and clip-review queues use these capabilities with inspectable fallbacks.",
+    "impact": "Native multimedia scoring with shared-input billing can meaningfully simplify bounded routing and review workloads. The evidence supports a domain advance rather than a field-wide breakthrough. The 1,871-word body fits the 5–7 impact band, subject to the final pair mean.",
+    "novelty": "The launch and specification document single-pass scoring over audio, video, PDFs, images and text; this extends a pre-existing decision-model category rather than inventing typed decisions.",
+    "maturity": "Detailed request limits, billing, quotas and error behavior support a usable pilot, supplemented by one independent video example. Account access, task calibration and end-to-end reliability remain untested; vendor latency is correctly limited to its measured scope.",
+    "openness": "Public schemas and clear pricing make integration inspectable, but this is a hosted proprietary model with no verified weights or reproducible training process. No caching/Batch API and provider-specific semantics also limit portability."
   },
   "confidence": "high",
   "concerns": []

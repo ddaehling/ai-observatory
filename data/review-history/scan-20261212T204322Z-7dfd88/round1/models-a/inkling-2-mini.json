@@ -1,0 +1,32 @@
+{
+  "reportId": "inkling-2-mini",
+  "reviewerId": "/root/dec16_astra_models_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-16T16:44:17.316703Z",
+  "reportHash": "20bcd9da265f0ae725da5ee425b30ddcab3273550b7702fe08d32d0e6ebb3988",
+  "evidenceHash": "0d27e39b946bbc9723d3bedb8024489e038ccabdee04a416850bf2362259ca06",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "revise",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 7,
+    "maturity": 5,
+    "openness": 7
+  },
+  "rationale": {
+    "usefulness": "The assistant card and runtime recipes support bounded local text/image applications, while the Base card establishes concrete completion and LoRA research paths. Hardware, output checks and separate Base behavior make the proposed workflows actionable, without runtime proof.",
+    "impact": "The compact looped family and release of its post-healing Base checkpoint are meaningful advances for local-model and post-training research. No standalone Base benchmark or reproduced deployment result supports exceptional field-wide impact.",
+    "novelty": "Shared middle-layer passes, per-pass state and a distinct variable-loop research artifact provide clear architectural differentiation. The Base release adds a useful research boundary but does not introduce a new architecture of its own.",
+    "maturity": "Documented runtimes and assistant evaluations establish usability with material limits. New loop support, hardware-dependent context, repetitive/destructive tool behavior and Base lacking assistant post-training constrain deployment readiness.",
+    "openness": "Downloadable Apache-labeled weights, multiple runtimes and an accessible Base/variable-loop family materially support inspection and adaptation. A separately asserted AUP, undisclosed full training data and unreproduced evaluations prevent an exceptionally open/reproducible rating."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Revise report section hardware, sentence claiming the previously inspected file tree was roughly 20.2GB including a drafter (source nov21-inkling-mini-tree). No corresponding file-tree capture or claim support is available in the frozen packet or retained November 21 capture directory. The assistant card supports approximately 20GB and the integration guide supports a bundled drafter, but neither establishes the precise historical tree observation. Supply its retained primary capture or remove that sentence and retain the supported approximately-20GB figure.",
+    "Revise report section architecture: the statement that vLLM rounds the single-pass active figure to 3.5B is not established by nov21-inkling-mini-vllm. The recipe says 3.5B whereas the announcement/card say 3.4B; the inspected documents do not explain this difference as rounding. State the differing documented approximations without inventing their reconciliation.",
+    "Length is conditional on the final pair mean: 1,841 words fits impact 5 through 7, consistent with this independent impact rating of 6."
+  ]
+}

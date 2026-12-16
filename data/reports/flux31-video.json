@@ -1,0 +1,114 @@
+{
+  "id": "flux31-video",
+  "title": "FLUX 3.1 Video: make one inspectable shot from mixed references",
+  "entity": "Black Forest Labs / FLUX 3.1 Video",
+  "category": "Models",
+  "tags": [
+    "video generation",
+    "references",
+    "audio",
+    "API",
+    "creative workflow"
+  ],
+  "summary": "FLUX 3.1 Video combines text, image, clip and audio conditioning through one hosted endpoint. Its practical unit is a short reviewed shot, with explicit reference roles, nonstandard raster dimensions, output-second billing and a complete asynchronous job lifecycle.",
+  "changeType": "new",
+  "publishedAt": "2026-12-09",
+  "discoveredAt": "2026-12-12T20:47:51.737Z",
+  "updatedAt": "2026-12-16T16:29:38.116340Z",
+  "officialUrl": "https://bfl.ai/blog/flux-3-1-video",
+  "sections": [
+    {
+      "id": "release",
+      "title": "A unified request still needs a precise shot brief",
+      "html": "<p>Black Forest Labs listed <a href=\"https://bfl.ai/blog/flux-3-1-video\">FLUX 3.1 Video</a> as a December 9, 2026 release. The product combines text generation, animation from an opening image, video editing and mixed image/video/audio references through one endpoint. Its practical appeal is using assets a team already has: a character photograph, an approved setting and a short movement example can each describe a different part of a proposed shot.</p><p>This is a distinct release from FLUX 3.1 Image and from downloadable FLUX image models. Their weights, licenses and memory requirements do not establish this video model’s local deployment options. The documented routes inspected here are BFL’s hosted API and FLUX Studio. The launch also advertises commercial weight licensing and customization; it does not supply enough detail to treat a self-hosted video deployment as a ready-to-run public package.</p><p>December 12 discovery captures were completed with official documentation and pricing inspected on December 16. We did not submit generation requests, compare clips, test audio synchronization or measure latency. BFL’s quality rankings and speed comparisons are vendor-presented claims, not our independent findings. The useful question is narrower: can a builder specify a short shot, receive the expected deliverable and judge whether its motion, sound and identity satisfy a small production brief?</p>"
+    },
+    {
+      "id": "references",
+      "title": "Give every reference one job",
+      "html": "<p>The <a href=\"https://docs.bfl.ai/flux_3_1/flux31_video_overview\">overview</a> documents up to eight total references spanning images, video clips and audio tracks. A prompt should identify the contribution of each: subject identity from one image, scene layout from another, movement from a clip, and a musical cue from audio. Merely attaching many relevant files leaves conflicts unresolved. The model still has to decide which appearance or action to preserve when those inputs disagree.</p><p>BFL recommends building one short shot at a time with one to three multimodal references for the most consistent results. It acknowledges difficulty with long videos, many references and some action-heavy or cinematic scenes. That recommendation is a better starting point than immediately using the eight-reference maximum. A larger input allowance is a capacity limit, not a reason to spend the whole allowance on every request.</p><p>The opening-frame route is separate: <code>start_frame</code> accepts one image and cannot be combined with <code>references</code>. Choose it when the initial composition itself must be the starting point. Use references when the inputs describe ingredients or editing guidance. These choices also affect billing. For an app, a clear “animate this opening frame” action and a “compose from references” action would communicate the distinction better than a single upload box whose behavior changes silently.</p>"
+    },
+    {
+      "id": "limits",
+      "title": "The deliverable is a short MP4 with sound",
+      "html": "<p>The documented output is MP4 at 24 frames per second with synchronized audio. Duration may be an integer from five to twenty seconds, or automatic; automatic duration and aspect ratio are inferred from the inputs. The default resolution is HD. A production integration should choose duration and aspect ratio explicitly when a shot must fit a storyboard slot. Inferred settings are convenient for exploration but complicate scheduling and budget estimates.</p><p>Reference limits are also concrete: image and audio files are limited to 20 MB, video files to 50 MB, and the first twenty seconds of temporal references are used. A start frame has a 20 MB limit and may be supplied by URL or base64. Validate those constraints before upload and tell the user what portion of a longer clip will be considered. Do not let an editor assume that a late gesture or chorus was seen when it falls outside the documented input window.</p><p>The service always generates an audio track. That does not establish access to isolated dialogue, music and sound-effect stems, nor guarantee that an existing soundtrack is reproduced without alteration. The capture supports synchronized audiovisual output; it does not prove sample-exact audio preservation. For a final delivery, listen to the actual clip, check any words and timing, and decide whether to retain, replace or mix the generated soundtrack in a separate editor.</p>"
+    },
+    {
+      "id": "sizing",
+      "title": "Resolution labels require a finishing decision",
+      "html": "<p>BFL exposes HD, FHD, QHD and UHD output tiers, but its dimensions use multiples of 32. For 16:9 requests the documented rasters are 1280 by 704, 1920 by 1088, 2560 by 1440 and 3840 by 2176 respectively. A request labeled HD therefore does not produce a standard 1280 by 720 file. Likewise, the UHD option needs a finishing choice before delivery to a timeline expecting 3840 by 2160.</p><p>Use the actual raster dimensions to plan the composition. Cropping a 3840 by 2176 result down to 3840 by 2160 can remove sixteen vertical pixels; scaling or padding is a different editorial decision. Cropping a 1280 by 704 result cannot create the missing height of a 1280 by 720 frame. The receiving pipeline must choose an appropriate transformation and inspect the resulting framing. Keep titles and essential action within a tested safe area.</p><p>The docs state that larger resolutions take longer to render. They describe the returned sizes, but do not establish the internal native-generation resolution or whether every pixel comes from the same generation stage. We therefore call these service output tiers rather than asserting native UHD synthesis. A finishing process should preserve the original clip, record any crop or resize and export the final delivery format. That makes a later quality complaint traceable to generation versus post-processing.</p>"
+    },
+    {
+      "id": "jobs",
+      "title": "Accepted jobs and finished assets need separate states",
+      "html": "<p>The API quickstart uses <code>https://api.bfl.ai/v1/flux-3.1-video</code>. Without a webhook, submission returns an identifier and polling URL. Poll until the response body reaches <code>Ready</code>, then retrieve the sample promptly: the signed output link expires after one hour. An accepted request is not a completed clip, and a durable app record should preserve the job identifier before the browser session can close.</p><p>Pending and Generating are continuing states. Moderation results, Error and Task not found require different handling. The documentation warns that failed tasks may return HTTP 503 and that the JSON status must still be examined. A network retry that blindly creates a new generation can produce duplicated work and charges. The proposed integration should reconcile known task identifiers first and make a deliberate new submission visible to the user. This report does not establish provider-side exactly-once submission or cancellation guarantees.</p><p>Webhook requests omit the polling URL and send the completed result to the supplied endpoint, with an optional secret header. A production backend must validate and deduplicate callbacks, copy accepted output into its own storage within the expiry window and expose a recoverable failure state when retrieval fails. Deleting a local job card should not be advertised as canceling computation: that behavior was not verified. These details matter more to a reliable feature than a polished loading animation. A useful recovery exercise is to close the client after submission and reopen the same project while its job is pending. The application should recover the existing record and eventually expose the saved result, or a specific error, without quietly starting another paid render. This is a proposed integration test, not a behavior we observed in FLUX Studio. It checks the builder’s persistence layer as much as the provider interface.</p>"
+    },
+    {
+      "id": "pricing",
+      "title": "Price the output seconds and the rejected takes",
+      "html": "<p>The <a href=\"https://bfl.ai/pricing\">BFL price table</a> inspected on December 16 separates text/start-image generation from reference-conditioned generation. References themselves are not billed; only output seconds are. Fractional output seconds round up to the next whole second. Rates depend on mode, modality and output-resolution band. That is a more useful budgeting model than treating the number of attached files as the billable unit.</p><p>The table advertises a 50% promotion until December 23. At HD, the displayed promotional rates are $0.05 per second for Fast text/start-image and $0.055 for Fast references, versus listed regular rates of $0.10 and $0.11. Quality HD is $0.06 and $0.065 during the promotion, versus $0.12 and $0.13. These are displayed dollar rates from the provider table, not a verified invoice or a promise that a future project receives the discount.</p><p>For example, four ten-second Quality HD reference takes cost $2.60 at the displayed promotional rate or $5.20 at the listed regular rate. That arithmetic includes forty output seconds, even if only one take is accepted. It excludes any separately incurred storage, editing, platform fees or other services. Budget by accepted shot after retries, then check the live table before a large batch. Failure-charge and refund rules were not established in this focused inspection.</p>"
+    },
+    {
+      "id": "implementation",
+      "title": "Build a small video feature with an honest review step",
+      "html": "<p>A first app feature could accept one approved subject image, one setting image and a six-second shot description, then return a reviewable clip. Store the prompt, reference roles, resolution, mode, requested duration, job status and final dimensions in a manifest. Use Fast for an initial exploration only if it meets the project’s needs; Quality is the documented default. Both modes support the same workflows and reference types, so they are not separate capability tiers.</p><p>Migrating a FLUX 3 Video integration requires attention. The <code>mode</code> field now chooses Fast or Quality rather than task type. <code>start_frame</code> replaces the former keyframes field and supports one opening image; <code>start_video</code>, <code>draft</code> and <code>generate_audio</code> are removed. A schema validator should reject old fields explicitly instead of forwarding them and hoping the service interprets them. Recheck billing classification when converting an old clip-edit request into a video reference.</p><p>For acceptance, start with a small matrix: one static product, one recognizable fictional character, one modest camera move and one audio cue. Review the first, middle and final frames and the complete audio track. Count identity changes, unwanted objects, temporal jumps and timing failures. Maintain an ordinary upload-and-edit fallback. A commercially useful feature does not need every prompt to work; it needs to make unsuccessful outputs obvious before they reach a client or a public page. Keep rejected clips in a private evaluation set with a concrete reason, such as a changed product mark or a missing action. Count accepted seconds separately from generated seconds. A workflow that produces a convincing opening frame but fails every ending may look strong in thumbnails while remaining expensive in an actual edit. Review the complete take before calculating the acceptance rate.</p>"
+    },
+    {
+      "id": "workflows",
+      "title": "Teach, publish and edit around the shot boundary",
+      "html": "<p>For education, a filmmaking exercise could provide a teacher-created character sheet, a rights-cleared room photograph and a written six-second action. Students assign each reference a role, generate a draft and annotate where the result follows or departs from the brief. The inspectable output is a shot, its manifest and a frame-by-frame critique. Teacher review should distinguish cinematic plausibility from factual representation. A generated reconstruction should not be presented as documentary evidence of a real event.</p><p>For a website, generate and review short clips before publishing them into a project library. Keep a poster image, transcript or captions where relevant, accessible playback controls and a still-image fallback. Visitors should not have to trigger an expensive render just to understand a page. A backend can manage the generation queue while the public site serves approved media through ordinary storage. The integration boundary is between the reviewed asset catalogue and the experimental generation interface.</p><p>For a twenty-second promotional sequence, plan several short shots and review each against the same character or product references. Assemble accepted clips in a timeline, choose transitions, normalize sound and add exact brand text separately. Generated continuity across shots remains a claim to inspect, not a substitute for an editor. The deliverable is the finished sequence plus its source clips and rights record. FLUX 3.1 Video is most promising when this bounded shot workflow is acceptable; it remains unproven here as an unattended production system or a universally superior video model.</p>"
+    }
+  ],
+  "useCases": [
+    "Reference-driven short-shot generator with persistent jobs and human approval.",
+    "Filmmaking lesson comparing a reference brief with actual frames and audio.",
+    "Website media library serving reviewed clips with accessible fallbacks.",
+    "Multi-shot promotional edit assembled from separately reviewed generations."
+  ],
+  "limitations": [
+    "No generation, audio, timing or independent leaderboard test.",
+    "December 16 docs and prices complete the December 12 research window; promotion is explicitly temporary.",
+    "Public downloadable weights, tested self-hosted runtime and video-specific license scope were not established.",
+    "Native internal resolution, separate audio stems, cancellation semantics and failed-job billing were not verified."
+  ],
+  "judgment": "Actionable for a small hosted-video pilot when each reference has a clear role and the application owns job recovery, review and finishing.",
+  "researchNote": "Official launch, listing, API overview and expanded billing FAQ were inspected. Vendor performance claims remain attributed. No software was installed and no paid API requests were made.",
+  "sources": [
+    {
+      "id": "dec12-flux31-video-launch",
+      "title": "BFL: FLUX 3.1 Video",
+      "url": "https://bfl.ai/blog/flux-3-1-video",
+      "accessedAt": "2026-12-16T16:21:18.237Z",
+      "publishedAt": "2026-12-09",
+      "locator": "What is new; Known limitations; Deep customization",
+      "supports": "What is new; Known limitations; Deep customization"
+    },
+    {
+      "id": "dec12-flux31-video-docs",
+      "title": "BFL: FLUX 3.1 Video documentation",
+      "url": "https://docs.bfl.ai/flux_3_1/flux31_video_overview",
+      "accessedAt": "2026-12-16T16:20:27.726Z",
+      "publishedAt": null,
+      "locator": "Quickstart; Quality and speed; Sizing; Limits and responses",
+      "supports": "Quickstart; Quality and speed; Sizing; Limits and responses"
+    },
+    {
+      "id": "creative-flux3-pricing",
+      "title": "BFL pricing",
+      "url": "https://bfl.ai/pricing",
+      "accessedAt": "2026-12-16T16:20:57.686Z",
+      "publishedAt": null,
+      "locator": "FLUX 3.1 Video table; modality and billing FAQs",
+      "supports": "FLUX 3.1 Video table; modality and billing FAQs"
+    },
+    {
+      "id": "creative-bfl-blog",
+      "title": "BFL blog release listing",
+      "url": "https://bfl.ai/blog",
+      "accessedAt": "2026-12-12T20:47:51.737Z",
+      "publishedAt": null,
+      "locator": "December 9, 2026 FLUX 3.1 Video listing",
+      "supports": "December 9, 2026 FLUX 3.1 Video listing"
+    }
+  ],
+  "images": []
+}

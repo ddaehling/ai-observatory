@@ -1,0 +1,133 @@
+{
+  "id": "magenta-realtime3",
+  "title": "Magenta RealTime 3: live accompaniment with a local timing budget",
+  "entity": "Google Magenta / Magenta RealTime 3",
+  "category": "Open source",
+  "tags": [
+    "music",
+    "audio-to-audio",
+    "Apple Silicon",
+    "open weights",
+    "education"
+  ],
+  "summary": "MRT3 listens to live audio and generates accompanying music locally. Its 2.3B model, explicit style and role controls and inspectable code offer a practical experiment, while supported Mac tiers, anticipatory timing and an unfinished plugin limit how immediately it fits an existing studio.",
+  "changeType": "new",
+  "publishedAt": "2026-12-08",
+  "discoveredAt": "2026-12-12T21:04:26.374Z",
+  "updatedAt": "2026-12-16T16:29:38.116340Z",
+  "officialUrl": "https://magenta.withgoogle.com/magenta-realtime-3",
+  "sections": [
+    {
+      "id": "release",
+      "title": "An accompanist controlled by playing",
+      "html": "<p>Google’s Magenta team introduced <a href=\"https://magenta.withgoogle.com/magenta-realtime-3\">Magenta RealTime 3</a>, or MRT3, on December 8, 2026. It continuously takes incoming musical audio and generates an accompaniment while following style and role controls. A player can supply an instrument, voice or DAW output rather than describing every musical change with a new text prompt. The intended creative loop is listening and playing together, not waiting for a complete song to be rendered.</p><p>That is a material change from Magenta RealTime 2’s emphasis on MIDI and style control. MRT3 is a distinct 2.3-billion-parameter audio-to-audio release, while MRT2 remains part of the same repository family. The older MRT2 backlog is useful historical context but should retain its earlier dates. The new model does not retroactively turn that baseline into a December launch or establish that all MRT2 applications support the new accompaniment path.</p><p>We inspected the launch and product documentation from the December 12 research packet, then the current model card, repository and license text on December 16. We did not install HelloA2A, enable a microphone, generate music or measure performance. The developer’s concert demonstration and timing explanations remain source claims. This report turns those documented capabilities into concrete pilot workflows and makes the distinction between model timing, hardware support and a tested musical experience explicit.</p>"
+    },
+    {
+      "id": "architecture",
+      "title": "What the stream contains and what controls it",
+      "html": "<p>The <a href=\"https://github.com/magenta/magenta-realtime/blob/main/MODEL-MRT3.md\">model card</a> describes three components: SpectroStream for converting between audio and discrete tokens, MusicCoCa for text/audio style embeddings, and a streaming encoder-decoder Transformer. The encoder reads the incoming audio stream while the decoder produces accompaniment tokens. Decoded output is stereo 48 kHz audio in forty-millisecond frames. The model is therefore generating sound, not simply issuing MIDI instructions to an instrument plugin.</p><p>Style and role are separate controls. A style prompt can describe a sound or use an audio example, while a role specifies bass, drums, other or combinations of those roles. The app’s Mirror control is documented as moving the output toward mimicking the input. This makes the musical brief more specific than “play something that fits”: ask for a complementary bass part, then inspect whether it supports the harmony without merely copying the melody.</p><p>A role control is not evidence that one call exports several isolated native stems. The documented output is a generated audio stream. If a project needs independently editable bass and drums, plan and verify separate passes or another recording arrangement; do not assume a role combination creates a multitrack export. Likewise, vocal effects do not establish lyric generation or intelligible speech. The card says training was primarily instrumental and describes observed vocal sounds as tending to be non-lexical.</p>"
+    },
+    {
+      "id": "latency",
+      "title": "Forty milliseconds is a frame size, not a response guarantee",
+      "html": "<p>The launch’s forty-millisecond figure describes model frames and claimed sustained streaming throughput. It is not the complete time from a microphone event to sound reaching the performer’s headphones. Input collection, codec work, inference, decoding and audio-interface buffers each contribute delay. A product that advertises “40 ms latency” from this figure alone would collapse several different measurements into one misleading number.</p><p>The training design anticipates that delay. MRT3 uses an eight-frame, 320-millisecond causal offset: a generated frame is conditioned on input available eight frames earlier. The team describes this as predicting ahead so accompaniment can arrive in phase despite the processing pipeline. Prediction is a musical strategy, not information from the future. Abrupt, unexpected changes remain a useful place to test whether the accompaniment hesitates, continues an obsolete pattern or recovers gracefully.</p><p>Google describes four pipelined stages consuming 160 milliseconds of the anticipation window, leaving another 160 milliseconds for variable hardware I/O and adjustment with an offset-calibration control. Those are developer explanations rather than measurements from this inspection. A pilot should record the interface, buffer settings, monitoring route and calibration value, then test steady timing and sudden changes. Reliable playback speed alone does not establish comfortable musical interaction; synchronization and recovery need listening as well as a stopwatch. Separate three observations in the session notes: whether generation keeps up over a sustained passage, whether notes arrive where the player expects, and whether the model follows a change musically. One can succeed while another fails. For example, uninterrupted audio may continue the wrong harmonic pattern, while an appropriate accompaniment may feel late because the monitoring path adds delay. This separation makes troubleshooting more useful than reducing the whole session to a single latency number.</p>"
+    },
+    {
+      "id": "runtime",
+      "title": "Local access has a hardware boundary",
+      "html": "<p>The <a href=\"https://magenta.withgoogle.com/mrt3\">product page</a> offers the HelloA2A Mac application and lists Apple Silicon requirements: M2 Max or newer Max-series chips, or M3 Pro or newer Pro-series chips. Standard M1 through M5 chips are marked unsupported for that real-time app experience. A generic “runs on a MacBook” description omits the distinction most likely to decide whether someone can try it on an existing computer.</p><p>The <a href=\"https://github.com/magenta/magenta-realtime\">repository</a> describes a Python inference library with JAX and MLX backends and a C++ streaming engine for Apple Silicon. It also distinguishes offline, non-real-time inference on Apple Silicon or NVIDIA GPUs from the supported real-time streaming configurations. This matters for educational and development access: a machine unsuitable for live accompaniment may still be useful for processing a recorded file. It does not mean that every supported offline setup can become a low-latency stage instrument.</p><p>The HelloA2A plugin is explicitly marked Coming Soon. Existing MRT2 plugin examples do not prove an MRT3 plugin is released. The repository provides file-to-file and live Python audio-to-audio examples plus the HelloA2A application route; those are documented development starting points, not installations we verified. Developers still need to manage audio devices, resource downloads, compatible model assets and packaging. No minimum total RAM, measured CPU/GPU utilization or supported Windows live runtime was established by this inspection.</p>"
+    },
+    {
+      "id": "license",
+      "title": "Code, weights and generated recordings need separate treatment",
+      "html": "<p>The repository and MRT3 model card identify Apache 2.0 for the code and Creative Commons Attribution 4.0 International for the weights. We inspected the linked <a href=\"https://github.com/magenta/magenta-realtime/blob/main/LICENSE\">code license</a> and <a href=\"https://creativecommons.org/licenses/by/4.0/legalcode\">weights license text</a> rather than relying solely on a hub badge. Apache’s redistribution provisions require preserving the license and relevant notices and identifying modified files. CC BY’s conditions address attribution, the license reference and indications of changes when licensed material is shared. These obligations should travel with a redistributed application or model package as applicable.</p><p>The model card additionally instructs users not to produce content that infringes others’ rights and says Google claims no rights in generated outputs. That statement is different from promising that every output is free of third-party rights. The licenses provide the permissions they describe for supplied code and weights; they do not supply a blanket clearance for an input recording, a recognizable composition or an intended commercial release. Preserve the provenance of any reference audio used in a pilot.</p><p>The local model path does not carry a verified hosted per-second generation price in these sources. The relevant budget is the available computer, interface, storage, development effort and human recording/editing time; this report did not price those purchases. A downloadable model should not be described as costless production. Nor should a broad model-card use case about personalization be mistaken for a released fine-tuning workflow: the current README places supervised fine-tuning support in future updates.</p>"
+    },
+    {
+      "id": "education",
+      "title": "A lesson can compare following, complementing and recovering",
+      "html": "<p>A music-class pilot could start with a teacher-performed, rights-cleared four-bar progression recorded at a steady tempo. Process the same input under a bass role and then a drums role, keeping the style request and setup documented. The inspectable outputs are the original performance, each accompaniment recording and a short worksheet marking chord changes and rhythmic entrances. This is feasible as an offline exercise when the classroom lacks a supported live Mac.</p><p>The teacher’s answer key should describe the intended harmony and beat locations, while leaving room for musically valid alternatives. Students can identify whether the generated part supports the chord, introduces tension deliberately or simply clashes. Repeat with a pause, tempo change or unexpected final chord and compare recovery. The lesson teaches listening and evaluation; it should not treat a model’s accompaniment as authoritative evidence of the correct musical analysis.</p><p>For a live session, route one instrument or voice into the app and record both input and output through an intentional monitoring setup. Start with one role, calibrate timing and keep an immediate mute or bypass available. Success means the accompaniment is useful enough for the learner to keep playing and can be explained afterward. Likely failures include rhythmic drift, excessive imitation, failure to follow a change or an unsuitable texture. Keep those examples: they make the model’s limitations audible and discussable. The teacher can also ask students to predict which role will leave enough space for the original performer before listening. Their comparison then concerns a specific arrangement decision rather than a vague preference for one generated track. Use the same input passage for those comparisons so differences in the player’s performance do not obscure the model’s contribution.</p>"
+    },
+    {
+      "id": "applications",
+      "title": "An app should own audio routing and session state",
+      "html": "<p>A developer could build a practice companion around the documented live audio-to-audio engine. Its input is a selected audio device, a role and a style description; its output is a monitored accompaniment and optionally a recording. The meaningful integration work includes device selection, buffer configuration, model readiness, calibration, metering and clean shutdown. These controls belong to the application, not to the model’s musical reasoning. A performer needs to distinguish “waiting for resources” from “ready but not receiving sound.”</p><p>Before a public release, propose a small acceptance set with a steady pulse, a sparse melody, a dense chordal passage, silence and an abrupt tempo change. Inspect audio continuity, recovery time, clipping and whether restarting a session leaves stale audio in the path. Store the setup and model version alongside recordings so a later problem can be reproduced. A fallback can bypass the model and retain the dry instrument signal, allowing practice to continue when accompaniment fails.</p><p>For a website, a reviewed demonstration library is immediately more defensible than promising browser-native local inference. Publish paired input/output clips, descriptive captions, setup information and accessible playback controls, with downloadable project notes when rights allow. An interactive browser frontend controlling a local or hosted engine would require a separately designed connection and permission model. The inspected sources do not establish a supported WebAssembly or WebGPU runtime. Presenting the documented Mac application honestly is better than implying universal device support.</p>"
+    },
+    {
+      "id": "production",
+      "title": "From an improvisation to a finished soundtrack",
+      "html": "<p>For video work, use a short original musical sketch or an existing rights-cleared cue as the input and ask MRT3 for a complementary texture. Record a bounded pass, then edit the accepted section against the picture in a DAW or video editor. The inspectable deliverable is a chosen audio take with the input sketch, settings and edit decisions retained. MRT3 generates accompaniment; cue placement, fades, loudness, transitions and synchronization to visual events remain finishing tasks.</p><p>A dialogue scene illustrates the boundary. The model can produce a supporting musical layer, but the editor must listen for interference with speech, sudden timbral changes and unwanted vocal-like sounds. If separate stems are required, verify that the recording workflow actually provides them. Do not describe later source separation as native independent stem generation. For a longer piece, plan sections and transitions externally: the launch identifies intuitive song-level controls as future work, so verse/chorus structure should not be assumed.</p><p>MRT3’s most interesting contribution is an inspectable, local accompaniment system that can respond to performance rather than only to prompts or MIDI. Its openness and explicit technical description make a serious pilot possible. Maturity remains bounded by hardware eligibility, an unreleased plugin, untested local behavior in this report and model-card evaluation results still described as forthcoming. Adopt it first as a collaborator whose useful takes are selected by a musician, and measure success by sustained creative use and recoverable failures rather than launch adjectives.</p>"
+    }
+  ],
+  "useCases": [
+    "Teacher-led offline or live accompaniment comparison with an external harmony/beat guide.",
+    "Local practice companion with device, calibration, metering and bypass controls.",
+    "Website library of paired input/output demonstrations and setup notes.",
+    "Recorded accompaniment passes edited into a separately finished video soundtrack."
+  ],
+  "limitations": [
+    "No install, microphone use, audio capture, generation or timing benchmark performed.",
+    "Forty-millisecond frame size and developer throughput are not measured end-to-end response latency.",
+    "Supported real-time Mac tiers exclude standard M1–M5; offline inference is a separate path.",
+    "MRT3 plugin, song-level controls and supervised fine-tuning are not established as released features.",
+    "Model-card evaluation metrics are forthcoming; native multiple-stem export and browser-local runtime are not verified."
+  ],
+  "judgment": "A strong candidate for a bounded local music experiment, particularly when inspectable code and live performance control matter more than turnkey cross-platform deployment.",
+  "researchNote": "December 8 event and December 12 discovery preserved. December 16 repository, model card and actual license inspection repair runtime/openness gaps. Proposals are untested; no independent performance validation is claimed.",
+  "sources": [
+    {
+      "id": "dec12-magenta-realtime3-launch",
+      "title": "Magenta RealTime 3: A Full-Duplex Live Accompaniment Model",
+      "url": "https://magenta.withgoogle.com/magenta-realtime-3",
+      "accessedAt": "2026-12-12T21:11:34.921Z",
+      "publishedAt": "2026-12-08",
+      "locator": "Introduction; How does it work; Technical details; What is next",
+      "supports": "Introduction; How does it work; Technical details; What is next"
+    },
+    {
+      "id": "dec12-magenta-realtime3-product",
+      "title": "Magenta RealTime 3 product page",
+      "url": "https://magenta.withgoogle.com/mrt3",
+      "accessedAt": "2026-12-16T16:21:29.041Z",
+      "publishedAt": null,
+      "locator": "Overview; Features; Requirements; Apps and plugins",
+      "supports": "Overview; Features; Requirements; Apps and plugins"
+    },
+    {
+      "id": "dec7-source-7abd7f74fcc2f1e7",
+      "title": "Magenta RealTime repository",
+      "url": "https://github.com/magenta/magenta-realtime",
+      "accessedAt": "2026-12-16T16:21:40.061Z",
+      "publishedAt": null,
+      "locator": "README hardware, inference libraries, examples and license",
+      "supports": "README hardware, inference libraries, examples and license"
+    },
+    {
+      "id": "dec12-magenta-realtime3-card",
+      "title": "Magenta RealTime 3 model card",
+      "url": "https://github.com/magenta/magenta-realtime/blob/main/MODEL-MRT3.md",
+      "accessedAt": "2026-12-16T16:21:55.769Z",
+      "publishedAt": null,
+      "locator": "Terms of use; System components; Inputs and outputs; Evaluation",
+      "supports": "Terms of use; System components; Inputs and outputs; Evaluation"
+    },
+    {
+      "id": "dec12-magenta-code-license",
+      "title": "Magenta code: Apache License 2.0",
+      "url": "https://github.com/magenta/magenta-realtime/blob/main/LICENSE",
+      "accessedAt": "2026-12-16T16:22:04.536Z",
+      "publishedAt": null,
+      "locator": "Apache 2.0 sections 2–4 and 7",
+      "supports": "Apache 2.0 sections 2–4 and 7"
+    },
+    {
+      "id": "dec12-cc-by4-legalcode",
+      "title": "Creative Commons Attribution 4.0 legal code",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "accessedAt": "2026-12-16T16:22:05.695Z",
+      "publishedAt": null,
+      "locator": "Sections 2, 3 and 5",
+      "supports": "Sections 2, 3 and 5"
+    }
+  ],
+  "images": []
+}

@@ -1,30 +1,32 @@
 {
   "reportId": "flux3-image-klein",
-  "reviewerId": "/root/dec5_astra_batch3_a",
+  "reviewerId": "/root/dec16_astra_corrections_a",
   "model": "gpt-6-astra",
   "effort": "high",
-  "reviewedAt": "2026-12-05T05:57:52.119724Z",
-  "reportHash": "22ea040363c1a10f6167c446c2e19705eb89498a4888031847f2f5d9826af3e8",
-  "evidenceHash": "8a4c8bafab9851dad1c60f6a48bbf729e414d8d7a5081bfefebd5d94ca2f43eb",
+  "reviewedAt": "2026-12-16T17:06:24.838344Z",
+  "reportHash": "2799b54a07ffdbca16c3077950b6fd3ff6ca619921adfa41e7de529f8abe330b",
+  "evidenceHash": "4c03c4ce22094c930a6fed1a0ab5ef31e8fe7a41f3c604dba0b137ec062816ae",
   "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
   "rubricVersion": "1.0",
   "verdict": "approve",
   "scores": {
     "usefulness": 8,
-    "impact": 7,
+    "impact": 6,
     "novelty": 6,
-    "maturity": 7,
-    "openness": 6
+    "maturity": 6,
+    "openness": 5
   },
   "rationale": {
-    "usefulness": "Downloadable base/distilled checkpoints, reference editing, bounding-box guidance, a hosted API and maintained ComfyUI instructions make a practical asset pipeline assessable. The report usefully distinguishes complete-stack memory, prompt expansion and local versus hosted preservation.",
-    "impact": "The combination of local deployment choice, adaptable weights and unified generation/editing/reference support has substantial significance within creative AI. Conditional licensing and the absence of independent quality or performance tests keep it below an exceptional field-wide advance.",
-    "novelty": "The compact transformer plus explicit composition controls and a Base-to-Distilled LoRA route is a meaningful combination. The evidence does not show that these constituent approaches are new or independently substantiate the vendor quality frontier.",
-    "maturity": "Model cards, reference code, hardware tables, API schema and versioned ComfyUI guidance provide strong documentary readiness. Conflicting runtime memory paths are correctly distinguished, but actual installations, generations and accepted-output reliability remain untested.",
-    "openness": "Downloadable checkpoints and Apache-2.0 inference code materially improve inspectability and local portability. The weights use a separate conditional license with an affiliate-inclusive revenue threshold, restricted similar-model improvement and specific production permissions; training data and full reproducibility are not established."
+    "usefulness": "The current cards and ComfyUI guide document generation, reference editing and layout controls, and the retained API contract supports an inexpensive metered pilot. The report converts those controls into reviewable lesson, website and storyboard workflows while acknowledging factual and preservation failures.",
+    "impact": "Combining small downloadable image weights, multi-reference editing, composition controls and a hosted endpoint is a meaningful creative-domain advance. Internal rankings and NVIDIA timings remain vendor evidence, with no demonstrated broader production or educational impact.",
+    "novelty": "The combination of up to ten references, explicit boxes, unified editing/generation and transferable Base-trained LoRAs supplies useful differentiation. The supplied evidence demonstrates a practical combination rather than a fundamentally new image-generation capability.",
+    "maturity": "Current cards, reference code, API contract and detailed ComfyUI templates support practical evaluation. Conflicting upsampling recipes, runtime-specific memory requirements, non-mask boxes and untested end-to-end reliability remain material limits; the report explains these accurately.",
+    "openness": "Weights and Apache-licensed reference code offer meaningful inspectability and local portability. The actual Kommunity grant limits commercial use, similar-model improvement and distribution, with gating and review requirements; this is materially more constrained than permissive open-source reproducibility."
   },
   "confidence": "high",
   "concerns": [
-    "No blocking discrepancy found in the restored, hash-verified October primary captures. The quoted Klein prices and failed-generation exclusions belong to its October FLUX 3 table; December 3.1 pricing in the expanded envelope describes a separate model and date. Consumer INT8 and B200 reference-memory numbers remain route-specific, and commercial fine-tuning is not presented as an unrestricted right."
+    "Nonblocking evidence-index omission: captureInventory omits the retained API text, but the file at resume-20261216/creative/klein-repair/reused-october/flux3-klein-api.txt is available and its SHA256 matches creative-flux3-claim-api (bad688cfb33c4eda1c9767ca8959895c4b286a3223978921c1c742b0c7fac745). Its Authorizations, Body and Response sections support the report API claims.",
+    "Historical source limits remain: unavailable October capture bytes are not independently established by metadata alone. The six December source captures support current assertions, and the December 5 pricing capture specifically contains the Klein table at lines 142–157. The unrelated FLUX 3.1 image/video claims in the shared envelope are not support for Klein rates.",
+    "Length condition: the packet reports 1,964 body words, within 1,800–2,200 for final mean impact 5–7. A final pair mean outside that band requires the corresponding protocol length adjustment."
   ]
 }

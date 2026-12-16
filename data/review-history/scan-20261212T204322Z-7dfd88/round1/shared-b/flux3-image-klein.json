@@ -1,0 +1,32 @@
+{
+  "reportId": "flux3-image-klein",
+  "reviewerId": "/root/dec16_astra_shared_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-16T16:45:42.203972Z",
+  "reportHash": "22ea040363c1a10f6167c446c2e19705eb89498a4888031847f2f5d9826af3e8",
+  "evidenceHash": "5bee449b8a175a60e3d8202858f2312aa73f11dd79f00b36757d9412509cdb21",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "revise",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 5
+  },
+  "rationale": {
+    "usefulness": "The bounded creative workflows and hosted/local comparison are useful. December pricing independently supports Klein’s $0.009/$0.014/$0.036 tiers, but absent underlying model/setup captures limit verification of deployment advice.",
+    "impact": "The documented claim set describes a meaningful combination of reference editing, layout guidance and downloadable adaptation checkpoints. It does not establish exceptional field-wide impact. The 1,882-word body fits the 5–7 impact band, subject to the final pair mean.",
+    "novelty": "Base/distilled adaptation and layout-guided multi-reference editing offer meaningful differentiation. Short historical passages establish less than a full technical comparison, and internal rankings are not independent validation.",
+    "maturity": "API and workflow details suggest usability with material limits, especially prompt expansion and runtime-dependent memory. Original hardware, setup and model-card captures are absent from this checkout, and no execution verifies those details.",
+    "openness": "The packet distinguishes Apache-licensed inference code from conditional downloadable weights, which is meaningful access with restrictions. The full weight license and component documentation are not available in the assigned evidence for independent inspection."
+  },
+  "confidence": "medium",
+  "concerns": [
+    "Blocking evidence gap: creative-flux3-claim-license / source creative-flux3-license, report section license, asserts commercial-output-only eligibility, similar-model restrictions and filtering/disclosure duties. The packet supplies only one short revenue-threshold passage and a hash; no full license capture is inventoried or available in this checkout. Restore the underlying license text or add a dated current capture and recheck each stated restriction.",
+    "Blocking evidence gap: report sections checkpoints, prompting, local and hardware rely on creative-flux3-claim-base-card, -card, -repo, -overview and -comfy-docs. The 16/50 steps, component identity, 8/25/26/28/31 GB figures, B200/Blackwell distinctions, ComfyUI versions and LoRA transfer behavior cannot be independently checked from their short passages. Restore or freshly capture the relevant source sections and preserve the distinction between an October observation and a later check.",
+    "Publication provenance: the researchNote says complete October snapshots are retained in the run’s creative/raw folder, but that historical run is absent and captureInventory contains only December pricing files. Supply the actual capture paths and hashes for creative-flux3-announcement/product/api as well, or revise unsupported historical inspection claims. The December 5 Klein table supports the quoted prices, but does not prove they were observed October 20."
+  ]
+}

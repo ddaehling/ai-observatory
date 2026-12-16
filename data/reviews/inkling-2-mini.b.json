@@ -1,11 +1,11 @@
 {
   "reportId": "inkling-2-mini",
-  "reviewerId": "/root/nov30_astra_inkling_final_b",
+  "reviewerId": "/root/dec16_astra_corrections_b",
   "model": "gpt-6-astra",
   "effort": "high",
-  "reviewedAt": "2026-11-30T11:00:43.906029+00:00",
-  "reportHash": "8899e24a30095780ad908170d15ea76ccfe8b9156aa143017cf5e52994d3c188",
-  "evidenceHash": "225c57bee52b9d4aa504bb08a1305c8f52f41b2d6d0180951adb091750fe4d82",
+  "reviewedAt": "2026-12-16T17:06:38.764232Z",
+  "reportHash": "443be2c083a016dca96529ea645067c43d1b3668c42b0ef93dbc4f9637bca81e",
+  "evidenceHash": "9b9ff18760f708ff530c343ce566bbec4d683ab9fb19317d28228ea814badeaa",
   "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
   "rubricVersion": "1.0",
   "verdict": "approve",
@@ -14,20 +14,17 @@
     "impact": 7,
     "novelty": 7,
     "maturity": 5,
-    "openness": 6
+    "openness": 7
   },
   "rationale": {
-    "usefulness": "The archived model card and runtime guides support a downloadable text-and-image-input, text-output model with realistic local configurations. The report turns that access into specific, bounded education, app, website and video-editorial trials with attributable inputs, inspectable outputs and human or deterministic acceptance checks. Teacher-reviewed diagrams, cited document answers, rendered website patches and frame-linked shot logs are plausible proposed uses, explicitly distinguished from executed demonstrations. Documented factual errors, multilingual weaknesses and destructive or inaccurately reported tool actions limit broad unsupervised usefulness.",
-    "impact": "The release provides a consequential accessible example of looped reasoning with 26.4B stored parameters, 3.4B active parameters and 5.4B weight activations per token, plus a separate variable-loop research artifact. That combination can affect local deployment experiments and research into internal computation and monitorability. The announcement and integration documentation substantiate significance beyond an ordinary repackaging, but author-published benchmark comparisons and a new runtime ecosystem do not establish exceptional field-wide impact. Seven reflects this evidence independently of the report length.",
-    "novelty": "The originating announcement, model card and Hugging Face guide agree on six opening layers, twelve shared middle layers visited three times, six closing layers and cross-pass gated messages with separate retained state. The report correctly separates fixed-loop Mini from TML-d24-varloop-research and distinguishes internal work from visible reasoning. This is a meaningfully differentiated released implementation and research opportunity, while the sources acknowledge prior looped-transformer work, so it is not an unprecedented architectural invention.",
-    "maturity": "The captures show downloadable weights, an approximately 20.2GB file tree including a drafter, several documented integration paths, and concrete vLLM configuration guidance. Those support practical usability with material limits. The model-specific vLLM image, per-platform context caps, per-pass cache memory, prompt-dependent speculative decoding and explicit agentic/repetitive-reasoning failures constrain readiness. Neither the theoretical BF16 decoding ceiling nor the author-published DeepSWE result proves dependable local performance; the report correctly makes no such claim and records that no checkpoint was executed.",
-    "openness": "Downloadable weights, an identified Apache 2.0 license link in the original hub HTML, documented architecture and inspectable integration paths give meaningful access and portability. The separately captured Model AUP asserts conditions, downstream responsibilities and disclosure requirements, while training-data descriptions do not supply the complete training corpus or establish full training reproducibility. The report retains both license documents without inventing a legal reconciliation. These material qualifications justify a moderate-positive openness score rather than an unrestricted or fully reproducible rating."
+    "usefulness": "The assistant card and integration guides document text/image input, local inference and tool workflows; the Base card adds a concrete LoRA/completion research path. Proposed teaching, document and creative exercises are actionable and clearly untested. Base is correctly excluded from direct assistant deployment.",
+    "impact": "A downloadable looped assistant plus Base and variable-loop research artifacts enables useful study of compute, post-training and behavior. The documented architecture and vendor DeepSWE result support substantial domain significance, while absent independent reproduction and Base benchmarks limit broader conclusions.",
+    "novelty": "Shared middle-layer passes, learned cross-pass messages and a separate variable-loop checkpoint provide distinctive inspectable mechanisms. The report accurately distinguishes fixed looping from configurable research loops and the pruned/distilled Base lineage; prior looping work prevents an exceptional novelty rating.",
+    "maturity": "Cards and runtime recipes give concrete hardware, context caps and parser requirements. New runtime support, documented destructive tool actions and repetitive reasoning, plus Base’s lack of assistant/safety tuning and standalone benchmarks, keep readiness moderate.",
+    "openness": "Downloadable assistant/Base weights, architecture documentation and several integrations materially support inspection and adaptation. Apache 2.0 labels are accurately qualified by the separately linked AUP; training-data access and full training reproducibility are not established."
   },
-  "confidence": "high",
   "concerns": [
-    "No substantive publication blocker found for these exact hashes. The current files match the frozen packet; all declared claim-support text and original-HTML capture hashes verified. Decisive passages were inspected in the originating announcement, model card, Hugging Face guide, vLLM recipe, file tree, AUP and Apache text, with original HTML checks for benchmark context, runtime caveats and the license link.",
-    "The approval is an editorial assessment of November 21, 2026 source observations, not November 30 product verification. The November 20 announcement and Hugging Face publication dates are visible in the captures; the report explicitly dates its November 30 condensation and does not claim refreshed runtime availability.",
-    "Performance, local resource use and proposed workflows remain unexecuted. The report appropriately labels the 48.2% versus 42.2% DeepSWE v1.1 comparison with its mini-swe-agent v2.4.6 harness as author-published, qualifies the theoretical speed plot, and limits monitoring conclusions to studied tests and variants. This review is not independent experimental validation.",
-    "The 2,172-word body falls within the contract band associated with this independent impact score of 7. Prose is substantial and usable, with concrete workflow boundaries rather than padding; final publication must still apply the contract to the independently combined impact score."
-  ]
+    "Conditional length: the frozen packet reports 1,847 body words, within 1,800–2,200 only if the final pair mean impact remains 5–7. A mean above 7 would require 2,700–3,300 words. No factual revision is required on the reviewed evidence."
+  ],
+  "confidence": "high"
 }

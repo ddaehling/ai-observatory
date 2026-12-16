@@ -1,0 +1,30 @@
+{
+  "reportId": "gpt63-astra",
+  "reviewerId": "/root/dec16_astra_models_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-16T16:43:48.732814Z",
+  "reportHash": "569f677abc3651cc2c0ca71b133fda41a466624b4906d7218053ff01f2f9adbb",
+  "evidenceHash": "8139ff5c9cb8998a835cc6fdce690ac291227e369541cd97163f9f72033e37ed",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 8,
+    "novelty": 7,
+    "maturity": 6,
+    "openness": 2
+  },
+  "rationale": {
+    "usefulness": "Direct audiovisual inspection, coding tools and documented 24-hour persistence support concrete lesson, repository and editing workflows. The report gives inspectable acceptance tasks and accurately limits creative output to text plus external tools; benefits remain untested here.",
+    "impact": "A flagship release combining direct audio/video understanding with extended agent work could materially affect coding, research and creative workflows. The launch reports substantial task-specific coding efficiency and persistent-mode gains, but these are provider measurements rather than independent replication.",
+    "novelty": "Joint frame encoding, selective audiovisual rereads and deadline-managed persistent work form a meaningful capability combination. The sources establish differentiated implementation, not priority over every competing model or a universally new architecture.",
+    "maturity": "The model, video and persistence guides document pricing, limits, replay, retention and failure states in considerable detail. Beta persistence, mixed injection results and permission-boundary regressions in the system card prevent a stronger dependability judgment.",
+    "openness": "Hosted product/API access, documentation and a detailed system card provide some inspectability. No downloadable weights or training reproduction are established, fine-tuning is explicitly unsupported, and operation depends on provider interfaces and terms."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Length is conditional on the independent pair mean: the frozen 2,744-word body satisfies the above-7 impact band; it would need shortening if the final mean impact is 7 or lower. No substantive factual revision identified in the inspected launch, model, video, persistence and relevant system-card passages."
+  ]
+}

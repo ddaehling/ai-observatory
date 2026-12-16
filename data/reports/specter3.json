@@ -1,0 +1,112 @@
+{
+  "id": "specter3",
+  "title": "SPECTER3 updates scientific retrieval with task instructions and measurable index tradeoffs",
+  "entity": "Ai2 / SPECTER3",
+  "category": "Models",
+  "tags": [
+    "embeddings",
+    "scientific retrieval",
+    "patents",
+    "RAG",
+    "evaluation"
+  ],
+  "summary": "Ai2’s December 8 release adds dense and late-interaction scientific embedders plus SPECTER-Bench. Query formatting, index dimensions, corpus scale and restricted dataset reconstruction matter as much as the headline ranking improvement.",
+  "changeType": "new",
+  "publishedAt": "2026-12-08",
+  "discoveredAt": "2026-12-12T20:56:47.277Z",
+  "updatedAt": "2026-12-16T16:28:09.867872+00:00",
+  "officialUrl": "https://allenai.org/blog/specter3",
+  "sections": [
+    {
+      "id": "release",
+      "title": "A retrieval layer for scientific evidence",
+      "html": "<p>SPECTER3 is a family of text-embedding models for scientific papers and patents, announced by Ai2 on December 8, 2026. Its purpose is to help a search system find relevant documents or passages before a reader or research agent interprets them. The release includes models of several sizes, SPECTER-Bench datasets and training and evaluation code. It does not itself generate a literature review, assess a paper's validity or decide whether a patent is legally novel.</p><p>The meaningful change from SPECTER2 is not simply a higher score. SPECTER2 used task-specific adapters and a 512-token input limit. SPECTER3 uses task instructions on asymmetric queries and supports longer inputs, with compression-aware training for smaller indexes. In a literature-search interface the query may be a question and the candidates may be paper abstracts. In recommendation the query may itself be a paper. Those task shapes lead to different input formatting even when the same model supplies the vectors.</p><p>This report uses the December 12 announcement and model captures, supplemented by December 16 repository, model-card and license checks. It evaluates documented capabilities and proposes bounded workflows; no embedding model was run and no benchmark was replicated. The strongest practical case is replacing or comparing a retrieval component in an existing scientific library, where source documents, query sets and relevance judgments can be inspected. A better retrieval score is useful only if it improves the evidence that the actual user needs. <a href=\"https://allenai.org/blog/specter3\">Dated release and design</a>.</p>"
+    },
+    {
+      "id": "representations",
+      "title": "Four models, two different kinds of index",
+      "html": "<p>The dense variants produce one normalized vector per input. SPECTER3-small has 270 million parameters and a 640-dimensional output; base has 0.6 billion parameters and 1,024 dimensions; large has four billion parameters and 2,560 dimensions. They are fine-tuned from Microsoft's Harrier models and Octen-Embedding-4B respectively. Stored document vectors can be compared with a query vector using cosine similarity, which makes these variants a familiar fit for a vector-search backend.</p><p>SPECTER3-late is different. The 0.6B model is derived from Perplexity's late-interaction embedder and emits a normalized 128-dimensional vector for each retained token. Query and document are still encoded separately, but scoring matches each query token to its best document token. The training score averages these best matches, called MeanMaxSim. The documented inference example uses MaxSim, which preserves the ranking for a fixed query. This representation requires a multi-vector retrieval or scoring path; it cannot be substituted into a database field expecting one dense vector.</p><p>The distinction changes storage. As an explicit arithmetic example, one million base-model documents with 1,024 float32 coordinates require about 4.1 billion bytes for the vectors alone. At 256 coordinates, that becomes about 1.0 billion bytes. Neither estimate includes index structures, document text, identifiers, replicas or database overhead. The late model instead scales with retained tokens: the card estimates roughly 75 KB for a 300-token title and abstract at float16, before index overhead. Late interaction may be valuable for fine-grained matching, but it is not automatically the economical choice for a large library.</p><p>Dense vectors support specified Matryoshka dimensions: small offers 640, 512 and 256; base offers 1,024, 512 and 256; large offers 2,560, 1,024, 512 and 256. After truncation they must be renormalized. Binary sign codes use Hamming distance and further reduce storage, but change the representation and similarity calculation. All comparisons should use matching query and corpus settings. Compression gains are a design choice to measure, not permission to mix arbitrary existing indexes. <a href=\"https://huggingface.co/allenai/specter3-base\">Family specifications and output contract</a>.</p>"
+    },
+    {
+      "id": "inputs",
+      "title": "Task instructions replace adapters, and long context has a training caveat",
+      "html": "<p>For a question searching paper titles and abstracts, the card formats the query with an instruction describing that task, followed by the query text. Candidate documents receive no task instruction. For symmetric comparisons such as paper-to-paper similarity, both sides are unprompted. This lets a dense document embedding be stored once and reused across relevant tasks. It also means that adding the same generic instruction to every document can break the intended contract while still producing vectors of the expected shape.</p><p>The direct-use example uses Sentence Transformers to encode instructed queries and unprompted papers, then compares them. A practical integration should store the model revision, task instruction, input template, dimension and normalization alongside the index configuration. Changing any of those should trigger a controlled compatibility check or reindexing decision. Similarity scores from different model versions or compressed representations should not be assumed to share the same threshold. A search interface can hide these details from readers while retaining them in its evaluation records.</p><p>The long-context claim also needs precision. Dense models support inputs up to approximately 32,000 tokens, but the card says their training inputs were truncated to 4,096 tokens. The late model trains and operates with inputs up to 8,192 tokens. The card reports separate long-input evaluations and says adding long-form training rows lowered the development mean. Thus support for accepting a long paper is not evidence that every released model was trained on complete 32K papers, or that whole-paper embedding will beat passage retrieval for every question.</p><p>One particularly concrete runtime issue affects the small model: its Gemma 3 architecture requires eager attention. The card warns that default SDPA attention can corrupt embeddings when a batch contains texts of different lengths. That makes a variable-length batch check an essential acceptance test. The dense and late models also have different tested Sentence Transformers and Transformers versions. These are documented configurations, not installations verified here. <a href=\"https://huggingface.co/allenai/specter3-base#uses\">Input formatting and runtime notes</a>.</p>"
+    },
+    {
+      "id": "evaluation",
+      "title": "Ranking a candidate list is different from finding a paper in a corpus",
+      "html": "<p>Ai2 reports two principal evaluation settings. In ranking, a query orders a labeled candidate list containing a known positive and filtered negatives. Across 54 SPECTER-Bench test sets, the base model averages 0.828 nDCG@10, compared with 0.721 for SPECTER2 and 0.792 for its Harrier-0.6B starting model. This metric rewards putting relevant items near the top of the first ten results. It does not directly describe search over an entire production library.</p><p>In retrieval, each query searches its test split's whole candidate corpus. Across the 48 sets with more than one thousand candidate documents per query, the base model averages 82.4 percent recall at one hundred, versus 67.1 percent for SPECTER2 and 79.6 percent for Harrier-0.6B. The six smaller sets use different retrieval cutoffs. Whole-corpus here means each benchmark corpus, not the entire Semantic Scholar collection or an arbitrary million-document deployment. Corpus composition, index approximation and filtering can change the result in an application.</p><p>The benchmark separates seventeen test sets from trained task families, nine held-out sets and twenty-eight test-only sets. A training-task test split still contains test examples, but it does not establish the same kind of generalization as a task absent from training. The paper-level announcement also compares late interaction on fifty sets, giving 0.830 versus base's 0.833 in that subset. Those numbers must not be mixed with the fifty-four-set base average to infer a universal win or loss.</p><p>These are Ai2 measurements. Data cleaning uses a ModernBERT filter trained on LLM relevance labels, and evaluation negatives are filtered using GPT-6.1 judgments. This addresses missing relevance labels, yet also makes the benchmark depend partly on model-generated judgments. Distillation from the zerank-2 reranker improves some held-out tasks while hurting others unless applied selectively. Rerankers remain a distinct, more expensive stage that reads query-document pairs together; a dense embedder's aggregate result does not make reranking unnecessary. Local failure analysis should include examples the labeler or teacher might systematically miss. <a href=\"https://allenai.org/blog/specter3\">Evaluation definitions and tradeoffs</a>.</p>"
+    },
+    {
+      "id": "reproduction",
+      "title": "Open code does not mean every evaluation dataset is one download",
+      "html": "<p>The repository's full license file is Apache 2.0. The base model card explicitly declares Apache 2.0 and links Ai2 Responsible Use Guidelines; a separate model LICENSE endpoint returned 404 during the bounded check. The model-license claim therefore rests on the authored card, while the actual code license was retrieved and inspected. Dataset and upstream-source terms remain separate from both. The card describes scientific and patent text as its target domain and does not promise equivalent general-purpose retrieval performance.</p><p>The current README documents a versioned SPECTER-Bench v1.2 reconstruction route. Hosted files are checked against release hashes, and rebuilt text is checked against published hashes. Some text cannot be redistributed and must be reconstructed from upstream sources. BELB requires a separately licensed UMLS 2017AA archive; PatenTEB requires accepting terms on eight dataset pages; HealthVer needs a separately obtained archive. No terms were accepted and none of these datasets were downloaded for this report.</p><p>Missing data has a consequential effect: the documented training and evaluation tools skip unavailable parts with a message. A command finishing successfully therefore does not prove that the full fifty-four-set evaluation ran. The README also warns that upstream drift can prevent exact reconstruction, with a partial option recording discrepancies. Training omits rows with too few negatives, including some rows whose documents are withheld. A credible reproduction must report the release version, parts reconstructed, skipped sets and actual row counts before comparing an aggregate with the launch table.</p><p>Hardware claims should remain equally specific. The card reports throughput and peak memory on an A100 80 GB GPU in BF16, and says small and base can run more slowly on CPU. The small model's eager-attention requirement makes 32K inputs unusually memory-intensive, with a reported peak around 45 GB. Parameter count alone would miss this exception. No throughput figure here is a guarantee for a laptop, a different GPU, concurrent requests or an approximate search database. <a href=\"https://github.com/allenai/specter3\">Current reproduction instructions</a>.</p>"
+    },
+    {
+      "id": "workflows",
+      "title": "Build a library that lets people inspect the evidence",
+      "html": "<p>For education, a teacher could select a licensed set of twenty scientific abstracts on an accessible topic and prepare ten search questions with reviewed relevance labels. Learners compare keyword search with a dense embedding index, inspect the top results and explain why a fluent query can still retrieve an irrelevant paper. Input is a fixed collection and query set; output is a ranked list with source links and a worksheet of relevance decisions. Success means better retrieval against the teacher's answer set, not simply higher cosine scores. A likely failure is vocabulary similarity without the required experimental context.</p><p>For an application, a lab could add a paper-discovery component to a research assistant. Ingest titles, abstracts and stable identifiers from sources the lab may use, embed them with one frozen configuration, and return candidate IDs plus snippets to a separate answer-writing component. The retrieval layer should expose missing-text and empty-result states. Test with questions whose supporting papers are known, plus plausible questions the collection cannot answer. Measure recall, top-result precision, response time and index size; then inspect whether the answer writer cites the actual retrieved passage. Better embeddings cannot prevent a downstream generator from overstating what a paper found.</p><p>For a website, an interactive reading collection could support both question search and related-paper navigation. The same stored dense vectors serve unprompted paper comparisons, while questions receive the appropriate task instruction. Give every result a publication date, source link and abstract preview, and label similarity as a discovery aid. A useful acceptance test checks that recent, relevant documents remain findable after an index update and that compressed vectors preserve the most important queries. Approximate-neighbor settings and a stale cache can undo model improvements, so the website needs a visible fallback and an internal version record.</p><p>For video work, the relevant application is research preparation. A documentary or lesson editor could use a licensed scientific library to find sources for a script outline, then create a source sheet tying each proposed factual statement to a paper and verified passage. Human review checks wording, context and publication status before recording. SPECTER3 does not directly embed video frames, synthesize narration or edit footage. A finished video is therefore a downstream production artifact, and retrieval quality is judged by the accuracy and traceability of its supporting source sheet. None of these proposed workflows was executed in this investigation.</p>"
+    },
+    {
+      "id": "decision",
+      "title": "Choose the representation with a task-specific comparison",
+      "html": "<p>A sensible first comparison uses the base dense model, an existing keyword or embedding baseline, and a small set of real queries with reviewed relevant results. Evaluate full and reduced dimensions on the same corpus before choosing storage settings. Add late interaction only where fine-grained matching improves important failures enough to justify its storage and scoring path. This is an editorial trial design, not a measured recommendation that base will win on every collection.</p><p>SPECTER3's value is an inspectable scientific retrieval recipe with useful distinctions between task shapes, corpus retrieval and compression. The release becomes convincing in a product when those distinctions survive implementation: correct query instructions, compatible vectors, explicit missing-data accounting and evidence that users retrieve the right source. Its published gains justify investigation, while the final decision should rest on the target library rather than the launch average.</p>"
+    }
+  ],
+  "useCases": [
+    "Teacher-reviewed comparison of keyword and semantic literature search",
+    "Evidence retrieval component for a research assistant",
+    "Related-paper and question-search website",
+    "Traceable source sheets for educational or documentary scripts"
+  ],
+  "limitations": [
+    "No model execution, independent replication or production index test.",
+    "Ranking and whole-corpus retrieval use different denominators; late-interaction comparisons use a fifty-set subset.",
+    "Dense support for 32K inputs is distinct from 4,096-token training.",
+    "Benchmark labels and filtering partly rely on LLM judgments.",
+    "Full reproduction requires gated or separately licensed datasets; missing parts are skipped by the documented tools.",
+    "Code Apache 2.0 inspected; model Apache 2.0 declaration inspected but standalone model LICENSE endpoint unavailable.",
+    "No direct video/audio retrieval capability is established by these text models."
+  ],
+  "sources": [
+    {
+      "id": "specter3-announcement",
+      "title": "SPECTER3: Embeddings for scientific search and patent retrieval",
+      "url": "https://allenai.org/blog/specter3",
+      "accessedAt": "2026-12-12T20:56:47.277Z",
+      "publishedAt": "2026-12-08",
+      "locator": "Heading and opening; Opening; From SPECTER2 to SPECTER3; What the evaluation shows, ranking paragraph; What the evaluation shows, retrieval paragraph; What the evaluation shows, late-interaction paragraph; Improving training and evaluation",
+      "supports": "Ai2 announced SPECTER3 December 8, 2026 with scientific and patent embedding models, SPECTER-Bench and evaluation code.; SPECTER2 task adapters are replaced by instructions for asymmetric queries, with unprompted document and symmetric inputs.; Base reports .828 nDCG@10 across 54 test sets versus .721 SPECTER2 and .792 Harrier-0.6B; ranking orders labeled candidates rather than full-corpus search.; Base reports 82.4% Recall@100 across 48 larger test corpora versus 67.1% SPECTER2 and 79.6% Harrier; late comparisons cover only 50 sets.; Evaluation separates trained-task, held-out and test-only sets; relevance filtering uses LLM labels and distillation uses zerank-2."
+    },
+    {
+      "id": "specter3-base-modelcard",
+      "title": "SPECTER3-base model card and family specifications",
+      "url": "https://huggingface.co/allenai/specter3-base",
+      "accessedAt": "2026-12-16T16:23:47.360Z",
+      "publishedAt": null,
+      "locator": "Input; Model type family table; Output; Hardware requirements; Adversarial testing > Input length; Note after Output; Software; Evaluation > Testing data; Model Details > License; Out-of-scope use",
+      "supports": "SPECTER2 task adapters are replaced by instructions for asymmetric queries, with unprompted document and symmetric inputs.; Dense small/base/large emit 640/1024/2560-dimensional normalized vectors; late emits 128 dimensions per token with MaxSim/MeanMaxSim matching.; Dense embeddings have specified Matryoshka sizes and can be truncated then renormalized or sign-binarized with Hamming distance; multi-vector storage scales with token count.; Dense models train up to 4096 tokens but accept up to 32K; late uses 8192; training long-form rows lowered development mean.; Small requires eager attention to avoid corrupted mixed-length batch embeddings; dense and late models have separate tested library versions.; Evaluation separates trained-task, held-out and test-only sets; relevance filtering uses LLM labels and distillation uses zerank-2.; Publisher memory/throughput measurements use A100 80GB BF16; small model eager attention needs about 45GB at 32K tokens, despite smaller parameter count.; Code actual LICENSE is Apache 2.0; base model card declares Apache 2.0, with dataset terms separate and scientific/patent text as target domain."
+    },
+    {
+      "id": "specter3-repository",
+      "title": "SPECTER3 training and evaluation repository",
+      "url": "https://github.com/allenai/specter3",
+      "accessedAt": "2026-12-16T16:21:35.390Z",
+      "publishedAt": null,
+      "locator": "Datasets; Before you pull the data; Evaluation; Training",
+      "supports": "Repository v1.2 reconstruction checks hashes but needs separately acquired/gated UMLS, PatenTEB and HealthVer inputs, and skips unavailable datasets.; Upstream drift and withheld documents can change rebuilt parts and usable training rows; verify actual coverage before comparing averages."
+    },
+    {
+      "id": "specter3-code-license",
+      "title": "SPECTER3 code license",
+      "url": "https://github.com/allenai/specter3/blob/main/LICENSE",
+      "accessedAt": "2026-12-16T16:22:45.389411+00:00",
+      "publishedAt": null,
+      "locator": "LICENSE header",
+      "supports": "Code actual LICENSE is Apache 2.0; base model card declares Apache 2.0, with dataset terms separate and scientific/patent text as target domain."
+    }
+  ],
+  "images": [],
+  "judgment": "A worthwhile scientific retrieval component to compare on a fixed local query set. Choose dense, compressed or late-interaction representations by measured retrieval and index cost, and audit which benchmark datasets actually ran.",
+  "researchNote": "Dec12 Chrome captures of announcement, base card and model collection inspected. Dec16 repository, base-card and full code-license refresh adds reproduction constraints. No benchmark data, model weights, training or inference was run; no gated terms accepted. Public LICENSE endpoint for base model returned 404, so its declared license is sourced to the authored card. All application workflows are editorial proposals. Exact dual Astra reviews remain pending."
+}

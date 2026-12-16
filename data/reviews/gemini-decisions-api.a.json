@@ -1,31 +1,28 @@
 {
   "reportId": "gemini-decisions-api",
-  "reviewerId": "/root/dec5_astra_batch1_a",
+  "reviewerId": "/root/dec16_astra_shared_a",
   "model": "gpt-6-astra",
   "effort": "high",
-  "reviewedAt": "2026-12-05T05:52:45.027486Z",
+  "reviewedAt": "2026-12-16T16:46:05.331944Z",
   "reportHash": "e1f82ea2d68d0eca07e9f53dd4e8d6ee5105eabbe4bd926d3e15e5736a4b45fb",
-  "evidenceHash": "e70ff41f007a4ebc334ba985935055e19fb9ee90b8dc2c345c8eb9cc7878c926",
+  "evidenceHash": "e524b905d2b9165f711c3de1856cdd5bbe2a5efa385cff2a2304cf56a9b18323",
   "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
   "rubricVersion": "1.0",
   "verdict": "approve",
   "scores": {
-    "usefulness": 8,
+    "usefulness": 7,
     "impact": 6,
     "novelty": 6,
     "maturity": 6,
-    "openness": 3
+    "openness": 2
   },
   "rationale": {
-    "usefulness": "Native multimedia input, documented typed outputs, independent-question semantics and specific ingestion/quota limits support practical reversible routing and clip-review workflows. The report gives useful local calibration and fallback tests instead of treating probabilities as validated learner grades.",
-    "impact": "A fast hosted component for bounded multimodal judgments can materially simplify routing and review applications. It extends an existing decision-model category; broad reliability and downstream productivity remain unverified, limiting field-wide impact claims.",
-    "novelty": "The inspected launch and model reference differentiate Gemini Decision 1 through native audio, video and PDF input alongside fixed question types and one-pass scoring. Yes/no, choice and rubric primitives are established in the category, and vendor benchmark leadership is not independently demonstrated here.",
-    "maturity": "Substantial guide, input/error schema, price and quota documentation make a concrete pilot feasible; the independent robot-video example establishes a small observed use. API v1beta scope, missing account/runtime tests and lack of task-specific calibration evidence prevent a stronger dependability rating.",
-    "openness": "Public documentation makes request/answer semantics and billing inspectable, and conventional media inputs permit some application portability. The model remains a hosted provider-specific service; no released weights, training recipe or reproducible calibration implementation is established by the packet."
+    "usefulness": "Typed questions over original media, independent-question semantics and clearly specified context/option limits support useful routing and review queues. The report turns these into reversible educational, support and clip-triage pilots with explicit correction paths.",
+    "impact": "Dedicated multimodal scoring can remove a repeated interpretation step at low published input cost. This is a meaningful developer-tool advance, but task reliability and the claimed latency envelope remain unverified outside bounded vendor evidence.",
+    "novelty": "Native audio, video and PDF scoring with shared-input multiquestion evaluation provides meaningful differentiation. The report acknowledges an existing decision-model category and does not imply that fixed-choice scoring itself is new.",
+    "maturity": "The saved guide, model page, quotas and pricing comprehensively specify usable request semantics, errors and operational limits. One independent video example adds limited usage evidence, while v1beta access, calibration and application reliability remain untested.",
+    "openness": "The interface and billing are publicly documented, but execution remains a proprietary hosted endpoint without inspectable weights or training. No caching or Batch API and provider-specific question semantics constrain portability."
   },
   "confidence": "high",
-  "concerns": [
-    "No blocking defect found after restored November captures were checked against their exact archive SHA-256 values. Decision pricing is supported by its own Standard table at L4182–4242, not the shared Live or Hydrogen table.",
-    "Keep the November 14 capture dates visible when readers assess dynamic pricing and quotas. Vendor 150–250 ms latency is scoped to the documented smaller workloads; the single robot-video example and SO-Arena abstract do not establish this model’s general accuracy."
-  ]
+  "concerns": []
 }

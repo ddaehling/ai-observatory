@@ -1,32 +1,31 @@
 {
   "reportId": "indra-ocr",
-  "reviewerId": "/root/edition_20261026_astra_a",
+  "reviewerId": "/root/dec16_astra_models_a",
   "model": "gpt-6-astra",
   "effort": "high",
-  "reviewedAt": "2026-10-26T19:26:18.634690Z",
-  "reportHash": "9afe748856eaf2e74839288b03afc54bff95fde048a76d2962cce49dcac4bbde",
-  "evidenceHash": "01f70e6f1f2edea3077360b2c77b351a5362b9cf4689cf39f939edca061c3991",
+  "reviewedAt": "2026-12-16T16:44:17.319231Z",
+  "reportHash": "6ae054a8139ea1110f3fdb00713fe90ce42f5b61497ebda06d677668696409f2",
+  "evidenceHash": "a3ef140c345fbc69037f5204b0bddfe682e070bfc80ef64331753d4ecb4b1a1a",
   "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
   "rubricVersion": "1.0",
   "verdict": "approve",
   "scores": {
-    "usefulness": 7,
+    "usefulness": 6,
     "impact": 5,
     "novelty": 5,
-    "maturity": 5,
+    "maturity": 6,
     "openness": 4
   },
   "rationale": {
-    "usefulness": "CPU execution, geometry-rich JSON and a local overlay viewer create a useful path for reviewed document archives and intake applications. The report gives unusually actionable mode, batch-error and reading-order guidance. Weak handwriting/table performance and output-license obligations reduce the range of appropriate teaching and publishing deployments.",
-    "impact": "A compact CPU pipeline can meaningfully lower the operational barrier for a defined document-processing domain. The supplied evidence does not establish a wider change in AI development or an independently confirmed performance advantage, so moderate impact is appropriate.",
-    "novelty": "The small recognizer, combined document routing and inspectable output form a useful package, but OCR, text-layer extraction and page geometry are established capabilities. Producer size and speed figures alone do not establish exceptional methodological differentiation.",
-    "maturity": "The documentation is detailed about platforms, output fields, failures, batch behavior and known document weaknesses. That supports a pilot, but no installation or output inspection was performed and the admitted weak cases rule out a general reliability claim.",
-    "openness": "Apache-2.0 code and downloadable locally usable weights provide real inspectability. The actual weight license imposes revenue/funding restrictions, a broad competition restriction, attribution and share-alike language covering outputs; those materially reduce portability and unrestricted reuse."
+    "usefulness": "The documented CPU pipeline, page geometry, viewer and structured outputs provide useful building blocks for clean-print archives and review interfaces. Weak handwriting/tables and consequential output-license terms narrow the practical audience.",
+    "impact": "The 1.2.0 default math reader and reported table/text gains are meaningful within document extraction. The evidence supports a domain-specific improvement rather than broad changes to AI development.",
+    "novelty": "A compact CPU pipeline combining text-layer routing, OCR, layout and math is a useful differentiated package. The report establishes integration and efficiency potential, not a fundamentally new OCR method.",
+    "maturity": "Versioned package behavior, platform requirements, batch errors, viewer outputs and benchmark settings are well documented. Numerous admitted document failures, historical/current model differences and no independent execution limit confidence in reliability.",
+    "openness": "Apache code, downloadable ONNX weights and reproducible benchmark commands enable inspection and portability. The actual default-weight license imposes revenue/funding, competition, attribution and output share-alike constraints, materially limiting reuse despite accessible artifacts."
   },
-  "confidence": "medium",
+  "confidence": "high",
   "concerns": [
-    "Non-blocking: weight-license output and competition clauses are first-order constraints; the draft accurately distinguishes their text from a legal determination for a specific user.",
-    "Non-blocking: historical evidence summarizes the card’s narrower API-competition wording, but the new primary-license evidence and final report explicitly correct that impression.",
-    "Non-blocking: headline parameter/download figures are not peak memory or measured runtime requirements."
+    "No substantive correction identified. Historical 76MB/7.3M figures and $20M terms are clearly separated from the December default download and current $5M license clauses. Current primary licenses support the output and competition discussion, and the later Tiny variant is appropriately excluded.",
+    "Length is conditional on the final pair mean: the 2,180-word body fits impact 5 through 7. If the final mean impact falls below 5 it must be reduced to 900–1,100 words; this independent impact rating is 5."
   ]
 }

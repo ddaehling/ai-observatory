@@ -1,32 +1,31 @@
 {
   "reportId": "flux3-image-klein",
-  "reviewerId": "/root/dec5_astra_batch3_b",
+  "reviewerId": "/root/dec16_astra_corrections_b",
   "model": "gpt-6-astra",
   "effort": "high",
-  "reviewedAt": "2026-12-05T05:58:26.158391Z",
-  "reportHash": "22ea040363c1a10f6167c446c2e19705eb89498a4888031847f2f5d9826af3e8",
-  "evidenceHash": "8a4c8bafab9851dad1c60f6a48bbf729e414d8d7a5081bfefebd5d94ca2f43eb",
+  "reviewedAt": "2026-12-16T17:06:38.765537Z",
+  "reportHash": "2799b54a07ffdbca16c3077950b6fd3ff6ca619921adfa41e7de529f8abe330b",
+  "evidenceHash": "4c03c4ce22094c930a6fed1a0ab5ef31e8fe7a41f3c604dba0b137ec062816ae",
   "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
   "rubricVersion": "1.0",
   "verdict": "approve",
   "scores": {
-    "usefulness": 8,
-    "impact": 7,
+    "usefulness": 7,
+    "impact": 6,
     "novelty": 6,
     "maturity": 6,
-    "openness": 6
+    "openness": 5
   },
   "rationale": {
-    "usefulness": "Downloadable base/distilled weights, reference editing, layout guidance and both local and hosted routes make controlled asset preparation broadly actionable. The report usefully distinguishes prompt expansion, runtime memory and accepted-output cost rather than treating a small transformer as a complete lightweight stack.",
-    "impact": "A compact downloadable image-editing model with adaptation and consumer-GPU routes can materially expand deployment choice for creative builders. Documented ecosystem support and the combined controls justify substantial domain significance, without accepting internal Elo rankings as independent validation.",
-    "novelty": "The integrated generation/editing/reference/layout stack and Base-to-Distilled LoRA reuse are meaningfully differentiated. Evidence does not establish unprecedented capabilities, and the API’s pixel restoration must remain separate from local box guidance.",
-    "maturity": "Model cards, reference code, API contracts and ComfyUI guides give substantial setup and limitation detail, including 16/50 steps and specific memory measurements. The absence of local execution, quality tests and production reliability observations prevents a high dependability rating.",
-    "openness": "Weights, inference code, component inventories and adaptation examples offer meaningful inspectability and portability. Apache 2.0 code does not override the gated Kommunity weights license: commercial-output eligibility includes affiliate revenue below $5M, with additional adaptation, distribution and similar-model-improvement restrictions."
+    "usefulness": "Current cards and ComfyUI documentation support reference editing, layout guidance and several deployment paths. The report gives practical reviewed-asset workflows and accurately scopes prompt expansion, memory and dated Klein API rates; quality and classroom benefit remain untested.",
+    "impact": "The combination of downloadable generation/editing weights, reference composition and affordable hosted access is meaningful for creative builders. Vendor-only comparisons and no independent workflow results support domain impact rather than field-wide significance.",
+    "novelty": "Combining up to ten references, composition boxes and adaptable Base/Distilled checkpoints is a useful differentiation. These are extensions of established image workflows, and the documentation does not demonstrate a fundamentally new image-generation capability.",
+    "maturity": "Model cards, reference code, API contracts and ComfyUI templates provide usable implementation detail. Conflicting retained upsampling recipes, composition rather than hard masks, and untested preservation, memory and production reliability justify a moderate rating despite strong documentation.",
+    "openness": "Weights and Apache 2.0 reference code permit meaningful inspection and portability. The weights’ qualifying-user threshold, restricted commercial activities, similar-model-improvement prohibition and distribution conditions materially constrain openness; training-data reproducibility is not established."
   },
-  "confidence": "medium",
   "concerns": [
-    "Hardware numbers are specific to runtime/quantization: the 8GB INT8 ComfyUI route is not the 31GB BF16 reference run, and prompt upsampling adds resources. The report preserves that distinction.",
-    "October 20 Klein prices and conditions are supported by the original Klein table. The overlapping December FLUX 3.1 promotional table concerns a different model and does not replace those dated observations.",
-    "No inference or adaptation was executed; vendor comparisons and example workflows remain documentary evidence."
-  ]
+    "Conditional length: the frozen packet reports 1,964 body words, suitable for final pair mean impact 5–7. Recheck the required band if the mean leaves that interval.",
+    "Nonblocking evidence-inventory omission: captureInventory does not list reused-october/flux3-klein-api.txt. I located and inspected it; SHA256 bad688cfb33c4eda1c9767ca8959895c4b286a3223978921c1c742b0c7fac745 matches creative-flux3-claim-api and supports report.sections[api]. Adding that path to the supplementary inventory would improve auditability."
+  ],
+  "confidence": "high"
 }

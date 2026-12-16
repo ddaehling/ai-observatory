@@ -1,31 +1,30 @@
 {
   "reportId": "indra-ocr",
-  "reviewerId": "/root/edition_20261026_astra_b",
+  "reviewerId": "/root/dec16_astra_models_b",
   "model": "gpt-6-astra",
   "effort": "high",
-  "reviewedAt": "2026-10-26T19:25:54.196450Z",
-  "reportHash": "9afe748856eaf2e74839288b03afc54bff95fde048a76d2962cce49dcac4bbde",
-  "evidenceHash": "01f70e6f1f2edea3077360b2c77b351a5362b9cf4689cf39f939edca061c3991",
+  "reviewedAt": "2026-12-16T16:43:48.738323Z",
+  "reportHash": "6ae054a8139ea1110f3fdb00713fe90ce42f5b61497ebda06d677668696409f2",
+  "evidenceHash": "a3ef140c345fbc69037f5204b0bddfe682e070bfc80ef64331753d4ecb4b1a1a",
   "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
   "rubricVersion": "1.0",
   "verdict": "approve",
   "scores": {
     "usefulness": 7,
     "impact": 5,
-    "novelty": 5,
-    "maturity": 5,
-    "openness": 4
+    "novelty": 4,
+    "maturity": 6,
+    "openness": 3
   },
   "rationale": {
-    "usefulness": "CPU processing, JSON geometry, reading-order overlays and explicit routing modes provide concrete value for reviewed educational archives and document apps. The report offers an actionable pilot and correctly limits video relevance to source preparation. Weak handwriting/tables and output-license obligations reduce the set of straightforward deployments.",
-    "impact": "An accessible CPU pipeline with text-layer routing and inspectable page structure is a meaningful document-processing option. The evidence does not demonstrate a broad OCR breakthrough: comparisons are producer measurements, workload conditions differ, and difficult document types remain weak.",
-    "novelty": "The combination of a small recognizer, CPU pipeline, uncertainty language models and review geometry is meaningfully distinctive as a practical package. OCR, layout extraction and text-layer reuse are established approaches; the 1M marketing shorthand does not demonstrate an unusually small complete system.",
-    "maturity": "The model card documents modes, failure statuses, worker behavior, platform requirements, output schema and substantial limitations. This supports a bounded pilot, but neither installation nor output quality was tested, and the disclosed handwriting, complex-table and script weaknesses preclude a high reliability score.",
-    "openness": "Apache-2.0 code and available model files support inspection and local operation. The actual weight license sharply limits practical reuse through revenue/funding and competition clauses plus attribution and share-alike wording covering outputs. These terms materially constrain portability and redistribution despite the open code."
+    "usefulness": "CPU PDF/image extraction with page geometry, JSON, a local viewer and explicit error reporting is actionable for reviewed teaching archives and document intake. The report appropriately narrows use to clean printed material and separates OCR from later generation or video authoring.",
+    "impact": "The 1.2.0 math default, table improvements and modest download size constitute a meaningful document-processing advance. Vendor-only benchmarks, weak handwriting/degraded scans and restrictive deployment terms limit broader significance.",
+    "novelty": "The small local pipeline and reviewable geometry are useful implementation choices, while math recognition, layout extraction and mixed text-layer/OCR routing are established functions. The documented update is incremental rather than an exceptional new approach.",
+    "maturity": "Detailed installation, routing, worker, output and benchmark documentation supports bounded use. Admitted layout/language failures, historical benchmark changes and absent independent execution keep reliability below production-wide assurance.",
+    "openness": "Apache 2.0 code and downloadable ONNX weights support local inspection and migration. The current default weight license materially limits commercial/competitive use and applies attribution and share-alike terms to outputs; it does not offer broadly permissive deployment or reproducibility."
   },
   "confidence": "high",
   "concerns": [
-    "No blocking discrepancy found. The report correctly distinguishes the 1.25M recognizer, 7.3M default model set and 76 MB download.",
-    "The archived license supports the report’s broad competition and output-condition warnings. These are material constraints, not a blanket legal finding about a particular output or organization."
+    "The frozen 2,180-word body satisfies the 5-through-7 impact band; shorten to 900–1,100 words if the final independent mean impact falls below 5. The inspected current licenses support the $5M thresholds and output/competition restrictions, and the report correctly keeps historical figures and the later Tiny variant separate."
   ]
 }

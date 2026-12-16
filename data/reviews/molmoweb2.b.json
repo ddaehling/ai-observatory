@@ -1,0 +1,30 @@
+{
+  "reportId": "molmoweb2",
+  "reviewerId": "/root/dec16_astra_research_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-16T16:44:23.979744Z",
+  "reportHash": "9142bac49e82922cc8ebd31ea15099a49b96305fef40f0b2e85f7a1bebd304dd",
+  "evidenceHash": "dfb25a7bf3d98247c647c005402bdae308b602a5d475f3c02419c29ffc24a0ed",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 7,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "Released agents, serving instructions, trajectory records and a Chrome extension give builders a practical route to supervised visual-browser pilots (repository Quick Start; extension README). Hardware demands, fixed actions and single-instruction training constrain broader classroom and application use.",
+    "impact": "Open weights, intermediate checkpoints, data and SFT/RL code create a significant inspectable browser-agent development path. Publisher-reported gains from 64.8 to 75.3 percent Online-Mind2Web and 37.8 to 46.0 percent perfect Odysseys completion support promise within this domain, without establishing general unattended reliability.",
+    "novelty": "The combination of harder demonstrations, refusal examples and asynchronous live-web GRPO is a meaningful extension of the earlier MolmoWeb recipe (announcement; model card Technical Specifications). It adapts existing Qwen and RL techniques, and the reported training-speed gain is correctly separated from browsing latency.",
+    "maturity": "Pinned serving versions, chat-template warnings, coordinate contracts and interruption controls make the release usable for bounded experiments. Compounding action errors, live-site volatility, no red teaming beyond reported benchmarks and unresolved README/card inconsistencies prevent a stronger reliability rating.",
+    "openness": "Code is covered by the inspected Apache 2.0 text; the checkpoint card declares the same license, and weights, training stages, data and harness are documented. Exact reproduction still involves external model judges/services, separate source terms and unresolved inventory/base-model documentation differences; the standalone checkpoint license was not available."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Conditional length check: the 1,928-word body fits the 1,800–2,200 band associated with my impact rating. If the final independent pair mean falls outside 5–7, the coordinator must enforce the corresponding length band before publication. No source-backed blocking revision identified."
+  ]
+}

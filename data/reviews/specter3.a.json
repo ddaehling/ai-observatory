@@ -1,0 +1,28 @@
+{
+  "reportId": "specter3",
+  "reviewerId": "/root/dec16_astra_research_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-16T16:44:09.429599+00:00",
+  "reportHash": "c27059e59ede4506c4ac9824f8d9902545717865071a92032b77bb8554140103",
+  "evidenceHash": "fe0594de53b52f9f16e6875420bbe4be62e115a4825e94d97d69a5e188227895",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 6,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "Dense and multi-vector options, input templates, compression choices and documented resource tradeoffs give scientific-library builders concrete components to compare. Scientific/patent domain specialization and the need for local relevance evaluation limit broader creative utility (base card Direct use, Output and Hardware requirements).",
+    "impact": "Reported improvements over SPECTER2 and Harrier across 54 ranking sets and 48 larger retrieval corpora support a meaningful scientific-retrieval advance. Gains over the modern starting model are moderate, labels partly depend on LLM judgments, and no production or independent replication is established.",
+    "novelty": "Task instructions, domain-specific query data, filtered negatives and compression-aware training form a differentiated successor to adapter-based SPECTER2. These are adaptations of existing embedding techniques rather than an exceptional new retrieval paradigm (announcement design and evaluation sections; model card training details).",
+    "maturity": "Detailed input contracts, tested library versions, hardware measurements and reconstruction tooling support practical research use. Eager-attention corruption risk, long-context training limits, upstream drift and skipped datasets require active validation before relying on an index or benchmark aggregate (card; repository Datasets and Evaluation).",
+    "openness": "Released models, training/evaluation code, specifications and reconstruction instructions offer strong inspectability. Actual code Apache 2.0 and the base card license declaration are adequately scoped; UMLS licensing, gated patent sets, withheld text and proprietary labeling prevent complete frictionless reproduction."
+  },
+  "confidence": "high",
+  "concerns": []
+}

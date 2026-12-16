@@ -1,0 +1,31 @@
+{
+  "reportId": "inkling-2-mini",
+  "reviewerId": "/root/dec16_astra_models_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-16T16:43:48.736201Z",
+  "reportHash": "20bcd9da265f0ae725da5ee425b30ddcab3273550b7702fe08d32d0e6ebb3988",
+  "evidenceHash": "0d27e39b946bbc9723d3bedb8024489e038ccabdee04a416850bf2362259ca06",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "revise",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 7,
+    "maturity": 5,
+    "openness": 7
+  },
+  "rationale": {
+    "usefulness": "Downloadable text/image-to-text assistant weights, local runtime guidance and the new Base adaptation path enable practical document and research experiments. The report usefully distinguishes the assistant, raw Base checkpoint and variable-loop artifact, while acknowledging factual and tool-action failures.",
+    "impact": "The small looped family and Base release expand accessible local experimentation and post-training research. Provider coding results are promising, but Base has no standalone benchmark suite and demonstrated consequences remain domain-specific rather than exceptional field-wide progress.",
+    "novelty": "Shared middle layers with learned cross-pass messages, separately retained state, and an exposed variable-loop research artifact provide meaningful architectural differentiation. The Base release adds a useful pre-assistant checkpoint whose pruning and teacher-distillation lineage is explicitly documented.",
+    "maturity": "Documented integrations and explicit hardware/context boundaries make controlled pilots feasible. New looped-runtime support, repetitive reasoning, destructive or inaccurately reported tool actions, and the unaligned Base checkpoint impose material readiness limits.",
+    "openness": "Downloadable assistant/Base weights, architecture details and several inspectable runtime integrations support portability and experimentation. Apache 2.0 labeling coexists with an AUP asserting use conditions, and public training data or full training reproducibility are not established."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Revise report.sections[hardware]: the sentence claiming a previously inspected file tree of roughly 20.2GB including a drafter is not supported by an available underlying file-tree capture in this frozen evidence set. Source nov21-inkling-mini-tree has a registry observation, but no supporting claim/capture; the available card supports approximately 20GB and the integration guide supports inclusion of a drafter. Remove the unsupported precise historical size or provide its actual saved file-tree evidence.",
+    "The 1,841-word body fits the 5-through-7 mean-impact band. Enforce the applicable length after the independent pair mean; do not infer a target score from this length."
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "reportId": "gemini4-live",
-  "reviewerId": "/root/dec5_astra_batch1_b",
+  "reviewerId": "/root/dec16_astra_shared_b",
   "model": "gpt-6-astra",
   "effort": "high",
-  "reviewedAt": "2026-12-05T05:51:05.955198Z",
+  "reviewedAt": "2026-12-16T16:45:42.216567Z",
   "reportHash": "77c19541a2aef96d570dcf866298502723e08c98548b795254b1c187a54dc7c0",
-  "evidenceHash": "b5803f432f85a9ccddb058d3f22aaea236c5c74992e76949f7a5ab32c5d2a281",
+  "evidenceHash": "99246e7097d45867e0bc818740b7b5ec437f4cc4c47fa835fa0cb3adad017955",
   "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
   "rubricVersion": "1.0",
   "verdict": "approve",
@@ -13,15 +13,15 @@
     "usefulness": 8,
     "impact": 7,
     "novelty": 6,
-    "maturity": 6,
-    "openness": 3
+    "maturity": 5,
+    "openness": 2
   },
   "rationale": {
-    "usefulness": "The model and capabilities captures substantiate actionable thinking-level, NON_BLOCKING tool, interaction_status and multipart-event requirements. Modality-specific prices and clear educational, retrieval and translation acceptance tests make this especially useful for builders, though no working integration was demonstrated.",
-    "impact": "A unified fast/reasoning voice endpoint with translation and proactive video is a significant development for real-time applications. Vendor latency and task scores, bounded benchmark coverage, and unavailable account-level verification do not establish exceptional field-wide impact.",
-    "novelty": "The documented unification of earlier conversational and extended-thinking endpoints plus expanded voice and video capabilities provides meaningful differentiation. It is an evolution of existing real-time audio products, with comparative quality claims still vendor-reported.",
-    "maturity": "Stable model documentation, concrete transport and lifecycle requirements, pricing and vendor production-checkpoint evaluations support usable API maturity. Launch preview language, preview proactive video, Tier 3 voice restrictions and acknowledged timeouts keep this below established dependable deployment.",
-    "openness": "Public model, capability and evaluation documentation makes the interface and important limitations inspectable. The model remains a proprietary hosted service under provider terms, with no verified downloadable checkpoint or independently reproduced runtime results."
+    "usefulness": "Captured lifecycle, transcription, WebSocket and modality documentation make voice-library and oral-exercise pilots actionable. Translation is correctly scoped to a separate endpoint with bilingual review rather than assumed agent tooling.",
+    "impact": "Combining rapid dialogue with optional background reasoning, plus a separate live-translation service, has substantial practical reach. Vendor latency and benchmark results do not prove application-level gains. The 1,901-word body fits the 5–7 impact band; a final pair mean above 7 would require 2,700–3,300 words.",
+    "novelty": "A unified thinking-controlled voice endpoint and explicit asynchronous completion contract are meaningful differentiators, while prior Live and extended-thinking models already provide much of the underlying category.",
+    "maturity": "The detailed model/capability pages support a usable pilot, but developer preview language, Proactive Video preview, Tier 3 voice restrictions and acknowledged timeouts constrain readiness. No native-audio or tool-lifecycle test was performed.",
+    "openness": "Public capability and evaluation descriptions aid inspection, but distribution remains hosted under provider terms without verified downloadable checkpoints. Neither the vendor evaluation nor the API makes the model locally reproducible."
   },
   "confidence": "high",
   "concerns": []

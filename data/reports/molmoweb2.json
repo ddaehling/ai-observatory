@@ -1,0 +1,120 @@
+{
+  "id": "molmoweb2",
+  "title": "MolmoWeb2 opens the visual browser-agent recipe, with supervision still part of the system",
+  "entity": "Ai2 / MolmoWeb2",
+  "category": "Open source",
+  "tags": [
+    "browser agents",
+    "reinforcement learning",
+    "local inference",
+    "evaluation",
+    "Chrome"
+  ],
+  "summary": "Ai2 released 4B, 9B and 27B visual web agents with training stages, data and an evaluation harness. The useful adoption path is a supervised browser workflow with pinned serving dependencies, explicit action boundaries and task-specific verification.",
+  "changeType": "new",
+  "publishedAt": "2026-12-02",
+  "discoveredAt": "2026-12-05T05:42:23.507093+00:00",
+  "updatedAt": "2026-12-16T16:28:09.867872+00:00",
+  "officialUrl": "https://allenai.org/blog/molmoweb2",
+  "sections": [
+    {
+      "id": "release",
+      "title": "A browser agent with an inspectable training route",
+      "html": "<p>MolmoWeb2, announced by Ai2 on December 2, 2026, turns a screenshot and a task into the next browser action. Its 4B, 9B and 27B checkpoints come with supervised training stages, reinforcement-learning code, data and a benchmark harness. The release matters to builders who want to inspect or adapt the agent's learning process, rather than only call a closed browsing service. It is a distinct project from the Molmo3 perception model already covered by the Observatory.</p><p>The agent is specialized. It receives a natural-language instruction, the current screenshot and the thirty most recent steps, then emits a browser action. Its documented actions include clicking, typing, key presses, scrolling, visiting a URL, going back, waiting and terminating with an answer. The model was trained on single-instruction tasks and a fixed action space. This does not establish support for arbitrary new tools, desktop software, terminals or conversational replanning after follow-up user instructions.</p><p>The release should be understood as components of a system. Downloadable weights are not a working browser by themselves; a serving process generates actions, a harness executes them and a person remains responsible for the task boundary. Ai2 provides both a benchmark route and an unpacked Chrome extension. Those routes are documented and inspectable, but no model was installed, served or exercised for this report. December 16 artifact checks supplement the December 12 announcement capture; they do not establish another model launch. <a href=\"https://allenai.org/blog/molmoweb2\">Release announcement</a>.</p>"
+    },
+    {
+      "id": "learning",
+      "title": "Two supervised stages prepare the model for live-web learning",
+      "html": "<p>Ai2 describes two stages of supervised fine-tuning followed by online reinforcement learning. The initial stage mixes browser trajectories with grounding and screenshot question-answering examples. The second introduces harder and longer tasks plus refusal examples. During RL the agent attempts tasks on live websites and receives a task-success reward from a model judge. The model card identifies GRPO, groups of sixteen rollouts, and a single-call GPT-6 Luna judge that assigns an episode reward to its turns.</p><p>The announcement emphasizes asynchronous collection: completed attempts can contribute to training while slower browser sessions continue. Ai2 reports approximately three times faster training steps than its synchronous approach. This is a training-system result, not a threefold reduction in a user's browsing latency. Page-load times, inference, tool execution and task complexity still affect a real session. The source also says the judge evaluates a whole browsing attempt in one call; fewer judge calls do not by themselves validate the judge's conclusion.</p><p>Training and release counts need care. The announcement describes about 34,000 browsing trajectories, while the current repository describes a released collection of roughly 62,000, including filtered earlier MolmoWebMix material. These are differently described inventories, so this report does not silently substitute one for the other or claim an exact reconciliation. A second documentation inconsistency appears in the 27B base-model name: the current README table says Qwen3.6-27B, while the detailed model card and its lineage identify Qwen3.5-27B. The card's lineage is the working description here, with that conflict preserved for reproducibility. <a href=\"https://github.com/allenai/molmoweb/blob/main/README.md\">Repository overview</a> and <a href=\"https://huggingface.co/allenai/molmoweb2_27B\">27B model card</a>.</p>"
+    },
+    {
+      "id": "measurement",
+      "title": "Completion, partial credit and refusal are separate measurements",
+      "html": "<p>Ai2 reports that the 27B model rises from 64.8 percent after the second supervised stage to 75.3 percent after RL on Online-Mind2Web. On Odysseys, the fraction of tasks completed perfectly rises from 37.8 to 46.0 percent. The latter is not the same metric as Odysseys average rubric credit: the final model's reported average is 73.3 percent. A workflow can receive substantial partial credit while failing an essential requirement, so a builder should choose the measure that reflects the actual task.</p><p>The current README specifies the reported environment: Browser Use, a 1280 by 720 viewport, up to 100 steps, temperature 0.7 and top-p 0.8. Each benchmark is run once and judged three times, with the table reporting the average judgments. Three judgments of the same trajectory are not three independent browser executions. Online-Mind2Web uses WebJudge and WebTailBench2 uses the Universal Verifier, both with GPT-6 Luna in the documented setup. The README says the 27B Online-Mind2Web and Odysseys scores were judged by those benchmarks' authors for official leaderboards; that does not make every cross-model number an independent replication.</p><p>Live websites vary with time, location, device metadata and experiments. Some comparison results are taken from other sources and evaluation setups differ. The useful reading of the tables is therefore that Ai2 shows a promising training progression under stated conditions. It is not a universal ranking of every agent for every website. A local reproduction should save tasks, dates, viewport, model revision, completion criteria and actual trajectories so that failures can be distinguished from grader disagreements.</p><p>Refusal is measured separately. Adding four thousand one-step refusal examples raised the 27B model's WebTailBench-Refusals rate from 61.9 to 95.5 percent, which persisted after RL. Its reported SafeArena normalized safety score is 58.2; that metric balances benign-task utility against malicious variants and is not another refusal percentage. The model card says it does not refuse every harmful request and reports no red teaming beyond these benchmarks. These results do not authorize unattended action or prove resistance to all hostile webpage content. <a href=\"https://huggingface.co/allenai/molmoweb2_27B#evaluation\">Evaluation conditions and safety limits</a>.</p>"
+    },
+    {
+      "id": "runtime",
+      "title": "A viable installation depends on the specific serving recipe",
+      "html": "<p>The repository requires Python from 3.10 through versions below 3.13 for the agent environment and installs browser-control dependencies separately from the GPU serving environment. Its documented serving combination is vLLM 0.19.1 with Transformers 5.18.0. It specifically warns that newer Transformers versions such as 5.25 can fail at server startup. Generic model-hub snippets that say to install the latest package are therefore insufficient evidence of compatibility for this release.</p><p>The vLLM recipe uses the checkpoint's own chat template. The README warns that replacing it can produce plausible-looking output with lower scores. For machines without a CUDA compiler it documents a Triton prefill option to avoid a first-request kernel compilation problem. These are operationally meaningful prerequisites: a successful process launch does not prove that the first screenshot request will complete, and syntactically valid actions do not prove that the trained input format was preserved.</p><p>The 27B card lists about 54.7 GB of BF16 weights, an 80 GB GPU-memory entry and approximately 200 GB of disk space. Evaluation used two H100s; the repository's 27B command guidance uses tensor parallelism across two 80 GB GPUs. Those statements describe different parts of the setup and should not be collapsed into a proven minimum configuration. The 4B and 9B variants give smaller starting points, but memory includes more than weight storage: context, image processing, runtime buffers and concurrency matter. No latency, throughput, memory minimum or operating cost was measured here.</p><p>Integration must also preserve coordinate semantics. Model actions use a zero-to-one-thousand grid; the harness converts coordinates to screenshot pixels. The extension-server interface returns pixel-space actions instead. Confusing the two contracts can make a correct-looking click land elsewhere. A small acceptance test with known targets, scrolling and viewport changes is more informative than seeing one plausible response from the model. <a href=\"https://github.com/allenai/molmoweb/blob/main/README.md\">Serving requirements</a>.</p>"
+    },
+    {
+      "id": "supervision",
+      "title": "The extension operates with the browser user's authority",
+      "html": "<p>The Chrome extension is loaded manually from the repository, rather than installed from the Chrome Web Store. It sends the task and screenshots to the configured agent server, which is separate from the model server. The documentation defaults to a local address and describes an SSH tunnel for a remote GPU machine. Its statement that Ai2 collects nothing through the extension should not be misread as saying screenshots never leave the laptop: they go to whichever server the operator selects.</p><p>The side panel exposes steps, actions and screenshots. Stop is documented to halt a run immediately, Continue resumes a stopped run, and the default limit is one hundred steps. The model was trained with a 1280 by 720 viewport, and the extension advises matching that size and keeping page zoom at one hundred percent. An allowlist restricts destinations: starting on an unlisted site prevents the run, attempted navigation is stopped, and an off-list redirect causes the extension to back out and stop. Subdomains are separate entries.</p><p>These are useful controls, not a semantic permission system for every button on an allowed domain. The documentation says the agent acts as the user with their logged-in accounts, and recommends watching it, using a separate profile and avoiding unattended payments, messages or deletions. The card says login and payment flows were not a training focus and advises against providing credentials or payment details. The extension also requires acceptance of Ai2's Terms on first use; this report did not accept them. Ordinary model and code licensing does not remove that separate interface condition. <a href=\"https://github.com/allenai/molmoweb/blob/main/extension/README.md\">Extension workflow and limitations</a>.</p>"
+    },
+    {
+      "id": "applications",
+      "title": "Useful pilots produce a traceable result, not just a success claim",
+      "html": "<p>For education, a teacher could prepare a sandbox website with fictional museum exhibits and ask the agent to find two exhibits meeting stated opening-hour and accessibility requirements. Input is a fixed task and controlled pages; output is a comparison plus its action trace. Students inspect the screenshots and source pages against a teacher-authored answer key. A successful demonstration satisfies every constraint and cites the correct page. The likely failure is completing the visible search while overlooking one condition, which makes the difference between partial credit and perfect completion concrete. No student accounts or personal data are needed.</p><p>For an application, a supervised research assistant could gather public specifications from an approved set of product documentation sites. The app supplies a task, a narrow domain list and a maximum action budget, then stores a structured result with source URLs and the screenshots that support each field. Integration must validate the model's action JSON, reject unsupported actions and provide a clear interruption path. A ten-task acceptance set should include stale links, cookie overlays, missing information and conflicting specifications. Success means the final fields can be verified; a fluent termination message without supporting evidence is a failure.</p><p>For website teams, a controlled staging-site exercise could test whether visual navigation still works after a layout change. Keep form submissions harmless and use a fixed set of navigation tasks. The useful output is a before-and-after trajectory comparison with screenshots and failed requirements, not a blanket claim that the website is accessible. This tests one agent's behavior under one viewport and should complement human keyboard and accessibility checks. Dynamic menus and coordinate drift are likely failure points.</p><p>For video production, a short tutorial could show the controlled-site task, pause at an incorrect action and explain the intervention. Record the browser locally, use original or licensed demonstration content, and redact session details. A two-minute edit could compare the final answer with the visible evidence and show the Stop control. The agent supplies neither video editing nor a finished narrated asset; those are separate production steps. The success check is that viewers can identify where the human verified the result. These are proposed pilots, not workflows tested in this investigation.</p>"
+    },
+    {
+      "id": "openness",
+      "title": "Open code supports investigation, while reuse still needs exact artifacts",
+      "html": "<p>The repository's actual license text is Apache 2.0, and the 27B model card explicitly declares Apache 2.0 for that checkpoint. The separate model-repository LICENSE endpoint returned 404 during the bounded check, so the model-license statement rests on the authored card rather than an inspected standalone weight-license file. The code license does not establish the terms of every training dataset, third-party component, visited website or hosted service. The card also links Ai2 Responsible Use Guidelines; their detailed terms were not separately reviewed here.</p><p>The strongest next step is a small supervised pilot with pinned dependencies, a recorded model revision and a fully inspectable output. Preserve task completion and refusal results separately, and count human interventions. If the required websites, actions or hardware cannot fit that bounded workflow, the release is still useful for studying training stages and evaluation design. Its practical advance is the ability to examine and adapt a visual browser agent's recipe; reliable application behavior remains something the builder must demonstrate.</p>"
+    }
+  ],
+  "useCases": [
+    "Controlled classroom exercise on partial and perfect task completion",
+    "Supervised public-documentation research assistant",
+    "Staging-site visual navigation regression exercise",
+    "Recorded tutorial demonstrating human intervention"
+  ],
+  "limitations": [
+    "No installation, browser-agent execution or benchmark replication.",
+    "Publisher benchmarks mix task success, partial credit and refusal metrics; some comparisons use different setups.",
+    "Fixed actions and single-instruction training; no general desktop, terminal or arbitrary-tool capability established.",
+    "Model card and README conflict on the 27B base-model name; blog and released trajectory inventories differ.",
+    "Code Apache 2.0 inspected; checkpoint Apache 2.0 declaration inspected, standalone checkpoint LICENSE endpoint unavailable.",
+    "Extension uses the operator account authority and sends screenshots to the chosen server; separate terms and supervision apply."
+  ],
+  "sources": [
+    {
+      "id": "molmoweb2-announcement",
+      "title": "Introducing MolmoWeb 2",
+      "url": "https://allenai.org/blog/molmoweb2",
+      "accessedAt": "2026-12-12T20:48:09.442902+00:00",
+      "publishedAt": "2026-12-02",
+      "locator": "Heading and opening release; Learning through RL; Building the skills to benefit from RL",
+      "supports": "Ai2 announced MolmoWeb2 on December 2 with 4B, 9B and 27B visual web-agent weights, data and training/evaluation code.; Ai2 reports approximately threefold faster asynchronous training steps; this is not user browsing latency.; Announcement says about 34,000 trajectories; current README describes 62K including filtered earlier data. The README 27B base table says Qwen3.6 while card says Qwen3.5.; Reported 27B RL scores are 75.3% Online-Mind2Web and 46.0% perfect Odysseys, distinct from 73.3% mean rubric credit."
+    },
+    {
+      "id": "dec5-story-68de3f19f7ecf369",
+      "title": "MolmoWeb repository README",
+      "url": "https://github.com/allenai/molmoweb/blob/main/README.md",
+      "accessedAt": "2026-12-16T16:28:51.670Z",
+      "publishedAt": null,
+      "locator": "Models dataset table; Models base-model table; Results table final 27B RL row; Results paragraph; Installation; Quick Start; Quick Start serving guidance",
+      "supports": "Announcement says about 34,000 trajectories; current README describes 62K including filtered earlier data. The README 27B base table says Qwen3.6 while card says Qwen3.5.; Reported 27B RL scores are 75.3% Online-Mind2Web and 46.0% perfect Odysseys, distinct from 73.3% mean rubric credit.; Reported evaluation uses Browser Use, 100-step budgets, 1280x720, temperature 0.7/top-p 0.8; a single run is judged three times.; Repository pins vLLM 0.19.1 with Transformers 5.18.0, warns about newer versions and wrong chat templates, and documents Triton fallback without nvcc.; 27B card gives 54.7GB BF16 weights, 80GB GPU-memory entry and two H100s used in evaluation; repository guidance uses two 80GB GPUs."
+    },
+    {
+      "id": "molmoweb2-modelcard",
+      "title": "MolmoWeb2-27B model card",
+      "url": "https://huggingface.co/allenai/molmoweb2_27B",
+      "accessedAt": "2026-12-16T16:21:35.390Z",
+      "publishedAt": null,
+      "locator": "MolmoWeb2-27B introduction; Model details > Model type; Quick Start > agent loop; Technical Specifications > Model architecture and objective; Model Details > Finetuned from model; Misuse; Adversarial testing; Hardware requirements table; Known limitations; Model Details > License",
+      "supports": "Ai2 announced MolmoWeb2 on December 2 with 4B, 9B and 27B visual web-agent weights, data and training/evaluation code.; The model consumes the instruction, current screenshot and thirty recent actions, with a fixed browser action set and normalized coordinates.; Two supervised stages precede online GRPO; single-call task-success reward comes from GPT-6 Luna and sixteen rollouts form each group.; Announcement says about 34,000 trajectories; current README describes 62K including filtered earlier data. The README 27B base table says Qwen3.6 while card says Qwen3.5.; Four thousand one-step refusal examples raised 27B refusal to 95.5%; SafeArena normalized safety is 58.2 and no red teaming beyond reported benchmarks was done.; 27B card gives 54.7GB BF16 weights, 80GB GPU-memory entry and two H100s used in evaluation; repository guidance uses two 80GB GPUs.; Extension acts with logged-in browser authority and calls for supervision; card excludes arbitrary tools/desktop and warns against credentials/payment details.; Code uses actual Apache 2.0 text; 27B card declares Apache 2.0 for weights, but standalone checkpoint LICENSE was not retrieved."
+    },
+    {
+      "id": "molmoweb2-extension",
+      "title": "MolmoWeb Chrome extension README",
+      "url": "https://github.com/allenai/molmoweb/blob/main/extension/README.md",
+      "accessedAt": "2026-12-16T16:21:35.389Z",
+      "publishedAt": null,
+      "locator": "Privacy; Using it; Allowed websites; Please be careful",
+      "supports": "Extension sends task and screenshots to a chosen server, exposes Stop/Continue, a 100-step default and a destination allowlist including redirect stops.; Extension acts with logged-in browser authority and calls for supervision; card excludes arbitrary tools/desktop and warns against credentials/payment details."
+    },
+    {
+      "id": "molmoweb-code-license",
+      "title": "MolmoWeb code license",
+      "url": "https://github.com/allenai/molmoweb/blob/main/LICENSE",
+      "accessedAt": "2026-12-16T16:22:45.389411+00:00",
+      "publishedAt": null,
+      "locator": "LICENSE header",
+      "supports": "Code uses actual Apache 2.0 text; 27B card declares Apache 2.0 for weights, but standalone checkpoint LICENSE was not retrieved."
+    }
+  ],
+  "images": [],
+  "judgment": "A strong inspectable starting point for supervised browser-agent experiments. Start with a narrow, reversible task and verify the trace before treating an answer or benchmark score as successful action.",
+  "researchNote": "Dec12 announcement retained; Dec16 Chrome inspection of repository, extension README and 27B card, plus direct retrieval of complete code license. One network-sandbox repair succeeded. Weight LICENSE endpoint returned 404 and was not repeatedly retried. No installation, terms acceptance, model execution or live agent action. Proposed workflows are editorial designs. Exact dual Astra review remains pending."
+}

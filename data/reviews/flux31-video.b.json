@@ -1,0 +1,31 @@
+{
+  "reportId": "flux31-video",
+  "reviewerId": "/root/dec16_astra_creative_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-16T16:43:27.772219Z",
+  "reportHash": "0daa2cffafc5e6f99aa3b177164fbd13c9c06f329c029a92ef1dfcb82b03104c",
+  "evidenceHash": "0e95b352050dccb941b86b7aedf894112ad87347d719fcfc998e007ba003e40b",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 5,
+    "maturity": 6,
+    "openness": 3
+  },
+  "rationale": {
+    "usefulness": "The eight-reference API, explicit start-frame alternative, audio output and documented job lifecycle support concrete short-shot tools. The report correctly translates file limits, actual raster sizes and output-second billing into acceptance checks (dec12-flux-output, dec12-flux-raster, dec12-flux-jobs, dec12-flux-pricing).",
+    "impact": "Mixed asset conditioning can improve existing filmmaking and creative-production workflows, but the evidence supports bounded short-shot use, with long/action-heavy scenes explicitly limited and no independent adoption or quality measurement.",
+    "novelty": "A unified image/video/audio reference interface and revised mode semantics are useful differentiation, but remain an evolution of existing generation/editing workflows. Vendor leaderboard and speed statements do not establish exceptional new capability.",
+    "maturity": "The hosted service has detailed submission, polling, webhook, expiry and sizing documentation. Reliability remains untested, and failure billing, cancellation and demanding-scene behavior are unresolved; the report accurately limits its readiness claim.",
+    "openness": "Documented hosted APIs and MP4 outputs provide practical access and portable results. Commercial weight customization is advertised, but public downloadable video weights, specific licensing and a reproducible local runtime are not established (dec12-flux-access)."
+  },
+  "concerns": [
+    "Nonblocking: the December 23 promotion is temporary. Preserve its December 16 observation date and regular-rate comparison if publication occurs after expiry (pricing section; dec12-flux-pricing, flux-pricing.json / Video table).",
+    "Length is 1,885 words and fits a final mean impact of 5–7. The coordinator must verify the required band using the independent pair mean."
+  ],
+  "confidence": "high"
+}

@@ -1,0 +1,32 @@
+{
+  "reportId": "flux3-image-klein",
+  "reviewerId": "/root/dec16_astra_shared_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-16T16:46:05.329442Z",
+  "reportHash": "22ea040363c1a10f6167c446c2e19705eb89498a4888031847f2f5d9826af3e8",
+  "evidenceHash": "5bee449b8a175a60e3d8202858f2312aa73f11dd79f00b36757d9412509cdb21",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "revise",
+  "scores": {
+    "usefulness": 7,
+    "impact": 6,
+    "novelty": 5,
+    "maturity": 5,
+    "openness": 5
+  },
+  "rationale": {
+    "usefulness": "Generation, editing, reference composition and a proposed local/hosted comparison are actionable for creative builders. The packet excerpts support those broad uses, while several exact setup requirements cannot be independently checked from its saved artifacts.",
+    "impact": "The documented combination of downloadable checkpoints and composition controls has meaningful domain significance. No independent quality or workflow measurement establishes broader effects, and missing detailed source captures reduce confidence.",
+    "novelty": "One model for generation, editing and multi-reference work plus explicit composition controls is meaningful differentiation in the cited excerpts. Exceptional novelty is not demonstrated, and the exact adaptation workflow lacks inspectable full saved evidence.",
+    "maturity": "Model-card, API and setup excerpts indicate a usable but constrained product. Full captures for memory figures, component requirements, step counts and the LoRA path are absent from this packet, and no execution verifies those arrangements.",
+    "openness": "The packet documents downloadable weights with a revenue-conditioned license and separately claims Apache-licensed reference code; current pricing also lists self-hosted licensing. This is meaningful access with material restrictions, but full license/code captures are needed to verify the detailed rights analysis."
+  },
+  "confidence": "medium",
+  "concerns": [
+    "Restore inspectable saved captures and claim-to-capture paths for creative-flux3-card, creative-flux3-base-card, creative-flux3-repo and creative-flux3-overview, or trim/requalify the unsupported detail in sections checkpoints, prompting, local and hardware. The short packet passages do not substantiate all exact claims, including 16/50 steps, Qwen3-VL-4B-Instruct, 31/26/25 GB peaks, approximately 28 GB upsampler overhead, Blackwell-only NVFP4 and Base-to-Distilled LoRA transfer. The capture inventory contains only shared pricing artifacts.",
+    "For section license and creative-flux3-claim-license, supply the saved complete relevant FLUX Kommunity grant/restrictions and reference-code license text. The single revenue-threshold excerpt cannot independently establish commercial-output-only scope, similar-model restrictions, filtering/disclosure duties or Apache 2.0. Preserve the October inspection date separately from any replacement current capture.",
+    "The saved December 5 pricing capture independently supports Klein rates and the FLUX 3 Image billing notes, and the December 16 capture supports self-hosted plan descriptions. Neither supports importing FLUX 3.1 Image or Video rates, nor repairs the missing Klein-specific technical and legal evidence."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "reportId": "mentalhealthbench",
+  "reviewerId": "/root/dec16_astra_research_a",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-16T16:44:09.419075+00:00",
+  "reportHash": "c17d18b89037c857634f0a7f5d2f4e95a0adf0fe3ebde1a8d184ce2ada8b93ae",
+  "evidenceHash": "858e6eb1e9b9f219c54c6f6b431e0ff669ebc33907664ee682c982e138f02fd4",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 6,
+    "impact": 6,
+    "novelty": 6,
+    "maturity": 5,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "The released schema, signed weights and explicit scoring prompt support concrete evaluation-literacy lessons and criterion-level audits (README; paper sections 2.3 and B.2). Value is substantial for this defined task, while no tested classroom workflow or clinical benefit is established.",
+    "impact": "A 1,215-conversation, 5,262-criterion benchmark covering acuity and user contexts is a meaningful contribution to mental-health response evaluation. The next-response design and absence of outcomes or automated-grader calibration constrain broader significance (paper sections 2 and 5).",
+    "novelty": "Situation-specific rubrics agreed by multiple clinicians, broad contexts and the separate user-perspective analysis distinguish this benchmark. Weighted rubric evaluation and LLM judging are established methods, so the demonstrated advance is primarily domain coverage and construction (paper sections 2.2, 3.2 and 3.3).",
+    "maturity": "The released artifact, explicit generation/grading protocol and adjudication process make research use practical. Publisher grading, unresolved human-judge accuracy, synthetic prefixes and single-future-turn scope prevent a stronger reliability assessment (paper sections 2.3, 3.2, 5.3 and Appendix B).",
+    "openness": "The ZIP contains a documented dataset and an inspected MIT license; criterion-level scoring and the grader prompt are disclosed. The README contamination request is correctly distinguished from license terms. Reproducing automated judgments still depends on a proprietary API grader and its settings."
+  },
+  "confidence": "high",
+  "concerns": []
+}

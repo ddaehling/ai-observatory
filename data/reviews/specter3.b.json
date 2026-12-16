@@ -1,0 +1,30 @@
+{
+  "reportId": "specter3",
+  "reviewerId": "/root/dec16_astra_research_b",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "reviewedAt": "2026-12-16T16:44:23.983521Z",
+  "reportHash": "c27059e59ede4506c4ac9824f8d9902545717865071a92032b77bb8554140103",
+  "evidenceHash": "fe0594de53b52f9f16e6875420bbe4be62e115a4825e94d97d69a5e188227895",
+  "rubricHash": "6cdb83fea230724139b314156b7fdfcc6369cf51b8e14a18baf32bb20b980098",
+  "rubricVersion": "1.0",
+  "verdict": "approve",
+  "scores": {
+    "usefulness": 8,
+    "impact": 6,
+    "novelty": 5,
+    "maturity": 6,
+    "openness": 8
+  },
+  "rationale": {
+    "usefulness": "Dense and late-interaction models directly support literature search, related-paper discovery and source retrieval, with usable input templates, compression choices and resource guidance (base card Direct use and Technical Specifications). The report turns these into testable workflows and correctly limits video use to text-based research preparation.",
+    "impact": "Publisher gains over SPECTER2 and Harrier on both 54-set ranking and 48-set corpus retrieval make this a meaningful scientific-search advance. The narrower scientific/patent domain, model-assisted relevance labels and absent independent production evaluation limit field-wide conclusions.",
+    "novelty": "Scientific task data, instruction-based task handling and the combined training/evaluation package are useful differentiation from SPECTER2. Dense embeddings, late interaction, Matryoshka truncation and reranker distillation are established techniques; the evidence supports an effective domain adaptation rather than an exceptional new method.",
+    "maturity": "Explicit formatting contracts, tested library versions, hardware measurements and versioned hash-checked dataset reconstruction support a usable research component. The small-model eager-attention fault, 4,096-token dense training limit, skipped unavailable datasets and lack of independent runtime verification remain material constraints.",
+    "openness": "The actual code license is Apache 2.0, the base card declares the model license, and training/evaluation code plus reconstructable data are documented. UMLS licensing, PatenTEB acceptance, separately acquired HealthVer data, withheld text and upstream drift prevent universally complete reproduction; the report states these limits precisely."
+  },
+  "confidence": "high",
+  "concerns": [
+    "Conditional length check: the 2,076-word body fits the 1,800–2,200 band associated with my impact rating. If the final independent pair mean falls outside 5–7, the coordinator must enforce the corresponding length band before publication. No source-backed blocking revision identified."
+  ]
+}
